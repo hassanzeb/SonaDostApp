@@ -1,8 +1,8 @@
 import React from 'react';
-import Fertilizer from './src/screens/Fertilizer';
+import FfcMop from './src/screens/FfcMop';
 
 const App = () => {
-  return <Fertilizer />;
+  return <FfcMop />;
 };
 
 export default App;

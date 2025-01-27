@@ -4,4 +4,5 @@ export const COLORS = {
   cardColor: '#F2F5FD',
   textColor: '#1E222B',
   appBackground: '#F6F6F9',
+  buttonColor: '#EB4C23',
 };
