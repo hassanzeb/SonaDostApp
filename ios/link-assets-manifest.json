@@ -1,0 +1,41 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/DMSans_18pt-Bold.ttf",
+      "sha1": "183ca56aa84af9774818fba4839814582e361f0d"
+    },
+    {
+      "path": "src/assets/fonts/DMSans_18pt-Medium.ttf",
+      "sha1": "4990f8ea90a8099886176643f6ad79aa2d0d398c"
+    },
+    {
+      "path": "src/assets/fonts/DMSans_18pt-Regular.ttf",
+      "sha1": "d27f051995049b2fb0445c7b1caca9e88950766a"
+    },
+    {
+      "path": "src/assets/fonts/DMSans_18pt-SemiBold.ttf",
+      "sha1": "0238b3dd66beb77571a61df2a629b79beff33cef"
+    },
+    {
+      "path": "src/assets/fonts/NotoNastaliqUrdu-Bold.ttf",
+      "sha1": "db268cd0e4ef29f66fa1236f70578e5edd5e2bcc"
+    },
+    {
+      "path": "src/assets/fonts/NotoNastaliqUrdu-Medium.ttf",
+      "sha1": "fc7e9cb346e653d14e11bc0304cee401525ed269"
+    },
+    {
+      "path": "src/assets/fonts/NotoNastaliqUrdu-Regular.ttf",
+      "sha1": "9fc7cd62610ef380653a2f343df669d5b31a1ee4"
+    },
+    {
+      "path": "src/assets/fonts/NotoNastaliqUrdu-SemiBold.ttf",
+      "sha1": "a4f470e6e2584959bd12803103fe5a2eafaf565c"
+    },
+    {
+      "path": "src/assets/fonts/index.js",
+      "sha1": "c02d7ea8d74faacc3ae7c7dea61705dd31cdaec6"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+export const COLORS = {
+  white: '#FFFFFF',
+  black: '#333333',
+  cardColor: '#F2F5FD',
+  textColor: '#1E222B',
+  appBackground: '#F6F6F9',
+};
