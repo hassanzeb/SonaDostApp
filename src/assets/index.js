@@ -4,4 +4,6 @@ export const images = {
 
 export const icons = {
   arrowNext: require('./icons/arrowNext.png'),
+  eyeIcon: require('./icons/eye.png'),
+
 };

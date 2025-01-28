@@ -5,4 +5,6 @@ export const COLORS = {
   textColor: '#1E222B',
   appBackground: '#F6F6F9',
   buttonColor: '#EB4C23',
+  tableHeader: '#FFCC26',
+  lightGray: '#BFBCBC',
 };

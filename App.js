@@ -1,8 +1,8 @@
 import React from 'react';
-import FfcMop from './src/screens/FfcMop';
+import PendingOrders from './src/screens/PendingOrders';
 
 const App = () => {
-  return <FfcMop />;
+  return <PendingOrders />;
 };
 
 export default App;

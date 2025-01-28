@@ -7,4 +7,5 @@ export {default as NotoNastaliqRegular} from './NotoNastaliqRegular';
 export {default as NotoNastaliqSemiBold} from './NotoNastaliqSemiBold';
 export {default as NotoNastaliqMedium} from './NotoNastaliqMedium';
 export {default as UrduTextContainer} from './UrduTextContainer';
+export {default as TableView} from './TableView';
 export {default as Button} from './Button';
