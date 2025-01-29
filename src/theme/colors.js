@@ -7,4 +7,5 @@ export const COLORS = {
   buttonColor: '#EB4C23',
   tableHeader: '#FFCC26',
   lightGray: '#BFBCBC',
+  gray: '#50504E',
 };
