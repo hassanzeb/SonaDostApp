@@ -11,4 +11,5 @@ export const icons = {
   ppl: require('./icons/ppl.png'),
   salesOrderCreation: require('./icons/salesOrderCreation.png'),
   tiltedArrow: require('./icons/tiltedArrow.png'),
+  eyeIcon: require('./icons/eye.png'),
 };
