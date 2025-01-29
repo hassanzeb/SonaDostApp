@@ -5,6 +5,7 @@ import { vh, } from '../../theme/dimenstion';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    padding: '3%'
   },
   footer: {
     flexDirection: 'row',
@@ -17,6 +18,9 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
   },
   totalText: {
+    fontSize: vh*2,
+  },
+  heading:{
     fontSize: vh*2,
   },
 });

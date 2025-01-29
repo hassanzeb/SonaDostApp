@@ -1,14 +1,14 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import styles from './styles';
-import { UrduTextContainer, TableView, DMSansSemiBold } from '../../components';
+import { TableView, DMSansSemiBold, NotoNastaliqSemiBold } from '../../components';
 
 const PendingOrdersView = ({headers, ordersData}) => {
   return (
     <View style={styles.container}>
         <View>
-        <UrduTextContainer urduText={'تفصیل دیکھنے کیلئے کسی عنوان پر ٹیپ کریں'} />
-        <TableView headers={headers} data={ordersData} />
+            <NotoNastaliqSemiBold name={'تفصیل دیکھنے کیلئے کسی عنوان پر ٹیپ کریں'} style={styles.heading}/>
+            <TableView headers={headers} data={ordersData} />
         </View>
       
       <View style={styles.footer}>

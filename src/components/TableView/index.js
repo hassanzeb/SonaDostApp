@@ -29,7 +29,7 @@ const TableView = ({ headers, data }) => {
                 key !== 'id' && (  
                 key === 'detail' ? (
                     <TouchableOpacity key={index} style={styles.iconContainer}>
-                    <Image source={icons.eyeIcon} />
+                    <Image source={icons.eyeIcon} style={styles.icon}/>
                     </TouchableOpacity>
                 ) : (
                     <View key={index} style={styles.rowCell}>
@@ -54,8 +54,6 @@ const styles = StyleSheet.create({
     tableContainer: {
       borderRadius: vw*2,
       overflow: 'hidden',
-      padding: '2%'
-
     },
     headerContainer: {
       flexDirection: 'row',
@@ -69,16 +67,20 @@ const styles = StyleSheet.create({
     headerCell: {
         flex: 1,
       },
+    icon: {
+      width: vh * 2.7,
+      height: vh * 3,
+      objectFit: 'contain',
+    },
     headerText: {
-      fontSize: vw*3.5,
+      fontSize: vw*3.4,
     },
     rowContainer: {
       flexDirection: 'row',
       backgroundColor: COLORS.white,
       borderRadius: vw * 2,
-      margin: '1%',
-      paddingVertical: '1.5%',
-      paddingHorizontal: '3%',
+      marginVertical: '1%',
+      padding: '1.5%',
       alignItems: 'center',
     },
     rowCell: {

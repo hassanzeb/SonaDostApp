@@ -22,4 +22,9 @@ export const icons = {
   eyeIcon: require('./icons/eyeIcon.png'),
   login: require('./icons/login.png'),
   checked: require('./icons/checked.png'),
+  upIcon: require('./icons/up.png'),
+  downIcon: require('./icons/down.png'),
+  plusIcon: require('./icons/plus.png'),
+  minusIcon: require('./icons/minus.png'),
+
 };

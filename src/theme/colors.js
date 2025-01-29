@@ -8,4 +8,5 @@ export const COLORS = {
   tableHeader: '#FFCC26',
   lightGray: '#BFBCBC',
   buttonColorLight: '#FF7044',
+  gray: '#50504E',
 };
