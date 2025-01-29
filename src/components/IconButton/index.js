@@ -14,6 +14,7 @@ const IconButton = ({
 }) => {
   return (
     <TouchableOpacity
+      activeOpacity={0.8}
       onPress={onPress}
       style={[styles.container, containerStyle]}>
       <Image style={[styles.iconStyle, iconStyle]} source={icon} />
@@ -44,6 +45,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   buttonNameText: {
+    fontSize: vh * 1.7,
     marginLeft: vw * 3,
     color: COLORS.white,
   },

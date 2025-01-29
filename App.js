@@ -1,9 +1,8 @@
 import React from 'react';
-import Home from './src/screens/Home';
-import Welcome from './src/screens/Welcome';
+import Disclaimer from './src/screens/Disclaimer';
 
 const App = () => {
-  return <Welcome />;
+  return <Disclaimer />;
 };
 
 export default App;

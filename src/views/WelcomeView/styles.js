@@ -18,34 +18,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  ffcLogo: {
-    height: vh * 6,
-    width: vw * 30,
-    resizeMode: 'contain',
-  },
-  sonaLogo: {
-    width: vw * 13,
-    height: vh * 6,
-    resizeMode: 'contain',
-  },
-  ffcHeading: {
-    textAlign: 'left',
-    color: COLORS.white,
-    fontSize: vh * 1.8,
-    marginTop: vh * 2,
-  },
-  sonaDostHeading: {
-    textAlign: 'left',
-    marginTop: vh,
-    fontSize: vh * 3,
-    color: COLORS.white,
-  },
-  version: {
-    textAlign: 'left',
-    marginTop: vh,
-    fontSize: vh * 1.5,
-    color: COLORS.white,
-  },
   notSuccessfulText: {
     marginTop: vh * 2,
     alignSelf: 'center',

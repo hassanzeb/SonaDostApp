@@ -21,4 +21,5 @@ export const icons = {
   copy: require('./icons/copy.png'),
   eyeIcon: require('./icons/eyeIcon.png'),
   login: require('./icons/login.png'),
+  checked: require('./icons/checked.png'),
 };

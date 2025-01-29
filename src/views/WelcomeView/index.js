@@ -1,14 +1,13 @@
-import {Image, ImageBackground, View} from 'react-native';
+import {ImageBackground} from 'react-native';
 import React from 'react';
 import {icons, images} from '../../assets';
 import styles from './styles';
 import {
-  DMSansBold,
-  DMSansMedium,
   DMSansRegular,
   IconButton,
   InputField,
   NotoNastaliqRegular,
+  TwoScreensHeader,
 } from '../../components';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
@@ -18,17 +17,7 @@ const WelcomeView = () => {
       style={styles.imageContainer}
       source={images.welcomeScreen}>
       <KeyboardAwareScrollView enableOnAndroid style={styles.container}>
-        <View style={styles.row}>
-          <Image style={styles.ffcLogo} source={images.logo2} />
-          <Image style={styles.sonaLogo} source={images.sonaDost} />
-        </View>
-        <DMSansMedium
-          style={styles.ffcHeading}
-          name={'Fauji Fertilizer Company Limited'}
-        />
-        <DMSansBold style={styles.sonaDostHeading} name="Sona Dost" />
-        <DMSansRegular style={styles.version} name={'Version 2.0'} />
-
+        <TwoScreensHeader />
         <DMSansRegular
           style={styles.notSuccessfulText}
           name={
