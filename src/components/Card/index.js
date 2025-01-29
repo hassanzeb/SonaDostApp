@@ -1,0 +1,79 @@
+import React from 'react';
+import {
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  Platform,
+} from 'react-native';
+import {vh, vw} from '../../theme/dimenstion';
+import {COLORS} from '../../theme/colors';
+import DMSansSemiBold from '../DMSansSemiBold';
+import NotoNastaliqRegular from '../NotoNastaliqRegular';
+import {icons} from '../../assets';
+
+const Card = ({icon, englishName, urduName}) => {
+  return (
+    <TouchableOpacity activeOpacity={0.8} style={styles.touchableContainer}>
+      <View style={styles.container}>
+        <Image style={styles.mainIcon} source={icon} />
+        <DMSansSemiBold style={styles.menuNameEng} name={englishName} />
+        <View style={styles.row}>
+          <NotoNastaliqRegular style={styles.menuNameUrdu} name={urduName} />
+          <Image style={styles.tiltedArrow} source={icons.tiltedArrow} />
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+};
+
+export default Card;
+
+const styles = StyleSheet.create({
+  touchableContainer: {
+    marginBottom: vh,
+    marginRight: vw * 5,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+    borderRadius: vw * 8,
+    elevation: 3,
+  },
+
+  container: {
+    width: vw * 43.5,
+    paddingHorizontal: vw * 2,
+    paddingTop: vh * 2.5,
+    paddingBottom: vh,
+    backgroundColor: COLORS.white,
+    borderRadius: vw * 4,
+  },
+  mainIcon: {
+    height: vh * 4,
+    width: vw * 10,
+    resizeMode: 'contain',
+  },
+  menuNameEng: {
+    marginTop: vh,
+    fontSize: vh * 1.55,
+    textAlign: 'left',
+  },
+  menuNameUrdu: {
+    fontSize: vh * 1.5,
+  },
+  row: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  tiltedArrow: {
+    height: vh * 2,
+    resizeMode: 'contain',
+    width: vw * 6,
+  },
+});
