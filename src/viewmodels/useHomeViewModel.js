@@ -36,9 +36,7 @@ const useHomeViewModel = () => {
 
   return {
     states: {
-      data: {
-        menus,
-      },
+      menus,
     },
   };
 };
