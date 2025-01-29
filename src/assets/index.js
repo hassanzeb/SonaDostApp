@@ -2,6 +2,9 @@ export const images = {
   boran: require('./images/boran.png'),
   homeHeader: require('./images/homeHeader.png'),
   ffcLogo: require('./images/ffcLogo.png'),
+  logo2: require('./images/logo2.png'),
+  sonaDost: require('./images/sonaDost.png'),
+  welcomeScreen: require('./images/welcomeScreen.png'),
 };
 
 export const icons = {
@@ -15,5 +18,7 @@ export const icons = {
   tiltedArrow: require('./icons/tiltedArrow.png'),
   eyeIcon: require('./icons/eye.png'),
   drawerIcon: require('./icons/drawerIcon.png'),
-  dropDownArrow: require('./icons/dropDownArrow.png'),
+  copy: require('./icons/copy.png'),
+  eyeIcon: require('./icons/eyeIcon.png'),
+  login: require('./icons/login.png'),
 };
