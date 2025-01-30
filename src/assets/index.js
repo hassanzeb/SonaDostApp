@@ -32,4 +32,5 @@ export const icons = {
   salesProfile: require('./icons/salesProfile.png'),
   ffcFertilizer: require('./icons/ffcFertilizer.png'),
   userGuide: require('./icons/userGuide.png'),
+  forwardArrow: require('./icons/forwardArrow.png'),
 };
