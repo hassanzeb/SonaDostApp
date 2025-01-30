@@ -17,7 +17,6 @@ const styles = StyleSheet.create({
   listContainer: {
     width: '100%',
     marginTop: vh * 2,
-    paddingHorizontal: vw * 4,
   },
   headerContainer: {
     paddingHorizontal: vw * 3,
@@ -104,6 +103,10 @@ const styles = StyleSheet.create({
     fontSize: vh * 4,
     color: COLORS.white,
     textAlign: 'left',
+  },
+  contentContainerStyle: {
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

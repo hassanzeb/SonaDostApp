@@ -31,8 +31,9 @@ export default Card;
 
 const styles = StyleSheet.create({
   touchableContainer: {
-    marginBottom: vh,
-    marginRight: vw * 5,
+    width: '45%',
+    marginHorizontal: '2.5%',
+    marginVertical: vh,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -45,9 +46,8 @@ const styles = StyleSheet.create({
   },
 
   container: {
-    width: vw * 43.5,
     paddingHorizontal: vw * 2,
-    paddingTop: vh * 2.5,
+    paddingTop: vh * 3,
     paddingBottom: vh,
     backgroundColor: COLORS.white,
     borderRadius: vw * 4,

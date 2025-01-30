@@ -26,5 +26,10 @@ export const icons = {
   downIcon: require('./icons/down.png'),
   plusIcon: require('./icons/plus.png'),
   minusIcon: require('./icons/minus.png'),
-
+  contactOfficer: require('./icons/contactOfficer.png'),
+  orderReport: require('./icons/orderReport.png'),
+  salesOrderReort: require('./icons/salesOrderReort.png'),
+  salesProfile: require('./icons/salesProfile.png'),
+  ffcFertilizer: require('./icons/ffcFertilizer.png'),
+  userGuide: require('./icons/userGuide.png'),
 };
