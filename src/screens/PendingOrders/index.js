@@ -6,7 +6,7 @@ const PendingOrders = () => {
   const {states} = usePendingOrdersViewModel();
   const {headers, ordersData} = states;
 
-  return <PendingOrdersView headers={headers} ordersData={ordersData}/>;
-}
+  return <PendingOrdersView headers={headers} ordersData={ordersData} />;
+};
 
 export default PendingOrders;

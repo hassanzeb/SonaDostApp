@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 import styles from './styles';
-import {Card, DMSansBold, DMSansMedium, DMSansSemiBold} from '../../components';
+import {Card, DMSansBold, DMSansMedium} from '../../components';
 import {icons, images} from '../../assets';
 import {HomeButton} from './components';
 
@@ -66,7 +66,7 @@ const HomeView = ({menus}) => {
       </ImageBackground>
       <FlatList
         numColumns={2}
-        style={styles.listContainer}
+        contentContainerStyle={styles.contentContainerStyle}
         showsVerticalScrollIndicator={false}
         renderItem={renderItem}
         key={'Notifications'}

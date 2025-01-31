@@ -14,13 +14,10 @@ const styles = StyleSheet.create({
     padding: vh*1.5,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.lightGray,
+    borderColor: COLORS.borderColor,
     borderStyle: 'dashed',
   },
   totalText: {
-    fontSize: vh*2,
-  },
-  heading:{
     fontSize: vh*2,
   },
 });

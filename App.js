@@ -1,8 +1,12 @@
 import React from 'react';
-import Home from './src/screens/Home';
+import HelpDesk from './src/screens/HelpDesk';
+import NewOrders from './src/screens/NewOrders';
+import Notifications from './src/screens/Notifications';
+import PendingOrderDetails from './src/screens/PendingOrderDetails';
+import PendingOrders from './src/screens/PendingOrders';
 
 const App = () => {
-  return <Home />;
+  return <PendingOrders />;
 };
 
 export default App;

@@ -7,7 +7,7 @@ const PendingOrdersView = ({headers, ordersData}) => {
   return (
     <View style={styles.container}>
         <View>
-            <NotoNastaliqSemiBold name={'تفصیل دیکھنے کیلئے کسی عنوان پر ٹیپ کریں'} style={styles.heading}/>
+            <NotoNastaliqSemiBold name={'تفصیل دیکھنے کیلئے کسی عنوان پر ٹیپ کریں'} style={styles.totalText}/>
             <TableView headers={headers} data={ordersData} />
         </View>
       

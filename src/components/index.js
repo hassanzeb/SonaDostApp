@@ -10,3 +10,8 @@ export {default as UrduTextContainer} from './UrduTextContainer';
 export {default as TableView} from './TableView';
 export {default as Button} from './Button';
 export {default as Card} from './Card';
+export {default as IconButton} from './IconButton';
+export {default as InputField} from './InputField';
+export {default as TwoScreensHeader} from './TwoScreensHeader';
+export {default as DescriptionView} from './DescriptionView';
+export {default as DetailsContainer} from './DetailsContainer';

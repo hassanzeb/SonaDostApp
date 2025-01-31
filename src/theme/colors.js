@@ -6,6 +6,9 @@ export const COLORS = {
   appBackground: '#F6F6F9',
   buttonColor: '#EB4C23',
   tableHeader: '#FFCC26',
-  lightGray: '#BFBCBC',
-  gray: '#50504E',
+  buttonColorLight: '#FF7044',
+  borderColor: '#BFBCBC',
+  descriptionColor: '#50504E',
+  gradientTop: '#E2E8EB',
+  gradientBottom: '#E2E8EB00',
 };

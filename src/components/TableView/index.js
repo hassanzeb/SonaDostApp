@@ -7,6 +7,27 @@ import DMSansSemiBold from '../DMSansSemiBold';
 import DMSansMedium from '../DMSansMedium';
 
 const TableView = ({ headers, data }) => {
+
+  const renderItem = ({ item }) => {
+    return (
+      <View style={styles.rowContainer}>
+        {Object.keys(item).map((key, index) => (
+          key !== 'id' && (  
+          key === 'detail' ? (
+            <TouchableOpacity key={index} style={styles.iconContainer}>
+            <Image source={icons.eyeIcon} style={styles.icon}/>
+            </TouchableOpacity>
+          ) : (
+            <View key={index} style={styles.rowCell}>
+              <DMSansMedium
+                style={styles.rowText}
+                name={item[key]}
+              />
+            </View>
+          ))
+        ))}
+      </View>
+    )}
   return (
     <View style={styles.tableContainer}>
       <View style={styles.headerContainer}>
@@ -23,26 +44,7 @@ const TableView = ({ headers, data }) => {
       <FlatList
         data={data}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-            <View style={styles.rowContainer}>
-            {Object.keys(item).map((key, index) => (
-                key !== 'id' && (  
-                key === 'detail' ? (
-                    <TouchableOpacity key={index} style={styles.iconContainer}>
-                    <Image source={icons.eyeIcon} style={styles.icon}/>
-                    </TouchableOpacity>
-                ) : (
-                    <View key={index} style={styles.rowCell}>
-                        <DMSansMedium
-                            style={styles.rowText}
-                            name={item[key]}
-                        />
-                    </View>
-                )
-                )
-            ))}
-            </View>
-        )}
+        renderItem={renderItem}
         />
     </View>
   );

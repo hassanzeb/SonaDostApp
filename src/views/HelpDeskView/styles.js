@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: vw * 3.7,
-    color: COLORS.gray,
+    color: COLORS.descriptionColor,
     textAlign: 'left',
   },
 });

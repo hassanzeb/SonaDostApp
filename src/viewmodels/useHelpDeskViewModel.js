@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, {useState} from 'react';
 
 const useHelpDeskViewModel = () => {
     const HelpData = [
@@ -59,20 +59,22 @@ const useHelpDeskViewModel = () => {
     ];
     const [expandedDiv, setExpandedDiv] = useState([1]);
     
-      const toggleAccordion = (id) => {
-        setExpandedDiv(prev => 
-            prev.includes(id) ? [] : [id]
-        );
+    const toggleAccordion = (id) => {
+        setExpandedDiv(prev => ({
+          ...prev,
+          [id]: !prev[id], 
+        }));
       };
+
   return {
     states: {
-        HelpData,
-        expandedDiv,
+      HelpData,
+      expandedDiv,
     },
     functions: {
       toggleAccordion,
     },
   };
-}
+};
 
-export default useHelpDeskViewModel
+export default useHelpDeskViewModel;
