@@ -14,3 +14,4 @@ export {default as IconButton} from './IconButton';
 export {default as InputField} from './InputField';
 export {default as TwoScreensHeader} from './TwoScreensHeader';
 export {default as DescriptionView} from './DescriptionView';
+export {default as DetailsContainer} from './DetailsContainer';

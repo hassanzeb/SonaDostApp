@@ -24,12 +24,12 @@ const usePendingOrderDetailsViewModel = () => {
     },
   ];
 
-  const [expandedOrders, setExpandedOrders] = useState(ordersData.map(order => order.id));
-
+  const [expandedOrders, setExpandedOrders] = useState({ 1: true });       
   const toggleAccordion = (id) => {
-    setExpandedOrders(prev =>
-      prev.includes(id) ? prev.filter(orderId => orderId !== id) : [...prev, id]
-    );
+    setExpandedOrders(prev => ({
+      ...prev,
+      [id]: !prev[id], 
+    }));
   };
 
   return {

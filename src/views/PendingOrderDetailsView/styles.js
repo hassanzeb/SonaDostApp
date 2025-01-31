@@ -26,29 +26,6 @@ const styles = StyleSheet.create({
     width: vw * 5,
     height: vh * 3,
   },
-  detailsContainer: {
-    marginTop: vh,
-  },
-  detailRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: vh * 0.5,
-    paddingVertical: vw,
-  },
-  detailLabel: {
-    fontSize: vw * 3.7,
-  },
-  detailValue: {
-    fontSize: vw * 3.7,
-  },
-  totalPending: {
-    fontSize: vw * 4,
-    marginTop: vh,
-    paddingTop: vh,
-    borderTopWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: COLORS.lightGray,
-  },
   timestamp: {
     fontSize: vw * 4,
     marginBottom: vh * 3,
@@ -57,7 +34,9 @@ const styles = StyleSheet.create({
   },
   button: {
     marginVertical: vh * 4,
-    borderRadius: vw * 2,
+    backgroundColor: COLORS.buttonColor,
+    width: '100%',
+    borderRadius: vw * 3,
   },
 });
 

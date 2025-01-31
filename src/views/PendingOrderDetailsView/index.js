@@ -1,72 +1,52 @@
 import React from 'react';
-import {View, FlatList, TouchableOpacity, Image} from 'react-native';
+import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {
-  Button,
-  DMSansBold,
-  DMSansMedium,
-  DMSansSemiBold,
-} from '../../components';
+import {DMSansSemiBold, IconButton} from '../../components';
 import {icons} from '../../assets';
+import {SingleView} from './components';
 
 const PendingOrderDetailsView = ({
   ordersData,
   expandedOrders,
   toggleAccordion,
 }) => {
-  const renderDetail = (label, value, isBold = false) => {
-    const TextComponent = isBold ? DMSansBold : DMSansMedium;
+  const renderItem = ({item}) => {
+    const isExpanded = expandedOrders[item.id];
+    const details = [
+      {label: 'Order Number:', value: item.orderNumber},
+      {label: 'Date:', value: item.date},
+      {label: 'Quantity:', value: item.quantity},
+      {label: 'Deliver:', value: item.deliver},
+      {label: 'Pending:', value: item.pending},
+      {label: 'Total Pending Quantity', value: item.totalPending, isBold: true},
+    ];
+
     return (
-      <View style={styles.detailRow}>
-        <TextComponent style={styles.detailLabel} name={label} />
-        <TextComponent style={styles.detailValue} name={value} />
-      </View>
+      <SingleView
+        item={item}
+        isExpanded={item?.isOpen}
+        details={details}
+        toggleAccordion={toggleAccordion}
+      />
     );
   };
-
   return (
     <View style={styles.container}>
       <FlatList
         data={ordersData}
         keyExtractor={item => item.id.toString()}
-        renderItem={({item}) => {
-          const isExpanded = expandedOrders.includes(item.id);
-          return (
-            <TouchableOpacity
-              onPress={() => toggleAccordion(item.id)}
-              style={styles.accordion}>
-              <View style={styles.headerRow}>
-                <DMSansSemiBold style={styles.title} name={item.title} />
-                <Image
-                  source={isExpanded ? icons.upIcon : icons.downIcon}
-                  style={styles.icon}
-                />
-              </View>
-
-              {isExpanded && (
-                <View style={styles.detailsContainer}>
-                  {renderDetail('Order Number:', item.orderNumber)}
-                  {renderDetail('Date:', item.date)}
-                  {renderDetail('Quantity:', item.quantity)}
-                  {renderDetail('Deliver:', item.deliver)}
-                  {renderDetail('Pending:', item.pending)}
-                  {renderDetail(
-                    'Total Pending Quantity:',
-                    item.totalPending,
-                    true,
-                  )}
-                </View>
-              )}
-            </TouchableOpacity>
-          );
-        }}
+        renderItem={renderItem}
       />
       <DMSansSemiBold
         style={styles.timestamp}
         name={'As on January 22, 2025 11:24:48 AM'}
       />
 
-      <Button containerStyle={styles.button} buttonName={'Back'} />
+      <IconButton
+        buttonName={'Back'}
+        icon={icons.forwardArrow}
+        containerStyle={styles.button}
+      />
     </View>
   );
 };
