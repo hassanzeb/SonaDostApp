@@ -10,9 +10,17 @@ import PendingOrderInfo from './src/screens/PendingOrderInfo';
 import DealerTransferPriceInfo from './src/screens/DealerTransferPriceInfo';
 import DealerSalesPriceInfo from './src/screens/DealerSalesPriceInfo';
 import ProductPriceListInfo from './src/screens/ProductPriceListInfo';
+import AccountBalanceInfo from './src/screens/AccountBalanceInfo';
+import Fertilizer from './src/screens/Fertilizer';
+import SonaBoron from './src/screens/SonaBoron';
+import SalesOrderReportInfo from './src/screens/SalesOrderReportnfo';
+import InvoiceReportInfo from './src/screens/InvoiceReportInfo';
+import FfcFertilizerInfo from './src/screens/FfcFertilizerInfo';
+import AboutApp from './src/screens/AboutApp';
+import PrivacyPolicy from './src/screens/PrivacyPolicy';
 
 const App = () => {
-  return <ProductPriceListInfo />;
+  return <PrivacyPolicy />;
 };
 
 export default App;
