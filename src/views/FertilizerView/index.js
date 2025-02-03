@@ -1,7 +1,7 @@
 import React from 'react';
 import {FlatList, View} from 'react-native';
 import styles from './styles';
-import SingleFertilizerView from './components/SingleFertilizerView';
+import {SingleFertilizerView} from './components';
 
 const FertilizerView = ({data}) => {
   const renderItem = ({item, index}) => (

@@ -26,7 +26,7 @@ export const icons = {
   downIcon: require('./icons/down.png'),
   plusIcon: require('./icons/plus.png'),
   minusIcon: require('./icons/minus.png'),
-  tickCircle: require('./icons/tickCircle.png'), 
+  tickCircle: require('./icons/tickCircle.png'),
   drawerIcon: require('./icons/drawerIcon.png'),
   dropDownArrow: require('./icons/dropDownArrow.png'),
   contactOfficer: require('./icons/contactOfficer.png'),
@@ -36,4 +36,7 @@ export const icons = {
   ffcFertilizer: require('./icons/ffcFertilizer.png'),
   userGuide: require('./icons/userGuide.png'),
   forwardArrow: require('./icons/forwardArrow.png'),
+  email: require('./icons/email.png'),
+  message: require('./icons/message.png'),
+  call: require('./icons/call.png'),
 };
