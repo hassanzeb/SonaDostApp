@@ -1,28 +1,26 @@
 import React from 'react';
-import { View, FlatList, Image } from 'react-native';
+import {View, FlatList} from 'react-native';
 import styles from './styles';
-import { DMSansMedium, DMSansSemiBold, NotoNastaliqSemiBold } from '../../components';
-import { icons } from '../../assets';
+import {SingleNotificationView} from './components';
 
-const NotificationsView = ({ data }) => {
-  const renderItem = ({ item }) => (
-    <View style={styles.notificationCard}>
-      <View style={styles.leftContainer}>
-        <View style={styles.circle}>
-          <DMSansSemiBold style={styles.notifNo} name={item.NotifNo}/>
-        </View>
-        <View style={styles.textContainer}>
-          <DMSansMedium style={styles.title} name={item.title}/>
-          <NotoNastaliqSemiBold style={styles.titleUrdu} name={item.titleUrdu}/>
-        </View>
-      </View>
-      <Image source={icons.tiltedArrow} style={styles.icon} />
-    </View>
+const NotificationsView = ({data}) => {
+  const renderItem = ({item, index}) => (
+    <SingleNotificationView
+      key={index}
+      notificaitonNumber={item?.notifNo}
+      engTitle={item?.title}
+      urduTitle={item?.titleUrdu}
+    />
   );
 
   return (
     <View style={styles.container}>
-      <FlatList data={data} keyExtractor={(item) => item.id.toString()} renderItem={renderItem} />
+      <FlatList
+        data={data}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={item => item.id.toString()}
+        renderItem={renderItem}
+      />
     </View>
   );
 };
