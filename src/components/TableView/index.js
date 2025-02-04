@@ -23,7 +23,9 @@ const TableView = ({headers, data}) => {
                 <Image source={icons.eyeIcon} style={styles.icon} />
               </TouchableOpacity>
             ) : (
-              <View key={headerIndex} style={styles.rowCell}>
+              <View
+                key={headerIndex}
+                style={[styles.rowCell, {width: `${100 / headers?.length}%`}]}>
                 <DMSansRegular style={styles.rowText} name={item[header.key]} />
               </View>
             );
@@ -88,7 +90,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   rowCell: {
-    width: '33.33%',
     paddingVertical: vh * 1.5,
   },
   rowText: {

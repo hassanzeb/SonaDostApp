@@ -8,9 +8,11 @@ import Home from './src/screens/Home';
 import ContactOfficers from './src/screens/ContactOfficers';
 import SalesProifle from './src/screens/SalesProfile';
 import SalesPreviousYear from './src/screens/SalesPreviousYear';
+import SalesCurrentMonth from './src/screens/SalesCurrentMonth';
+import MyProfile from './src/screens/MyProfile';
 
 const App = () => {
-  return <SalesPreviousYear />;
+  return <MyProfile />;
 };
 
 export default App;
