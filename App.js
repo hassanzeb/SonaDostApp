@@ -6,9 +6,11 @@ import PendingOrderDetails from './src/screens/PendingOrderDetails';
 import PendingOrders from './src/screens/PendingOrders';
 import Home from './src/screens/Home';
 import ContactOfficers from './src/screens/ContactOfficers';
+import SalesProifle from './src/screens/SalesProfile';
+import SalesPreviousYear from './src/screens/SalesPreviousYear';
 
 const App = () => {
-  return <ContactOfficers />;
+  return <SalesPreviousYear />;
 };
 
 export default App;
