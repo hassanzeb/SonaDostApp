@@ -5,12 +5,13 @@ import {DetailsContainer, DMSansSemiBold, IconButton} from '../../components';
 import {icons} from '../../assets';
 
 const PendingOrderDetailsView = ({
-  ordersData,pendingDetails
+  ordersData,pendingDetails, toggleAccordion
 }) => {
-  const renderItem = ({item}) => {    
+  const renderItem = ({item, index}) => {    
     return (      
-      <DetailsContainer details={pendingDetails(item)} expandable defaultExpanded={true} 
-    title={item?.title}
+      <DetailsContainer details={pendingDetails(item)} expandable onToggle={() => toggleAccordion(index)}
+      isExpanded={item?.isOpen}
+    title={item?.title} 
     />
     );
   };

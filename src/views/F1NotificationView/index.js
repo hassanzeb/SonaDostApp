@@ -4,13 +4,13 @@ import styles from './styles';
 import { DetailsContainer, IconButton, NoNotificationFound } from '../../components';
 import { icons } from '../../assets';
 
-const F1NotificationView = ({ data, getF1Details }) => {  
+const F1NotificationView = ({ data, getF1Details, toggleAccordion }) => {  
   const renderItem = ({ item, index }) => { 
     return (
       <DetailsContainer totalPendingIcon={icons.tickCircle} expandable showSerialNumber
       title={'F1'} details={getF1Details(item)} index={index} 
-      description={item?.description} read={item?.read} 
-      issuedDate={item?.issuedDate}
+      description={item?.description} read={item?.read} onToggle={() => toggleAccordion(index)}
+      issuedDate={item?.issuedDate} isExpanded={item?.isOpen}
       />
     );
   };

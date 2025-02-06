@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Image, StyleSheet, View, TouchableOpacity, LayoutAnimation, Platform, UIManager } from 'react-native';
 import { DMSansBold, DMSansMedium } from '../../components';
 import { COLORS } from '../../theme/colors';
@@ -14,19 +14,17 @@ const DetailsContainer = ({
   showSerialNumber = false,
   totalPendingIcon = null,
   expandable = false, 
-  defaultExpanded = false,
+  isExpanded, onToggle,
   title, index, description, issuedDate, read
 }) => {
-  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
-
-  const toggleExpand = () => {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
-    setIsExpanded(!isExpanded);
+  const handlePress = () => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    onToggle(); 
   };
   return (
     <TouchableOpacity
       style={styles.container}
-      onPress={toggleExpand}
+      onPress={handlePress}
     >
       {expandable && (        
         <View style={styles.header}>

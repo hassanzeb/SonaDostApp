@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const useF1NotificationViewModel = () => {
-  const data = [
+  const [data, setData] = useState([
     {
       id: 1,
       f1Number: '3000435742',
@@ -46,7 +46,7 @@ const useF1NotificationViewModel = () => {
       description:
         'Sales order 2000619776 at warehouse allahabad has been created on 15-01-2025 of 10.000 MT Sona DAP.',
     },
-  ];
+  ]);
   const getF1Details = (item) => [
     { label: 'F1 Number:', value: item.f1Number },
     { label: 'Created Date:', value: item.createdDate },
@@ -55,13 +55,21 @@ const useF1NotificationViewModel = () => {
     { label: 'Issued Date:', value: item.issuedDate },
     { label: 'Read:', value: item.read, isBold: true },
   ];
-
+  const toggleAccordion = (index, isClose) => {
+    let temp = [...data];
+    if (isClose) {
+    temp[index].isOpen = false;
+    } else {
+    temp[index].isOpen = !temp[index].isOpen;
+    }
+    setData(temp);
+  };  
   return {
     states: {
       data,
     },
     functions: {
-        getF1Details,
+        getF1Details,toggleAccordion
     },
   };
 };

@@ -4,13 +4,13 @@ import styles from './styles';
 import { DetailsContainer, IconButton, NoNotificationFound } from '../../components';
 import { icons } from '../../assets';
 
-const InvoiceNotificationView = ({ data, getInvoiceDetails }) => {  
+const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion }) => {  
   const renderItem = ({ item, index }) => { 
     return (
       <DetailsContainer totalPendingIcon={icons.tickCircle} expandable showSerialNumber
       title={'Invoice'} details={getInvoiceDetails(item)} index={index} 
-      description={item?.description} read={item?.read} 
-      issuedDate={item?.issuedDate}
+      description={item?.description} read={item?.read} onToggle={() => toggleAccordion(index)}
+      issuedDate={item?.issuedDate} isExpanded={item?.isOpen}
       />
     );
   };

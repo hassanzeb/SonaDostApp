@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const useNewOrdersViewModel = () => {
-  const newOrdersData = [
+  const [newOrdersData, setnewOrdersData] = useState([
     {
       id: 1,
       orderNumber: '3000435742',
@@ -46,7 +46,7 @@ const useNewOrdersViewModel = () => {
       description:
         'Sales order 2000619776 at warehouse allahabad has been created on 15-01-2025 of 10.000 MT Sona DAP.',
     },
-  ];
+  ]);
   const getDetails = (item) => [
     { label: 'Order Number:', value: item.orderNumber },
     { label: 'Location:', value: item.location },
@@ -55,13 +55,21 @@ const useNewOrdersViewModel = () => {
     { label: 'Issued Date:', value: item.issuedDate },
     { label: 'Read:', value: item.read, isBold: true },
   ];
-
+  const toggleAccordion = (index, isClose) => {
+    let temp = [...newOrdersData];
+    if (isClose) {
+    temp[index].isOpen = false;
+    } else {
+    temp[index].isOpen = !temp[index].isOpen;
+    }
+    setnewOrdersData(temp);
+  };  
   return {
     states: {
       newOrdersData,
     },
     functions: {
-      getDetails
+      getDetails,toggleAccordion
     },
   };
 };
