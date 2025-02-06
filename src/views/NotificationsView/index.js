@@ -19,7 +19,7 @@ const NotificationsView = ({data}) => {
         data={data}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id.toString()}
-        renderItem={renderItem}
+        renderItem={renderItem}      
       />
     </View>
   );

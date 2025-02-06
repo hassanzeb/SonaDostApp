@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 const usePendingOrderDetailsViewModel = () => {
   const ordersData = [
@@ -23,22 +23,21 @@ const usePendingOrderDetailsViewModel = () => {
       totalPending: '5.0 MT',
     },
   ];
-
-  const [expandedOrders, setExpandedOrders] = useState({ 1: true });       
-  const toggleAccordion = (id) => {
-    setExpandedOrders(prev => ({
-      ...prev,
-      [id]: !prev[id], 
-    }));
-  };
+  const pendingDetails = (item) => [
+    {label: 'Order Number:', value: item.orderNumber},
+    {label: 'Date:', value: item.date},
+    {label: 'Quantity:', value: item.quantity},
+    {label: 'Deliver:', value: item.deliver},
+    {label: 'Pending:', value: item.pending},
+    {label: 'Total Pending Quantity', value: item.totalPending, isBold: true},
+  ];
 
   return {
     states: {
       ordersData,
-      expandedOrders,
     },
     functions: {
-      toggleAccordion,
+      pendingDetails
     },
   };
 };

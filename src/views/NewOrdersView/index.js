@@ -1,28 +1,16 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {IconButton} from '../../components';
-import {SingleView} from './components';
-import {icons} from '../../assets';
+import { DetailsContainer, IconButton, NoNotificationFound } from '../../components';
+import { icons } from '../../assets';
 
-const NewOrdersView = ({newOrdersData, expandedOrders, toggleAccordion}) => {
-  const renderItem = ({item, index}) => {
-    const isExpanded = expandedOrders[item.id];
-    const details = [
-      {label: 'Order Number:', value: item.orderNumber},
-      {label: 'Location:', value: item.location},
-      {label: 'Created Date:', value: item.createdDate},
-      {label: 'Quantity:', value: item.quantity},
-      {label: 'Issued Date:', value: item.issuedDate},
-      {label: 'Read:', value: item.read, isBold: true},
-    ];
+const NewOrdersView = ({ newOrdersData, getDetails }) => {  
+  const renderItem = ({ item, index }) => { 
     return (
-      <SingleView
-        item={item}
-        isExpanded={isExpanded}
-        details={details}
-        index={index}
-        toggleAccordion={toggleAccordion}
+      <DetailsContainer totalPendingIcon={icons.tickCircle} expandable showSerialNumber
+      title={'Sales Order'} details={getDetails(item)} index={index} 
+      description={item?.description} read={item?.read} 
+      issuedDate={item?.issuedDate}
       />
     );
   };
@@ -32,6 +20,7 @@ const NewOrdersView = ({newOrdersData, expandedOrders, toggleAccordion}) => {
         data={newOrdersData}
         keyExtractor={item => item.id.toString()}
         renderItem={renderItem}
+        ListEmptyComponent={<NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />}
       />
       <IconButton
         buttonName={'Back'}

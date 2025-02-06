@@ -3,13 +3,15 @@ import { View, FlatList } from 'react-native';
 import styles from './styles';
 import { SingleDetails } from './components';
 
-const HelpDeskView = ({ HelpData, expandedDiv, toggleAccordion }) => {
-  const renderItem = ({ item }) => {
-    const isExpanded = expandedDiv[item.id];
+const HelpDeskView = ({ HelpData, toggleAccordion }) => {
+  const renderItem = ({ item, index }) => {
     return (
       <SingleDetails
-        item={item}
-        isExpanded={isExpanded}
+        title={item?.title}
+        titleUrdu={item?.titleUrdu}
+        description={item?.description}
+        isExpanded={item?.isOpen}
+        index={index}
         toggleAccordion={toggleAccordion}
       />
     );

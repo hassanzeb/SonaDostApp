@@ -6,22 +6,22 @@ import { icons } from '../../../assets';
 import { COLORS } from '../../../theme/colors';
 import styles from '../styles';
 
-const SingleDetails = ({ item, isExpanded, toggleAccordion }) => {
+const SingleDetails = ({ title, titleUrdu, description, isExpanded, toggleAccordion, index }) => {
   return (
-    <TouchableOpacity onPress={() => toggleAccordion(item.id)}>
+    <TouchableOpacity onPress={() => toggleAccordion(index, false)}>
       <LinearGradient
         colors={[COLORS.gradientTop, COLORS.gradientBottom]}
         style={styles.accordion}
       >
         <View style={styles.headerRow}>
           <Image source={isExpanded ? icons.minusIcon : icons.plusIcon} style={styles.icon} />
-          <DMSansSemiBold style={styles.title} name={item.title} />
-          <NotoNastaliqBold style={styles.titleUrdu} name={item.titleUrdu} />
+          <DMSansSemiBold style={styles.title} name={title} />
+          <NotoNastaliqBold style={styles.titleUrdu} name={titleUrdu} />
         </View>
 
         {isExpanded && (
           <View style={styles.detailsContainer}>
-            <DMSansRegular style={styles.description} name={item.description} />
+            <DMSansRegular style={styles.description} name={description} />
           </View>
         )}
       </LinearGradient>

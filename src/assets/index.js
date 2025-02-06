@@ -39,4 +39,6 @@ export const icons = {
   email: require('./icons/email.png'),
   message: require('./icons/message.png'),
   call: require('./icons/call.png'),
+  notificationBing: require('./icons/notificationBing.png'),
+
 };

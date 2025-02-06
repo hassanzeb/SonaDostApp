@@ -15,3 +15,4 @@ export {default as InputField} from './InputField';
 export {default as TwoScreensHeader} from './TwoScreensHeader';
 export {default as DescriptionView} from './DescriptionView';
 export {default as DetailsContainer} from './DetailsContainer';
+export {default as NoNotificationFound} from './NoNotificationFound';

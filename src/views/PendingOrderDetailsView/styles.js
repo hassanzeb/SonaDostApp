@@ -8,24 +8,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.appBackground,
     padding: '2%',
   },
-  accordion: {
-    backgroundColor: COLORS.white,
-    padding: vh * 2,
-    marginBottom: vh * 2,
-    borderRadius: vw * 6,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: vw * 4.5,
-  },
-  icon: {
-    width: vw * 5,
-    height: vh * 3,
-  },
   timestamp: {
     fontSize: vw * 4,
     marginBottom: vh * 3,
