@@ -15,6 +15,11 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: vw * 3,
   },
+  totalOrdersCount: {
+    textAlign: 'left',
+    marginVertical: vh,
+    fontSize: vh * 2,
+  },
 });
 
 export default styles;

@@ -1,7 +1,11 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {DetailsContainer, NoNotificationFound} from '../../components';
+import {
+  DetailsContainer,
+  DMSansBold,
+  NoNotificationFound,
+} from '../../components';
 
 const OrderLast30DaysView = ({data, getF1Details, toggleAccordion}) => {
   const renderItem = ({item, index}) => {
@@ -22,6 +26,7 @@ const OrderLast30DaysView = ({data, getF1Details, toggleAccordion}) => {
   };
   return (
     <View style={styles.container}>
+      <DMSansBold style={styles.totalOrdersCount} name={'Total Orders:4'} />
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}

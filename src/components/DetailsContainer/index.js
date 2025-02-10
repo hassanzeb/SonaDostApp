@@ -8,7 +8,7 @@ import {
   Platform,
   UIManager,
 } from 'react-native';
-import {DMSansBold, DMSansMedium} from '../../components';
+import {DMSansBold, DMSansMedium, DMSansRegular} from '../../components';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import {icons} from '../../assets';
@@ -68,12 +68,9 @@ const DetailsContainer = ({
           )}
         </>
       )}
-
       {(!expandable || isExpanded) && (
         <View style={styles.detailsContainer}>
           {details?.map((item, index) => {
-            const TextComponent = item.isBold ? DMSansBold : DMSansMedium;
-
             return (
               <View key={index} style={styles.detailRow}>
                 <View style={styles.labelContainer}>
@@ -83,9 +80,9 @@ const DetailsContainer = ({
                       style={styles.pendingIcon}
                     />
                   )}
-                  <TextComponent style={styles.detail} name={item.label} />
+                  <DMSansMedium style={styles.detail} name={item.label} />
                 </View>
-                <TextComponent style={styles.detail} name={item.value} />
+                <DMSansRegular style={styles.detail} name={item.value} />
               </View>
             );
           })}
