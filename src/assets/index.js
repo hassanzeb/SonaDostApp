@@ -5,6 +5,12 @@ export const images = {
   logo2: require('./images/logo2.png'),
   sonaDost: require('./images/sonaDost.png'),
   welcomeScreen: require('./images/welcomeScreen.png'),
+  sonaUrea: require('./images/sonaUrea.png'),
+  ffcDap: require('./images/ffcDap.png'),
+  ffcSop: require('./images/ffcSop.png'),
+  ffcMop: require('./images/ffcMop.png'),
+  sonaZinc: require('./images/sonaZinc.png'),
+  sonaBoron: require('./images/sonaBoron.png'),
 };
 
 export const icons = {
@@ -39,4 +45,11 @@ export const icons = {
   email: require('./icons/email.png'),
   message: require('./icons/message.png'),
   call: require('./icons/call.png'),
+  download: require('./icons/download.png'),
+  cashOrder: require('./icons/cashOrder.png'),
+  credit: require('./icons/credit.png'),
+  dfc: require('./icons/dfc.png'),
+  stepperTick: require('./icons/stepperTick.png'),
+  search: require('./icons/search.png'),
+  building: require('./icons/building.png'),
 };

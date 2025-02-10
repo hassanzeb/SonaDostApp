@@ -11,4 +11,8 @@ export const COLORS = {
   descriptionColor: '#50504E',
   gradientTop: '#E2E8EB',
   gradientBottom: '#E2E8EB00',
+  yellow: '#FFCC26',
+  grey: '#E6EBEB',
+  orange: '#EB4C23',
+  darkBlue: '#1A298E',
 };
