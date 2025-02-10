@@ -1,51 +1,55 @@
 import React from 'react';
-import { View, FlatList, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import {
+  View,
+  FlatList,
+  TouchableOpacity,
+  StyleSheet,
+  Image,
+} from 'react-native';
 import {icons} from '../../assets';
-import { COLORS } from '../../theme/colors';
+import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import DMSansSemiBold from '../DMSansSemiBold';
-import DMSansMedium from '../DMSansMedium';
+import DMSansRegular from '../DMSansRegular';
 
-const TableView = ({ headers, data }) => {
-
-  const renderItem = ({ item }) => {
+const TableView = ({headers, data}) => {
+  const renderItem = ({item}) => {
     return (
       <View style={styles.rowContainer}>
-        {Object.keys(item).map((key, index) => (
-          key !== 'id' && (  
-          key === 'detail' ? (
-            <TouchableOpacity key={index} style={styles.iconContainer}>
-            <Image source={icons.eyeIcon} style={styles.icon}/>
-            </TouchableOpacity>
-          ) : (
-            <View key={index} style={styles.rowCell}>
-              <DMSansMedium
-                style={styles.rowText}
-                name={item[key]}
-              />
-            </View>
-          ))
-        ))}
+        {headers?.map((header, headerIndex) => {
+          if (item[header.key] !== undefined) {
+            return header.key === 'detail' ? (
+              <TouchableOpacity key={headerIndex} style={styles.iconContainer}>
+                <Image source={icons.eyeIcon} style={styles.icon} />
+              </TouchableOpacity>
+            ) : (
+              <View
+                key={headerIndex}
+                style={[styles.rowCell, {width: `${100 / headers?.length}%`}]}>
+                <DMSansRegular style={styles.rowText} name={item[header.key]} />
+              </View>
+            );
+          }
+          return null;
+        })}
       </View>
-    )}
+    );
+  };
+
   return (
     <View style={styles.tableContainer}>
       <View style={styles.headerContainer}>
         {headers.map((header, index) => (
           <View key={index} style={styles.headerCell}>
-            <DMSansSemiBold
-                style={styles.headerText}
-                name={header}
-            />
-         </View>
+            <DMSansSemiBold style={styles.headerText} name={header?.name} />
+          </View>
         ))}
       </View>
-
       <FlatList
         data={data}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
-        />
+      />
     </View>
   );
 };
@@ -53,48 +57,46 @@ const TableView = ({ headers, data }) => {
 export default TableView;
 
 const styles = StyleSheet.create({
-    tableContainer: {
-      borderRadius: vw*2,
-      overflow: 'hidden',
-    },
-    headerContainer: {
-      flexDirection: 'row',
-      backgroundColor: COLORS.tableHeader,
-      height: vh * 8,
-        borderRadius: vw * 2,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginBottom: '2%',
-    },
-    headerCell: {
-        flex: 1,
-      },
-    icon: {
-      width: vh * 2.7,
-      height: vh * 3,
-      objectFit: 'contain',
-    },
-    headerText: {
-      fontSize: vw*3.4,
-    },
-    rowContainer: {
-      flexDirection: 'row',
-      backgroundColor: COLORS.white,
-      borderRadius: vw * 2,
-      marginVertical: '1%',
-      padding: '1.5%',
-      alignItems: 'center',
-    },
-    rowCell: {
-        flex: 1,
-        alignItems: 'center', 
-      },
-      rowText: {
-        fontSize: vw * 3.8,        
-      },
-    iconContainer: {
-      flex: 1,
-      alignItems: 'center',
-    },
-  });
-  
+  tableContainer: {
+    borderRadius: vw * 2,
+    overflow: 'hidden',
+  },
+  headerContainer: {
+    flexDirection: 'row',
+    backgroundColor: COLORS.tableHeader,
+    height: vh * 8,
+    borderRadius: vw * 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: '2%',
+  },
+  headerCell: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  icon: {
+    width: vh * 2.7,
+    height: vh * 3,
+    objectFit: 'contain',
+  },
+  headerText: {
+    fontSize: vw * 3.4,
+  },
+  rowContainer: {
+    flexDirection: 'row',
+    backgroundColor: COLORS.white,
+    borderRadius: vw * 2,
+    marginVertical: vh * 0.4,
+    alignItems: 'center',
+  },
+  rowCell: {
+    paddingVertical: vh * 1.5,
+  },
+  rowText: {
+    fontSize: vw * 3.8,
+  },
+  iconContainer: {
+    flex: 1,
+    alignItems: 'center',
+  },
+});

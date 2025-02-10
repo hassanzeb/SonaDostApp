@@ -6,12 +6,13 @@ import PendingOrderDetails from './src/screens/PendingOrderDetails';
 import PendingOrders from './src/screens/PendingOrders';
 import Home from './src/screens/Home';
 import ContactOfficers from './src/screens/ContactOfficers';
-import FfcSop from './src/screens/FfcSop';
-import Ffc from './src/screens/Ffc';
-import RequestOrder from './src/screens/RequestOrder';
+import SalesProifle from './src/screens/SalesProfile';
+import SalesPreviousYear from './src/screens/SalesPreviousYear';
+import SalesCurrentMonth from './src/screens/SalesCurrentMonth';
+import MyProfile from './src/screens/MyProfile';
 
 const App = () => {
-  return <RequestOrder />;
+  return <MyProfile />;
 };
 
 export default App;
