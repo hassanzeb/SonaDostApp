@@ -11,9 +11,14 @@ import {Card, DMSansBold, DMSansMedium} from '../../components';
 import {icons, images} from '../../assets';
 import {HomeButton} from './components';
 
-const HomeView = ({menus}) => {
+const HomeView = ({menus, onPressMenu}) => {
   const renderItem = ({item, index}) => (
     <Card
+      onPress={() => {
+        if (item?.to) {
+          onPressMenu(item?.to);
+        }
+      }}
       urduName={item?.urduNmae}
       englishName={item?.engName}
       icon={item?.icon}

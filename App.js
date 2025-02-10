@@ -13,9 +13,17 @@ import InvoiceReport from './src/screens/InvoiceReport';
 import OrderLast60Days from './src/screens/OrderLast60Days';
 import OrderReport from './src/screens/OrderReport';
 import MyProfile from './src/screens/MyProfile';
+import AuthStack from './src/navigation/AuthStack';
+import {NavigationContainer} from '@react-navigation/native';
+import Disclaimer from './src/screens/Disclaimer';
+import MainStack from './src/navigation/MainStack';
 
 const App = () => {
-  return <MyProfile />;
+  return (
+    <NavigationContainer>
+      <MainStack />
+    </NavigationContainer>
+  );
 };
 
 export default App;

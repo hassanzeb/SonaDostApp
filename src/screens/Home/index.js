@@ -2,10 +2,11 @@ import React from 'react';
 import HomeView from '../../views/HomeView';
 import useHomeViewModel from '../../viewmodels/useHomeViewModel';
 
-const Home = () => {
-  const {states} = useHomeViewModel();
+const Home = ({navigation}) => {
+  const {states, functions} = useHomeViewModel({navigation});
   const {menus} = states;
-  return <HomeView menus={menus} />;
+  const {onPressMenu} = functions;
+  return <HomeView onPressMenu={onPressMenu} menus={menus} />;
 };
 
 export default Home;

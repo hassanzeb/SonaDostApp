@@ -11,7 +11,7 @@ import styles from './styles';
 import {icons, images} from '../../assets';
 import {vh} from '../../theme/dimenstion';
 
-const DisclaimerView = () => {
+const DisclaimerView = ({onPresssIAgree}) => {
   return (
     <ImageBackground
       style={styles.imageContainer}
@@ -37,6 +37,7 @@ const DisclaimerView = () => {
           />
         </ScrollView>
         <IconButton
+          onPress={onPresssIAgree}
           icon={icons.checked}
           buttonName={'I agree to Terms and Conditions'}
           containerStyle={styles.buttonContainer}

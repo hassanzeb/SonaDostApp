@@ -12,9 +12,12 @@ import DMSansSemiBold from '../DMSansSemiBold';
 import NotoNastaliqRegular from '../NotoNastaliqRegular';
 import {icons} from '../../assets';
 
-const Card = ({icon, englishName, urduName}) => {
+const Card = ({icon, englishName, urduName, onPress}) => {
   return (
-    <TouchableOpacity activeOpacity={0.8} style={styles.touchableContainer}>
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.8}
+      style={styles.touchableContainer}>
       <View style={styles.container}>
         <Image style={styles.mainIcon} source={icon} />
         <DMSansSemiBold style={styles.menuNameEng} name={englishName} />

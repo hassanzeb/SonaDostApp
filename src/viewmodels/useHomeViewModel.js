@@ -1,11 +1,12 @@
 import {icons} from '../assets';
 
-const useHomeViewModel = () => {
+const useHomeViewModel = ({navigation}) => {
   const menus = [
     {
       engName: 'Pending Orders',
       urduNmae: 'مزید اختیارات',
       icon: icons.pendingOrders,
+      to: 'PendingOrders',
     },
     {
       engName: 'Sales Order Request',
@@ -34,9 +35,13 @@ const useHomeViewModel = () => {
     },
   ];
 
+  const onPressMenu = route => navigation.navigate(route);
   return {
     states: {
       menus,
+    },
+    functions: {
+      onPressMenu,
     },
   };
 };
