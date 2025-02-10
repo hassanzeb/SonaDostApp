@@ -8,9 +8,10 @@ import InvoiceNotification from './src/screens/InvoiceNotification';
 import F1Notification from './src/screens/F1Notification';
 import SalesProifle from './src/screens/SalesProfile';
 import AccountBalance from './src/screens/AccountBalance';
+import OrderLast30Days from './src/screens/OrderLast30Days';
 
 const App = () => {
-  return <AccountBalance />;
+  return <OrderLast30Days />;
 };
 
 export default App;

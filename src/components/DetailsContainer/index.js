@@ -1,11 +1,22 @@
 import React from 'react';
-import { Image, StyleSheet, View, TouchableOpacity, LayoutAnimation, Platform, UIManager } from 'react-native';
-import { DMSansBold, DMSansMedium } from '../../components';
-import { COLORS } from '../../theme/colors';
-import { vh, vw } from '../../theme/dimenstion';
-import { icons } from '../../assets';
+import {
+  Image,
+  StyleSheet,
+  View,
+  TouchableOpacity,
+  LayoutAnimation,
+  Platform,
+  UIManager,
+} from 'react-native';
+import {DMSansBold, DMSansMedium} from '../../components';
+import {COLORS} from '../../theme/colors';
+import {vh, vw} from '../../theme/dimenstion';
+import {icons} from '../../assets';
 
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+if (
+  Platform.OS === 'android' &&
+  UIManager.setLayoutAnimationEnabledExperimental
+) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
@@ -13,49 +24,65 @@ const DetailsContainer = ({
   details,
   showSerialNumber = false,
   totalPendingIcon = null,
-  expandable = false, 
-  isExpanded, onToggle,
-  title, index, description, issuedDate, read
+  expandable = false,
+  isExpanded,
+  onToggle,
+  title,
+  index,
+  description,
+  issuedDate,
+  read,
 }) => {
   const handlePress = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    onToggle(); 
+    onToggle();
   };
   return (
-    <TouchableOpacity
-      style={styles.container}
-      onPress={handlePress}
-    >
-      {expandable && (        
+    <TouchableOpacity style={styles.container} onPress={handlePress}>
+      {expandable && (
         <View style={styles.header}>
           <View style={styles.labelContainer}>
-            {showSerialNumber && <DMSansBold style={styles.serialNo} name={`${index + 1}.`} />}
+            {showSerialNumber && (
+              <DMSansBold style={styles.serialNo} name={`${index + 1}.`} />
+            )}
             <DMSansBold style={styles.headerText} name={title} />
           </View>
 
-          <Image source={isExpanded ? icons.upIcon : icons.downIcon} style={styles.icon} />
+          <Image
+            source={isExpanded ? icons.upIcon : icons.downIcon}
+            style={styles.icon}
+          />
         </View>
       )}
-          {!isExpanded && description &&(
-            <>
-              <DMSansMedium style={styles.description} name={description} />
-              <View style={styles.footerRow}>
-                <DMSansBold style={styles.footerText} name={`Read: ${read}`} />
-                <DMSansBold style={styles.footerText} name={`Issued Date: ${issuedDate}`} />
-              </View>
-            </>
+      {!isExpanded && description && (
+        <>
+          <DMSansMedium style={styles.description} name={description} />
+          {read && (
+            <View style={styles.footerRow}>
+              <DMSansBold style={styles.footerText} name={`Read: ${read}`} />
+              <DMSansBold
+                style={styles.footerText}
+                name={`Issued Date: ${issuedDate}`}
+              />
+            </View>
           )}
+        </>
+      )}
 
       {(!expandable || isExpanded) && (
         <View style={styles.detailsContainer}>
           {details?.map((item, index) => {
-            const isLastItem = index === details.length - 1;
             const TextComponent = item.isBold ? DMSansBold : DMSansMedium;
 
             return (
-              <View key={index} style={isLastItem ? styles.totalPending : styles.detailRow}>
+              <View key={index} style={styles.detailRow}>
                 <View style={styles.labelContainer}>
-                  {isLastItem && totalPendingIcon && <Image source={totalPendingIcon} style={styles.pendingIcon} />}
+                  {totalPendingIcon && (
+                    <Image
+                      source={totalPendingIcon}
+                      style={styles.pendingIcon}
+                    />
+                  )}
                   <TextComponent style={styles.detail} name={item.label} />
                 </View>
                 <TextComponent style={styles.detail} name={item.value} />
@@ -81,7 +108,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    flexWrap: 'wrap', 
+    flexWrap: 'wrap',
   },
   labelContainer: {
     flexDirection: 'row',
@@ -113,7 +140,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: vh * 2,
     borderTopWidth: 1,
-    borderStyle: 'dashed',
     borderColor: COLORS.borderColor,
     paddingTop: vh * 1.5,
     width: '100%',
