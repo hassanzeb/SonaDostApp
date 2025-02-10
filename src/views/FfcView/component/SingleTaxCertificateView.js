@@ -29,8 +29,9 @@ const styles = StyleSheet.create({
     borderRadius: vw * 4,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: vw * 2,
     width: '100%',
+    gap: vw * 2,
+    marginBottom: vh,
   },
   textContainer: {
     flexDirection: 'row',

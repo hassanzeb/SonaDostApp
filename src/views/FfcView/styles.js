@@ -46,7 +46,10 @@ const styles = StyleSheet.create({
     fontSize: vw * 5,
     width: '40%',
   },
-  seperator: {gap: 10},
+  seperator: {
+    paddingVertical: vh * 2,
+    paddingHorizontal: vw * 3,
+  },
   taxObligationContainer: {
     marginTop: vh * 4,
     gap: vh * 2.5,

@@ -10,43 +10,17 @@ const FfcView = ({data, toggleTab, tab}) => {
   );
 
   const flatListHeader = () => (
-    <>
-      <View style={styles.tabContainer}>
-        <TouchableOpacity
-          style={
-            tab === 'ffc'
-              ? styles.activeTabContainer
-              : styles.inActiveTabContainer
-          }
-          onPress={() => toggleTab('ffc')}>
-          <DMSansBold name="FFC" style={styles.tabText} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={
-            tab === 'agri'
-              ? styles.activeTabContainer
-              : styles.inActiveTabContainer
-          }
-          onPress={() => {
-            toggleTab('agri');
-          }}>
-          <DMSansBold name="Agri Tech" style={styles.tabText} />
-        </TouchableOpacity>
-      </View>
-      <View style={styles.container}>
-        <View style={styles.headerContainer}>
-          <DMSansBold
-            name={
-              tab === 'ffc'
-                ? 'FFC Tax Exemption Certificates'
-                : 'Agri Tech Tax Exemption Certificates'
-            }
-            style={styles.englishHeader}
-          />
-          <DMSansBold name="ٹیکس استثنیٰ سرٹیفکیٹس" style={styles.urduHeader} />
-        </View>
-      </View>
-    </>
+    <View style={styles.headerContainer}>
+      <DMSansBold
+        name={
+          tab === 'ffc'
+            ? 'FFC Tax Exemption Certificates'
+            : 'Agri Tech Tax Exemption Certificates'
+        }
+        style={styles.englishHeader}
+      />
+      <DMSansBold name="ٹیکس استثنیٰ سرٹیفکیٹس" style={styles.urduHeader} />
+    </View>
   );
 
   const flatListFooter = () => (
@@ -76,6 +50,28 @@ const FfcView = ({data, toggleTab, tab}) => {
 
   return (
     <View>
+      <View style={styles.tabContainer}>
+        <TouchableOpacity
+          style={
+            tab === 'ffc'
+              ? styles.activeTabContainer
+              : styles.inActiveTabContainer
+          }
+          onPress={() => toggleTab('ffc')}>
+          <DMSansBold name="FFC" style={styles.tabText} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={
+            tab === 'agri'
+              ? styles.activeTabContainer
+              : styles.inActiveTabContainer
+          }
+          onPress={() => {
+            toggleTab('agri');
+          }}>
+          <DMSansBold name="Agri Tech" style={styles.tabText} />
+        </TouchableOpacity>
+      </View>
       <FlatList
         renderItem={renderItem}
         data={data}
