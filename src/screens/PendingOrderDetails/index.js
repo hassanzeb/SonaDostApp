@@ -4,13 +4,13 @@ import usePendingOrderDetailsViewModel from '../../viewmodels/usePendingOrderDet
 
 const PendingOrderDetails = () => {
   const {states, functions} = usePendingOrderDetailsViewModel();
-  const {ordersData, expandedOrders} = states;
-  const {toggleAccordion} = functions;
+  const {ordersData} = states;
+  const {pendingDetails, toggleAccordion} = functions;
 
   return (
     <PendingOrderDetailsView
       ordersData={ordersData}
-      expandedOrders={expandedOrders}
+      pendingDetails={pendingDetails}
       toggleAccordion={toggleAccordion}
     />
   );

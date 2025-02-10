@@ -52,4 +52,5 @@ export const icons = {
   stepperTick: require('./icons/stepperTick.png'),
   search: require('./icons/search.png'),
   building: require('./icons/building.png'),
+  notificationBing: require('./icons/notificationBing.png'),
 };

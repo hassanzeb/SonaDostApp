@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 const usePendingOrderDetailsViewModel = () => {
-  const ordersData = [
+  const [ordersData, setOrdersData] = useState([
     {
       id: 1,
       title: 'Sona Urea (P) 50KG',
@@ -22,23 +22,30 @@ const usePendingOrderDetailsViewModel = () => {
       pending: '30',
       totalPending: '5.0 MT',
     },
+  ]);
+  const pendingDetails = (item) => [
+    {label: 'Order Number:', value: item.orderNumber},
+    {label: 'Date:', value: item.date},
+    {label: 'Quantity:', value: item.quantity},
+    {label: 'Deliver:', value: item.deliver},
+    {label: 'Pending:', value: item.pending},
+    {label: 'Total Pending Quantity', value: item.totalPending, isBold: true},
   ];
-
-  const [expandedOrders, setExpandedOrders] = useState({ 1: true });       
-  const toggleAccordion = (id) => {
-    setExpandedOrders(prev => ({
-      ...prev,
-      [id]: !prev[id], 
-    }));
-  };
-
+  const toggleAccordion = (index, isClose) => {
+    let temp = [...ordersData];
+    if (isClose) {
+    temp[index].isOpen = false;
+    } else {
+    temp[index].isOpen = !temp[index].isOpen;
+    }
+    setOrdersData(temp);
+  };  
   return {
     states: {
       ordersData,
-      expandedOrders,
     },
     functions: {
-      toggleAccordion,
+      pendingDetails, toggleAccordion
     },
   };
 };
