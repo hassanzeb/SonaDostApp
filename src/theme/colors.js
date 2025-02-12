@@ -17,4 +17,6 @@ export const COLORS = {
   grey: '#E6EBEB',
   orange: '#EB4C23',
   darkBlue: '#1A298E',
+  drawerItemsColor: '#393939',
+  drawerColor: ['#FFFFFF', '#E3F2FF'],
 };

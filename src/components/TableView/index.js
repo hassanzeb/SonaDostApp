@@ -12,7 +12,7 @@ import {vh, vw} from '../../theme/dimenstion';
 import DMSansSemiBold from '../DMSansSemiBold';
 import DMSansRegular from '../DMSansRegular';
 
-const TableView = ({headers, data, onPressDetails}) => {
+const TableView = ({headers, data, onPressDetails, ListFooterComponent}) => {
   const renderItem = ({item}) => {
     return (
       <View style={styles.rowContainer}>
@@ -56,6 +56,9 @@ const TableView = ({headers, data, onPressDetails}) => {
         data={data}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.paddingBottom}
+        ListFooterComponent={ListFooterComponent}
       />
     </View>
   );
@@ -105,5 +108,8 @@ const styles = StyleSheet.create({
   iconContainer: {
     flex: 1,
     alignItems: 'center',
+  },
+  paddingBottom: {
+    paddingBottom: vh * 10,
   },
 });

@@ -15,6 +15,7 @@ export const images = {
   mop: require('./images/mop.png'),
   sap: require('./images/sap.png'),
   sonaUrea: require('./images/sonaUrea.png'),
+  ffcLogoDashed: require('./images/ffcLogoDashed.png'),
 };
 
 export const icons = {
@@ -70,6 +71,7 @@ export const icons = {
   backArrow: require('./icons/backArrow.png'),
   note: require('./icons/note.png'),
   notificationBing: require('./icons/notificationBing.png'),
+  close: require('./icons/close.png'),
 };
 
 export const tabIcons = {
@@ -77,4 +79,17 @@ export const tabIcons = {
   fertilizers: require('./icons/fertilizers.png'),
   help: require('./icons/help.png'),
   home: require('./icons/home.png'),
+};
+
+export const drawerIcons = {
+  drawerAbout: require('./icons/drawerAbout.png'),
+  drawerAccountBalance: require('./icons/drawerAccountBalance.png'),
+  drawerDpt: require('./icons/drawerDpt.png'),
+  drawerFfc: require('./icons/drawerFfc.png'),
+  drawerHome: require('./icons/drawerHome.png'),
+  drawerLogout: require('./icons/drawerLogout.png'),
+  drawerPendingOrders: require('./icons/drawerPendingOrders.png'),
+  drawerPrivacyPolicy: require('./icons/drawerPrivacyPolicy.png'),
+  drawerContact: require('./icons/drawerContact.png'),
+  drawerSales: require('./icons/drawerSales.png'),
 };

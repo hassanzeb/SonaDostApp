@@ -19,6 +19,7 @@ import Disclaimer from './src/screens/Disclaimer';
 import MainStack from './src/navigation/MainStack';
 import Tabs from './src/navigation/TabNavigator';
 import {StyleSheet, SafeAreaView, StatusBar} from 'react-native';
+import DrawerStack from './src/navigation/DrawerStack';
 
 const App = () => {
   return (
@@ -29,7 +30,7 @@ const App = () => {
         backgroundColor="transparent"
       />
       <NavigationContainer>
-        <Tabs />
+        <DrawerStack />
       </NavigationContainer>
     </SafeAreaView>
   );
