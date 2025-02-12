@@ -1,11 +1,10 @@
-const usePendingOrdersViewModel = () => {
+const usePendingOrdersViewModel = ({navigation}) => {
   const headers = [
     {name: 'Products', key: 'product'},
     {name: 'Plant', key: 'plant'},
     {name: 'Warehouse', key: 'warehouse'},
     {name: 'Detail', key: 'detail'},
     {name: 'Total', key: 'total'},
-
   ];
   const ordersData = [
     {
@@ -25,10 +24,15 @@ const usePendingOrdersViewModel = () => {
       total: 24.0,
     },
   ];
+  const onPressEyeIcon = () => navigation.navigate('PendingOrderDetails');
+
   return {
     states: {
       headers,
       ordersData,
+    },
+    functions: {
+      onPressEyeIcon,
     },
   };
 };

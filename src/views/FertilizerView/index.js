@@ -3,9 +3,10 @@ import {FlatList, View} from 'react-native';
 import styles from './styles';
 import {SingleFertilizerView} from './components';
 
-const FertilizerView = ({data}) => {
+const FertilizerView = ({data, onPressMenu}) => {
   const renderItem = ({item, index}) => (
     <SingleFertilizerView
+      onPress={() => onPressMenu(item?.to)}
       englishName={item?.englishName}
       urduName={item?.urduName}
       productImage={item?.productImage}

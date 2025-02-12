@@ -3,9 +3,11 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 
 const styles = StyleSheet.create({
-  container: {
+  noteViewContainer: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
+  },
+  container: {
     paddingHorizontal: vw * 3,
     paddingVertical: vh * 2,
   },
@@ -19,6 +21,9 @@ const styles = StyleSheet.create({
     textAlign: 'left',
     marginVertical: vh,
     fontSize: vh * 2,
+  },
+  paddingBottom: {
+    paddingBottom: vh * 10,
   },
 });
 

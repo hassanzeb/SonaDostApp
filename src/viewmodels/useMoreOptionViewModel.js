@@ -1,11 +1,14 @@
+import {useNavigation} from '@react-navigation/native';
 import {icons} from '../assets';
 
 const useMoreOptionViewModel = () => {
+  const navigation = useNavigation();
   const options = [
     {
       engName: 'Sales Order Report',
       urduName: 'سیلز آرڈر کی رپورٹ',
       icon: icons.salesOrderReort,
+      to: 'OrderReport',
     },
     {
       engName: 'Order & Inv Report',
@@ -16,11 +19,13 @@ const useMoreOptionViewModel = () => {
       engName: 'Sales Profile',
       urduName: 'سیلز  پروفائل',
       icon: icons.salesProfile,
+      to: 'SalesProifle',
     },
     {
       engName: 'Contact Officers',
       urduName: 'افسران سے رابطہ',
       icon: icons.contactOfficer,
+      to: 'ContactOfficers',
     },
     {
       engName: 'FFC Fertilizers',
@@ -34,9 +39,14 @@ const useMoreOptionViewModel = () => {
     },
   ];
 
+  const onPressMenu = route => navigation.navigate(route);
+
   return {
     states: {
       options,
+    },
+    functions: {
+      onPressMenu,
     },
   };
 };

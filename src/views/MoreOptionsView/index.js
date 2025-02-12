@@ -3,9 +3,10 @@ import {FlatList, View} from 'react-native';
 import styles from './styles';
 import {Card} from '../../components';
 
-const MoreOptionView = ({options}) => {
+const MoreOptionView = ({options, onPressMenu}) => {
   const renderItem = ({item, index}) => (
     <Card
+      onPress={() => onPressMenu(item?.to)}
       urduName={item?.urduName}
       englishName={item?.engName}
       icon={item?.icon}

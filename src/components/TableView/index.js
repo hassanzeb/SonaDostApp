@@ -12,14 +12,21 @@ import {vh, vw} from '../../theme/dimenstion';
 import DMSansSemiBold from '../DMSansSemiBold';
 import DMSansRegular from '../DMSansRegular';
 
-const TableView = ({headers, data}) => {
+const TableView = ({headers, data, onPressDetails}) => {
   const renderItem = ({item}) => {
     return (
       <View style={styles.rowContainer}>
         {headers?.map((header, headerIndex) => {
           if (item[header.key] !== undefined) {
             return header.key === 'detail' ? (
-              <TouchableOpacity key={headerIndex} style={styles.iconContainer}>
+              <TouchableOpacity
+                onPress={() => {
+                  if (onPressDetails) {
+                    onPressDetails();
+                  }
+                }}
+                key={headerIndex}
+                style={styles.iconContainer}>
                 <Image source={icons.eyeIcon} style={styles.icon} />
               </TouchableOpacity>
             ) : (

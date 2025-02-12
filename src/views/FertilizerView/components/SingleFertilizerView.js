@@ -1,13 +1,21 @@
 import React from 'react';
-import {StyleSheet, TouchableOpacity, Image} from 'react-native';
+import {StyleSheet, TouchableOpacity, Image, View} from 'react-native';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
 import {DMSansBold, NotoNastaliqBold} from '../../../components';
 import {icons} from '../../../assets';
 
-const SingleFertilizerView = ({productImage, englishName, urduName}) => {
+const SingleFertilizerView = ({
+  onPress,
+  productImage,
+  englishName,
+  urduName,
+}) => {
   return (
-    <TouchableOpacity activeOpacity={0.8} style={styles.container}>
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.8}
+      style={styles.container}>
       <Image style={styles.productImage} source={productImage} />
       <DMSansBold style={styles.englishName} name={englishName} />
       <NotoNastaliqBold style={styles.urduName} name={urduName} />
@@ -19,12 +27,23 @@ export default SingleFertilizerView;
 
 const styles = StyleSheet.create({
   container: {
-    width: vw * 43.5,
-    marginBottom: vh,
+    width: vw * 43,
+    borderRadius: vw,
     marginRight: vw * 5,
-    borderRadius: vw * 2,
+    backgroundColor: COLORS.white,
+    shadowColor: '#000',
     paddingVertical: vh * 2,
-    backgroundColor: COLORS.cardColor,
+    marginBottom: vh,
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 1.41,
+    elevation: 2,
+  },
+  subContainer: {
+    borderRadius: vw * 10,
   },
   productImage: {
     height: vh * 12,

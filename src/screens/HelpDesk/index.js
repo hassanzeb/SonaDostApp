@@ -2,16 +2,11 @@ import React from 'react';
 import HelpDeskView from '../../views/HelpDeskView';
 import useHelpDeskViewModel from '../../viewmodels/useHelpDeskViewModel';
 
-const HelpDesk = () => {
-  const {states, functions} = useHelpDeskViewModel();
-  const {HelpData} = states;
-  const {toggleAccordion} = functions;
-  return (
-    <HelpDeskView
-      HelpData={HelpData}
-      toggleAccordion={toggleAccordion}
-    />
-  );
+const HelpDesk = ({navigation}) => {
+  const {states, functions} = useHelpDeskViewModel({navigation});
+  const {data} = states;
+  const {onPressHelpIcon} = functions;
+  return <HelpDeskView onPressHelpIcon={onPressHelpIcon} data={data} />;
 };
 
 export default HelpDesk;

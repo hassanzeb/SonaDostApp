@@ -3,10 +3,12 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 
 const styles = StyleSheet.create({
-  container: {
+  noteContainer: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
-    paddingVertical: vh * 2,
+  },
+  container: {
+    flex: 1,
     paddingHorizontal: vw * 2.5,
   },
   containerPadding: {

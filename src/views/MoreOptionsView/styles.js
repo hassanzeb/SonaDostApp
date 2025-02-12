@@ -6,7 +6,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.white,
-    paddingHorizontal: vw * 4,
+    paddingHorizontal: vw * 3,
+    paddingVertical: vh * 2,
   },
   listContainer: {
     width: '100%',

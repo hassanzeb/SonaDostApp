@@ -8,15 +8,15 @@ import {
 } from '../../components';
 import {icons} from '../../assets';
 
-const F1NotificationView = ({data, getF1Details, toggleAccordion}) => {
+const CancelledOrderView = ({data, getDetails, toggleAccordion}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
         totalPendingIcon={icons.tickCircle}
         expandable
         showSerialNumber
-        title={'F1'}
-        details={getF1Details(item)}
+        title={'Sales Order'}
+        details={getDetails(item)}
         index={index}
         description={item?.description}
         read={item?.read}
@@ -30,10 +30,11 @@ const F1NotificationView = ({data, getF1Details, toggleAccordion}) => {
     <View style={styles.container}>
       <FlatList
         data={data}
+        showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id.toString()}
         renderItem={renderItem}
         ListEmptyComponent={
-          <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
         }
       />
       <IconButton
@@ -45,4 +46,4 @@ const F1NotificationView = ({data, getF1Details, toggleAccordion}) => {
   );
 };
 
-export default F1NotificationView;
+export default CancelledOrderView;

@@ -3,6 +3,7 @@ import {FlatList, View} from 'react-native';
 import styles from './styles';
 import {SingleContactOfficerView} from './components';
 import {vw} from '../../theme/dimenstion';
+import {NoteContainer} from '../../components';
 
 const ContactOfficerView = ({data}) => {
   const renderItem = ({item, index}) => (
@@ -15,13 +16,20 @@ const ContactOfficerView = ({data}) => {
     />
   );
   return (
-    <View style={styles.container}>
-      <FlatList
-        contentContainerStyle={styles.containerPadding}
-        key={'contactOfficerDetails'}
-        renderItem={renderItem}
-        data={data}
+    <View style={styles.noteContainer}>
+      <NoteContainer
+        note={
+          'کال کرنے کے لیے کال آئیکن پر ٹیپ کریں، پیغام بھیجنے کے لیے میسج آئیکن پر ٹیپ کریں، یا ای میل بھیجنے کے لیے ای میل آئیکن پر ٹیپ کریں۔'
+        }
       />
+      <View style={styles.container}>
+        <FlatList
+          contentContainerStyle={styles.containerPadding}
+          key={'contactOfficerDetails'}
+          renderItem={renderItem}
+          data={data}
+        />
+      </View>
     </View>
   );
 };

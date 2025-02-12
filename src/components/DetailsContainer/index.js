@@ -38,7 +38,10 @@ const DetailsContainer = ({
     onToggle();
   };
   return (
-    <TouchableOpacity style={styles.container} onPress={handlePress}>
+    <TouchableOpacity
+      activeOpacity={0.8}
+      style={styles.container}
+      onPress={handlePress}>
       {expandable && (
         <View style={styles.header}>
           <View style={styles.labelContainer}>
@@ -80,9 +83,9 @@ const DetailsContainer = ({
                       style={styles.pendingIcon}
                     />
                   )}
-                  <DMSansMedium style={styles.detail} name={item.label} />
+                  <DMSansMedium style={styles.detail} name={item?.label} />
                 </View>
-                <DMSansRegular style={styles.detail} name={item.value} />
+                <DMSansRegular style={styles.detail} name={item?.value} />
               </View>
             );
           })}
@@ -119,8 +122,9 @@ const styles = StyleSheet.create({
     fontSize: vw * 4.5,
   },
   icon: {
-    width: vw * 4,
-    height: vh * 2,
+    width: vw * 6,
+    height: vh * 3,
+    resizeMode: 'containF',
   },
   detailsContainer: {
     marginTop: vh,

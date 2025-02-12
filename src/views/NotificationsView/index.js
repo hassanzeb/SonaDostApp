@@ -3,9 +3,10 @@ import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {SingleNotificationView} from './components';
 
-const NotificationsView = ({data}) => {
+const NotificationsView = ({data, onPressMenu}) => {
   const renderItem = ({item, index}) => (
     <SingleNotificationView
+      onPress={() => onPressMenu(item?.to)}
       key={index}
       notificaitonNumber={item?.notifNo}
       engTitle={item?.title}
@@ -19,7 +20,7 @@ const NotificationsView = ({data}) => {
         data={data}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id.toString()}
-        renderItem={renderItem}      
+        renderItem={renderItem}
       />
     </View>
   );

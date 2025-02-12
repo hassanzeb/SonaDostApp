@@ -1,26 +1,25 @@
 import React from 'react';
-import { View, FlatList } from 'react-native';
+import {View, FlatList} from 'react-native';
 import styles from './styles';
-import { SingleDetails } from './components';
+import {SingleDetails} from './components';
 
-const HelpDeskView = ({ HelpData, toggleAccordion }) => {
-  const renderItem = ({ item, index }) => {
+const HelpDeskView = ({data, onPressHelpIcon}) => {
+  const renderItem = ({item, index}) => {
     return (
       <SingleDetails
+        onPress={() => onPressHelpIcon(item?.to)}
         title={item?.title}
         titleUrdu={item?.titleUrdu}
-        description={item?.description}
-        isExpanded={item?.isOpen}
-        index={index}
-        toggleAccordion={toggleAccordion}
+        key={index}
       />
     );
-  }
+  };
   return (
     <View style={styles.container}>
       <FlatList
-        data={HelpData}
-        keyExtractor={(item) => item.id.toString()}
+        data={data}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={item => item.id.toString()}
         renderItem={renderItem}
       />
     </View>

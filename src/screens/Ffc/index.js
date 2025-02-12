@@ -6,7 +6,6 @@ const Ffc = () => {
   const {states, functions} = useFfcViewModel();
   const {data, tab} = states;
   const {toggleTab} = functions;
-
   return <FfcView data={data} tab={tab} toggleTab={toggleTab} />;
 };
 

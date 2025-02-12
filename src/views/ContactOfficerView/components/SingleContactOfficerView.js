@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2.22,
     elevation: 3,
     backgroundColor: COLORS.white,
-    paddingVertical: vh * 4,
+    paddingVertical: vh * 3,
     paddingHorizontal: vw * 3,
   },
   borderRadiusContainer: {
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     borderRadius: vw * 5,
     width: '30%',
     justifyContent: 'center',
-    paddingVertical: vh * 2,
+    paddingVertical: vh,
     alignItems: 'center',
     borderColor: COLORS.black + '44',
     borderWidth: 1,

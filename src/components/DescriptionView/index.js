@@ -1,13 +1,15 @@
 import React from 'react';
-import {FlatList, ScrollView, StyleSheet, View} from 'react-native';
+import {ScrollView, StyleSheet, View} from 'react-native';
 import DMSansRegular from '../DMSansRegular';
 import DMSansBold from '../DMSansBold';
 import IconButton from '../IconButton';
 import {vh, vw} from '../../theme/dimenstion';
 import {icons} from '../../assets';
 import {COLORS} from '../../theme/colors';
+import {useNavigation} from '@react-navigation/native';
 
 const DescriptionView = ({description, noteDescription, bullets}) => {
+  const navigation = useNavigation();
   return (
     <ScrollView
       contentContainerStyle={styles.textScrollView}
@@ -31,6 +33,12 @@ const DescriptionView = ({description, noteDescription, bullets}) => {
       <DMSansRegular
         style={[styles.pendingOrderText, {marginTop: vh * 2}]}
         name={noteDescription}
+      />
+      <IconButton
+        onPress={() => navigation.goBack()}
+        containerStyle={styles.button}
+        icon={icons.forwardArrow}
+        buttonName={'Back'}
       />
     </ScrollView>
   );
@@ -66,5 +74,11 @@ const styles = StyleSheet.create({
     width: vw,
     borderRadius: vw / 2,
     backgroundColor: COLORS.black,
+  },
+  button: {
+    width: '100%',
+    marginTop: vh * 4,
+    height: vh * 6,
+    borderRadius: vw * 3,
   },
 });

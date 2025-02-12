@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import {useState} from 'react';
 
-const useF1NotificationViewModel = () => {
+const useFiNotificationViewModel = () => {
   const [data, setData] = useState([
     {
       id: 1,
@@ -47,31 +47,32 @@ const useF1NotificationViewModel = () => {
         'Sales order 2000619776 at warehouse allahabad has been created on 15-01-2025 of 10.000 MT Sona DAP.',
     },
   ]);
-  const getF1Details = (item) => [
-    { label: 'F1 Number:', value: item.f1Number },
-    { label: 'Created Date:', value: item.createdDate },
-    { label: 'Quantity:', value: item.quantity },
-    { label: 'Location:', value: item.location },
-    { label: 'Issued Date:', value: item.issuedDate },
-    { label: 'Read:', value: item.read, isBold: true },
+  const getF1Details = item => [
+    {label: 'F1 Number:', value: item.f1Number},
+    {label: 'Created Date:', value: item.createdDate},
+    {label: 'Quantity:', value: item.quantity},
+    {label: 'Location:', value: item.location},
+    {label: 'Issued Date:', value: item.issuedDate},
+    {label: 'Read:', value: item.read, isBold: true},
   ];
   const toggleAccordion = (index, isClose) => {
     let temp = [...data];
     if (isClose) {
-    temp[index].isOpen = false;
+      temp[index].isOpen = false;
     } else {
-    temp[index].isOpen = !temp[index].isOpen;
+      temp[index].isOpen = !temp[index].isOpen;
     }
     setData(temp);
-  };  
+  };
   return {
     states: {
       data,
     },
     functions: {
-        getF1Details,toggleAccordion
+      getF1Details,
+      toggleAccordion,
     },
   };
 };
 
-export default useF1NotificationViewModel;
+export default useFiNotificationViewModel;

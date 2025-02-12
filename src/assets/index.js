@@ -11,6 +11,10 @@ export const images = {
   ffcMop: require('./images/ffcMop.png'),
   sonaZinc: require('./images/sonaZinc.png'),
   sonaBoron: require('./images/sonaBoron.png'),
+  dap: require('./images/dap.png'),
+  mop: require('./images/mop.png'),
+  sap: require('./images/sap.png'),
+  sonaUrea: require('./images/sonaUrea.png'),
 };
 
 export const icons = {
@@ -33,7 +37,6 @@ export const icons = {
   plusIcon: require('./icons/plus.png'),
   minusIcon: require('./icons/minus.png'),
   tickCircle: require('./icons/tickCircle.png'),
-  drawerIcon: require('./icons/drawerIcon.png'),
   dropDownArrow: require('./icons/dropDownArrow.png'),
   contactOfficer: require('./icons/contactOfficer.png'),
   orderReport: require('./icons/orderReport.png'),
@@ -64,4 +67,14 @@ export const icons = {
   incomeTax: require('./icons/incomeTax.png'),
   location: require('./icons/location.png'),
   zone: require('./icons/zone.png'),
+  backArrow: require('./icons/backArrow.png'),
+  note: require('./icons/note.png'),
+  notificationBing: require('./icons/notificationBing.png'),
+};
+
+export const tabIcons = {
+  dashboard: require('./icons/dashboard.png'),
+  fertilizers: require('./icons/fertilizers.png'),
+  help: require('./icons/help.png'),
+  home: require('./icons/home.png'),
 };

@@ -17,6 +17,7 @@ const useHomeViewModel = ({navigation}) => {
       engName: 'Dealer Transfer Price',
       urduNmae: 'ڈیلر کی منتقلی کی قیمت',
       icon: icons.dpt,
+      to: 'Dtp',
     },
     {
       engName: 'Product Price List',
@@ -27,11 +28,13 @@ const useHomeViewModel = ({navigation}) => {
       engName: 'Notifications',
       urduNmae: 'اطلاعات',
       icon: icons.notification,
+      to: 'Notifications',
     },
     {
       engName: 'More Options',
       urduNmae: 'مزید اختیارات',
       icon: icons.moreOptions,
+      to: 'MoreOptions',
     },
   ];
 

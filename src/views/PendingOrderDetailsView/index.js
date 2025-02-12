@@ -5,19 +5,24 @@ import {DetailsContainer, DMSansSemiBold, IconButton} from '../../components';
 import {icons} from '../../assets';
 
 const PendingOrderDetailsView = ({
-  ordersData,pendingDetails, toggleAccordion
+  ordersData,
+  pendingDetails,
+  toggleAccordion,
 }) => {
-  const renderItem = ({item, index}) => {    
-    return (      
-      <DetailsContainer details={pendingDetails(item)} expandable onToggle={() => toggleAccordion(index)}
-      isExpanded={item?.isOpen}
-    title={item?.title} 
-    />
+  const renderItem = ({item, index}) => {
+    return (
+      <DetailsContainer
+        details={pendingDetails(item)}
+        onToggle={() => toggleAccordion(index)}
+        isExpanded={item?.isOpen == undefined ? true : item?.isOpen}
+        title={item?.title}
+      />
     );
   };
   return (
     <View style={styles.container}>
       <FlatList
+        showsVerticalScrollIndicator={false}
         data={ordersData}
         keyExtractor={item => item.id.toString()}
         renderItem={renderItem}

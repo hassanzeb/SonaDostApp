@@ -1,4 +1,4 @@
-import {Image, View} from 'react-native';
+import {Image, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import styles from '../styles';
 import {
@@ -8,9 +8,17 @@ import {
 } from '../../../components';
 import {icons} from '../../../assets';
 
-const SingleNotificationView = ({engTitle, urduTitle, notificaitonNumber}) => {
+const SingleNotificationView = ({
+  engTitle,
+  urduTitle,
+  notificaitonNumber,
+  onPress,
+}) => {
   return (
-    <View style={styles.notificationCard}>
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.8}
+      style={styles.notificationCard}>
       <View style={styles.leftContainer}>
         <View style={styles.circle}>
           <DMSansSemiBold style={styles.notifNo} name={notificaitonNumber} />
@@ -21,7 +29,7 @@ const SingleNotificationView = ({engTitle, urduTitle, notificaitonNumber}) => {
         </View>
       </View>
       <Image source={icons.tiltedArrow} style={styles.icon} />
-    </View>
+    </TouchableOpacity>
   );
 };
 

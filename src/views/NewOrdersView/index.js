@@ -1,16 +1,28 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import { DetailsContainer, IconButton, NoNotificationFound } from '../../components';
-import { icons } from '../../assets';
+import {
+  DetailsContainer,
+  IconButton,
+  NoNotificationFound,
+} from '../../components';
+import {icons} from '../../assets';
 
-const NewOrdersView = ({ newOrdersData, getDetails, toggleAccordion }) => {  
-  const renderItem = ({ item, index }) => { 
+const NewOrdersView = ({newOrdersData, getDetails, toggleAccordion}) => {
+  const renderItem = ({item, index}) => {
     return (
-      <DetailsContainer totalPendingIcon={icons.tickCircle} expandable showSerialNumber
-      title={'Sales Order'} details={getDetails(item)} index={index} 
-      description={item?.description} read={item?.read} onToggle={() => toggleAccordion(index)}
-      issuedDate={item?.issuedDate}  isExpanded={item?.isOpen}
+      <DetailsContainer
+        totalPendingIcon={icons.tickCircle}
+        expandable
+        showSerialNumber
+        title={'Sales Order'}
+        details={getDetails(item)}
+        index={index}
+        description={item?.description}
+        read={item?.read}
+        onToggle={() => toggleAccordion(index)}
+        issuedDate={item?.issuedDate}
+        isExpanded={item?.isOpen}
       />
     );
   };
@@ -18,9 +30,12 @@ const NewOrdersView = ({ newOrdersData, getDetails, toggleAccordion }) => {
     <View style={styles.container}>
       <FlatList
         data={newOrdersData}
+        showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id.toString()}
         renderItem={renderItem}
-        ListEmptyComponent={<NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />}
+        ListEmptyComponent={
+          <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+        }
       />
       <IconButton
         buttonName={'Back'}

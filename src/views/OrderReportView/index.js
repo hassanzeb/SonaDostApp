@@ -4,7 +4,9 @@ import styles from './styles';
 import {
   DetailsContainer,
   DMSansBold,
+  IconButton,
   NoNotificationFound,
+  NoteContainer,
 } from '../../components';
 
 const OrderReportView = ({data, getF1Details, toggleAccordion}) => {
@@ -25,17 +27,17 @@ const OrderReportView = ({data, getF1Details, toggleAccordion}) => {
     );
   };
   return (
-    <View style={styles.container}>
-      <DMSansBold style={styles.totalOrdersCount} name={'Total Orders:4'} />
-      <FlatList
-        data={data}
-        showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.id.toString()}
-        renderItem={renderItem}
-        ListEmptyComponent={
-          <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
-        }
-      />
+    <View style={styles.noteViewContainer}>
+      <NoteContainer note={'نیلے رنگ میں درج آرڈرز مکمل انوائس ہو چکے ہیں۔'} />
+      <View style={styles.container}>
+        <FlatList
+          data={data}
+          contentContainerStyle={styles.paddingBottom}
+          showsVerticalScrollIndicator={false}
+          keyExtractor={item => item.id.toString()}
+          renderItem={renderItem}
+        />
+      </View>
     </View>
   );
 };

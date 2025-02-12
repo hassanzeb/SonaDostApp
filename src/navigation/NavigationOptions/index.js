@@ -1,0 +1,145 @@
+import {
+  StyleSheet,
+  ImageBackground,
+  View,
+  Image,
+  TouchableOpacity,
+} from 'react-native';
+import {icons, images} from '../../assets';
+import {vh, vw} from '../../theme/dimenstion';
+import {COLORS} from '../../theme/colors';
+import {DMSansSemiBold, NotoNastaliqSemiBold} from '../../components';
+
+const englishTitles = {
+  Profile: 'My Profile',
+  Ffc: 'Fertilizers',
+  FfcSonaUrea: 'Sona Urea',
+  FfcZinc: 'FFC Zinc',
+  FfcMop: 'FFC MOP',
+  FfcSop: 'FFC SOP',
+  FfcDap: 'FFC DAP',
+  FfcSonaBoron: 'Sona Boron',
+  HelpDesk: 'Help Topic',
+  PendingOrderInfo: 'Pending Orders',
+  DealerTransferPriceInfo: 'Dealer Transfer\n Price',
+  AccountBalanceInfo: 'Account Balance',
+  ProductPriceListInfo: 'Product Price\n List',
+  DealerSalesPriceInfo: 'Dealer Sales\nProfile',
+  SalesOrderReportInfo: 'Sales Order\n Report',
+  InvoiceReportInfo: 'Invoice Report',
+  FfcFertilizerInfo: "FFC's Fertilizers",
+  PendingOrders: 'Pending Orders',
+  PendingOrderDetails: 'Pending Order',
+  Dtp: 'DTP',
+  Notifications: 'Notifications',
+  MoreOptions: 'More Options',
+  OrderReport: 'Order Report',
+  SalesProifle: 'Sales Profile',
+  ContactOfficers: 'Contact Officers',
+  NewOrders: 'New Orders',
+  InvoiceNotification: 'Invoice Notification',
+  CancelledOrder: 'Cancelled Orders',
+  InvoiceCancellation: 'Cancelled Invoice',
+  FiNotification: 'FI Notification',
+};
+
+const urduTitles = {
+  Profile: 'میرا پروفائل',
+  Ffc: 'کھاد',
+  FfcSonaUrea: 'سونا یوریا',
+  FfcZinc: 'ایف ایف سی زنک',
+  FfcMop: 'ایف ایف سی ایم او پی',
+  FfcSop: 'ایف ایف سی ایس او پی',
+  FfcDap: 'ایف ایف سی ڈی اے پی',
+  FfcSonaBoron: 'سونا بوران',
+  HelpDesk: 'مدد کے عنوانات',
+  PendingOrderInfo: 'زیر التواء احکامات',
+  DealerTransferPriceInfo: 'ڈیلر کی منتقلی کی قیمت',
+  AccountBalanceInfo: 'اکاؤنٹ بیلنس',
+  ProductPriceListInfo: 'مصنوعات کی قیمت کی\nفہرست',
+  DealerSalesPriceInfo: 'ڈیلر سیلز پروفائل',
+  SalesOrderReportInfo: 'سیلز آرڈر کی رپورٹ',
+  InvoiceReportInfo: 'انوائس رپورٹ',
+  FfcFertilizerInfo: 'ایف ایف سی کی کھاد',
+  PendingOrders: 'زیر التواء احکامات',
+  PendingOrderDetails: 'زیر التواء احکامات',
+  Dtp: 'ڈی ٹی پی',
+  Notifications: 'اطلاعات',
+  MoreOptions: 'دیگر اختیارات',
+  OrderReport: 'آرڈر کی رپورٹ',
+  SalesProifle: 'سیلز پروفائل',
+  ContactOfficers: 'افسران سے رابطہ کریں',
+  NewOrders: 'آرڈر کی اطلاع',
+  InvoiceNotification: 'انوائس کی اطلاع',
+  CancelledOrder: 'منسوخ شدہ احکامات',
+  InvoiceCancellation: 'منسوخ شدہ رسید',
+  FiNotification: 'ایف آئی کی اطلاع',
+};
+
+const CustomHeader = props => {
+  return (
+    <ImageBackground
+      imageStyle={styles.curvedView}
+      style={styles.headerImage}
+      source={images.homeHeader}>
+      <View style={styles.row}>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <TouchableOpacity
+            onPress={() => props?.navigation?.goBack()}
+            activeOpacity={0.8}
+            style={styles.backViewContainer}>
+            <Image style={styles.headerBackArrow} source={icons.backArrow} />
+          </TouchableOpacity>
+          <DMSansSemiBold
+            style={[styles.title, {marginLeft: vw * 4, textAlign: 'left'}]}
+            name={englishTitles[props?.route?.name]}
+          />
+        </View>
+        <NotoNastaliqSemiBold
+          name={urduTitles[props?.route?.name]}
+          style={[styles.title, {textAlign: 'right'}]}
+        />
+      </View>
+    </ImageBackground>
+  );
+};
+
+export default NavigationOptions = props => {
+  return {
+    header: () => <CustomHeader {...props} />,
+  };
+};
+
+const styles = StyleSheet.create({
+  headerImage: {
+    height: vh * 14,
+    width: vw * 100,
+  },
+
+  backViewContainer: {
+    width: vw * 15,
+    borderRadius: vw * 5,
+    height: vh * 4.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: COLORS.white,
+  },
+  row: {
+    width: '100%',
+    paddingHorizontal: vw * 3,
+    marginTop: vh,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    height: '100%',
+  },
+  headerBackArrow: {
+    height: vh * 1.5,
+    width: vw * 10,
+    resizeMode: 'contain',
+  },
+  title: {
+    color: COLORS.white,
+    fontSize: vh * 2,
+  },
+});

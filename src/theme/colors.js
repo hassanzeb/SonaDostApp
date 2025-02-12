@@ -10,6 +10,8 @@ export const COLORS = {
   borderColor: '#BFBCBC',
   descriptionColor: '#50504E',
   gradientTop: '#E2E8EB',
+  tabGradientTop: '#FF9252',
+  tabGradientBottom: '#FF3F15',
   gradientBottom: '#E2E8EB00',
   yellow: '#FFCC26',
   grey: '#E6EBEB',
