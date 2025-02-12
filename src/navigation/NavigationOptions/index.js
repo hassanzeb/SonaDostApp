@@ -41,6 +41,8 @@ const englishTitles = {
   CancelledOrder: 'Cancelled Orders',
   InvoiceCancellation: 'Cancelled Invoice',
   FiNotification: 'FI Notification',
+  FICancellations: 'Cancelled FI',
+  OtherNotifications: 'Other Notifications',
 };
 
 const urduTitles = {
@@ -74,6 +76,8 @@ const urduTitles = {
   CancelledOrder: 'منسوخ شدہ احکامات',
   InvoiceCancellation: 'منسوخ شدہ رسید',
   FiNotification: 'ایف آئی کی اطلاع',
+  FICancellations: 'منسوخ شدہ ایف آئی',
+  OtherNotifications: 'دیگر اطلاعات',
 };
 
 const CustomHeader = props => {

@@ -15,7 +15,7 @@ const FiNotificationView = ({data, getF1Details, toggleAccordion}) => {
         totalPendingIcon={icons.tickCircle}
         expandable
         showSerialNumber
-        title={'F1'}
+        title={'FI'}
         details={getF1Details(item)}
         index={index}
         description={item?.description}
@@ -30,6 +30,7 @@ const FiNotificationView = ({data, getF1Details, toggleAccordion}) => {
     <View style={styles.container}>
       <FlatList
         data={data}
+        showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id.toString()}
         renderItem={renderItem}
         ListEmptyComponent={

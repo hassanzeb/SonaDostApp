@@ -1,5 +1,3 @@
-import React from 'react';
-
 const useNotificationsViewModel = ({navigation}) => {
   const data = [
     {
@@ -40,6 +38,7 @@ const useNotificationsViewModel = ({navigation}) => {
     {
       id: 6,
       notifNo: 0,
+      to: 'FICancellations',
       title: 'FI Cancellations',
       titleUrdu: 'ایف آئی منسوخیاں   ',
     },
@@ -48,6 +47,7 @@ const useNotificationsViewModel = ({navigation}) => {
       notifNo: 0,
       title: 'Others',
       titleUrdu: 'دوسرے',
+      to: 'OtherNotifications',
     },
   ];
   const onPressMenu = route => navigation.navigate(route);
