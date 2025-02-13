@@ -38,6 +38,8 @@ const useHomeViewModel = ({navigation}) => {
     },
   ];
 
+  const onPressDrawerIcon = () => navigation.openDrawer();
+
   const onPressMenu = route => navigation.navigate(route);
   return {
     states: {
@@ -45,6 +47,7 @@ const useHomeViewModel = ({navigation}) => {
     },
     functions: {
       onPressMenu,
+      onPressDrawerIcon,
     },
   };
 };

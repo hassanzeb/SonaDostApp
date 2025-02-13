@@ -12,6 +12,7 @@ const useMoreOptionViewModel = () => {
     },
     {
       engName: 'Order & Inv Report',
+      to: 'InvoiceReport',
       urduName: 'آرڈر اور انوائس رپورٹ',
       icon: icons.orderReport,
     },

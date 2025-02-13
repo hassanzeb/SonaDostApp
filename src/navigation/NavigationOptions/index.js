@@ -43,6 +43,14 @@ const englishTitles = {
   FiNotification: 'FI Notification',
   FICancellations: 'Cancelled FI',
   OtherNotifications: 'Other Notifications',
+  Dashboard: 'Dashboard',
+  AccountBalance: 'Account Balance',
+  AboutApp: 'About App',
+  PrivacyPolicy: 'Privacy Policy',
+  OrderLast30Days: 'Order Last\n30 Days',
+  OrderLast60Days: 'Order Last\n60 Days',
+  SalesCurrentMonth: 'Sales January\n 2025',
+  InvoiceReport: 'Invoice Report',
 };
 
 const urduTitles = {
@@ -78,6 +86,14 @@ const urduTitles = {
   FiNotification: 'ایف آئی کی اطلاع',
   FICancellations: 'منسوخ شدہ ایف آئی',
   OtherNotifications: 'دیگر اطلاعات',
+  Dashboard: 'ڈیش  بورڈ',
+  AccountBalance: 'اکاؤنٹ بیلنس',
+  AboutApp: 'ایپ کے بارے میں',
+  PrivacyPolicy: 'رازداری کی پالیسی',
+  OrderLast30Days: 'آخری 30 دنوں کے آرڈر',
+  OrderLast60Days: 'آخری 60 دنوں کے آرڈر',
+  SalesCurrentMonth: 'جنوری 2025 کی سیلز',
+  InvoiceReport: 'انوائس رپورٹ',
 };
 
 const CustomHeader = props => {

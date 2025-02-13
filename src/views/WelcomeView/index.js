@@ -11,7 +11,7 @@ import {
 } from '../../components';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
-const WelcomeView = () => {
+const WelcomeView = ({onPressLogin}) => {
   return (
     <ImageBackground
       style={styles.imageContainer}
@@ -38,7 +38,11 @@ const WelcomeView = () => {
           icon={icons.copy}
         />
         <InputField secureTextEntry containerStyle={styles.inputContainer} />
-        <IconButton buttonName={'Login'} icon={icons.login} />
+        <IconButton
+          onPress={onPressLogin}
+          buttonName={'Login'}
+          icon={icons.login}
+        />
       </KeyboardAwareScrollView>
     </ImageBackground>
   );

@@ -19,4 +19,6 @@ export const COLORS = {
   darkBlue: '#1A298E',
   drawerItemsColor: '#393939',
   drawerColor: ['#FFFFFF', '#E3F2FF'],
+  barCharColor1: '#422C98',
+  barChartColor2: '#EB4C23',
 };

@@ -13,6 +13,7 @@ const styles = StyleSheet.create({
   },
   containerPadding: {
     paddingHorizontal: vw * 1.5,
+    paddingVertical: vh * 3,
   },
 });
 

@@ -5,8 +5,14 @@ import useHomeViewModel from '../../viewmodels/useHomeViewModel';
 const Home = ({navigation}) => {
   const {states, functions} = useHomeViewModel({navigation});
   const {menus} = states;
-  const {onPressMenu} = functions;
-  return <HomeView onPressMenu={onPressMenu} menus={menus} />;
+  const {onPressMenu, onPressDrawerIcon} = functions;
+  return (
+    <HomeView
+      onPressDrawerIcon={onPressDrawerIcon}
+      onPressMenu={onPressMenu}
+      menus={menus}
+    />
+  );
 };
 
 export default Home;

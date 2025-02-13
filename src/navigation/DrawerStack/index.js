@@ -17,6 +17,10 @@ import {
   DMSansRegular,
   DMSansSemiBold,
 } from '../../components';
+import NavigationOptions from '../NavigationOptions';
+import AccountBalance from '../../screens/AccountBalance';
+import AboutApp from '../../screens/AboutApp';
+import PrivacyPolicy from '../../screens/PrivacyPolicy';
 const DrawerStack = () => {
   const Drawer = createDrawerNavigator();
 
@@ -25,27 +29,40 @@ const DrawerStack = () => {
     {
       id: 2,
       name: 'My Profile',
+      mainParent: 'Tabs',
+      stChild: 'ProfileStack',
+      ndChild: 'Profile',
       icon: icons.dealerName,
     },
     {
       id: 3,
       name: 'Dealer Account Balance',
+      to: 'AccountBalance',
       icon: drawerIcons.drawerAccountBalance,
     },
     {
       id: 4,
       name: 'Pending Orders',
+      mainParent: 'Tabs',
+      stChild: 'HomeStack',
+      ndChild: 'PendingOrders',
       icon: drawerIcons.drawerPendingOrders,
     },
     {
       id: 5,
       name: 'Sales Profile',
+      mainParent: 'Tabs',
+      stChild: 'HomeStack',
+      ndChild: 'SalesProifle',
       icon: drawerIcons.drawerSales,
     },
     {
       id: 6,
       name: 'Dealer Transfer Price',
       icon: drawerIcons.drawerDpt,
+      mainParent: 'Tabs',
+      stChild: 'HomeStack',
+      ndChild: 'Dtp',
     },
     {
       id: 7,
@@ -55,11 +72,13 @@ const DrawerStack = () => {
     {
       id: 8,
       name: 'Contact Officers',
+      to: 'ContactOfficers',
       icon: drawerIcons.drawerContact,
     },
     {
       id: 9,
-      name: 'Notification',
+      name: 'Notifications',
+      to: 'Notifications',
       icon: icons.notification,
     },
     {
@@ -70,11 +89,13 @@ const DrawerStack = () => {
     {
       id: 10,
       name: 'About App',
+      to: 'AboutApp',
       icon: drawerIcons.drawerAbout,
     },
     {
       id: 11,
       name: 'Privacy Policy',
+      to: 'PrivacyPolicy',
       icon: drawerIcons.drawerPrivacyPolicy,
     },
   ];
@@ -93,12 +114,36 @@ const DrawerStack = () => {
         <ScrollView
           contentContainerStyle={styles.contentContainerStyle}
           showsVerticalScrollIndicator={false}>
-          {routes?.map(route => (
-            <TouchableOpacity activeOpacity={0.8} style={styles.row}>
-              <Image style={styles.icon} source={route?.icon} />
-              <DMSansSemiBold style={styles.title} name={route?.name} />
-            </TouchableOpacity>
-          ))}
+          {routes?.length > 0 &&
+            routes?.map((route, index) => (
+              <TouchableOpacity
+                onPress={() => {
+                  if (route?.to) {
+                    navigation.navigate(route?.to);
+                    return;
+                  }
+                  if (route?.mainParent && route?.stChild && route?.ndChild) {
+                    navigation.navigate(route?.mainParent, {
+                      screen: route?.stChild,
+                      params: {
+                        screen: route?.ndChild,
+                      },
+                    });
+                    return;
+                  }
+                  navigation.navigate(route?.mainParent, {
+                    screen: route?.stChild,
+                  });
+                  return;
+                }}
+                key={index}
+                activeOpacity={0.8}
+                style={styles.row}>
+                <Image style={styles.icon} source={route?.icon} />
+                <DMSansSemiBold style={styles.title} name={route?.name} />
+              </TouchableOpacity>
+            ))}
+
           <View style={styles.row}>
             <View style={styles.nameBreaker}>
               <View style={styles.innerCircle}>
@@ -130,10 +175,30 @@ const DrawerStack = () => {
       drawerContent={DrawerContent}
       screenOptions={{
         drawerStyle: styles.container,
-        headerShown: false,
       }}
       initialRouteName="Tabs">
-      <Drawer.Screen component={Tabs} name="Tabs" />
+      <Drawer.Screen
+        options={{headerShown: false}}
+        component={Tabs}
+        name="Tabs"
+      />
+
+      <Drawer.Screen
+        options={NavigationOptions}
+        name="AccountBalance"
+        component={AccountBalance}
+      />
+
+      <Drawer.Screen
+        options={NavigationOptions}
+        name="AboutApp"
+        component={AboutApp}
+      />
+      <Drawer.Screen
+        options={NavigationOptions}
+        name="PrivacyPolicy"
+        component={PrivacyPolicy}
+      />
     </Drawer.Navigator>
   );
 };

@@ -30,11 +30,9 @@ const InvoiceReportView = ({data, getF1Details, toggleAccordion}) => {
 
       <FlatList
         data={data}
+        showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id.toString()}
         renderItem={renderItem}
-        ListEmptyComponent={
-          <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
-        }
       />
     </View>
   );

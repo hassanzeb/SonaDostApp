@@ -1,38 +1,28 @@
 import React from 'react';
-import HelpDesk from './src/screens/HelpDesk';
-import NewOrders from './src/screens/NewOrders';
-import Notifications from './src/screens/Notifications';
-import PendingOrderDetails from './src/screens/PendingOrderDetails';
-import PendingOrders from './src/screens/PendingOrders';
-import InvoiceNotification from './src/screens/InvoiceNotification';
-import F1Notification from './src/screens/FiNotification';
-import SalesProifle from './src/screens/SalesProfile';
-import AccountBalance from './src/screens/AccountBalance';
-import OrderLast30Days from './src/screens/OrderLast30Days';
-import InvoiceReport from './src/screens/InvoiceReport';
-import OrderLast60Days from './src/screens/OrderLast60Days';
-import OrderReport from './src/screens/OrderReport';
-import MyProfile from './src/screens/MyProfile';
-import AuthStack from './src/navigation/AuthStack';
 import {NavigationContainer} from '@react-navigation/native';
-import Disclaimer from './src/screens/Disclaimer';
-import MainStack from './src/navigation/MainStack';
-import Tabs from './src/navigation/TabNavigator';
 import {StyleSheet, SafeAreaView, StatusBar} from 'react-native';
 import DrawerStack from './src/navigation/DrawerStack';
+import {Provider} from 'react-redux';
+import {persistor, store} from './src/redux';
+import {PersistGate} from 'redux-persist/integration/react';
+import MainStack from './src/navigation/MainStack';
 
 const App = () => {
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle="light-content"
-        translucent={true}
-        backgroundColor="transparent"
-      />
-      <NavigationContainer>
-        <DrawerStack />
-      </NavigationContainer>
-    </SafeAreaView>
+    <Provider store={store}>
+      <PersistGate persistor={persistor} loading={null}>
+        <SafeAreaView style={styles.container}>
+          <StatusBar
+            barStyle="light-content"
+            translucent={true}
+            backgroundColor="transparent"
+          />
+          <NavigationContainer>
+            <MainStack />
+          </NavigationContainer>
+        </SafeAreaView>
+      </PersistGate>
+    </Provider>
   );
 };
 

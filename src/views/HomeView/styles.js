@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     paddingHorizontal: vw * 3,
-    paddingVertical: vh,
+    paddingVertical: vh * 3,
   },
   row: {
     flexDirection: 'row',

@@ -11,12 +11,14 @@ import FertilizerStack from '../FertilizerStack';
 import HelpStack from '../HelpStack';
 import HomeStack from '../HomeStack';
 import ProfileStack from '../ProfileStack';
+import DashboardStack from '../DashboardStack';
 
 const Tab = createBottomTabNavigator();
 
 const Tabs = () => {
   return (
     <Tab.Navigator
+      initialRouteName="HomeStack"
       screenOptions={{
         tabBarStyle: styles.tabBarStyle,
         headerShown: false,
@@ -25,6 +27,7 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Dashboard',
+
           tabBarIcon: ({focused}) => (
             <Image
               style={[
@@ -42,15 +45,13 @@ const Tabs = () => {
             fontFamily: fonts.DMSans.bold,
           },
         }}
-        name="HomeStac12312k"
-        component={MainStack}
+        name="DashboardStack"
+        component={DashboardStack}
       />
       <Tab.Screen
         options={{
           tabBarLabel: 'My Profile',
-          tabBarStyle: {
-            display: 'none',
-          },
+
           tabBarIcon: ({focused}) => (
             <Image
               style={[
@@ -91,9 +92,7 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Fertilizers',
-          tabBarStyle: {
-            display: 'none',
-          },
+
           tabBarIcon: ({focused}) => (
             <Image
               style={[
@@ -116,9 +115,7 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Help',
-          tabBarStyle: {
-            display: 'none',
-          },
+
           tabBarIcon: ({focused}) => (
             <Image
               style={[

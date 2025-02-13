@@ -11,7 +11,7 @@ import {Card, DMSansBold, DMSansMedium} from '../../components';
 import {icons, images} from '../../assets';
 import {HomeButton} from './components';
 
-const HomeView = ({menus, onPressMenu}) => {
+const HomeView = ({menus, onPressMenu, onPressDrawerIcon}) => {
   const renderItem = ({item, index}) => (
     <Card
       onPress={() => {
@@ -34,7 +34,9 @@ const HomeView = ({menus, onPressMenu}) => {
         <View style={styles.headerContainer}>
           <View style={styles.row}>
             <Image style={styles.ffcLogo} source={images.ffcLogo} />
-            <TouchableOpacity style={styles.drawerIconContainer}>
+            <TouchableOpacity
+              onPress={onPressDrawerIcon}
+              style={styles.drawerIconContainer}>
               <Image style={styles.drawerIcon} source={icons.drawerIcon} />
             </TouchableOpacity>
           </View>

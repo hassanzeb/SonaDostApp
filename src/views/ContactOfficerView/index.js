@@ -24,6 +24,7 @@ const ContactOfficerView = ({data}) => {
       />
       <View style={styles.container}>
         <FlatList
+          showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.containerPadding}
           key={'contactOfficerDetails'}
           renderItem={renderItem}
