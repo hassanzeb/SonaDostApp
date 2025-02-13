@@ -19,19 +19,21 @@ import Disclaimer from './src/screens/Disclaimer';
 import MainStack from './src/navigation/MainStack';
 import Tabs from './src/navigation/TabNavigator';
 import {StyleSheet, SafeAreaView, StatusBar} from 'react-native';
+import Dashboard from './src/screens/Dashboard';
 
 const App = () => {
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle="light-content"
-        translucent={true}
-        backgroundColor="transparent"
-      />
-      <NavigationContainer>
-        <Tabs />
-      </NavigationContainer>
-    </SafeAreaView>
+    <Dashboard/>
+    // <SafeAreaView style={styles.container}>
+    //   <StatusBar
+    //     barStyle="light-content"
+    //     translucent={true}
+    //     backgroundColor="transparent"
+    //   />
+    //   <NavigationContainer>
+    //     <Tabs />
+    //   </NavigationContainer>
+    // </SafeAreaView>
   );
 };
 

@@ -1,6 +1,8 @@
 const useDashboardViewModel = () => {
   const data = [
-    {count: 40, label: 'Pending Orders'},
+    {count: 40, label: 'Pending Orders',      
+      showUnit: true,
+    },
     {
       count: '1,442',
       label: 'Balance Available',
@@ -8,7 +10,6 @@ const useDashboardViewModel = () => {
     },
     {
       count: '4',
-      showUnit: true,
       label: 'Order Generated',
       description: 'Total Orders Last 30 days',
     },
@@ -18,10 +19,14 @@ const useDashboardViewModel = () => {
       label: 'Order Generated',
       description: 'Total Orders Last 60 days',
     },
-
+    {
+      count: '85',
+      showUnit: true,
+      label: 'Sales January 2025',
+      description: 'Last 30 days',
+    },
     {
       count: '100:0',
-      showUnit: true,
       label: 'Cash Vs. Credit',
       description: 'Ratios',
     },
