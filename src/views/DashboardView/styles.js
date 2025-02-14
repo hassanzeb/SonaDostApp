@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   yAxisStyle: {
     fontSize: vh * 1.4,
     fontFamily: fonts.DMSans.bold,
-    left: vw * 2,
+    left: vw,
     color: COLORS.black,
   },
   row2: {flexDirection: 'row', marginVertical: vh * 2, alignSelf: 'center'},
