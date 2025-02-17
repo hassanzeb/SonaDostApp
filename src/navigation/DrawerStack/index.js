@@ -21,6 +21,7 @@ import NavigationOptions from '../NavigationOptions';
 import AccountBalance from '../../screens/AccountBalance';
 import AboutApp from '../../screens/AboutApp';
 import PrivacyPolicy from '../../screens/PrivacyPolicy';
+import ContactOfficers from '../../screens/ContactOfficers';
 const DrawerStack = () => {
   const Drawer = createDrawerNavigator();
 
@@ -77,8 +78,10 @@ const DrawerStack = () => {
     },
     {
       id: 9,
+      mainParent: 'Tabs',
       name: 'Notifications',
-      to: 'Notifications',
+      stChild: 'HomeStack',
+      ndChild: 'Notifications',
       icon: icons.notification,
     },
     {
@@ -198,6 +201,11 @@ const DrawerStack = () => {
         options={NavigationOptions}
         name="PrivacyPolicy"
         component={PrivacyPolicy}
+      />
+      <Drawer.Screen
+        options={NavigationOptions}
+        name="ContactOfficers"
+        component={ContactOfficers}
       />
     </Drawer.Navigator>
   );

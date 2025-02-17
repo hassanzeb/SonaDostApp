@@ -1,4 +1,32 @@
+import {useCallback, useState} from 'react';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
+import {useSelector} from 'react-redux';
+import {useFocusEffect} from '@react-navigation/native';
+
 const usePendingOrdersViewModel = ({navigation}) => {
+  const {user} = useSelector(state => state.auth);
+  const [loading, setLoading] = useState(false);
+  const getAllPendingOrders = async () => {
+    try {
+      setLoading(true);
+      let apiData = {
+        $filter: `$KUNNR eq '${user?.CUSTCODE}'`,
+      };
+      const res = await get(endpoints.order.getPendingOrders, apiData);
+      if (res?.d) {
+        console.log('ADASDASDAD', res?.d);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getAllPendingOrders();
+    }, []),
+  );
   const headers = [
     {name: 'Products', key: 'product'},
     {name: 'Plant', key: 'plant'},

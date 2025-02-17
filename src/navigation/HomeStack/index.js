@@ -83,7 +83,6 @@ const HomeStack = ({navigation}) => {
       <Stack.Screen name="MoreOptions" component={MoreOption} />
       <Stack.Screen name="OrderReport" component={OrderReport} />
       <Stack.Screen name="SalesProifle" component={SalesProifle} />
-      <Stack.Screen name="ContactOfficers" component={ContactOfficers} />
       <Stack.Screen
         name="PendingOrderDetails"
         component={PendingOrderDetails}
