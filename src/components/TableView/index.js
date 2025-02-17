@@ -17,27 +17,24 @@ const TableView = ({headers, data, onPressDetails, ListFooterComponent}) => {
     return (
       <View style={styles.rowContainer}>
         {headers?.map((header, headerIndex) => {
-          if (item[header.key] !== undefined) {
-            return header.key === 'detail' ? (
-              <TouchableOpacity
-                onPress={() => {
-                  if (onPressDetails) {
-                    onPressDetails();
-                  }
-                }}
-                key={headerIndex}
-                style={styles.iconContainer}>
-                <Image source={icons.eyeIcon} style={styles.icon} />
-              </TouchableOpacity>
-            ) : (
-              <View
-                key={headerIndex}
-                style={[styles.rowCell, {width: `${100 / headers?.length}%`}]}>
-                <DMSansRegular style={styles.rowText} name={item[header.key]} />
-              </View>
-            );
-          }
-          return null;
+          return header.key === 'detail' ? (
+            <TouchableOpacity
+              onPress={() => {
+                if (onPressDetails) {
+                  onPressDetails();
+                }
+              }}
+              key={headerIndex}
+              style={styles.iconContainer}>
+              <Image source={icons.eyeIcon} style={styles.icon} />
+            </TouchableOpacity>
+          ) : (
+            <View
+              key={headerIndex}
+              style={[styles.rowCell, {width: `${100 / headers?.length}%`}]}>
+              <DMSansRegular style={styles.rowText} name={item[header.key]} />
+            </View>
+          );
         })}
       </View>
     );

@@ -4,14 +4,16 @@ import usePendingOrdersViewModel from '../../viewmodels/usePendingOrdersViewMode
 
 const PendingOrders = ({navigation}) => {
   const {states, functions} = usePendingOrdersViewModel({navigation});
-  const {headers, ordersData} = states;
-  const {onPressEyeIcon} = functions;
+  const {headers, data, loading} = states;
+  const {onPressEyeIcon, getSum} = functions;
 
   return (
     <PendingOrdersView
       onPressEyeIcon={onPressEyeIcon}
       headers={headers}
-      ordersData={ordersData}
+      data={data}
+      loading={loading}
+      getSum={getSum}
     />
   );
 };

@@ -8,6 +8,10 @@ const api = axios.create({
 
 api.interceptors.request.use(
   config => {
+    config.auth = {
+      username: 'BISRVUSR',
+      password: 'Initial@1',
+    };
     const isFormData = config.data instanceof FormData;
     if (!isFormData) {
       config.headers['Content-Type'] = 'application/json';
@@ -24,6 +28,7 @@ api.interceptors.request.use(
         }
       }
     }
+    console.log(config);
     return config;
   },
   error => {
@@ -37,6 +42,7 @@ api.interceptors.response.use(
   },
   error => {
     const {data, status} = error?.response || {};
+
     if (status == 401) {
       EventRegister.emit('logout');
     }
