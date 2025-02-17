@@ -21,4 +21,6 @@ export const COLORS = {
   drawerColor: ['#FFFFFF', '#E3F2FF'],
   barCharColor1: '#422C98',
   barChartColor2: '#EB4C23',
+  meterIconColorLeft: '#E8E5CC',
+  meterIconColorRight: '#292D92',
 };

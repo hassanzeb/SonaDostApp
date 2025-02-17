@@ -72,6 +72,11 @@ export const icons = {
   note: require('./icons/note.png'),
   notificationBing: require('./icons/notificationBing.png'),
   close: require('./icons/close.png'),
+  meterLeftIcon: require('./icons/meterLeftIcon.png'),
+  meterRightIcon: require('./icons/meterRightIcon.png'),
+  meterLines: require('./icons/meterLines.png'),
+  meterCenterIcon: require('./icons/meterCenterIcon.png'),
+  arc: require('./icons/arc.png'),
 };
 
 export const tabIcons = {
