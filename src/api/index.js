@@ -2,10 +2,7 @@ import axios from 'axios';
 import {store} from '../redux';
 import {EventRegister} from 'react-native-event-listeners';
 const api = axios.create({
-  // baseURL: 'http://ablmobhr-uat.abl.com.pk/api/',
-  baseURL: 'https://abl-backend-dummy.vercel.app/api/',
-  // baseURL: 'http://localhost:3001/api/',
-  // baseURL: 'http://customerportal.igilife.com.pk/backend/api/',
+  baseURL: 'https://ffcportal.ffc.com.pk:8856/sap/opu/odata/sap/',
   timeout: 60000,
 });
 

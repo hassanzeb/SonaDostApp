@@ -1,7 +1,6 @@
 import React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {StyleSheet, SafeAreaView, StatusBar} from 'react-native';
-import DrawerStack from './src/navigation/DrawerStack';
 import {Provider} from 'react-redux';
 import {persistor, store} from './src/redux';
 import {PersistGate} from 'redux-persist/integration/react';
