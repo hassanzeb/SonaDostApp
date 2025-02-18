@@ -80,6 +80,7 @@ export const icons = {
   dealer: require('./icons/dealer.png'),
   quota: require('./icons/quota.png'),
   coins: require('./icons/coins.png'),
+  edit: require('./icons/edit.png'),
 
 };
 
