@@ -25,6 +25,7 @@ const DetailsContainer = ({
   showSerialNumber = false,
   totalPendingIcon = null,
   expandable = false,
+  isBold=false,
   isExpanded,
   onToggle,
   title,
@@ -74,18 +75,30 @@ const DetailsContainer = ({
       {(!expandable || isExpanded) && (
         <View style={styles.detailsContainer}>
           {details?.map((item, index) => {
+            const isLastItem = index === details.length - 1;            
             return (
-              <View key={index} style={styles.detailRow}>
+              <View key={index} style={[
+                styles.detailRow,
+                isLastItem && isBold ? styles.lastItemRow : null, 
+              ]}>
                 <View style={styles.labelContainer}>
-                  {totalPendingIcon && (
+                  {isLastItem && totalPendingIcon && (
                     <Image
                       source={totalPendingIcon}
                       style={styles.pendingIcon}
                     />
                   )}
-                  <DMSansMedium style={styles.detail} name={item?.label} />
+                  {isLastItem && isBold ? (
+                    <DMSansBold style={styles.detail} name={item?.label} />
+                  ) : (
+                    <DMSansMedium style={styles.detail} name={item?.label} />
+                  )}
                 </View>
-                <DMSansRegular style={styles.detail} name={item?.value} />
+                {isLastItem && isBold ? (
+                  <DMSansBold style={styles.detail} name={item?.value} />
+                ) : (
+                  <DMSansRegular style={styles.detail} name={item?.value} />
+                )}
               </View>
             );
           })}
@@ -142,6 +155,7 @@ const styles = StyleSheet.create({
     marginTop: vh * 2,
     borderTopWidth: 1,
     borderColor: COLORS.borderColor,
+    borderStyle: 'dashed',
     paddingTop: vh * 1.5,
     width: '100%',
   },
@@ -154,14 +168,11 @@ const styles = StyleSheet.create({
     marginBottom: vh * 0.5,
     paddingVertical: vw,
   },
-  totalPending: {
-    fontSize: vw * 4,
-    paddingTop: vh,
+  lastItemRow: {
     borderTopWidth: 1,
-    borderStyle: 'dashed',
     borderColor: COLORS.borderColor,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    paddingTop: vh,
+    borderStyle: 'dashed',
   },
   detail: {
     fontSize: vw * 3.7,

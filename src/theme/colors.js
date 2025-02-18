@@ -13,6 +13,7 @@ export const COLORS = {
   tabGradientTop: '#FF9252',
   tabGradientBottom: '#FF3F15',
   gradientBottom: '#E2E8EB00',
+  summaryTopGradient: '#F5F5F5',
   yellow: '#FFCC26',
   grey: '#E6EBEB',
   orange: '#EB4C23',
@@ -23,4 +24,8 @@ export const COLORS = {
   barChartColor2: '#EB4C23',
   meterIconColorLeft: '#E8E5CC',
   meterIconColorRight: '#292D92',
+  view: '#FF3F15',
+  progress: '#6B54C5',
+  approved: '#018950',
+  rejected: '#C70000',
 };

@@ -5,23 +5,25 @@ import {Provider} from 'react-redux';
 import {persistor, store} from './src/redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import MainStack from './src/navigation/MainStack';
+import RequestForApproval from './src/screens/RequestForApproval';
 
 const App = () => {
   return (
-    <Provider store={store}>
-      <PersistGate persistor={persistor} loading={null}>
-        <SafeAreaView style={styles.container}>
-          <StatusBar
-            barStyle="light-content"
-            translucent={true}
-            backgroundColor="transparent"
-          />
-          <NavigationContainer>
-            <MainStack />
-          </NavigationContainer>
-        </SafeAreaView>
-      </PersistGate>
-    </Provider>
+    <RequestForApproval/>
+    // <Provider store={store}>
+    //   <PersistGate persistor={persistor} loading={null}>
+    //     <SafeAreaView style={styles.container}>
+    //       <StatusBar
+    //         barStyle="light-content"
+    //         translucent={true}
+    //         backgroundColor="transparent"
+    //       />
+    //       <NavigationContainer>
+    //         <MainStack />
+    //       </NavigationContainer>
+    //     </SafeAreaView>
+    //   </PersistGate>
+    // </Provider>
   );
 };
 
