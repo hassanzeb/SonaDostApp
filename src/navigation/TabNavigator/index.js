@@ -4,7 +4,6 @@ import {StyleSheet, Image} from 'react-native';
 import {icons, tabIcons} from '../../assets';
 import {COLORS} from '../../theme/colors';
 import {fonts} from '../../assets/fonts';
-import MainStack from '../MainStack';
 import {vh, vw} from '../../theme/dimenstion';
 import LinearGradient from 'react-native-linear-gradient';
 import FertilizerStack from '../FertilizerStack';
@@ -27,7 +26,9 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Dashboard',
-
+          tabBarStyle: {
+            display: 'none',
+          },
           tabBarIcon: ({focused}) => (
             <Image
               style={[
@@ -51,7 +52,9 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'My Profile',
-
+          tabBarStyle: {
+            display: 'none',
+          },
           tabBarIcon: ({focused}) => (
             <Image
               style={[
@@ -92,6 +95,9 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Fertilizers',
+          tabBarStyle: {
+            display: 'none',
+          },
 
           tabBarIcon: ({focused}) => (
             <Image
@@ -115,6 +121,9 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Help',
+          tabBarStyle: {
+            display: 'none',
+          },
 
           tabBarIcon: ({focused}) => (
             <Image

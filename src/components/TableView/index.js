@@ -13,7 +13,7 @@ import DMSansSemiBold from '../DMSansSemiBold';
 import DMSansRegular from '../DMSansRegular';
 
 const TableView = ({headers, data, onPressDetails, ListFooterComponent}) => {
-  const renderItem = ({item}) => {
+  const renderItem = ({item, index}) => {
     return (
       <View style={styles.rowContainer}>
         {headers?.map((header, headerIndex) => {
@@ -21,7 +21,7 @@ const TableView = ({headers, data, onPressDetails, ListFooterComponent}) => {
             <TouchableOpacity
               onPress={() => {
                 if (onPressDetails) {
-                  onPressDetails();
+                  onPressDetails(index);
                 }
               }}
               key={headerIndex}

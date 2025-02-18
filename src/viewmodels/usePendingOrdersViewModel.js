@@ -17,7 +17,7 @@ const usePendingOrdersViewModel = ({navigation}) => {
     try {
       setLoading(true);
       const res = await get(endpoints.order.getPendingOrders, apiData);
-      if (res?.d) {
+      if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
       }
     } catch (e) {
@@ -48,7 +48,9 @@ const usePendingOrdersViewModel = ({navigation}) => {
     return sum.toFixed(2);
   };
 
-  const onPressEyeIcon = () => navigation.navigate('PendingOrderDetails');
+  const onPressEyeIcon = index => {
+    navigation.navigate('PendingOrderDetails', {product: data[index].PROD});
+  };
 
   return {
     states: {

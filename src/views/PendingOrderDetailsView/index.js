@@ -1,13 +1,14 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {DetailsContainer, DMSansSemiBold, IconButton} from '../../components';
-import {icons} from '../../assets';
+import {DetailsContainer, DMSansSemiBold, Loading} from '../../components';
+import moment from 'moment';
 
 const PendingOrderDetailsView = ({
-  ordersData,
   pendingDetails,
   toggleAccordion,
+  data,
+  loading,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -19,24 +20,21 @@ const PendingOrderDetailsView = ({
       />
     );
   };
+
   return (
     <View style={styles.container}>
       <FlatList
         showsVerticalScrollIndicator={false}
-        data={ordersData}
-        keyExtractor={item => item.id.toString()}
+        data={data}
         renderItem={renderItem}
+        ListFooterComponent={loading && Loading}
       />
-      <DMSansSemiBold
-        style={styles.timestamp}
-        name={'As on January 22, 2025 11:24:48 AM'}
-      />
-
-      <IconButton
-        buttonName={'Back'}
-        icon={icons.forwardArrow}
-        containerStyle={styles.button}
-      />
+      {data?.length > 0 && (
+        <DMSansSemiBold
+          style={styles.timestamp}
+          name={`As on ${moment().format('MMMM DD, YYYY HH:MM:SS A')}`}
+        />
+      )}
     </View>
   );
 };

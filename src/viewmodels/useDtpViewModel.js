@@ -1,54 +1,62 @@
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
+import {useSelector} from 'react-redux';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
+import moment from 'moment';
+import {useFocusEffect} from '@react-navigation/native';
 
 const useDtpViewModel = () => {
-  const [data, setData] = useState([
-    {
-      id: 1,
-      effDate: '01-01-2025',
-      product: 'Sona Urea (P) 50KG',
-      title: 'Sona Urea (P) 50KG',
-      price: '4,285.688',
-    },
-    {
-      id: 2,
-      product: 'Sona Urea (P) 25KG',
-      title: 'Sona Urea (P) 25KG',
-      effDate: '01-01-2025',
-      price: '4,285.688',
-    },
-    {
-      id: 3,
-      product: 'Sona Urea Zinc 50KG',
-      title: 'Sona Urea Zinc 50KG',
-      effDate: '01-01-2025',
-      price: '4,285.688',
-    },
-    {
-      id: 4,
-      product: 'FFC DAP 50KG',
-      title: 'FFC DAP 50KG',
-      effDate: '01-01-2025',
-      price: '4,285.688',
-    },
-    {
-      id: 5,
-      product: 'FFC MOP 50KG',
-      title: 'FFC MOP 50KG',
-      effDate: '01-01-2025',
-      price: '4,285.688',
-    },
-    {
-      id: 6,
-      product: 'Sona Zinc (G) 3KG',
-      title: 'Sona Zinc (G) 3KG',
-      effDate: '01-01-2025',
-      price: '4,285.688',
-    },
-  ]);
+  const {user} = useSelector(state => state.auth);
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      getDtpWithTaxPrice();
+    }, []),
+  );
+
+  const getDtpWithTaxPrice = async () => {
+    let apiDataForTax = {
+      'sap-client': '500',
+      $format: 'json',
+    };
+    let apiDataForDtp = {
+      'sap-client': '500',
+      $filter: `SDIST eq '${user?.SDIST}'`,
+      $format: 'json',
+    };
+    try {
+      setLoading(true);
+      const res = await Promise.all([
+        get(endpoints.dtp.getTax(user?.CUSTCODE), apiDataForTax),
+        get(endpoints.dtp.getDtp, apiDataForDtp),
+      ]);
+      if (res[1]?.d?.results?.length > 0) {
+        let _res = res[1]?.d?.results?.map(item => {
+          let parsedValue = parseFloat(item?.DTP);
+          let parsedTax = parseFloat(res[0]?.d?.TAXRATE);
+          let finalDtp = parsedValue + (parsedValue * parsedTax) / 100;
+          item.DTP = finalDtp;
+          return item;
+        });
+        setData(_res);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
   const getF1Details = item => [
-    {label: 'Products:', value: item.product},
-    {label: 'Effective Date:', value: item.effDate},
-    {label: 'Price Per Bag:', value: item.price},
+    {label: 'Products:', value: item?.PROD},
+    {
+      label: 'Effective Date:',
+      value: item?.FROMDATE
+        ? moment(item?.FROMDATE, 'DDMMYYYY').format('DD-MM-YYYY')
+        : '--',
+    },
+    {label: 'Price Per Bag:', value: item?.DTP ?? '--'},
   ];
   const toggleAccordion = (index, isClose) => {
     let temp = [...data];
@@ -62,6 +70,7 @@ const useDtpViewModel = () => {
   return {
     states: {
       data,
+      loading,
     },
     functions: {
       getF1Details,

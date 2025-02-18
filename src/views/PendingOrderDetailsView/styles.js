@@ -1,6 +1,6 @@
-import { StyleSheet } from 'react-native';
-import { COLORS } from '../../theme/colors';
-import { vh, vw } from '../../theme/dimenstion';
+import {StyleSheet} from 'react-native';
+import {COLORS} from '../../theme/colors';
+import {vh, vw} from '../../theme/dimenstion';
 
 const styles = StyleSheet.create({
   container: {
@@ -10,9 +10,8 @@ const styles = StyleSheet.create({
   },
   timestamp: {
     fontSize: vw * 4,
-    marginBottom: vh * 3,
-    paddingLeft: vh,
     textAlign: 'left',
+    paddingVertical: vh,
   },
   button: {
     marginVertical: vh * 4,
