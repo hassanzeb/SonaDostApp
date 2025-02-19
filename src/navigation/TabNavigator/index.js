@@ -26,9 +26,7 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Dashboard',
-          tabBarStyle: {
-            display: 'none',
-          },
+
           tabBarIcon: ({focused}) => (
             <Image
               style={[
@@ -52,9 +50,7 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'My Profile',
-          tabBarStyle: {
-            display: 'none',
-          },
+
           tabBarIcon: ({focused}) => (
             <Image
               style={[
@@ -95,9 +91,6 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Fertilizers',
-          tabBarStyle: {
-            display: 'none',
-          },
 
           tabBarIcon: ({focused}) => (
             <Image
@@ -121,9 +114,6 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Help',
-          tabBarStyle: {
-            display: 'none',
-          },
 
           tabBarIcon: ({focused}) => (
             <Image

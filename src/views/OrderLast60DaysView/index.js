@@ -4,10 +4,16 @@ import styles from './styles';
 import {
   DetailsContainer,
   DMSansBold,
+  Loading,
   NoNotificationFound,
 } from '../../components';
 
-const OrderLast60DaysView = ({data, getF1Details, toggleAccordion}) => {
+const OrderLast60DaysView = ({
+  data,
+  getF1Details,
+  toggleAccordion,
+  loading,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
@@ -16,24 +22,29 @@ const OrderLast60DaysView = ({data, getF1Details, toggleAccordion}) => {
         title={'Order Report'}
         details={getF1Details(item)}
         index={index}
-        description={item?.description}
-        read={item?.read}
         onToggle={() => toggleAccordion(index)}
-        issuedDate={item?.issuedDate}
         isExpanded={item?.isOpen == undefined ? true : item?.isOpen}
       />
     );
   };
   return (
     <View style={styles.container}>
-      <DMSansBold style={styles.totalOrdersCount} name={'Total Orders:4'} />
+      {data && (
+        <DMSansBold
+          style={styles.totalOrdersCount}
+          name={`Total Orders:${data?.length}`}
+        />
+      )}
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
+        ListFooterComponent={loading && Loading}
         ListEmptyComponent={
-          <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          !loading && (
+            <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          )
         }
       />
     </View>

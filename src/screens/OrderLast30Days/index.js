@@ -4,12 +4,13 @@ import OrderLast30DaysView from '../../views/OrderLast30DaysView';
 
 const OrderLast30Days = () => {
   const {states, functions} = useOrderLast30DaysViewModel();
-  const {data} = states;
+  const {data, loading} = states;
   const {getF1Details, toggleAccordion} = functions;
 
   return (
     <OrderLast30DaysView
       data={data}
+      loading={loading}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
     />

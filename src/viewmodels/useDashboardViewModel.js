@@ -3,6 +3,7 @@ import {useState} from 'react';
 import {fonts} from '../assets/fonts';
 import {COLORS} from '../theme/colors';
 import {vh, vw} from '../theme/dimenstion';
+import moment from 'moment';
 
 const useDashboardViewModel = () => {
   const navigation = useNavigation();
@@ -36,7 +37,7 @@ const useDashboardViewModel = () => {
       count: '85',
       showUnit: true,
       to: 'SalesCurrentMonth',
-      label: 'Sales January 2025',
+      label: `Sales ${moment().format('MMMM YYYY')}`,
       description: 'Last 30 days',
     },
     {

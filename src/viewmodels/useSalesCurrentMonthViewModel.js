@@ -1,8 +1,17 @@
+import {useState} from 'react';
+
 const useSalesCurrenMonthViewModel = () => {
+  const [loading, setLoading] = useState(false);
+
   const header = [
     {name: 'Products', key: 'productName'},
     {name: 'January Sales', key: 'yearToDate'},
   ];
+
+  const getCurrentMonthSales = () => {
+    try {
+    } catch (e) {}
+  };
 
   const data = [
     {
