@@ -1,6 +1,5 @@
 const endpoints = {
   order: {
-    getPendingOrders: 'ZSDAPOSUMM_SRV/ZSDAPOSumm?sap-client=500&$format=json',
     getPendingOrders: 'ZSDAPOSUMM_SRV/ZSDAPOSumm',
     getPendingOrderDetails: 'ZSDAPODET_SRV/ZSDAPODet',
   },
@@ -10,6 +9,9 @@ const endpoints = {
   },
   profile : {
     getProfile :"ZSDAPROFILE1_SRV/ZSDAProfile1"
-}
-}
+},
+  sales: {
+    profile: custCode => `ZDSALE_NSRV/ZDealerSale('${custCode}')`,
+  },
+};
 export default endpoints;

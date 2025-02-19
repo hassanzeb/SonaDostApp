@@ -11,8 +11,15 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import DMSansSemiBold from '../DMSansSemiBold';
 import DMSansRegular from '../DMSansRegular';
+import Loading from '../Loading';
 
-const TableView = ({headers, data, onPressDetails, ListFooterComponent}) => {
+const TableView = ({
+  headers,
+  data,
+  onPressDetails,
+  ListFooterComponent,
+  loading,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <View style={styles.rowContainer}>
@@ -55,7 +62,9 @@ const TableView = ({headers, data, onPressDetails, ListFooterComponent}) => {
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.paddingBottom}
-        ListFooterComponent={ListFooterComponent}
+        ListFooterComponent={
+          ListFooterComponent ? ListFooterComponent : loading && Loading
+        }
       />
     </View>
   );
