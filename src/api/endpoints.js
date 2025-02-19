@@ -7,5 +7,8 @@ const endpoints = {
     getTax: custCode => `ZSDATAX_SRV/ZSDATax('${custCode}')`,
     getDtp: 'ZDTP_SRV/ZDTP',
   },
+  sales: {
+    profile: custCode => `ZDSALE_NSRV/ZDealerSale('${custCode}')`,
+  },
 };
 export default endpoints;
