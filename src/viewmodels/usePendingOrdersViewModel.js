@@ -7,18 +7,23 @@ import {useFocusEffect} from '@react-navigation/native';
 const usePendingOrdersViewModel = ({navigation}) => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
+  const [data, setData] = useState([]);
   const getAllPendingOrders = async () => {
+    let apiData = {
+      'sap-client': '500',
+      $filter: `KUNNR eq '${user?.CUSTCODE}'`,
+      $format: 'json',
+    };
     try {
       setLoading(true);
-      let apiData = {
-        $filter: `$KUNNR eq '${user?.CUSTCODE}'`,
-      };
       const res = await get(endpoints.order.getPendingOrders, apiData);
-      if (res?.d) {
-        console.log('ADASDASDAD', res?.d);
+      if (res?.d?.results?.length > 0) {
+        setData(res?.d?.results);
       }
     } catch (e) {
       console.log('Error', e);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -28,39 +33,34 @@ const usePendingOrdersViewModel = ({navigation}) => {
     }, []),
   );
   const headers = [
-    {name: 'Products', key: 'product'},
-    {name: 'Plant', key: 'plant'},
-    {name: 'Warehouse', key: 'warehouse'},
+    {name: 'Products', key: 'PROD'},
+    {name: 'Plant', key: 'PEND_PLANT'},
+    {name: 'Warehouse', key: 'PEND_WH'},
     {name: 'Detail', key: 'detail'},
-    {name: 'Total', key: 'total'},
+    {name: 'Total', key: 'TOTAL'},
   ];
-  const ordersData = [
-    {
-      id: 1,
-      product: 'Sona Urea (G)',
-      plant: 24.0,
-      warehouse: 0.0,
-      detail: 'icon',
-      total: 24.0,
-    },
-    {
-      id: 2,
-      product: 'Sona Urea (G)',
-      plant: 24.0,
-      warehouse: 0.0,
-      detail: 'icon',
-      total: 24.0,
-    },
-  ];
-  const onPressEyeIcon = () => navigation.navigate('PendingOrderDetails');
+
+  const getSum = () => {
+    let sum = 0;
+    data?.forEach(item => {
+      sum = sum + parseFloat(item?.TOTAL);
+    });
+    return sum.toFixed(2);
+  };
+
+  const onPressEyeIcon = index => {
+    navigation.navigate('PendingOrderDetails', {product: data[index].PROD});
+  };
 
   return {
     states: {
       headers,
-      ordersData,
+      loading,
+      data,
     },
     functions: {
       onPressEyeIcon,
+      getSum,
     },
   };
 };

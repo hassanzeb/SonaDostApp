@@ -4,12 +4,13 @@ import DtpView from '../../views/DtpView';
 
 const Dtp = () => {
   const {states, functions} = useDtpViewModel();
-  const {data} = states;
+  const {data, loading} = states;
   const {getF1Details, toggleAccordion} = functions;
 
   return (
     <DtpView
       data={data}
+      loading={loading}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
     />

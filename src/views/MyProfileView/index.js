@@ -2,8 +2,9 @@ import React from 'react';
 import {FlatList, View} from 'react-native';
 import styles from './styles';
 import {SingleProfileView} from './components';
+import {Loading} from '../../components';
 
-const MyProfileView = ({data}) => {
+const MyProfileView = ({data, loading}) => {
   const renderItem = ({item, index}) => (
     <SingleProfileView
       value={item?.value}
@@ -12,13 +13,15 @@ const MyProfileView = ({data}) => {
       icon={item?.icon}
     />
   );
+
   return (
     <View style={styles.container}>
       <FlatList
         showsVerticalScrollIndicator={false}
-        renderItem={renderItem}
+        renderItem={!loading && renderItem}
         key={'profile'}
         data={data}
+        ListFooterComponent={loading && Loading}
       />
     </View>
   );

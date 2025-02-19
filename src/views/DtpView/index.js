@@ -1,16 +1,15 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {DetailsContainer, IconButton} from '../../components';
-import {icons} from '../../assets';
+import {DetailsContainer, Loading} from '../../components';
 
-const DtpView = ({data, getF1Details, toggleAccordion}) => {
+const DtpView = ({data, getF1Details, toggleAccordion, loading}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
         expandable
         showSerialNumber
-        title={item?.title}
+        title={item?.PROD ?? '--'}
         details={getF1Details(item)}
         index={index}
         description={item?.description}
@@ -27,13 +26,8 @@ const DtpView = ({data, getF1Details, toggleAccordion}) => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.id.toString()}
         renderItem={renderItem}
-      />
-      <IconButton
-        containerStyle={styles.iconButton}
-        icon={icons.forwardArrow}
-        buttonName={'Back'}
+        ListEmptyComponent={loading && Loading}
       />
     </View>
   );

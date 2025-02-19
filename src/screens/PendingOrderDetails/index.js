@@ -2,14 +2,15 @@ import React from 'react';
 import PendingOrderDetailsView from '../../views/PendingOrderDetailsView';
 import usePendingOrderDetailsViewModel from '../../viewmodels/usePendingOrderDetailsViewModel';
 
-const PendingOrderDetails = () => {
-  const {states, functions} = usePendingOrderDetailsViewModel();
-  const {ordersData} = states;
+const PendingOrderDetails = ({route}) => {
+  const {states, functions} = usePendingOrderDetailsViewModel({route});
+  const {data, loading} = states;
   const {pendingDetails, toggleAccordion} = functions;
 
   return (
     <PendingOrderDetailsView
-      ordersData={ordersData}
+      data={data}
+      loading={loading}
       pendingDetails={pendingDetails}
       toggleAccordion={toggleAccordion}
     />

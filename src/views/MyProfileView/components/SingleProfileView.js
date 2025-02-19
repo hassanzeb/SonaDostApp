@@ -10,11 +10,11 @@ const SingleProfileView = ({icon, label, value}) => {
       <View style={styles.rightView}>
         <DMSansMedium
           style={styles.label}
-          name={label && label?.toUpperCase()}
+          name={label && label?.toLowerCase()}
         />
         <DMSansBold style={styles.value} name={value && value?.toUpperCase()} />
       </View>
-    </View>
+</View>
   );
 };
 export default SingleProfileView;

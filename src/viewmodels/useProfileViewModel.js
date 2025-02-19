@@ -1,107 +1,111 @@
-import { useEffect, useState } from 'react';
-import { get } from '../api';
-import endpoints from '../api/endpoints';
+import {useSelector} from 'react-redux';
 import {icons} from '../assets';
-
-
+import {get} from '../api';
+import endpoints from '../api/endpoints';
+import {useCallback, useState} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
 
 
 const useProfileViewModel = () => {
+  const [profileData, setProfileData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchProfileData();
-  }, []);
+  const {user} = useSelector(state => state.auth);
 
-  const [data, setData] = useState();
-
-
-  const fetchProfileData = async ()=>{
-
-    try{
-      const res = await get (endpoints.profile.getProfile)
-      if(res?.d){
-       (res.d.results.map((values,index)=>{
-          const  formattedData = [
-            {icon: icons.dealerName, label: 'Dealer Name', value:values.NAME},
-            {icon: icons.dealerCode, label: 'Dealer Code', value: values.CUSTCODE},
-            {icon: icons.setUpDate, label: 'Set Up Date', value: values.SETUPDAT},
-            {
-              icon: icons.proprietor,
-              label: 'Proprietor',
-              value: values.PROPRIETOR,
-            },
-            {
-              icon: icons.call,
-              label: 'Dealer Contact Number',
-              value: values.MOBILE,
-            },
-            {icon: icons.call, label: 'Contact Person', value: values.CONTNAME},
-        
-            {
-              icon: icons.call,
-              label: 'Contact Person Cell Number',
-              value: values.CONTCELL,
-            },
-            {icon: icons.call, label: 'CNIC Number', value:values.CNIC},
-
-            {
-              icon: icons.incomeTax,
-              label: 'Income Tax Filer Status',
-              value: values.FILER,
-            },
-
-            {icon: icons.ntnInfo, label: 'NTN Info', value: values.NTN},
-            {
-              icon: icons.gstRegistrationsStatus,
-              label: 'GST Registrations Status',
-              value: values.GSTDESC,
-            },
-
-            {
-              icon: icons.strnInfo,
-              label: 'STRN Info',
-              value: values.STRN,
-            },
-            {
-              icon: icons.salesPoint,
-              label: 'Sale Point',
-              value: values.SALEPOINT,
-            },
-            {
-              icon: icons.salesDistrict,
-              label: 'Sales District',
-              value: 'Kas - Kasur',
-            },
-            {
-              icon: icons.location,
-              label: 'Region',
-              value: '1100 - Lahore',
-            },
-            {
-              icon: icons.zone,
-              label: 'Zone',
-              value: '10000 - North',
-            },
-          ];
-
-        }))
-
-        setData(formattedData);
-
+  const getProfileData = async () => {
+    let apiData = {
+      'sap-client': '500',
+      $filter: `CUSTCODE eq '1007983'`,
+      $format: 'json',
+    };
+    try {
+      setLoading(true);
+      let res = await get(endpoints.profile.getProfile, apiData);
+      if (res?.d) {
+        setProfileData(res?.d?.results[0]);
       }
-    }catch(error){
-      console.log("error while fetching data : ",  error)
+    } catch (e) {
+      console.log('EEe', e);
+
+    } finally {
+      setLoading(false);
     }
-   
-  }
+  };
 
-
- 
-  return {
-    states:{
-      data,
+  useFocusEffect(
+    useCallback(() => {
+      getProfileData();
+    }, []),
+  );
+  const data = [
+    {icon: icons.dealerName, label: 'Dealer Name', value: profileData?.NAME},
+    {
+      icon: icons.dealerCode,
+      label: 'Dealer Code',
+      value: profileData?.CUSTCODE,
     },
+    {icon: icons.setUpDate, label: 'Set Up Date', value: profileData?.SETUPDAT},
+    {
+      icon: icons.proprietor,
+      label: 'Proprietor',
+      value: profileData?.PROPRIETOR,
+    },
+    {
+      icon: icons.call,
+      label: 'Dealer Contact Number',
+      value: profileData?.MOBILE,
+    },
+    {icon: icons.call, label: 'Contact Person', value: profileData?.CONTNAME},
 
+    {
+      icon: icons.call,
+      label: 'Contact Person Cell Number',
+      value:profileData?.CONTCELL
+    },
+    {icon: icons.call, label: 'CNIC Number',   value: profileData?.CNIC},
+    {
+      icon: icons.incomeTax,
+      label: 'Income Tax Filer Status',
+      value: profileData?.FILER,
+    },
+    {icon: icons.ntnInfo, label: 'NTN Info', value: profileData?.NTN? profileData?.NTN : "n/a"},
+    {
+      icon: icons.gstRegistrationsStatus,
+      label: 'GST Registrations Status',
+      value: profileData?.GSTDESC,
+    },
+    {
+      icon: icons.strnInfo,
+      label: 'STRN Info',
+      value: profileData?.STRN? profileData?.STRN : "n/a",
+    },
+    {
+      icon: icons.salesPoint,
+      label: 'Sale Point',
+      value: profileData?.SALEPOINT,
+    },
+    {
+      icon: icons.salesDistrict,
+      label: 'Sales District',
+      value: profileData?.DIST,
+    },
+    {
+      icon: icons.location,
+      label: 'Region',
+      value: profileData?.REGION,
+    },
+    {
+      icon: icons.zone,
+      label: 'Zone',
+      value: profileData?.ZONE,
+    },
+  ];
+
+  return {
+    states: {
+      data,
+      loading
+    },
   };
 };
 export default useProfileViewModel;
