@@ -177,6 +177,7 @@ const DrawerStack = () => {
     <Drawer.Navigator
       drawerContent={DrawerContent}
       screenOptions={{
+        drawerPosition: 'right',
         drawerStyle: styles.container,
       }}
       initialRouteName="Tabs">
@@ -229,7 +230,7 @@ const styles = StyleSheet.create({
   },
   container: {
     height: vh * 100,
-    width: vw * 80,
+    width: vw * 100,
     borderTopRightRadius: vw * 10,
   },
   row: {
