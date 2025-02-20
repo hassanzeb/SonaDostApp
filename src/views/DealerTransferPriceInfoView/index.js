@@ -12,7 +12,7 @@ const DealerTransferPriceInfoView = () => {
         }
         noteDescription={
           'Please contact Head of Sales District for further details.'
-        }
+        }      
       />
     </View>
   );
