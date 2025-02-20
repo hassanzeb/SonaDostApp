@@ -1,15 +1,9 @@
-import {
-  Image,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React, {useState} from 'react';
 import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
-import {icons} from '../../../assets';
+import {icons, images} from '../../../assets';
 import OrderDetailView from './OrderDetailView';
 import StepNavigationButtonView from './StepNavigationButtonView';
 
@@ -18,47 +12,63 @@ const ProductQuantityView = ({
   handleOrderDetail,
   toggleAccordion,
   expandedOrder,
+  step,
+  id,
 }) => {
-  //   const [expandedOrder, setExpendedOrder] = useState(true);
-  const [quantity, setQuantity] = useState('');
+  const [quantity, setQuantity] = useState(100);
   const handleQuantity = () => {
-    handleOrderDetail({property: 'quantity', value: quantity, step: 4});
+    handleOrderDetail({
+      property: 'quantity',
+      value: quantity,
+      step: step,
+      id: id,
+    });
+  };
+
+  const increment = () => {
+    setQuantity(prevState => prevState + 100);
+  };
+  const decrement = () => {
+    if (quantity > 0) {
+      setQuantity(prevState => prevState - 100);
+    }
   };
   return (
     <>
-      <TouchableOpacity
+      <View
         // onPress={() => setExpendedOrder(!expandedOrder)}
         style={styles.accordion}>
-        <View style={styles.headerRow}>
-          <DMSansBold style={styles.title} name="Select Product Quantity Bag" />
+        <TouchableOpacity style={styles.headerRow}>
+          <DMSansBold style={styles.title} name="Product Quantity" />
           <Image
             source={expandedOrder ? icons.upIcon : icons.downIcon}
             style={styles.accordionIcon}
           />
-        </View>
+        </TouchableOpacity>
         {expandedOrder && (
           <View style={styles.quantityContainer}>
             <View style={styles.productImage}>
-              <Image
-                source={orderDetails?.product?.image}
-                //   style={styles.productImage}
-              />
+              <Image source={images.mopBag} style={styles.image} />
             </View>
             <View style={styles.selectionContainer}>
               <DMSansSemiBold
                 style={styles.productName}
                 name={orderDetails?.product?.productName}
               />
-              <TextInput
-                onChangeText={text => setQuantity(text)}
-                style={styles.input}
-                inputMode="numeric"
-                maxLength={5}
-              />
+              <View style={styles.quantitySelector}>
+                <TouchableOpacity style={styles.box} onPress={decrement}>
+                  <DMSansSemiBold style={styles.productName} name="-" />
+                </TouchableOpacity>
+                <DMSansSemiBold style={styles.productName} name={quantity} />
+                <TouchableOpacity style={styles.box} onPress={increment}>
+                  <DMSansSemiBold style={styles.productName} name="+" />
+                </TouchableOpacity>
+                <DMSansSemiBold style={styles.productName} name="Bags" />
+              </View>
             </View>
           </View>
         )}
-      </TouchableOpacity>
+      </View>
       <OrderDetailView
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
@@ -97,16 +107,21 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
     marginTop: vh * 2,
+    height: vh * 10,
     gap: vw * 3,
   },
   productImage: {
     justifyContent: 'center',
     alignItems: 'center',
-    padding: vw * 10,
-    height: vh * 10,
+    padding: vw * 2,
     width: vw * 20,
     backgroundColor: COLORS.appBackground,
     borderRadius: vw * 2,
+  },
+  image: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'contain',
   },
   productName: {
     fontSize: vw * 5,
@@ -129,5 +144,20 @@ const styles = StyleSheet.create({
     width: '30%',
     fontWeight: '500',
     paddingLeft: vw * 3,
+  },
+  quantitySelector: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: vw * 2,
+  },
+  box: {
+    borderRadius: vw,
+    borderWidth: 2,
+    borderColor: COLORS.black + 22,
+    height: vw * 7,
+    width: vw * 7,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

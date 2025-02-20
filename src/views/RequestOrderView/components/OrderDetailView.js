@@ -7,15 +7,28 @@ import {COLORS} from '../../../theme/colors';
 
 const OrderDetailView = ({orderDetails, toggleAccordion, expandedOrder}) => {
   let details = [
-    {label: 'Order Type:', value: orderDetails?.orderType},
-    {label: 'Product:', value: orderDetails?.product?.productName},
-    {label: 'Quantity (BAG):', value: orderDetails?.quantity},
+    {label: 'Order Type:', value: orderDetails[1.1]?.orderType ?? '--'},
+    {label: 'Product:', value: orderDetails[2.1]?.product?.productName ?? '--'},
+    {label: 'Quantity (BAG):', value: orderDetails[2.2]?.quantity ?? '--'},
     {
       label: 'Price (BAG):',
-      value: orderDetails.product?.price,
+      value: orderDetails[2.1].product?.price
+        ? `MPR: Rs ${orderDetails[2.1].product?.price}`
+        : '--',
     },
-    {label: 'Location:', value: orderDetails?.location},
-    {label: 'Delivery Type:', value: orderDetails?.deliveryType},
+    {label: 'Location:', value: orderDetails[3.1]?.location},
+    {
+      label: 'Delivery Type:',
+      value: orderDetails[3.2]?.transport?.deliveryType ?? '--',
+    },
+    ...(orderDetails[3.2]?.transport?.deliveryType === 'ownCarriage'
+      ? [
+          {
+            label: 'Issuing Store:',
+            value: orderDetails[3.2]?.transport?.issuingStore,
+          },
+        ]
+      : []),
     {
       label: 'Grand Total:',
       value: orderDetails?.grandTotal ?? '---',
@@ -25,10 +38,9 @@ const OrderDetailView = ({orderDetails, toggleAccordion, expandedOrder}) => {
   return (
     <View>
       <DMSansSemiBold style={styles.header} name="Order Details" />
-      <TouchableOpacity
-        onPress={() => toggleAccordion(!expandedOrder)}
-        style={styles.accordion}>
-        <View
+      <View style={styles.accordion}>
+        <TouchableOpacity
+          onPress={() => toggleAccordion(!expandedOrder)}
           style={[
             styles.headerRow,
             expandedOrder ? styles.expandedAccordion : null,
@@ -38,9 +50,9 @@ const OrderDetailView = ({orderDetails, toggleAccordion, expandedOrder}) => {
             source={expandedOrder ? icons.upIcon : icons.downIcon}
             style={styles.accordionIcon}
           />
-        </View>
+        </TouchableOpacity>
         {expandedOrder && <DetailsContainer details={details} />}
-      </TouchableOpacity>
+      </View>
     </View>
   );
 };

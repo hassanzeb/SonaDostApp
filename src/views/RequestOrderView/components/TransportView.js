@@ -1,44 +1,76 @@
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {StyleSheet, View} from 'react-native';
 import React, {useState} from 'react';
-import {icons} from '../../../assets';
-import {DMSansBold} from '../../../components';
+import ButtonMapping from './ButtonMapping';
 import OrderDetailView from './OrderDetailView';
+
+import {DMSansSemiBold} from '../../../components';
+import {icons} from '../../../assets';
 import {vh, vw} from '../../../theme/dimenstion';
-import {COLORS} from '../../../theme/colors';
 import StepNavigationButtonView from './StepNavigationButtonView';
 
 const TransportView = ({
-  orderDetails,
-  details,
   id,
   handleOrderDetail,
-  toggleAccordion,
+  step,
   expandedOrder,
+  toggleAccordion,
+  orderDetails,
 }) => {
-  const [active, setActive] = useState(details[id]);
-  const handlePress = () => {
-    handleOrderDetail({value: active, property: 'location', step: 5});
-  };
+  const [transport, setTransport] = useState('own carriage');
+  const transportModes = [
+    ...(orderDetails[3.1]?.location === 'Plant'
+      ? [
+          {
+            label: 'Company Carriage',
+            value: 'companyCarriage',
+            icon: icons.companyTruck,
+          },
+        ]
+      : []),
+    {
+      label: 'Own Carriage',
+      value: 'ownCarriage',
+      icon: icons.personalTruck,
+    },
+  ];
 
+  const IssuingStore = [
+    {label: 'Karachi', value: 'karachi'},
+    {label: 'Hyderabad', value: 'hyderabad'},
+    {label: 'Sajawala', value: 'Sajawala'},
+    {label: 'Mirpur', value: 'Mirpur'},
+    {label: 'Badin', value: 'Badin'},
+  ];
+
+  const handlePress = () => {
+    handleOrderDetail({
+      value: transport,
+      property: 'transport',
+      step: step,
+      id,
+    });
+  };
   return (
-    <View style={styles.container}>
-      <View style={styles.buttonContainer}>
-        {details.map((detail, index) => (
-          <TouchableOpacity
-            onPress={() => setActive(detail?.value)}
-            style={[
-              styles.button,
-              active === detail.value ? styles.active : null,
-            ]}
-            key={index}>
-            <Image source={icons.building} />
-            <DMSansBold
-              name={detail.label}
-              style={active === detail.value ? styles.activeText : null}
-            />
-          </TouchableOpacity>
-        ))}
-      </View>
+    <View>
+      <DMSansSemiBold style={styles.header} name="Transport" />
+      <ButtonMapping
+        optionDetails={transportModes}
+        state={transport.deliveryType}
+        handleSelection={e => setTransport({...transport, deliveryType: e})}
+      />
+      {transport.deliveryType === 'ownCarriage' ? (
+        <>
+          <DMSansSemiBold style={styles.header} name="Issuing Store" />
+
+          <ButtonMapping
+            showIcon={false}
+            optionDetails={IssuingStore}
+            state={transport.issuingStore}
+            handleSelection={e => setTransport({...transport, issuingStore: e})}
+          />
+        </>
+      ) : null}
+
       <OrderDetailView
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
@@ -52,25 +84,9 @@ const TransportView = ({
 export default TransportView;
 
 const styles = StyleSheet.create({
-  container: {
-    gap: vh * 2,
+  header: {
+    textAlign: 'left',
+    fontSize: vw * 4.5,
+    marginBottom: vh * 1.5,
   },
-  buttonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: vw * 2,
-    marginBottom: vh * 2,
-  },
-  button: {
-    resizeMode: 'contain',
-    flex: 1,
-    height: vh * 12,
-    borderRadius: vw * 3,
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: vh * 1.5,
-  },
-  active: {backgroundColor: COLORS.darkBlue},
-  activeText: {color: COLORS.white},
 });
