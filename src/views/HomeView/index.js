@@ -14,11 +14,7 @@ import {HomeButton} from './components';
 const HomeView = ({menus, onPressMenu, onPressDrawerIcon}) => {
   const renderItem = ({item, index}) => (
     <Card
-      onPress={() => {
-        if (item?.to) {
-          onPressMenu(item?.to);
-        }
-      }}
+      onPress={() => onPressMenu(item?.to, item?.url)}
       urduName={item?.urduNmae}
       englishName={item?.engName}
       icon={item?.icon}
