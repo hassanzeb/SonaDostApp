@@ -1,4 +1,3 @@
-import AccountBalance from '../screens/AccountBalance';
 
 const endpoints = {
   order: {
@@ -16,7 +15,8 @@ const endpoints = {
   },
   sales: {
     profile: custCode => `ZDSALE_NSRV/ZDealerSale('${custCode}')`,
-    currentMonth: '',
+    previousYear: custCode =>
+      `ZSDASALEPREVYRNEW_SRV/ZSDASalePrevYrNew('${custCode}')`,
   },
   account: {
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
@@ -24,6 +24,9 @@ const endpoints = {
   invoice :{
     getInvoice : "ZSDAINVOICES_SRV/ZSDAInvoices"
  
-  }
+  },
+  dashboard: {
+    getStats: 'ZSDAKPISUMMARY_SRV/ZSDAKPISummary',
+  },
 };
 export default endpoints;

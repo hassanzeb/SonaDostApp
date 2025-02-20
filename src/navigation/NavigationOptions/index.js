@@ -9,6 +9,7 @@ import {icons, images} from '../../assets';
 import {vh, vw} from '../../theme/dimenstion';
 import {COLORS} from '../../theme/colors';
 import {DMSansSemiBold, NotoNastaliqSemiBold} from '../../components';
+import moment from 'moment';
 
 const englishTitles = {
   Profile: 'My Profile',
@@ -49,8 +50,11 @@ const englishTitles = {
   PrivacyPolicy: 'Privacy Policy',
   OrderLast30Days: 'Order Last\n30 Days',
   OrderLast60Days: 'Order Last\n60 Days',
-  SalesCurrentMonth: 'Sales January\n 2025',
+  SalesCurrentMonth: `Sales ${moment().format('MMMM')}\n ${moment().format(
+    'YYYY',
+  )}`,
   InvoiceReport: 'Invoice Report',
+  Pdf: 'PDF',
 };
 
 const urduTitles = {
