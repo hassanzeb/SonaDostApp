@@ -8,13 +8,18 @@ import {
   Loading,
   NoteContainer,
 } from '../../components';
-
 import {icons} from '../../assets';
-
-const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
+const InvoiceReportView = ({
+  data,
+  loading,
+  getF1Details,
+  toggleAccordion,
+  onPressViewInvoiceReport,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
+        key={index}
         expandable
         showSerialNumber
         title={'Invoice Report'}

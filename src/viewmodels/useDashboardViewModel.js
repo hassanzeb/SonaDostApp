@@ -1,5 +1,5 @@
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {useCallback, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {fonts} from '../assets/fonts';
 import {COLORS} from '../theme/colors';
 import {vh, vw} from '../theme/dimenstion';
@@ -92,11 +92,9 @@ const useDashboardViewModel = () => {
     return transformedArray;
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      getDashboardData();
-    }, []),
-  );
+  useEffect(() => {
+    getDashboardData();
+  }, []);
   const navigation = useNavigation();
   const data = [
     {

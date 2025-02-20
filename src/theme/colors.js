@@ -7,7 +7,6 @@ export const COLORS = {
   buttonColor: '#EB4C23',
   tableHeader: '#FFCC26',
   buttonColorLight: '#FF7044',
-  borderColor: '#BFBCBC',
   descriptionColor: '#50504E',
   gradientTop: '#E2E8EB',
   tabGradientTop: '#FF9252',

@@ -5,7 +5,7 @@ import InvoiceReportView from '../../views/InvoiceReportView';
 const InvoiceReport = () => {
   const {states, functions} = useInvoiceReportViewModel();
   const {data, loading} = states;
-  const {getF1Details, toggleAccordion} = functions;
+  const {getF1Details, toggleAccordion, onPressViewInvoiceReport} = functions;
 
   return (
     <InvoiceReportView
@@ -13,6 +13,7 @@ const InvoiceReport = () => {
       loading={loading}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
+      onPressViewInvoiceReport={onPressViewInvoiceReport}
     />
   );
 };

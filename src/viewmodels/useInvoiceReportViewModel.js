@@ -2,8 +2,11 @@ import {useCallback, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
+import {Linking} from 'react-native';
+import {useSelector} from 'react-redux';
 
 const useInvoiceReportViewModel = () => {
+  const {user} = useSelector(state => state.auth);
   const [data, setData] = useState();
   const [loading, setLoading] = useState(true);
 
@@ -17,18 +20,20 @@ const useInvoiceReportViewModel = () => {
     try {
       setLoading(true);
       const res = await get(endpoints.invoice.getInvoice, apiData);
-      if (res?.d?.results?.length > 0){
+      if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
-      } else {
-        console.log('No data found');
       }
     } catch (e) {
       console.error('API Error:', e);
     } finally {
       setLoading(false);
     }
-
   };
+
+  const onPressViewInvoiceReport = () =>
+    Linking.openURL(
+      `https://ffcportal.ffc.com.pk:8881/opendocumentnew/invoicereport.jsp?dealer=${user?.CUSTCODE}41c19b9a34371b8d`,
+    );
 
   const getF1Details = item => [
     {label: 'Invoice Number:', value: item.INVNO ?? 'N/A'},
@@ -58,6 +63,7 @@ const useInvoiceReportViewModel = () => {
     functions: {
       getF1Details,
       toggleAccordion,
+      onPressViewInvoiceReport,
     },
   };
 };
