@@ -17,6 +17,7 @@ const PendingOrderDetailsView = ({
         onToggle={() => toggleAccordion(index)}
         isExpanded={item?.isOpen == undefined ? true : item?.isOpen}
         title={item?.title}
+        expandable isBold
       />
     );
   };

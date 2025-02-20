@@ -19,22 +19,30 @@ const TableView = ({
   onPressDetails,
   ListFooterComponent,
   loading,
+  edit = false,
 }) => {
   const renderItem = ({item, index}) => {
     return (
       <View style={styles.rowContainer}>
         {headers?.map((header, headerIndex) => {
           return header.key === 'detail' ? (
-            <TouchableOpacity
-              onPress={() => {
-                if (onPressDetails) {
-                  onPressDetails(index);
-                }
-              }}
-              key={headerIndex}
-              style={styles.iconContainer}>
-              <Image source={icons.eyeIcon} style={styles.icon} />
-            </TouchableOpacity>
+            <>
+              <TouchableOpacity
+                onPress={() => {
+                  if (onPressDetails) {
+                    onPressDetails(index);
+                  }
+                }}
+                key={headerIndex}
+                style={styles.iconContainer}>
+                <Image source={icons.eyeIcon} style={styles.icon} />
+              </TouchableOpacity>
+              {edit && (
+                <TouchableOpacity>
+                  <Image source={icons.edit} style={styles.editIcon} />
+                </TouchableOpacity>
+              )}
+            </>
           ) : (
             <View
               key={headerIndex}
@@ -94,6 +102,12 @@ const styles = StyleSheet.create({
     width: vh * 2.7,
     height: vh * 3,
     objectFit: 'contain',
+  },
+  editIcon: {
+    width: vh * 2,
+    height: vh * 2,
+    objectFit: 'contain',
+    marginRight: vh * 2,
   },
   headerText: {
     fontSize: vw * 3.4,

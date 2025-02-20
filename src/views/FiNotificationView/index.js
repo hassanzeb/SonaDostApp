@@ -13,7 +13,7 @@ const FiNotificationView = ({data, getF1Details, toggleAccordion}) => {
     return (
       <DetailsContainer
         totalPendingIcon={icons.tickCircle}
-        expandable
+        expandable isBold
         showSerialNumber
         title={'FI'}
         details={getF1Details(item)}

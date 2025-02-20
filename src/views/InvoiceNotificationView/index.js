@@ -10,7 +10,7 @@ const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion }) =
       <DetailsContainer totalPendingIcon={icons.tickCircle} showSerialNumber
       title={'Invoice'} details={getInvoiceDetails(item)} index={index} 
       description={item?.description} read={item?.read} onToggle={() => toggleAccordion(index)}
-      issuedDate={item?.issuedDate} isExpanded={item?.isOpen}
+      issuedDate={item?.issuedDate} isExpanded={item?.isOpen} expandable isBold
       />
     );
   };

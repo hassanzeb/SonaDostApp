@@ -23,6 +23,7 @@ const NewOrdersView = ({newOrdersData, getDetails, toggleAccordion}) => {
         onToggle={() => toggleAccordion(index)}
         issuedDate={item?.issuedDate}
         isExpanded={item?.isOpen}
+        isBold
       />
     );
   };
