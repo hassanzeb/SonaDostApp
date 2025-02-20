@@ -3,8 +3,9 @@ import ContactOfficerView from '../../views/ContactOfficerView';
 import useContactOfficerViewModel from '../../viewmodels/useContactOfficerViewModel';
 
 const ContactOfficers = () => {
-  const {states} = useContactOfficerViewModel();
+  const {states, functions} = useContactOfficerViewModel();
   const {data} = states;
-  return <ContactOfficerView data={data} />;
+  const {onPressItem} = functions;
+  return <ContactOfficerView onPressItem={onPressItem} data={data} />;
 };
 export default ContactOfficers;

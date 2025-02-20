@@ -5,9 +5,10 @@ import {SingleContactOfficerView} from './components';
 import {vw} from '../../theme/dimenstion';
 import {NoteContainer} from '../../components';
 
-const ContactOfficerView = ({data}) => {
+const ContactOfficerView = ({data, onPressItem}) => {
   const renderItem = ({item, index}) => (
     <SingleContactOfficerView
+      onPressItem={onPressItem}
       name={item?.name}
       ttile={item?.title}
       cell={item?.cell}

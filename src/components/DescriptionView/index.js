@@ -8,6 +8,7 @@ import {icons} from '../../assets';
 import {COLORS} from '../../theme/colors';
 import {useNavigation} from '@react-navigation/native';
 
+
 const DescriptionView = ({description, noteDescription, bullets}) => {
   const navigation = useNavigation();
   return (

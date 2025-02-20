@@ -6,7 +6,9 @@ import {Card} from '../../components';
 const MoreOptionView = ({options, onPressMenu}) => {
   const renderItem = ({item, index}) => (
     <Card
-      onPress={() => onPressMenu(item?.to)}
+      onPress={() =>
+        onPressMenu(item?.mainParent, item?.stChild, item?.ndChild, item?.to)
+      }
       urduName={item?.urduName}
       englishName={item?.engName}
       icon={item?.icon}
