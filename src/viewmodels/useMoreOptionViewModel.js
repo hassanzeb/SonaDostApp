@@ -31,6 +31,9 @@ const useMoreOptionViewModel = () => {
     {
       engName: 'FFC Fertilizers',
       urduName: 'ایف ایف سی کھاد',
+      mainParent: 'Tabs',
+      stChild: 'FertilizerStack',
+      ndChild: 'Ffc',
       icon: icons.ffcFertilizer,
     },
     {
@@ -40,7 +43,16 @@ const useMoreOptionViewModel = () => {
     },
   ];
 
-  const onPressMenu = route => navigation.navigate(route);
+  const onPressMenu = (mainParent, stRoute, ndRoute, route) => {
+    if (route) {
+      navigation.navigate(route);
+      return;
+    }
+    navigation.navigate(mainParent, {
+      screen: stRoute,
+      params: {screen: ndRoute},
+    });
+  };
 
   return {
     states: {

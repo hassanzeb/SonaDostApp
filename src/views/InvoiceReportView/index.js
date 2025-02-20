@@ -1,20 +1,14 @@
 import React from 'react';
-import {View, FlatList, TouchableOpacity} from 'react-native';
+import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {
-  Button,
   IconButton,
   DetailsContainer,
   DMSansBold,
-  DMSansSemiBold,
   Loading,
-  NoNotificationFound,
 } from '../../components';
 
-import {Text} from 'react-native-gesture-handler';
 import {icons} from '../../assets';
-import { Image } from 'react-native';
-
 
 const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
   const renderItem = ({item, index}) => {
@@ -38,10 +32,12 @@ const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
     <View style={styles.container}>
       {data && (
         <>
+          <IconButton
+            icon={icons.motion}
+            buttonName="View Invoice Report"
+            containerStyle={styles.iconButtonContainer}
+          />
 
-        <IconButton icon={icons.motion} buttonName="View Invoice Report" containerStyle={styles.iconButtonContainer} />
-
-      
           <DMSansBold
             style={styles.totalCount}
             name={`TOTAL ORDERS ${data?.length}`}

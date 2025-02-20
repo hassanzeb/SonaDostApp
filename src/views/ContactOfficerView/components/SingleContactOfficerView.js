@@ -5,7 +5,7 @@ import {vh, vw} from '../../../theme/dimenstion';
 import {DMSansBold, DMSansMedium, DMSansRegular} from '../../../components';
 import {icons} from '../../../assets';
 
-const SingleContactOfficerView = ({ttile, name, cell, email}) => {
+const SingleContactOfficerView = ({ttile, name, cell, email, onPressItem}) => {
   return (
     <View style={styles.container}>
       <View style={styles.borderRadiusContainer}></View>
@@ -14,15 +14,24 @@ const SingleContactOfficerView = ({ttile, name, cell, email}) => {
       <DMSansMedium style={styles.cellNo} name={`Cell No:${cell}`} />
       <DMSansMedium style={styles.email} name={`Email ${email}`} />
       <View style={styles.row}>
-        <TouchableOpacity activeOpacity={0.8} style={styles.tocuhableItem}>
+        <TouchableOpacity
+          onPress={() => onPressItem('call', cell)}
+          activeOpacity={0.8}
+          style={styles.tocuhableItem}>
           <Image style={styles.iconStyle} source={icons.call} />
           <DMSansRegular style={styles.iconTextStyle} name={'Call'} />
         </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.8} style={styles.tocuhableItem}>
+        <TouchableOpacity
+          onPress={() => onPressItem('sms', cell)}
+          activeOpacity={0.8}
+          style={styles.tocuhableItem}>
           <Image style={styles.iconStyle} source={icons.message} />
           <DMSansRegular style={styles.iconTextStyle} name={'Message'} />
         </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.8} style={styles.tocuhableItem}>
+        <TouchableOpacity
+          onPress={() => onPressItem('mail', email)}
+          activeOpacity={0.8}
+          style={styles.tocuhableItem}>
           <Image style={styles.iconStyle} source={icons.email} />
           <DMSansRegular style={styles.iconTextStyle} name={'Mail'} />
         </TouchableOpacity>
