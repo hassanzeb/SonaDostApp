@@ -3,22 +3,34 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 
 const styles = StyleSheet.create({
-  container: {
+  noteViewContainer: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
+  },
+  container: {
     paddingHorizontal: vw * 3,
     paddingVertical: vh * 2,
   },
-  totalCount: {
+  button: {
+    marginVertical: vh * 4,
+    backgroundColor: COLORS.buttonColor,
+    width: '100%',
+    borderRadius: vw * 3,
+  },
+  totalOrdersCount: {
     textAlign: 'left',
-    marginTop: vh,
-    marginBottom: vh * 3,
+    marginVertical: vh * 2,
     fontSize: vh * 2,
   },
-  iconButtonContainer: {
-    borderRadius: 15,
+  paddingBottom: {
+    paddingBottom: vh * 12,
+  },
+  iconButton: {
+    backgroundColor: COLORS.orange,
     width: '100%',
-    marginBottom: 20,
+    height: vh * 6,
+    borderRadius: vw * 3,
+    marginBottom: vh,
   },
 });
 
