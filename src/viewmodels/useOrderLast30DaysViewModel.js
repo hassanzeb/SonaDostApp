@@ -32,6 +32,7 @@ const useOrderLast30DaysViewModel = () => {
       getOrders();
     }, []),
   );
+
   const getF1Details = item => [
     {label: 'Order Number:', value: item.ORDERNO ?? '--'},
     {

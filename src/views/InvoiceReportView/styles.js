@@ -14,6 +14,11 @@ const styles = StyleSheet.create({
     marginVertical: vh,
     fontSize: vh * 2,
   },
+  iconButtonContainer: {
+    borderRadius: 15,
+    width: '100%',
+    marginBottom: 20,
+  },
 });
 
 export default styles;

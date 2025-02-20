@@ -42,6 +42,7 @@ const DetailsContainer = ({
       activeOpacity={0.8}
       style={styles.container}
       onPress={handlePress}>
+        
       {expandable && (
         <View style={styles.header}>
           <View style={styles.labelContainer}>

@@ -1,13 +1,22 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
+import {View, FlatList, TouchableOpacity} from 'react-native';
 import styles from './styles';
 import {
+  Button,
+  IconButton,
   DetailsContainer,
   DMSansBold,
+  DMSansSemiBold,
+  Loading,
   NoNotificationFound,
 } from '../../components';
 
-const InvoiceReportView = ({data, getF1Details, toggleAccordion}) => {
+import {Text} from 'react-native-gesture-handler';
+import {icons} from '../../assets';
+import { Image } from 'react-native';
+
+
+const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
@@ -24,15 +33,28 @@ const InvoiceReportView = ({data, getF1Details, toggleAccordion}) => {
       />
     );
   };
+
   return (
     <View style={styles.container}>
-      <DMSansBold style={styles.totalCount} name={'Total Orders:4'} />
+      {data && (
+        <>
+
+        <IconButton icon={icons.motion} buttonName="View Invoice Report" containerStyle={styles.iconButtonContainer} />
+
+      
+          <DMSansBold
+            style={styles.totalCount}
+            name={`TOTAL ORDERS ${data?.length}`}
+          />
+        </>
+      )}
 
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={item => item?.id?.toString()}
         renderItem={renderItem}
+        ListFooterComponent={loading && Loading}
       />
     </View>
   );

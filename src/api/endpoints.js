@@ -21,5 +21,9 @@ const endpoints = {
   account: {
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
   },
+  invoice :{
+    getInvoice : "ZSDAINVOICES_SRV/ZSDAInvoices"
+ 
+  }
 };
 export default endpoints;

@@ -77,6 +77,7 @@ export const icons = {
   meterLines: require('./icons/meterLines.png'),
   meterCenterIcon: require('./icons/meterCenterIcon.png'),
   arc: require('./icons/arc.png'),
+  motion : require ('./icons/motion-01.png')
 };
 
 export const tabIcons = {
