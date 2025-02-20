@@ -10,14 +10,14 @@ const styles = StyleSheet.create({
     paddingVertical: vh * 2,
   },
   button: {
-    marginVertical: vh * 4,
+    marginVertical: vh * 2,
     backgroundColor: COLORS.buttonColor,
     width: '100%',
     borderRadius: vw * 3,
   },
   totalOrdersCount: {
     textAlign: 'left',
-    marginVertical: vh,
+    marginVertical: vh *2,
     fontSize: vh * 2,
   },
 });

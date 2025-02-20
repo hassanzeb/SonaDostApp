@@ -1,3 +1,5 @@
+import {Linking} from 'react-native';
+
 const useContactOfficerViewModel = () => {
   const data = [
     {
@@ -14,9 +16,26 @@ const useContactOfficerViewModel = () => {
     },
   ];
 
+  const onPressItem = (type, value) => {
+    let url;
+    if (type == 'call') {
+      url = `tel:${value}`;
+    }
+    if (type == 'sms') {
+      url = `sms:${value}`;
+    }
+    if (type == 'mail') {
+      url = `mailto:${value}`;
+    }
+    Linking.openURL(url).catch(err => console.error('Error', err));
+  };
+
   return {
     states: {
       data,
+    },
+    functions: {
+      onPressItem,
     },
   };
 };

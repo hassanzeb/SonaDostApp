@@ -4,9 +4,11 @@ import styles from './styles';
 import {
   DetailsContainer,
   DMSansBold,
+  IconButton,
   Loading,
   NoNotificationFound,
 } from '../../components';
+import {icons} from '../../assets';
 
 const OrderLast60DaysView = ({
   data,
@@ -30,10 +32,18 @@ const OrderLast60DaysView = ({
   return (
     <View style={styles.container}>
       {data && (
-        <DMSansBold
-          style={styles.totalOrdersCount}
-          name={`Total Orders:${data?.length}`}
-        />
+        <>
+          <IconButton
+            icon={icons.motion}
+            buttonName={'View last 60 days orders report'}
+            containerStyle={styles.button}
+          />
+
+          <DMSansBold
+            style={styles.totalOrdersCount}
+            name={`Total Orders:${data?.length}`}
+          />
+        </>
       )}
       <FlatList
         data={data}

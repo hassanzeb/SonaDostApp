@@ -2,11 +2,14 @@ import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {
+  Button,
   DetailsContainer,
   DMSansBold,
   Loading,
+  IconButton,
   NoNotificationFound,
 } from '../../components';
+import { icons } from '../../assets';
 
 const OrderLast30DaysView = ({
   data,
@@ -30,10 +33,17 @@ const OrderLast30DaysView = ({
   return (
     <View style={styles.container}>
       {data?.length > 0 && (
-        <DMSansBold
-          style={styles.totalOrdersCount}
-          name={`Total Orders:${data?.length}`}
-        />
+        <>
+          <IconButton
+          icon={icons.motion}
+            buttonName={'View last 30 days orders report'}
+            containerStyle={styles.button}
+          />
+          <DMSansBold
+            style={styles.totalOrdersCount}
+            name={`Total Orders:${data?.length}`}
+          />
+        </>
       )}
       <FlatList
         data={data}

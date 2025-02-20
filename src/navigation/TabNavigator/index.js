@@ -91,7 +91,6 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'Fertilizers',
-
           tabBarIcon: ({focused}) => (
             <Image
               style={[

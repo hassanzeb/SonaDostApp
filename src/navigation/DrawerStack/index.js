@@ -5,6 +5,7 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
+  Linking,
 } from 'react-native';
 import {drawerIcons, icons, images} from '../../assets';
 import Tabs from '../TabNavigator';
@@ -22,7 +23,11 @@ import AccountBalance from '../../screens/AccountBalance';
 import AboutApp from '../../screens/AboutApp';
 import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
+import {useSelector} from 'react-redux';
+import {getInitials} from '../../utils';
 const DrawerStack = () => {
+  const {user} = useSelector(state => state.auth);
+
   const Drawer = createDrawerNavigator();
 
   const routes = [
@@ -67,6 +72,7 @@ const DrawerStack = () => {
     },
     {
       id: 7,
+      url: `https://ffcportal.ffc.com.pk:8881/opendocumentnew/ZPList.jsp?SDIST=${user?.SDIST}`,
       name: 'Product Price List',
       icon: drawerIcons.drawerSales,
     },
@@ -86,7 +92,10 @@ const DrawerStack = () => {
     },
     {
       id: 10,
+      mainParent: 'Tabs',
       name: 'FFC Fertilizers',
+      stChild: 'FertilizerStack',
+      ndChild: 'Ffc',
       icon: drawerIcons.drawerFfc,
     },
     {
@@ -121,6 +130,10 @@ const DrawerStack = () => {
             routes?.map((route, index) => (
               <TouchableOpacity
                 onPress={() => {
+                  if (route?.url) {
+                    Linking.openURL(route?.url);
+                    return;
+                  }
                   if (route?.to) {
                     navigation.navigate(route?.to);
                     return;
@@ -150,17 +163,20 @@ const DrawerStack = () => {
           <View style={styles.row}>
             <View style={styles.nameBreaker}>
               <View style={styles.innerCircle}>
-                <DMSansBold style={styles.brokenName} name={'TE'} />
+                <DMSansBold
+                  style={styles.brokenName}
+                  name={user?.NAME ? getInitials(user?.NAME) : '--'}
+                />
               </View>
             </View>
             <View style={styles.marginLeft}>
               <DMSansMedium
                 style={[styles.dealerName, {fontSize: vh * 1.7}]}
-                name={'Tariq Enterprises'}
+                name={user?.NAME ?? '--'}
               />
               <DMSansRegular
                 style={styles.dealerName}
-                name={'Dealer Code: 1006635'}
+                name={`Dealer Code:${user?.CUSTCODE ?? '--'}`}
               />
             </View>
           </View>
@@ -284,7 +300,7 @@ const styles = StyleSheet.create({
   },
   brokenName: {
     color: COLORS.white,
-    fontSize: vh * 2.2,
+    fontSize: vh * 2,
   },
   marginLeft: {
     marginLeft: vw * 4,
