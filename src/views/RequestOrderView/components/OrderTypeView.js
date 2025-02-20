@@ -5,6 +5,7 @@ import {vh, vw} from '../../../theme/dimenstion';
 import OrderDetailView from './OrderDetailView';
 import StepNavigationButtonView from './StepNavigationButtonView';
 import {DMSansSemiBold} from '../../../components';
+import {images} from '../../../assets';
 
 const OrderTypeView = ({
   orderDetails,
@@ -18,20 +19,16 @@ const OrderTypeView = ({
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
-        <Image source={orderDetails?.product?.image} style={styles.image} />
+        <Image source={images.mopBag} style={styles.image} />
       </View>
       <OrderDetailView
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
       />
-      <View>
+      <View style={styles.remarkContainer}>
         <DMSansSemiBold style={styles.header} name="Remarks" />
-        <TextInput
-          placeholder="Enter remarks"
-          style={styles.remarksContainer}
-          multiline
-        />
+        <TextInput placeholder="Enter remarks" style={styles.input} multiline />
       </View>
       <StepNavigationButtonView handleNext={handleApprove} />
     </View>
@@ -49,10 +46,10 @@ const styles = StyleSheet.create({
     borderRadius: vw * 10,
     justifyContent: 'center',
     alignItems: 'center',
-    // paddingVertical: vh * 2,
-    // paddingHorizontal: vw * 4,
   },
   image: {
+    height: '80%',
+    width: '80%',
     resizeMethod: 'scale',
     resizeMode: 'contain',
   },
@@ -60,13 +57,14 @@ const styles = StyleSheet.create({
     textAlign: 'left',
     fontSize: vw * 4.5,
   },
-  remarksContainer: {
+  remarkContainer: {gap: vh * 1},
+  input: {
     backgroundColor: COLORS.white,
     textAlign: 'left',
     paddingHorizontal: vw * 4,
     paddingVertical: vw * 4,
     textAlignVertical: 'top',
-    borderRadius: vw * 6,
+    borderRadius: vw * 5,
     borderWidth: 1,
     borderColor: COLORS.black + 22,
     height: vh * 15,

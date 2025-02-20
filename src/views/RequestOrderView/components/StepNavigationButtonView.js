@@ -3,13 +3,16 @@ import React from 'react';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
 import {DMSansBold} from '../../../components';
+import LinearGradient from 'react-native-linear-gradient';
 
 const StepNavigationButtonView = ({handleNext}) => {
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={handleNext} style={styles.next}>
-        <DMSansBold name="Next" style={styles.nextText} />
-      </TouchableOpacity>
+      <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
+        <TouchableOpacity onPress={handleNext} style={styles.nextButton}>
+          <DMSansBold name="Next" style={styles.nextText} />
+        </TouchableOpacity>
+      </LinearGradient>
       <TouchableOpacity style={styles.cancel}>
         <DMSansBold style={styles.cancelText} name="Cancel" />
       </TouchableOpacity>
@@ -24,9 +27,11 @@ const styles = StyleSheet.create({
     gap: vh * 1.5,
   },
   next: {
-    backgroundColor: COLORS.orange,
-    paddingVertical: vh * 1.5,
     borderRadius: vw * 3,
+    width: '100%',
+  },
+  nextButton: {
+    paddingVertical: vh * 1.5,
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
