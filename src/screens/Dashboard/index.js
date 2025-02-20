@@ -4,10 +4,15 @@ import useDashboardViewModel from '../../viewmodels/useDashboardViewModel';
 
 const Dashboard = () => {
   const {states, functions} = useDashboardViewModel();
-  const {data, barData} = states;
+  const {data, barData, loading} = states;
   const {onPressMenu} = functions;
   return (
-    <DashboardView barData={barData} onPressMenu={onPressMenu} data={data} />
+    <DashboardView
+      loading={loading}
+      barData={barData}
+      onPressMenu={onPressMenu}
+      data={data}
+    />
   );
 };
 export default Dashboard;

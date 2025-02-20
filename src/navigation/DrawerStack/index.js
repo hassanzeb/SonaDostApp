@@ -22,6 +22,7 @@ import AccountBalance from '../../screens/AccountBalance';
 import AboutApp from '../../screens/AboutApp';
 import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
+import Pdf from '../../screens/Pdf';
 const DrawerStack = () => {
   const Drawer = createDrawerNavigator();
 
@@ -202,11 +203,8 @@ const DrawerStack = () => {
         name="PrivacyPolicy"
         component={PrivacyPolicy}
       />
-      <Drawer.Screen
-        options={NavigationOptions}
-        name="ContactOfficers"
-        component={ContactOfficers}
-      />
+
+      <Drawer.Screen options={NavigationOptions} name="Pdf" component={Pdf} />
     </Drawer.Navigator>
   );
 };

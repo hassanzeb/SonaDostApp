@@ -16,10 +16,14 @@ const endpoints = {
   },
   sales: {
     profile: custCode => `ZDSALE_NSRV/ZDealerSale('${custCode}')`,
-    currentMonth: '',
+    previousYear: custCode =>
+      `ZSDASALEPREVYRNEW_SRV/ZSDASalePrevYrNew('${custCode}')`,
   },
   account: {
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
+  },
+  dashboard: {
+    getStats: 'ZSDAKPISUMMARY_SRV/ZSDAKPISummary',
   },
 };
 export default endpoints;
