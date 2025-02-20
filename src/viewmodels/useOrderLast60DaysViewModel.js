@@ -3,14 +3,17 @@ import endpoints from '../api/endpoints';
 import {get} from '../api';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
+import {Linking} from 'react-native';
+import {useSelector} from 'react-redux';
 
 const useOrderLast60DaysViewModel = () => {
+  const {user} = useSelector(state => state.auth);
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const getOrders = async () => {
     let apiData = {
       'sap-client': '500',
-      $filter: "DEALER eq '1007983'",
+      $filter: `DEALER eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
     try {
@@ -31,6 +34,11 @@ const useOrderLast60DaysViewModel = () => {
       getOrders();
     }, []),
   );
+
+  const onPressLast60DaysOrderReport = () =>
+    Linking.openURL(
+      `https://ffcportal.ffc.com.pk:8881/opendocumentnew/orders60days.jsp?dealer=${user?.CUSTCODE}41c19b9a34371b8d`,
+    );
   const getF1Details = item => [
     {label: 'Order Number:', value: item.ORDERNO ?? '--'},
     {
@@ -60,6 +68,7 @@ const useOrderLast60DaysViewModel = () => {
     functions: {
       getF1Details,
       toggleAccordion,
+      onPressLast60DaysOrderReport,
     },
   };
 };

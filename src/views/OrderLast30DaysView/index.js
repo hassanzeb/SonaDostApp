@@ -2,20 +2,20 @@ import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {
-  Button,
   DetailsContainer,
   DMSansBold,
   Loading,
   IconButton,
   NoNotificationFound,
 } from '../../components';
-import { icons } from '../../assets';
+import {icons} from '../../assets';
 
 const OrderLast30DaysView = ({
   data,
   getF1Details,
   toggleAccordion,
   loading,
+  onPressLast30DaysOrderReport,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -35,7 +35,8 @@ const OrderLast30DaysView = ({
       {data?.length > 0 && (
         <>
           <IconButton
-          icon={icons.motion}
+            onPress={onPressLast30DaysOrderReport}
+            icon={icons.motion}
             buttonName={'View last 30 days orders report'}
             containerStyle={styles.button}
           />

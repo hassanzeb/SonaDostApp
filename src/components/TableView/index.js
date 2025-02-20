@@ -23,7 +23,7 @@ const TableView = ({
 }) => {
   const renderItem = ({item, index}) => {
     return (
-      <View style={styles.rowContainer}>
+      <View key={index} style={styles.rowContainer}>
         {headers?.map((header, headerIndex) => {
           return header.key === 'detail' ? (
             <>

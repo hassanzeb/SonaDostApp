@@ -54,7 +54,7 @@ const InvoiceReportView = ({
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        keyExtractor={(item, index => index?.toString())}
+        keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
         ListFooterComponent={loading && Loading}
       />

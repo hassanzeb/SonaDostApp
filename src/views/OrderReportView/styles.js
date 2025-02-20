@@ -19,11 +19,18 @@ const styles = StyleSheet.create({
   },
   totalOrdersCount: {
     textAlign: 'left',
-    marginVertical: vh,
+    marginVertical: vh * 2,
     fontSize: vh * 2,
   },
   paddingBottom: {
-    paddingBottom: vh * 10,
+    paddingBottom: vh * 12,
+  },
+  iconButton: {
+    backgroundColor: COLORS.orange,
+    width: '100%',
+    height: vh * 6,
+    borderRadius: vw * 3,
+    marginBottom: vh,
   },
 });
 
