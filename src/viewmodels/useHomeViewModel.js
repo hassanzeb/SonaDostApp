@@ -1,6 +1,9 @@
+import {useSelector} from 'react-redux';
 import {icons} from '../assets';
+import {Linking} from 'react-native';
 
 const useHomeViewModel = ({navigation}) => {
+  const {user} = useSelector(state => state.auth);
   const menus = [
     {
       engName: 'Pending Orders',
@@ -23,6 +26,7 @@ const useHomeViewModel = ({navigation}) => {
       engName: 'Product Price List',
       urduNmae: 'مصنوعات کی قیمت',
       icon: icons.ppl,
+      url: `https://ffcportal.ffc.com.pk:8881/opendocumentnew/ZPList.jsp?SDIST=${user?.SDIST}`,
     },
     {
       engName: 'Notifications',
@@ -40,7 +44,14 @@ const useHomeViewModel = ({navigation}) => {
 
   const onPressDrawerIcon = () => navigation.openDrawer();
 
-  const onPressMenu = route => navigation.navigate(route);
+  const onPressMenu = async (route, isUrl) => {
+    console.log(route, isUrl);
+    if (isUrl) {
+      await Linking.openURL(isUrl);
+      return;
+    }
+    navigation.navigate(route);
+  };
   return {
     states: {
       menus,
