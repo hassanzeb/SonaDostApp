@@ -1,5 +1,6 @@
 import {useNavigation} from '@react-navigation/native';
 import {icons} from '../assets';
+import {Linking} from 'react-native';
 
 const useMoreOptionViewModel = () => {
   const navigation = useNavigation();
@@ -39,11 +40,16 @@ const useMoreOptionViewModel = () => {
     {
       engName: 'User Guide',
       urduName: 'یوزر  گائیڈ',
+      url: 'https://ffcportal.ffc.com.pk:8881/opendocumentnew/zsda.jsp',
       icon: icons.userGuide,
     },
   ];
 
-  const onPressMenu = (mainParent, stRoute, ndRoute, route) => {
+  const onPressMenu = (url, mainParent, stRoute, ndRoute, route) => {
+    if (url) {
+      Linking.openURL(url);
+      return;
+    }
     if (route) {
       navigation.navigate(route);
       return;

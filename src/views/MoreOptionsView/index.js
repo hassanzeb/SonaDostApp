@@ -7,7 +7,13 @@ const MoreOptionView = ({options, onPressMenu}) => {
   const renderItem = ({item, index}) => (
     <Card
       onPress={() =>
-        onPressMenu(item?.mainParent, item?.stChild, item?.ndChild, item?.to)
+        onPressMenu(
+          item?.url,
+          item?.mainParent,
+          item?.stChild,
+          item?.ndChild,
+          item?.to,
+        )
       }
       urduName={item?.urduName}
       englishName={item?.engName}
