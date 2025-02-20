@@ -7,13 +7,18 @@ import {
   DMSansBold,
   Loading,
 } from '../../components';
-
 import {icons} from '../../assets';
-
-const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
+const InvoiceReportView = ({
+  data,
+  loading,
+  getF1Details,
+  toggleAccordion,
+  onPressViewInvoiceReport,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
+        key={index}
         expandable
         showSerialNumber
         title={'Invoice Report'}
@@ -34,6 +39,7 @@ const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
         <>
           <IconButton
             icon={icons.motion}
+            onPress={onPressViewInvoiceReport}
             buttonName="View Invoice Report"
             containerStyle={styles.iconButtonContainer}
           />
@@ -48,7 +54,7 @@ const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item?.id?.toString()}
+        keyExtractor={(item, index => index?.toString())}
         renderItem={renderItem}
         ListFooterComponent={loading && Loading}
       />

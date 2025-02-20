@@ -34,12 +34,7 @@ const DescriptionView = ({description, noteDescription, bullets}) => {
         style={[styles.pendingOrderText, {marginTop: vh * 2}]}
         name={noteDescription}
       />
-      <IconButton
-        onPress={() => navigation.goBack()}
-        containerStyle={styles.button}
-        icon={icons.forwardArrow}
-        buttonName={'Back'}
-      />
+      
     </ScrollView>
   );
 };

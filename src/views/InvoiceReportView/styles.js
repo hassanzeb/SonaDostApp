@@ -11,7 +11,8 @@ const styles = StyleSheet.create({
   },
   totalCount: {
     textAlign: 'left',
-    marginVertical: vh,
+    marginTop: vh,
+    marginBottom: vh * 3,
     fontSize: vh * 2,
   },
   iconButtonContainer: {
