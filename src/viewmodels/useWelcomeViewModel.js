@@ -1,4 +1,5 @@
 import {useNavigation} from '@react-navigation/native';
+import { useState } from 'react';
 
 const useWelcomeViewModel = () => {
   const [deviceId, setDeviceId] = useState(null);

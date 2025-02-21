@@ -3,12 +3,12 @@ import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
-  IconButton,
+  Loading,
   NoNotificationFound,
 } from '../../components';
 import {icons} from '../../assets';
 
-const NewOrdersView = ({newOrdersData, getDetails, toggleAccordion}) => {
+const NewOrdersView = ({newOrdersData,loading, getDetails, toggleAccordion}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
@@ -18,10 +18,10 @@ const NewOrdersView = ({newOrdersData, getDetails, toggleAccordion}) => {
         title={'Sales Order'}
         details={getDetails(item)}
         index={index}
-        description={item?.description}
-        read={item?.read}
+        description={`Sales Order ${item?.ORDERNO} at ${item?.WAREH} has been created on ${item?.ORDDATE1} of ${item?.QTY}`}
+        read={item?.READDATE}
         onToggle={() => toggleAccordion(index)}
-        issuedDate={item?.issuedDate}
+        issuedDate={item?.ORDDATE1}
         isExpanded={item?.isOpen}
         isBold
       />
@@ -32,16 +32,12 @@ const NewOrdersView = ({newOrdersData, getDetails, toggleAccordion}) => {
       <FlatList
         data={newOrdersData}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={item => item.ROWID.toString()}
         renderItem={renderItem}
         ListEmptyComponent={
+          loading ? Loading :
           <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
         }
-      />
-      <IconButton
-        buttonName={'Back'}
-        icon={icons.forwardArrow}
-        containerStyle={styles.button}
       />
     </View>
   );

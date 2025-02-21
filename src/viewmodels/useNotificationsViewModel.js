@@ -1,59 +1,55 @@
+import { useCallback, useState } from "react";
+import { useSelector } from "react-redux";
+import endpoints from "../api/endpoints";
+import { useFocusEffect } from "@react-navigation/native";
+import { get } from "../api";
+
 const useNotificationsViewModel = ({navigation}) => {
-  const data = [
-    {
-      id: 1,
-      notifNo: 4,
-      title: 'Orders Information',
-      titleUrdu: 'آرڈر کی معلومات',
-      to: 'NewOrders',
-    },
-    {
-      id: 2,
-      notifNo: 4,
-      title: 'Invoice Information',
-      titleUrdu: 'انوائس کی معلومات',
-      to: 'InvoiceNotification',
-    },
-    {
-      id: 3,
-      notifNo: 0,
-      title: 'Orders Cancellation',
-      titleUrdu: 'منسوخی کے احکامات',
-      to: 'CancelledOrder',
-    },
-    {
-      id: 4,
-      notifNo: 4,
-      title: 'Invoice Cancellation',
-      titleUrdu: 'رسید کی منسوخی',
-      to: 'InvoiceCancellation',
-    },
-    {
-      id: 5,
-      notifNo: 4,
-      title: 'FI Receipts',
-      titleUrdu: 'ایف آئی  رسیدیں',
-      to: 'FiNotification',
-    },
-    {
-      id: 6,
-      notifNo: 0,
-      to: 'FICancellations',
-      title: 'FI Cancellations',
-      titleUrdu: 'ایف آئی منسوخیاں   ',
-    },
-    {
-      id: 7,
-      notifNo: 0,
-      title: 'Others',
-      titleUrdu: 'دوسرے',
-      to: 'OtherNotifications',
-    },
-  ];
+  const {user} = useSelector(state => state.auth);
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState([]);
+  const getNotificationDetails = async() => {
+    let apiData = {
+      'sap-client': '500',
+      $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
+      $format: 'json',
+    };
+    try {
+      setLoading(true);
+      const res = await get(endpoints.notification.getNotif, apiData);
+      if (res?.d?.results?.length > 0) {
+        let temp = res?.d?.results?.map(item => ({
+          ...item,
+          to: routeMapping[item?.TILECODE],
+        }));
+        setData(temp);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  }
+   useFocusEffect(
+      useCallback(() => {
+        getNotificationDetails();
+      }, []),
+    );
+  
+  const routeMapping = {
+    "n1": "NewOrders",
+    "n2": "InvoiceNotification",
+    "n3": "CancelledOrder",
+    "n4": "InvoiceCancellation",
+    "n5": "FiNotification",
+    "n6": "FICancellations",
+    "n7": "OtherNotifications",
+  };
   const onPressMenu = route => navigation.navigate(route);
+  
   return {
     states: {
-      data,
+      data, loading,
     },
     functions: {
       onPressMenu,
