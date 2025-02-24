@@ -32,4 +32,5 @@ export const COLORS = {
   green: '#34C759',
   orangeGradient: ['#FF9252', '#FF3F15'],
   stepperticker: '#A1A1A1',
+  authBackgroundColor: ['#FFECE9', '#FFFFFF'],
 };
