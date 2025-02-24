@@ -86,6 +86,12 @@ export const icons = {
   factory: require('./icons/factory.png'),
   companyTruck: require('./icons/companyTruck.png'),
   personalTruck: require('./icons/personalTruck.png'),
+  signup: require('./icons/signup.png'),
+  mail: require('./icons/mail.png'),
+  otpVerification: require('./icons/otpVerification.png'),
+  forgotPassword: require('./icons/forgotPassword.png'),
+  idCard: require('./icons/idCard.png'),
+  authArrowBack: require('./icons/authArrowBack.png'),
 };
 
 export const tabIcons = {
