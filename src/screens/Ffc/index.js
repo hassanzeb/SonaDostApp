@@ -4,9 +4,9 @@ import useFfcViewModel from '../../viewmodels/useFfcViewModal';
 
 const Ffc = () => {
   const {states, functions} = useFfcViewModel();
-  const {data, tab} = states;
+  const {data, tab , loading} = states;
   const {toggleTab} = functions;
-  return <FfcView data={data} tab={tab} toggleTab={toggleTab} />;
+  return <FfcView data={data} tab={tab} loading={loading} toggleTab={toggleTab} />;
 };
 
 export default Ffc;

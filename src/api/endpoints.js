@@ -32,5 +32,8 @@ const endpoints = {
   notification: {
     getNotif: 'ZSDANOTIFTILES_SRV/ZSDANotifTiles'
   },
+  tec : {
+    getTaxData : 'ZVASSTAXCERT_SRV/ZVASSTaxCert'
+  }
 };
 export default endpoints;

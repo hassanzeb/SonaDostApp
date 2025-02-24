@@ -79,6 +79,7 @@ export const icons = {
   meterCenterIcon: require('./icons/meterCenterIcon.png'),
   arc: require('./icons/arc.png'),
   motion: require('./icons/motion-01.png'),
+  tec: require('./icons/taxExemptCer.png'),
   dealer: require('./icons/dealer.png'),
   quota: require('./icons/quota.png'),
   coins: require('./icons/coins.png'),
@@ -92,6 +93,10 @@ export const icons = {
   forgotPassword: require('./icons/forgotPassword.png'),
   idCard: require('./icons/idCard.png'),
   authArrowBack: require('./icons/authArrowBack.png'),
+  ab: require('./icons/ab.png'),
+  searchIcon: require('./icons/searchIcon.png'),
+  drawer: require('./icons/drawer.png'),
+  notifications: require('./icons/notification.png'),
 };
 
 export const tabIcons = {
@@ -112,4 +117,13 @@ export const drawerIcons = {
   drawerPrivacyPolicy: require('./icons/drawerPrivacyPolicy.png'),
   drawerContact: require('./icons/drawerContact.png'),
   drawerSales: require('./icons/drawerSales.png'),
+};
+
+export const meterIcons = {
+  meterIcon1: require('./icons/meterIcon1.png'),
+  meterIcon2: require('./icons/meterIcon2.png'),
+  meterIcon3: require('./icons/meterIcon3.png'),
+  meterIcon4: require('./icons/meterIcon4.png'),
+  meterIcon5: require('./icons/meterIcon5.png'),
+  meterIcon6: require('./icons/meterIcon6.png'),
 };

@@ -12,9 +12,10 @@ const useHomeViewModel = ({navigation}) => {
       to: 'PendingOrders',
     },
     {
-      engName: 'Sales Order Request',
-      urduNmae: 'سیلز آرڈر کی درخواست',
-      icon: icons.pendingOrders,
+      engName: 'Account Balance',
+      urduNmae: 'اکاؤنٹ بیلنس',
+      icon: icons.ab,
+      to: 'AccountBalance',
     },
     {
       engName: 'Dealer Transfer Price',

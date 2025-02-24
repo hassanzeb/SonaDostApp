@@ -22,7 +22,7 @@ export const COLORS = {
   drawerColor: ['#FFFFFF', '#E3F2FF'],
   barCharColor1: '#422C98',
   barChartColor2: '#EB4C23',
-  meterIconColorLeft: '#E8E5CC',
+  meterIconColorLeft: '#EDE0D9',
   meterIconColorRight: '#292D92',
   view: '#FF3F15',
   progress: '#6B54C5',
@@ -32,4 +32,8 @@ export const COLORS = {
   orangeGradient: ['#FF9252', '#FF3F15'],
   stepperticker: '#A1A1A1',
   authBackgroundColor: ['#FFECE9', '#FFFFFF'],
+  homeScreen: ['#FFEDE3', '#FFFCFA'],
+  cardColors: ['#FFD9C1', '#FFFFFF00'],
+  textColorLight: '#7B7B7B',
+  homeCircleView: '#FFE5D7C7',
 };

@@ -31,6 +31,7 @@ import FICancellations from '../../screens/FICancellations';
 import OtherNotifications from '../../screens/OtherNotifications';
 import AccountBalance from '../../screens/AccountBalance';
 import InvoiceReport from '../../screens/InvoiceReport';
+import Ffc from '../../screens/Ffc';
 
 const HomeStack = ({navigation}) => {
   const Stack = createStackNavigator();
@@ -102,6 +103,9 @@ const HomeStack = ({navigation}) => {
       <Stack.Screen name="OtherNotifications" component={OtherNotifications} />
       <Stack.Screen name="AccountBalance" component={AccountBalance} />
       <Stack.Screen name="InvoiceReport" component={InvoiceReport} />
+      <Stack.Screen name="FFCTax" component={Ffc} />
+      
+     
     </Stack.Navigator>
   );
 };
