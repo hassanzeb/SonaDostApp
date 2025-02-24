@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   Image,
   StyleSheet,
@@ -10,18 +10,46 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import {fonts} from '../../assets/fonts';
 import {icons} from '../../assets';
+import DMSansRegular from '../DMSansRegular';
 
-const InputField = ({containerStyle, secureTextEntry = false}) => {
+const InputField = ({
+  containerStyle,
+  secureTextEntry = false,
+  inputLabel,
+  setIcon = null,
+  placeholder,
+  disabled = false,
+}) => {
+  const [showPassword, setShowPassword] = useState(false);
+  const Wrapper = secureTextEntry ? TouchableOpacity : View;
+  const passwordIcon = showPassword ? icons.eyeIcon : icons.eyeIcon;
   return (
-    <View style={[styles.container, containerStyle]}>
-      <TextInput
-        secureTextEntry={secureTextEntry}
-        placeholder="Enter password"
-        style={[styles.inputContainer]}
-      />
-      <TouchableOpacity activeOpacity={0.8} style={styles.iconView}>
-        <Image style={styles.eyeIcon} source={icons.eyeIcon} />
-      </TouchableOpacity>
+    <View
+      style={[
+        styles.container,
+        containerStyle,
+        disabled && {backgroundColor: COLORS.grey},
+      ]}>
+      <View style={styles.textcontainer}>
+        <DMSansRegular name={inputLabel} style={styles.label} />
+        <TextInput
+          secureTextEntry={showPassword ? secureTextEntry : false}
+          placeholder={placeholder}
+          style={[styles.inputContainer]}
+          editable={!disabled}
+        />
+      </View>
+      {(setIcon || secureTextEntry) && (
+        <Wrapper
+          onPress={() => setShowPassword(!showPassword)}
+          activeOpacity={0.8}
+          style={styles.iconView}>
+          <Image
+            style={styles.eyeIcon}
+            source={secureTextEntry ? passwordIcon : setIcon}
+          />
+        </Wrapper>
+      )}
     </View>
   );
 };
@@ -31,17 +59,25 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
     marginVertical: vh * 1.5,
     backgroundColor: COLORS.white,
-    height: vh * 6,
+    height: vh * 8,
+    paddingVertical: vh * 1,
     paddingLeft: vw * 3,
-    borderRadius: vw * 6,
+    borderRadius: vw * 4.5,
+    borderColor: COLORS.black + 22,
+    borderWidth: 1.5,
   },
+  textcontainer: {
+    flex: 1,
+    alignItems: 'flex-start',
+  },
+  label: {color: COLORS.black + 60, fontSize: vh * 1.5},
   inputContainer: {
-    width: '80%',
+    width: '90%',
     fontFamily: fonts.DMSans.regular,
-    height: '100%',
     color: COLORS.textColor,
     fontSize: vh * 1.6,
   },
@@ -50,7 +86,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   eyeIcon: {
-    width: '70%',
+    width: '60%',
     resizeMode: 'contain',
     height: '100%',
   },
