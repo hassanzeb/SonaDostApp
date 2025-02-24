@@ -38,11 +38,18 @@ const useMoreOptionViewModel = () => {
       icon: icons.ffcFertilizer,
     },
     {
+      engName: 'Tax Exempt Cert',
+      urduName: 'ٹیکس استثنیٰ کا سرٹیفکیٹد',
+      icon: icons.tec,
+      to:'FFCTax'
+    },
+    {
       engName: 'User Guide',
       urduName: 'یوزر  گائیڈ',
       url: 'https://ffcportal.ffc.com.pk:8881/opendocumentnew/zsda.jsp',
       icon: icons.userGuide,
     },
+
   ];
 
   const onPressMenu = (url, mainParent, stRoute, ndRoute, route) => {

@@ -55,6 +55,7 @@ const englishTitles = {
   )}`,
   InvoiceReport: 'Invoice Report',
   Pdf: 'PDF',
+  FFCTax: 'FFC',
 };
 
 const urduTitles = {
@@ -98,6 +99,7 @@ const urduTitles = {
   OrderLast60Days: 'آخری 60 دنوں کے آرڈر',
   SalesCurrentMonth: 'جنوری 2025 کی سیلز',
   InvoiceReport: 'انوائس رپورٹ',
+  FFCTax: ' ایف ایف سی ',
 };
 
 const CustomHeader = props => {
