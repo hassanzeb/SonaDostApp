@@ -23,7 +23,7 @@ const TableView = ({
 }) => {
   const renderItem = ({item, index}) => {
     return (
-      <View key={index} style={styles.rowContainer}>
+      <View key={item?.ROWID} style={styles.rowContainer}>
         {headers?.map((header, headerIndex) => {
           return header.key === 'detail' ? (
             <>
@@ -66,7 +66,7 @@ const TableView = ({
       </View>
       <FlatList
         data={data}
-        keyExtractor={(item, index) => index.toString()}
+        keyExtractor={(item, index) => item?.ROWID?.toString()}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.paddingBottom}

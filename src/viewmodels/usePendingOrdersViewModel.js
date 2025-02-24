@@ -36,8 +36,8 @@ const usePendingOrdersViewModel = ({navigation}) => {
     {name: 'Products', key: 'PROD'},
     {name: 'Plant', key: 'PEND_PLANT'},
     {name: 'Warehouse', key: 'PEND_WH'},
-    {name: 'Detail', key: 'detail'},
     {name: 'Total', key: 'TOTAL'},
+    {name: 'Detail', key: 'detail'},
   ];
 
   const getSum = () => {

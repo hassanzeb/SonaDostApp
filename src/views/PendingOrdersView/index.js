@@ -5,7 +5,6 @@ import {
   TableView,
   DMSansSemiBold,
   NotoNastaliqSemiBold,
-  Loading,
 } from '../../components';
 
 const PendingOrdersView = ({
