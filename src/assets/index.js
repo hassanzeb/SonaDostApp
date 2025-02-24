@@ -78,6 +78,7 @@ export const icons = {
   meterCenterIcon: require('./icons/meterCenterIcon.png'),
   arc: require('./icons/arc.png'),
   motion: require('./icons/motion-01.png'),
+  tec : require('./icons/taxExemptCer.png'),
   dealer: require('./icons/dealer.png'),
   quota: require('./icons/quota.png'),
   coins: require('./icons/coins.png'),

@@ -1,14 +1,13 @@
 import React from 'react';
 import {FlatList, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
-import {DMSansBold, DMSansRegular} from '../../components';
+import {DMSansBold, DMSansRegular , Loading} from '../../components';
 import SingleTaxCertificateView from './component/SingleTaxCertificateView';
 
-const FfcView = ({data, toggleTab, tab}) => {
-  const renderItem = ({item, index}) => (
+const FfcView = ({data, toggleTab, tab , loading}) => {
+  const renderItem = ({item}) => (
     <SingleTaxCertificateView data={item.validity} />
   );
-
   const flatListHeader = () => (
     <View style={styles.headerContainer}>
       <DMSansBold
@@ -72,14 +71,16 @@ const FfcView = ({data, toggleTab, tab}) => {
           <DMSansBold name="Agri Tech" style={styles.tabText} />
         </TouchableOpacity>
       </View>
+
       <FlatList
         renderItem={renderItem}
         data={data}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={item => item?.ROWID?.toString()}
         ListHeaderComponent={flatListHeader}
-        ListFooterComponent={flatListFooter}
+        ListFooterComponent={loading ? Loading  : flatListFooter}
         contentContainerStyle={styles.seperator}
       />
+
     </View>
   );
 };

@@ -1,29 +1,53 @@
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
+import endpoints from '../api/endpoints';
+import {get} from '../api';
+import { useFocusEffect } from '@react-navigation/native';
+
+
 
 const useFfcViewModel = () => {
   const [tab, setTab] = useState('ffc');
-  const data = [
-    {id: 1, validity: '15-Oct to 1st Dec 2025', url: ''},
-    {id: 2, validity: '15-Oct to 2nd Dec 2025', url: ''},
-    {id: 3, validity: '15-Oct to 3rd Dec 2025', url: ''},
-    {id: 4, validity: '15-Oct to 4th Dec 2025', url: ''},
-    {id: 5, validity: '15-Oct to 5th Dec 2025', url: ''},
-    {id: 6, validity: '15-Oct to 6th Dec 2025', url: ''},
-    {id: 7, validity: '15-Oct to 7th Dec 2025', url: ''},
-    {id: 8, validity: '15-Oct to 8th Dec 2025', url: ''},
-    {id: 9, validity: '15-Oct to 9th Dec 2025', url: ''},
-    {id: 10, validity: '15-Oct to 10th Dec 2025', url: ''},
-  ];
+  const [apiData, setApiData] = useState();
+  const [loading, setloading] = useState(true)
+
+  const getTaxData = async () => {
+    try {
+      let api_data = {
+          'sap-client': '500',
+          filter: `COMP eq 'FFC'`,
+          format: 'json',
+      }
+      const res = await get(endpoints?.tec?.getTaxData );
+      if (res?.d?.results) {
+        const formattedData = res.d.results.map((item, index) => ({
+          id: index + 1,
+          validity: item.VALID,
+          url: item.LINK,
+        }));
+        setApiData(formattedData);
+      }
+    } catch (error) {
+      console.error('Error fetching tax data:', error);
+    }finally{
+      setloading(false)
+    }
+  };
 
   const toggleTab = id => {
     console.log(id);
     setTab(id);
   };
 
+   useFocusEffect(
+      useCallback(() => {
+        getTaxData();
+      }, []),
+    );
   return {
     states: {
-      data,
+      data: apiData,
       tab,
+      loading
     },
     functions: {
       toggleTab,
