@@ -4,12 +4,13 @@ import useNewOrdersViewModel from '../../viewmodels/useNewOrdersViewModel';
 
 const NewOrders = () => {
   const {states, functions} = useNewOrdersViewModel();
-  const {newOrdersData} = states;
+  const {newOrdersData, loading} = states;
   const {getDetails, toggleAccordion} = functions;
 
   return (
     <NewOrdersView
       newOrdersData={newOrdersData}
+      loading={loading}
       getDetails={getDetails}
       toggleAccordion={toggleAccordion}
     />

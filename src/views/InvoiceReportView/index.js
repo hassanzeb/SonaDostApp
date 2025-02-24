@@ -2,18 +2,25 @@ import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {
-  IconButton,
   DetailsContainer,
-  DMSansBold,
+  DMSansSemiBold,
+  IconButton,
   Loading,
+  NoteContainer,
 } from '../../components';
-
 import {icons} from '../../assets';
 
-const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
+const InvoiceReportView = ({
+  data,
+  getF1Details,
+  toggleAccordion,
+  loading,
+  onPressViewInvoiceReport,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
+        key={item?.ROWID}
         expandable
         showSerialNumber
         title={'Invoice Report'}
@@ -28,30 +35,34 @@ const InvoiceReportView = ({data, loading, getF1Details, toggleAccordion}) => {
     );
   };
 
-  return (
-    <View style={styles.container}>
-      {data && (
-        <>
-          <IconButton
-            icon={icons.motion}
-            buttonName="View Invoice Report"
-            containerStyle={styles.iconButtonContainer}
-          />
-
-          <DMSansBold
-            style={styles.totalCount}
-            name={`TOTAL ORDERS ${data?.length}`}
-          />
-        </>
-      )}
-
-      <FlatList
-        data={data}
-        showsVerticalScrollIndicator={false}
-        keyExtractor={item => item?.id?.toString()}
-        renderItem={renderItem}
-        ListFooterComponent={loading && Loading}
+  const ListHeaderComponent = (
+    <>
+      <IconButton
+        onPress={onPressViewInvoiceReport}
+        buttonName={'View Invoice Report'}
+        containerStyle={styles.iconButton}
+        icon={icons.motion}
       />
+      <DMSansSemiBold
+        style={styles.totalOrdersCount}
+        name={`Total Orders: ${data?.length}`}
+      />
+    </>
+  );
+  return (
+    <View style={styles.noteViewContainer}>
+      <NoteContainer note={'نیلے رنگ میں درج آرڈرز مکمل انوائس ہو چکے ہیں۔'} />
+      <View style={styles.container}>
+        <FlatList
+          data={data}
+          ListHeaderComponent={data?.length > 0 && ListHeaderComponent}
+          contentContainerStyle={styles.paddingBottom}
+          showsVerticalScrollIndicator={false}
+          keyExtractor={item => item?.ROWID?.toString()}
+          renderItem={renderItem}
+          ListFooterComponent={loading && Loading}
+        />
+      </View>
     </View>
   );
 };

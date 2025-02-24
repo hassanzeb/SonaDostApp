@@ -23,6 +23,7 @@ const styles = StyleSheet.create({
     paddingVertical: vh * 1.5,
     paddingHorizontal: vw * 3,
     justifyContent: 'flex-end',
+    
   },
   noteIcon: {
     width: vw * 8,

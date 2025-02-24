@@ -15,6 +15,7 @@ const OrderLast60DaysView = ({
   getF1Details,
   toggleAccordion,
   loading,
+  onPressLast60DaysOrderReport,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -35,6 +36,7 @@ const OrderLast60DaysView = ({
         <>
           <IconButton
             icon={icons.motion}
+            onPress={onPressLast60DaysOrderReport}
             buttonName={'View last 60 days orders report'}
             containerStyle={styles.button}
           />

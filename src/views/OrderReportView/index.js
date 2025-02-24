@@ -3,16 +3,24 @@ import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
-  DMSansBold,
+  DMSansSemiBold,
   IconButton,
-  NoNotificationFound,
+  Loading,
   NoteContainer,
 } from '../../components';
+import {icons} from '../../assets';
 
-const OrderReportView = ({data, getF1Details, toggleAccordion}) => {
+const OrderReportView = ({
+  data,
+  getF1Details,
+  toggleAccordion,
+  loading,
+  onPressViewSaleOrderReport,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
+        key={item?.ROWID}
         expandable
         showSerialNumber
         title={'Order Report'}
@@ -26,16 +34,33 @@ const OrderReportView = ({data, getF1Details, toggleAccordion}) => {
       />
     );
   };
+
+  const ListHeaderComponent = (
+    <>
+      <IconButton
+        onPress={onPressViewSaleOrderReport}
+        buttonName={'View Sales Order Report'}
+        containerStyle={styles.iconButton}
+        icon={icons.motion}
+      />
+      <DMSansSemiBold
+        style={styles.totalOrdersCount}
+        name={`Total Orders: ${data?.length}`}
+      />
+    </>
+  );
   return (
     <View style={styles.noteViewContainer}>
       <NoteContainer note={'نیلے رنگ میں درج آرڈرز مکمل انوائس ہو چکے ہیں۔'} />
       <View style={styles.container}>
         <FlatList
           data={data}
+          ListHeaderComponent={data?.length > 0 && ListHeaderComponent}
           contentContainerStyle={styles.paddingBottom}
           showsVerticalScrollIndicator={false}
-          keyExtractor={item => item.id.toString()}
+          keyExtractor={item => item?.ROWID?.toString()}
           renderItem={renderItem}
+          ListFooterComponent={loading && Loading}
         />
       </View>
     </View>

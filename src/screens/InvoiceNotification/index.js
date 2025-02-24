@@ -4,12 +4,13 @@ import useInvoiceNotificationViewModel from '../../viewmodels/useInvoiceNotifica
 
 const InvoiceNotification = () => {
     const { states, functions } = useInvoiceNotificationViewModel();
-    const { data } = states;
+    const { data, loading } = states;
     const { getInvoiceDetails, toggleAccordion } = functions;
   
     return (
       <InvoiceNotificationView
       data={data}
+      loading={loading}
       getInvoiceDetails={getInvoiceDetails}
       toggleAccordion={toggleAccordion}
       />

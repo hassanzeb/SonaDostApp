@@ -8,6 +8,7 @@ import {icons} from '../../assets';
 import {COLORS} from '../../theme/colors';
 import {useNavigation} from '@react-navigation/native';
 
+
 const DescriptionView = ({description, noteDescription, bullets}) => {
   const navigation = useNavigation();
   return (
@@ -34,12 +35,7 @@ const DescriptionView = ({description, noteDescription, bullets}) => {
         style={[styles.pendingOrderText, {marginTop: vh * 2}]}
         name={noteDescription}
       />
-      <IconButton
-        onPress={() => navigation.goBack()}
-        containerStyle={styles.button}
-        icon={icons.forwardArrow}
-        buttonName={'Back'}
-      />
+      
     </ScrollView>
   );
 };

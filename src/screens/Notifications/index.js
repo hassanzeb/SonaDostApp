@@ -4,9 +4,9 @@ import useNotificationsViewModel from '../../viewmodels/useNotificationsViewMode
 
 const Notifications = ({navigation}) => {
   const {states, functions} = useNotificationsViewModel({navigation});
-  const {data} = states;
+  const {data, loading} = states;
   const {onPressMenu} = functions;
-  return <NotificationsView onPressMenu={onPressMenu} data={data} />;
+  return <NotificationsView onPressMenu={onPressMenu} data={data} loading={loading}/>;
 };
 
 export default Notifications;

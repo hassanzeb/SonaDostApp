@@ -1,10 +1,11 @@
-
 const endpoints = {
   order: {
     getPendingOrders: 'ZSDAPOSUMM_SRV/ZSDAPOSumm',
     getPendingOrderDetails: 'ZSDAPODET_SRV/ZSDAPODet',
     getLast30DaysOrder: 'ZSDA30ORDERS_SRV/ZSDA30Orders',
     getLast60DaysOrder: 'ZSDA60ORDERS_SRV/ZSDA60Orders',
+    getSaleOrderReport: 'ZSDAORDERSS_SRV/ZSDAOrderss',
+    getOrders: 'ZSDAORDNOTNEW_SRV/ZSDAOrdNotNew',
   },
   dtp: {
     getTax: custCode => `ZSDATAX_SRV/ZSDATax('${custCode}')`,
@@ -22,11 +23,14 @@ const endpoints = {
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
   },
   invoice :{
-    getInvoice : "ZSDAINVOICES_SRV/ZSDAInvoices"
- 
+    getInvoice : "ZSDAINVOICES_SRV/ZSDAInvoices",
+    invoiceNotif: 'ZSDAINVNOTNEW_SRV/ZSDAInvNotNew',
   },
   dashboard: {
     getStats: 'ZSDAKPISUMMARY_SRV/ZSDAKPISummary',
+  },
+  notification: {
+    getNotif: 'ZSDANOTIFTILES_SRV/ZSDANotifTiles'
   },
 };
 export default endpoints;

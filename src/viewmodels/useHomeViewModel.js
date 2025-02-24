@@ -45,7 +45,6 @@ const useHomeViewModel = ({navigation}) => {
   const onPressDrawerIcon = () => navigation.openDrawer();
 
   const onPressMenu = async (route, isUrl) => {
-    console.log(route, isUrl);
     if (isUrl) {
       await Linking.openURL(isUrl);
       return;

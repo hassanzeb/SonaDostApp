@@ -1,59 +1,51 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { get } from '../api';
+import endpoints from '../api/endpoints';
+import { useFocusEffect } from '@react-navigation/native';
+import moment from 'moment';
 
 const useInvoiceNotificationViewModel = () => {
-  const [data, setData] = useState([
-    {
-      id: 1,
-      invoiceNumber: '3000435742',
-      createdDate: '15-01-2025',
-      quantity: '10.000 MT Sona DAP',
-      location: 'Warehouse Allahabad',
-      issuedDate: '15-01-2025',
-      read: '15-01-2025 22:22 PM',
-      description:
-        'Sales order 2000619776 at warehouse allahabad has been created on 15-01-2025 of 10.000 MT Sona DAP.',
-    },
-    {
-      id: 2,
-      invoiceNumber: '3000435742',
-      createdDate: '15-01-2025',
-      quantity: '10.000 MT Sona DAP',
-      location: 'Warehouse Allahabad',
-      issuedDate: '15-01-2025',
-      read: '15-01-2025 22:22 PM',
-      description:
-        'Sales order 2000619776 at warehouse allahabad has been created on 15-01-2025 of 10.000 MT Sona DAP.',
-    },
-    {
-      id: 3,
-      invoiceNumber: '3000435742',
-      createdDate: '15-01-2025',
-      quantity: '10.000 MT Sona DAP',
-      location: 'Warehouse Allahabad',
-      issuedDate: '15-01-2025',
-      read: '15-01-2025 22:22 PM',
-      description:
-        'Sales order 2000619776 at warehouse allahabad has been created on 15-01-2025 of 10.000 MT Sona DAP.',
-    },
-    {
-      id: 4,
-      invoiceNumber: '3000435742',
-      createdDate: '15-01-2025',
-      quantity: '10.000 MT Sona DAP',
-      location: 'Warehouse Allahabad',
-      issuedDate: '15-01-2025',
-      read: '15-01-2025 22:22 PM',
-      description:
-        'Sales order 2000619776 at warehouse allahabad has been created on 15-01-2025 of 10.000 MT Sona DAP.',
-    },
-  ]);
+  const {user} = useSelector(state => state.auth);
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState(null);
+  
+  const getInvoice = async() => {
+    let apiData = {
+      'sap-client': '500',
+      $filter: `DEALER eq '${user?.CUSTCODE}'`,
+      $format: 'json',
+    };
+    try {
+      setLoading(true);
+      const res = await get(endpoints.invoice.invoiceNotif, apiData);
+      if (res?.d?.results?.length > 0) {
+        let _res = res?.d?.results?.map(item => ({
+          ...item,
+          BILLDATE: item?.BILLDATE
+            ? moment(item?.BILLDATE, 'DDMMYYYY').format('DD-MM-YYYY')
+            : '--',
+        }));
+        setData(_res);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  }
+   useFocusEffect(
+      useCallback(() => {
+        getInvoice();
+      }, []),
+    );
   const getInvoiceDetails = (item) => [
-    { label: 'Invoice Number:', value: item.invoiceNumber },
-    { label: 'Created Date:', value: item.createdDate },
-    { label: 'Quantity:', value: item.quantity },
-    { label: 'Location:', value: item.location },
-    { label: 'Issued Date:', value: item.issuedDate },
-    { label: 'Read:', value: item.read, isBold: true },
+    { label: 'Invoice Number:', value: item?.INVNO },
+    { label: 'Created Date:', value: item?.BILLDATE },
+    { label: 'Quantity:', value: item?.QTY },
+    { label: 'Location:', value: item?.WAREH },
+    { label: 'Issued Date:', value: item?.BILLDATE },
+    { label: 'Read:', value: item?.READDATE, isBold: true },
   ];
   const toggleAccordion = (index, isClose) => {
     let temp = [...data];
@@ -66,7 +58,7 @@ const useInvoiceNotificationViewModel = () => {
   };  
   return {
     states: {
-      data,
+      data, loading
     },
     functions: {
       getInvoiceDetails, toggleAccordion

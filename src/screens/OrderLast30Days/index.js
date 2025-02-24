@@ -1,13 +1,12 @@
 import React from 'react';
 import useOrderLast30DaysViewModel from '../../viewmodels/useOrderLast30DaysViewModel';
 import OrderLast30DaysView from '../../views/OrderLast30DaysView';
-import { IconButton } from '../../components';
-
 
 const OrderLast30Days = () => {
   const {states, functions} = useOrderLast30DaysViewModel();
   const {data, loading} = states;
-  const {getF1Details, toggleAccordion} = functions;
+  const {getF1Details, toggleAccordion, onPressLast30DaysOrderReport} =
+    functions;
 
   return (
     <OrderLast30DaysView
@@ -15,6 +14,7 @@ const OrderLast30Days = () => {
       loading={loading}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
+      onPressLast30DaysOrderReport={onPressLast30DaysOrderReport}
     />
   );
 };

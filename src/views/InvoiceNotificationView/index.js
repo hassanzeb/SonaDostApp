@@ -1,16 +1,17 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import { DetailsContainer, IconButton, NoNotificationFound } from '../../components';
+import { DetailsContainer, Loading, NoNotificationFound } from '../../components';
 import { icons } from '../../assets';
 
-const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion }) => {  
+const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion, loading }) => {  
   const renderItem = ({ item, index }) => { 
     return (
       <DetailsContainer totalPendingIcon={icons.tickCircle} showSerialNumber
       title={'Invoice'} details={getInvoiceDetails(item)} index={index} 
-      description={item?.description} read={item?.read} onToggle={() => toggleAccordion(index)}
-      issuedDate={item?.issuedDate} isExpanded={item?.isOpen} expandable isBold
+      description={`Invoice Number ${item?.INVNO} at ${item?.WAREH} has been created on ${item?.BILLDATE} of ${item?.QTY}`}
+      read={item?.READDATE} onToggle={() => toggleAccordion(index)}
+      issuedDate={item?.BILLDATE} isExpanded={item?.isOpen} expandable isBold
       />
     );
   };
@@ -18,14 +19,11 @@ const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion }) =
     <View style={styles.container}>
       <FlatList
         data={data}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={item => item.ROWID.toString()}
         renderItem={renderItem}
-        ListEmptyComponent={<NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />}
-      />
-      <IconButton
-        buttonName={'Back'}
-        icon={icons.forwardArrow}
-        containerStyle={styles.button}
+        ListEmptyComponent={
+        loading ? Loading :
+        <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />}
       />
     </View>
   );
