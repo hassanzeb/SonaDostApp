@@ -1,32 +1,27 @@
 import React from 'react';
-import {
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  Platform,
-} from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {vh, vw} from '../../theme/dimenstion';
 import {COLORS} from '../../theme/colors';
 import DMSansSemiBold from '../DMSansSemiBold';
 import NotoNastaliqRegular from '../NotoNastaliqRegular';
 import {icons} from '../../assets';
+import LinearGradient from 'react-native-linear-gradient';
 
-const Card = ({icon, englishName, urduName, onPress}) => {
+const Card = ({icon, englishName, urduName, onPress, isLinear = false}) => {
+  const CardContainer = isLinear ? LinearGradient : View;
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      activeOpacity={0.8}
-      style={styles.touchableContainer}>
-      <View style={styles.container}>
-        <Image style={styles.mainIcon} source={icon} />
-        <DMSansSemiBold style={styles.menuNameEng} name={englishName} />
-        <View style={styles.row}>
-          <NotoNastaliqRegular style={styles.menuNameUrdu} name={urduName} />
-          <Image style={styles.tiltedArrow} source={icons.tiltedArrow} />
+    <CardContainer colors={COLORS.cardColors} style={styles.touchableContainer}>
+      <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
+        <View style={styles.container}>
+          <Image style={styles.mainIcon} source={icon} />
+          <DMSansSemiBold style={styles.menuNameEng} name={englishName} />
+          <View style={styles.row}>
+            <NotoNastaliqRegular style={styles.menuNameUrdu} name={urduName} />
+            <Image style={styles.tiltedArrow} source={icons.tiltedArrow} />
+          </View>
         </View>
-      </View>
-    </TouchableOpacity>
+      </TouchableOpacity>
+    </CardContainer>
   );
 };
 
@@ -37,14 +32,15 @@ const styles = StyleSheet.create({
     width: '47%',
     marginHorizontal: '1.5%',
     marginVertical: vh,
+    backgroundColor: COLORS.white,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 1,
     },
+    borderRadius: vw * 2,
     shadowOpacity: 0.22,
     shadowRadius: 2.22,
-    borderRadius: vw * 8,
     elevation: 3,
   },
 
@@ -52,7 +48,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw * 2,
     paddingTop: vh * 3,
     paddingBottom: vh,
-    backgroundColor: COLORS.white,
     borderRadius: vw * 4,
   },
   mainIcon: {

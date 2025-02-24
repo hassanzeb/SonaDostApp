@@ -82,6 +82,11 @@ export const icons = {
   quota: require('./icons/quota.png'),
   coins: require('./icons/coins.png'),
   edit: require('./icons/edit.png'),
+  ab: require('./icons/ab.png'),
+  searchIcon: require('./icons/searchIcon.png'),
+  drawer: require('./icons/drawer.png'),
+  notifications: require('./icons/notification.png'),
+
 };
 
 export const tabIcons = {
@@ -102,4 +107,13 @@ export const drawerIcons = {
   drawerPrivacyPolicy: require('./icons/drawerPrivacyPolicy.png'),
   drawerContact: require('./icons/drawerContact.png'),
   drawerSales: require('./icons/drawerSales.png'),
+};
+
+export const meterIcons = {
+  meterIcon1: require('./icons/meterIcon1.png'),
+  meterIcon2: require('./icons/meterIcon2.png'),
+  meterIcon3: require('./icons/meterIcon3.png'),
+  meterIcon4: require('./icons/meterIcon4.png'),
+  meterIcon5: require('./icons/meterIcon5.png'),
+  meterIcon6: require('./icons/meterIcon6.png'),
 };

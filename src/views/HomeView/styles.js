@@ -5,7 +5,11 @@ import {vh, vw} from '../../theme/dimenstion';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.appBackground,
+    paddingHorizontal: vw * 2,
+    paddingVertical: vh * 8,
+  },
+  paddingView: {
+    paddingBottom: vh * 5,
   },
   headerContainer: {
     height: 100,
@@ -29,16 +33,15 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   simpleRow: {
-    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
   },
   topSpace: {
     marginTop: vh * 2,
   },
-  ffcLogo: {
+  sonaDost: {
     width: vw * 18,
-    height: vh * 3,
+    height: vh * 6,
     resizeMode: 'contain',
   },
   drawerIconContainer: {
@@ -52,13 +55,13 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   circleView: {
-    width: vw * 15,
-    height: vw * 15,
-    borderRadius: (vw * 15) / 2,
-    borderWidth: 3.5,
+    width: vw * 12,
+    height: vw * 12,
+    borderRadius: (vw * 12) / 2,
     justifyContent: 'center',
     alignItems: 'center',
-    borderColor: COLORS.white,
+    marginRight: vw * 2,
+    backgroundColor: COLORS.homeCircleView,
   },
   innerCircleView: {
     width: vw * 11.5,
@@ -107,6 +110,14 @@ const styles = StyleSheet.create({
   contentContainerStyle: {
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  sonaDostHeading: {
+    fontSize: vh * 1.8,
+  },
+  circleIcon: {
+    resizeMode: 'contain',
+    height: vh * 3,
+    width: vw * 10,
   },
 });
 

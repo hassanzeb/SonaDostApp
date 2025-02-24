@@ -2,37 +2,76 @@ import React, {useState} from 'react';
 import {View, StyleSheet, Image, TouchableOpacity} from 'react-native';
 import {vw, vh} from '../../theme/dimenstion';
 import {COLORS} from '../../theme/colors';
-import {icons} from '../../assets';
+import {icons, meterIcons} from '../../assets';
 import DMSansRegular from '../DMSansRegular';
 import DMSansBold from '../DMSansBold';
 import DMSansMedium from '../DMSansMedium';
 
 const SemiCircularWidget = () => {
   const [selectedIndex, setSelectedIndex] = useState(0);
-
   const handlePress = index => {
     setSelectedIndex(index);
   };
-
-  const radius = 40 * vw;
-  const centerX = 50 * vw;
-  const centerY = 30 * vh;
+  const radius = 39 * vw;
+  const centerX = 46 * vw;
+  const centerY = 12 * vh;
 
   const angles = [
-    {number: 0.08, label: 'ADASDASda', value: 'PKR 500,000'},
-    {number: 0.2, label: '!@#!@31231', value: 'PKR 500,001'},
-    {number: 0.32, label: 'ASDASDAWDASDa', value: 'PKR 500,002'},
-    {number: 0.44, label: '1231231231', value: 'PKR 500,003'},
-    {number: 0.56, label: '!@#!@31231', value: 'PKR 500,004'},
-    {number: 0.68, label: '!@#!@31231', value: 'PKR 500,005'},
-    {number: 0.8, label: '!@#!@31231', value: 'PKR 500,006'},
-    {number: 0.92, label: '!@#!@31231', value: 'PKR 500,007'},
+    {
+      number: 0,
+      label: 'ADASDASda',
+      value: 'PKR 500,000',
+      icon: meterIcons.meterIcon6,
+    },
+    {
+      number: 0.143,
+      label: '!@#!@31231',
+      value: 'PKR 500,001',
+      icon: meterIcons.meterIcon5,
+    },
+    {
+      number: 0.286,
+      label: 'ASDASDAWDASDa',
+      value: 'PKR 500,002',
+      icon: meterIcons.meterIcon4,
+    },
+    {
+      number: 0.429,
+      label: '1231231231',
+      value: 'PKR 500,003',
+      icon: meterIcons.meterIcon4,
+    },
+    {
+      number: 0.571,
+      label: '!@#!@31231',
+      value: 'PKR 500,004',
+      icon: meterIcons.meterIcon5,
+    },
+    {
+      number: 0.714,
+      label: '!@#!@31231',
+      value: 'PKR 500,005',
+      icon: meterIcons.meterIcon3,
+    },
+    {
+      number: 0.857,
+      label: '!@#!@31231',
+      value: 'PKR 500,006',
+      icon: meterIcons.meterIcon2,
+    },
+    {
+      number: 1,
+      label: '!@#!@31231',
+      value: 'PKR 500,007',
+      icon: meterIcons.meterIcon1,
+    },
   ].map(fraction => ({
     ...fraction,
     calculation: Math.PI * fraction?.number,
   }));
 
   const positions = angles.map(angle => ({
+    ...angle,
     left: centerX + radius * Math.cos(angle?.calculation),
     top: centerY - radius * Math.sin(angle?.calculation),
   }));
@@ -42,8 +81,11 @@ const SemiCircularWidget = () => {
       {positions.map((pos, index) => (
         <View
           key={index}
-          style={[styles.iconWrapper, {left: pos.left, top: pos.top}]}>
-          {index == 3 ? (
+          style={[
+            styles.iconWrapper,
+            {left: pos.left, top: pos.top, zIndex: 2},
+          ]}>
+          {index === 3 ? (
             <View style={styles.arcView}>
               <Image style={styles.arcIcon} source={icons.arc} />
               <View style={styles.contentViewInArc}>
@@ -51,7 +93,7 @@ const SemiCircularWidget = () => {
                 <DMSansMedium style={styles.valueInArc} name={'May'} />
               </View>
             </View>
-          ) : index == 4 ? null : (
+          ) : index === 4 ? null : (
             <TouchableOpacity
               onPress={() => handlePress(index)}
               style={styles.circleWrapper}>
@@ -65,25 +107,29 @@ const SemiCircularWidget = () => {
                         : COLORS.meterIconColorLeft,
                   },
                 ]}>
-                <Image
-                  style={styles.meterIcon}
-                  source={
-                    index < 4 ? icons.meterLeftIcon : icons.meterRightIcon
-                  }
-                />
+                <Image style={styles.meterIcon} source={pos?.icon} />
               </View>
             </TouchableOpacity>
           )}
         </View>
       ))}
+
       <View style={styles.lineView}>
         <Image style={styles.meterLines} source={icons.meterLines} />
-        <Image style={styles.meterCenter} source={icons.meterCenterIcon} />
-        <DMSansRegular
-          style={styles.heading}
-          name={angles[selectedIndex].label}
-        />
-        <DMSansBold style={styles.amount} name={angles[selectedIndex].value} />
+        <View style={styles.bottomSpace}>
+          <Image
+            style={styles.meterCenter}
+            source={angles[selectedIndex].icon}
+          />
+          <DMSansRegular
+            style={styles.heading}
+            name={angles[selectedIndex].label}
+          />
+          <DMSansBold
+            style={styles.amount}
+            name={angles[selectedIndex].value}
+          />
+        </View>
       </View>
     </View>
   );
@@ -92,12 +138,26 @@ const SemiCircularWidget = () => {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    height: vh * 35,
+    height: vh * 15,
+  },
+  headingContainer: {
+    alignItems: 'center',
+    marginBottom: vh * 2, // Add some space between the heading and the circles
+  },
+  headingText: {
+    fontSize: vh * 2.5,
+    color: COLORS.black,
+  },
+  subHeadingText: {
+    fontSize: vh * 1.8,
+    color: COLORS.black,
+    marginTop: vh * 1, // Space between the heading and subtitle
   },
   iconWrapper: {
     position: 'absolute',
     alignItems: 'center',
   },
+
   circleWrapper: {position: 'absolute'},
   circle: {
     width: 10 * vw,
@@ -105,6 +165,7 @@ const styles = StyleSheet.create({
     borderRadius: (vw * 10) / 2,
     justifyContent: 'center',
     alignItems: 'center',
+    zIndex: 3,
   },
   meterIcon: {
     height: '50%',
@@ -113,10 +174,9 @@ const styles = StyleSheet.create({
   },
   meterLines: {
     height: vh * 13,
-    top: vh * 18,
-    left: vw * 20,
-    resizeMode: 'contain',
-    tintColor: COLORS.black,
+    left: vw * 15,
+    resizeMode: 'stretch',
+    tintColor: COLORS.black + '33',
     width: vw * 60,
   },
   lineView: {
@@ -124,26 +184,25 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
   meterCenter: {
+    tintColor: COLORS.black,
     height: vh * 3,
     resizeMode: 'contain',
     width: vw * 10,
     alignSelf: 'center',
-    top: vh * 7,
   },
   heading: {
     fontSize: vh * 1.5,
-    top: vh * 7.5,
   },
   amount: {
-    top: vh * 8,
     fontSize: vh * 2.5,
   },
   arcView: {
-    width: vw * 30,
     justifyContent: 'center',
     alignItems: 'center',
-    height: vh * 5.5,
-    right: vw * 22,
+    height: vh * 5.7,
+    width: vw * 40,
+    position: 'absolute',
+    right: -43,
   },
   arcIcon: {
     resizeMode: 'stretch',
@@ -159,6 +218,9 @@ const styles = StyleSheet.create({
   },
   valueInArc: {
     color: COLORS.white,
+  },
+  bottomSpace: {
+    bottom: vh * 8,
   },
 });
 

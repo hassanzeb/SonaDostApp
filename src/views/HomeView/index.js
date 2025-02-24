@@ -1,81 +1,63 @@
 import React from 'react';
-import {
-  FlatList,
-  Image,
-  ImageBackground,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
-import {Card, DMSansBold, DMSansMedium} from '../../components';
+import {Card, DMSansBold} from '../../components';
 import {icons, images} from '../../assets';
-import {HomeButton} from './components';
+import LinearGradient from 'react-native-linear-gradient';
+import {COLORS} from '../../theme/colors';
+import SemiCircularWidget from '../../components/SemiCircleGraph';
+import {vh} from '../../theme/dimenstion';
 
 const HomeView = ({menus, onPressMenu, onPressDrawerIcon}) => {
-  const renderItem = ({item, index}) => (
-    <Card
-      onPress={() => onPressMenu(item?.to, item?.url)}
-      urduName={item?.urduNmae}
-      englishName={item?.engName}
-      icon={item?.icon}
-      key={index}
-    />
-  );
   return (
-    <View style={styles.container}>
-      <ImageBackground
-        style={styles.homeHeader}
-        borderBottomLeftRadius={50}
-        source={images.homeHeader}>
-        <View style={styles.headerContainer}>
-          <View style={styles.row}>
-            <Image style={styles.ffcLogo} source={images.ffcLogo} />
-            <TouchableOpacity
-              onPress={onPressDrawerIcon}
-              style={styles.drawerIconContainer}>
-              <Image style={styles.drawerIcon} source={icons.drawerIcon} />
-            </TouchableOpacity>
-          </View>
-          <View style={[styles.simpleRow, styles.topSpace]}>
-            <View style={styles.circleView}>
-              <View style={styles.innerCircleView}>
-                <DMSansBold style={styles.shortName} name={'TE'} />
-              </View>
-            </View>
-            <View>
-              <DMSansMedium style={styles.welcome} name="Welcome," />
-              <DMSansBold
-                style={styles.dealerName}
-                name={'Tariq Enterprises (1006635)'}
-              />
-            </View>
-          </View>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            style={[styles.simpleRow, styles.topSpace]}>
-            <DMSansMedium
-              style={styles.balanceHead}
-              name={'Available Balance'}
-            />
-            <Image style={styles.dropDownArrow} source={icons.dropDownArrow} />
-          </TouchableOpacity>
-          <DMSansBold style={styles.balanceAmount} name={'PKR 500,000'} />
-
-          <View style={[styles.row, styles.topSpace]}>
-            <HomeButton buttonName={'Top-up Balance'} />
-            <HomeButton buttonName={'Available Quota'} />
-          </View>
+    <LinearGradient style={styles.container} colors={COLORS.homeScreen}>
+      <View style={styles.row}>
+        <View style={styles.simpleRow}>
+          <Image style={styles.sonaDost} source={images.sonaDost} />
+          <DMSansBold style={styles.sonaDostHeading} name={'Sona Dost'} />
         </View>
-      </ImageBackground>
-      <FlatList
-        numColumns={2}
-        contentContainerStyle={styles.contentContainerStyle}
-        showsVerticalScrollIndicator={false}
-        renderItem={renderItem}
-        key={'Notifications'}
-        data={menus}
-      />
-    </View>
+        <View style={styles.simpleRow}>
+          <TouchableOpacity style={styles.circleView}>
+            <Image style={styles.circleIcon} source={icons.searchIcon} />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.circleView}>
+            <Image style={styles.circleIcon} source={icons.notifications} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={onPressDrawerIcon}
+            style={styles.circleView}>
+            <Image style={styles.circleIcon} source={icons.drawer} />
+          </TouchableOpacity>
+        </View>
+      </View>
+      <ScrollView
+        contentContainerStyle={styles.paddingView}
+        style={styles.container}
+        showsVerticalScrollIndicator={false}>
+        <SemiCircularWidget />
+        <View
+          style={[
+            styles.row,
+            {
+              flexWrap: 'wrap',
+              marginVertical: vh * 3,
+            },
+          ]}>
+          {menus?.map((item, index) => {
+            return (
+              <Card
+                isLinear
+                onPress={() => onPressMenu(item?.to, item?.url)}
+                urduName={item?.urduNmae}
+                englishName={item?.engName}
+                icon={item?.icon}
+                key={index}
+              />
+            );
+          })}
+        </View>
+      </ScrollView>
+    </LinearGradient>
   );
 };
 
