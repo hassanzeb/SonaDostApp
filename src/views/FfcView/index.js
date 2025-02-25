@@ -1,10 +1,10 @@
 import React from 'react';
 import {FlatList, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
-import {DMSansBold, DMSansRegular , Loading} from '../../components';
+import {DMSansBold, DMSansRegular, Loading} from '../../components';
 import SingleTaxCertificateView from './component/SingleTaxCertificateView';
 
-const FfcView = ({data, toggleTab, tab , loading}) => {
+const FfcView = ({data, toggleTab, tab, loading}) => {
   const renderItem = ({item}) => (
     <SingleTaxCertificateView data={item.validity} />
   );
@@ -75,12 +75,11 @@ const FfcView = ({data, toggleTab, tab , loading}) => {
       <FlatList
         renderItem={renderItem}
         data={data}
-        keyExtractor={item => item?.ROWID?.toString()}
+        keyExtractor={item => item?.id}
         ListHeaderComponent={flatListHeader}
-        ListFooterComponent={loading ? Loading  : flatListFooter}
+        ListFooterComponent={loading ? Loading : flatListFooter}
         contentContainerStyle={styles.seperator}
       />
-
     </View>
   );
 };
