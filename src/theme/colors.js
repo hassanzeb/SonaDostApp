@@ -15,6 +15,7 @@ export const COLORS = {
   summaryTopGradient: '#F5F5F5',
   yellow: '#FFCC26',
   grey: '#E6EBEB',
+  darkGrey: '#D9D9D9',
   orange: '#EB4C23',
   darkBlue: '#1A298E',
   drawerItemsColor: '#393939',
@@ -31,4 +32,8 @@ export const COLORS = {
   cardColors: ['#FFD9C1', '#FFFFFF00'],
   textColorLight: '#7B7B7B',
   homeCircleView: '#FFE5D7C7',
+  green: '#34C759',
+  orangeGradient: ['#FF9252', '#FF3F15'],
+  stepperticker: '#A1A1A1',
+  authBackgroundColor: ['#FFECE9', '#FFFFFF'],
 };

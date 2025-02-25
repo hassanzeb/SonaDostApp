@@ -3,14 +3,14 @@ import {View} from 'react-native';
 import styles from './styles';
 
 import {
-  OrderTypeSelectionView,
+  OrderPaymentView,
   OrderTypeView,
   ProductQuantityView,
   ProductSelectionView,
   StepperView,
+  LocationsView,
   TransportView,
 } from './components';
-import {icons} from '../../assets';
 
 const RequestOrderView = ({
   orderDetails,
@@ -20,74 +20,90 @@ const RequestOrderView = ({
   currentStep,
   products,
 }) => {
-  const locations = [
-    {label: 'Plant', value: 'Plant', icon: icons.building},
-    {label: 'Warehouse', value: 'Warehouse', icon: icons.warehouse},
-  ];
-
   const steps = [
     {
-      label: 'Order Type',
-      component: (
-        <OrderTypeSelectionView
+      label: 'Order\nType',
+      components: [
+        <OrderPaymentView
+          id={1.1}
           handleOrderDetail={handleOrderDetail}
           orderDetails={orderDetails}
-        />
-      ),
+          step={2.1}
+        />,
+      ],
     },
     {
-      label: 'Choose Product',
-      component: (
+      label: 'Choose\nProduct',
+      components: [
         <ProductSelectionView
+          id={2.1}
           handleOrderDetail={handleOrderDetail}
           products={products}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
-        />
-      ),
-    },
-    {
-      label: 'Choose Product Quantity',
-      component: (
+          step={2.2}
+        />,
+
         <ProductQuantityView
+          id={2.2}
           handleOrderDetail={handleOrderDetail}
           orderDetails={orderDetails}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
-        />
-      ),
+          step={3.1}
+        />,
+      ],
     },
     {
-      label: 'Choose Transport Mode',
-      component: (
+      label: 'Choose\nTransport\nMode',
+      components: [
+        <LocationsView
+          id={3.1}
+          handleOrderDetail={handleOrderDetail}
+          orderDetails={orderDetails}
+          expandedOrder={expandedOrder}
+          toggleAccordion={toggleAccordion}
+          step={3.2}
+        />,
+
         <TransportView
-          orderDetails={orderDetails}
+          id={3.2}
           handleOrderDetail={handleOrderDetail}
-          id="location"
-          details={locations}
+          orderDetails={orderDetails}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
-        />
-      ),
+          step={4.1}
+        />,
+      ],
     },
     {
-      label: 'Order Summary',
-      component: (
+      label: 'Order\nSummary',
+      components: [
         <OrderTypeView
+          id={4.1}
           orderDetails={orderDetails}
           handleOrderDetail={handleOrderDetail}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
-        />
-      ),
+        />,
+      ],
     },
-    {label: 'Order Summary'},
   ];
+
+  const renderComponent = () => {
+    const stepStr = currentStep?.toString();
+    const [mainStep, subStep] = stepStr?.split('.')?.map(Number);
+    return steps[mainStep - 1]?.components[subStep - 1];
+  };
 
   return (
     <View style={styles.container}>
-      <StepperView steps={steps} currentStep={currentStep} />
-      {steps[currentStep - 1]?.component}
+      <StepperView
+        steps={steps}
+        currentStep={currentStep}
+        handleOrderDetail={handleOrderDetail}
+      />
+      {renderComponent()}
     </View>
   );
 };

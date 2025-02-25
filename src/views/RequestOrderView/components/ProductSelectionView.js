@@ -8,12 +8,12 @@ import {
 import React from 'react';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
-import {icons} from '../../../assets';
+import {icons, images} from '../../../assets';
 import {DMSansSemiBold} from '../../../components';
 
-const ProductSelectionView = ({handleOrderDetail, products}) => {
+const ProductSelectionView = ({handleOrderDetail, products, step, id}) => {
   const handlePress = item => {
-    handleOrderDetail({value: item, property: 'product', step: 3});
+    handleOrderDetail({value: item, property: 'product', step: step, id: id});
   };
   return (
     <View style={styles.container}>
@@ -27,8 +27,8 @@ const ProductSelectionView = ({handleOrderDetail, products}) => {
           <TouchableOpacity
             onPress={() => handlePress(product)}
             style={styles.product}
-            key={product.id}>
-            <Image source={product?.image} style={styles.productImage} />
+            key={product?.id}>
+            <Image source={images.mopBag} style={styles.productImage} />
             <DMSansSemiBold
               style={styles.productLabel}
               name={product?.productName}
@@ -67,22 +67,25 @@ const styles = StyleSheet.create({
     fontSize: vw * 4.5,
   },
   productsContainer: {
+    width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
-
-    gap: vw * 2,
+    paddingVertical: vh * 2,
   },
   product: {
+    width: '46%',
     justifyContent: 'center',
+    marginHorizontal: '2%',
     alignItems: 'center',
+    borderRadius: vw * 2,
+    marginBottom: vh,
+    backgroundColor: COLORS.white,
+    paddingVertical: vh * 2,
+  },
+  productLabel: {fontSize: vw * 3},
+  productImage: {
     height: vh * 15,
     width: vw * 29,
-    backgroundColor: COLORS.white,
-    borderRadius: vw * 2,
-    paddingHorizontal: vw * 2,
-    paddingVertical: vw * 2,
-    gap: vw * 1,
+    resizeMode: 'contain',
   },
-  productLabel: {fontSize: vw * 3, flexWrap: 'wrap'},
-  productImage: {height: vw * 20, width: vw * 20, resizeMode: 'contain'},
 });

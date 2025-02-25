@@ -37,7 +37,12 @@ const WelcomeView = ({onPressLogin}) => {
           buttonName={'Copy UUID'}
           icon={icons.copy}
         />
-        <InputField secureTextEntry containerStyle={styles.inputContainer} />
+        <InputField
+          secureTextEntry
+          containerStyle={styles.inputContainer}
+          inputLabel="Dealer ID"
+          placeholder="Enter your password"
+        />
         <IconButton
           onPress={onPressLogin}
           buttonName={'Login'}

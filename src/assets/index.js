@@ -14,8 +14,8 @@ export const images = {
   dap: require('./images/dap.png'),
   mop: require('./images/mop.png'),
   sap: require('./images/sap.png'),
-  sonaUrea: require('./images/sonaUrea.png'),
   ffcLogoDashed: require('./images/ffcLogoDashed.png'),
+  mopBag: require('./images/mopBag.png'),
 };
 
 export const icons = {
@@ -51,6 +51,7 @@ export const icons = {
   call: require('./icons/call.png'),
   download: require('./icons/download.png'),
   cashOrder: require('./icons/cashOrder.png'),
+  cashOrderTwo: require('./icons/cashOrderTwo.png'),
   credit: require('./icons/credit.png'),
   dfc: require('./icons/dfc.png'),
   stepperTick: require('./icons/stepperTick.png'),
@@ -88,6 +89,15 @@ export const icons = {
   drawer: require('./icons/drawer.png'),
   notifications: require('./icons/notification.png'),
 
+  factory: require('./icons/factory.png'),
+  companyTruck: require('./icons/companyTruck.png'),
+  personalTruck: require('./icons/personalTruck.png'),
+  signup: require('./icons/signup.png'),
+  mail: require('./icons/mail.png'),
+  otpVerification: require('./icons/otpVerification.png'),
+  forgotPassword: require('./icons/forgotPassword.png'),
+  idCard: require('./icons/idCard.png'),
+  authArrowBack: require('./icons/authArrowBack.png'),
 };
 
 export const tabIcons = {
