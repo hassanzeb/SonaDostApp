@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   },
   headingContainer: {
     alignItems: 'center',
-    marginBottom: vh * 2, // Add some space between the heading and the circles
+    marginBottom: vh * 2,
   },
   headingText: {
     fontSize: vh * 2.5,
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   subHeadingText: {
     fontSize: vh * 1.8,
     color: COLORS.black,
-    marginTop: vh * 1, // Space between the heading and subtitle
+    marginTop: vh * 1,
   },
   iconWrapper: {
     position: 'absolute',
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     height: vh * 5.7,
     width: vw * 40,
     position: 'absolute',
-    right: -43,
+    right: -vw * 11.1,
   },
   arcIcon: {
     resizeMode: 'stretch',
