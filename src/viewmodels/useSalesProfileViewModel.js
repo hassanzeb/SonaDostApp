@@ -66,7 +66,7 @@ const useSalesProfileViewModel = () => {
       totalMonthSales = totalMonthSales + monthlySales;
       totalYearSales = totalYearSales + yearlySales;
     });
-    if (type == 'month') {
+    if (type === 'month') {
       return totalMonthSales;
     }
     return totalYearSales;

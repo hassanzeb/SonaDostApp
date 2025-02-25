@@ -75,7 +75,7 @@ const FfcView = ({data, toggleTab, tab, loading}) => {
       <FlatList
         renderItem={renderItem}
         data={data}
-        keyExtractor={item => item?.ROWID?.toString()}
+        keyExtractor={item => item?.id}
         ListHeaderComponent={flatListHeader}
         ListFooterComponent={loading ? Loading : flatListFooter}
         contentContainerStyle={styles.seperator}

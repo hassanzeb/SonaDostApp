@@ -25,15 +25,14 @@ const TableView = ({
     return (
       <View key={item?.ROWID} style={styles.rowContainer}>
         {headers?.map((header, headerIndex) => {
-          return header.key === 'detail' ? (
-            <>
+          return header?.key === 'detail' ? (
+            <React.Fragment key={headerIndex}>
               <TouchableOpacity
                 onPress={() => {
                   if (onPressDetails) {
                     onPressDetails(index);
                   }
                 }}
-                key={headerIndex}
                 style={styles.iconContainer}>
                 <Image source={icons.eyeIcon} style={styles.icon} />
               </TouchableOpacity>
@@ -42,7 +41,7 @@ const TableView = ({
                   <Image source={icons.edit} style={styles.editIcon} />
                 </TouchableOpacity>
               )}
-            </>
+            </React.Fragment>
           ) : (
             <View
               key={headerIndex}
@@ -58,7 +57,7 @@ const TableView = ({
   return (
     <View style={styles.tableContainer}>
       <View style={styles.headerContainer}>
-        {headers.map((header, index) => (
+        {headers?.map((header, index) => (
           <View key={index} style={styles.headerCell}>
             <DMSansSemiBold style={styles.headerText} name={header?.name} />
           </View>
@@ -66,7 +65,7 @@ const TableView = ({
       </View>
       <FlatList
         data={data}
-        keyExtractor={(item, index) => item?.ROWID?.toString()}
+        keyExtractor={(item, index) => index}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.paddingBottom}
