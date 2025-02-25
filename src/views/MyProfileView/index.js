@@ -2,9 +2,9 @@ import React from 'react';
 import {FlatList, View} from 'react-native';
 import styles from './styles';
 import {SingleProfileView} from './components';
-import {Loading} from '../../components';
+import {Loading, NoteContainer} from '../../components';
 
-const MyProfileView = ({data, loading}) => {
+const MyProfileView = ({data, loading, onPressCall}) => {
   const renderItem = ({item, index}) => (
     <SingleProfileView
       value={item?.value}
@@ -16,10 +16,16 @@ const MyProfileView = ({data, loading}) => {
 
   return (
     <View style={styles.container}>
+      <NoteContainer
+        onPressCall={onPressCall}
+        containerStyle={styles.noteContainer}
+        note={'بنیادی معلومات میں تبدیلی کے لیے افسر سے رابطہ کریں'}
+      />
       <FlatList
         showsVerticalScrollIndicator={false}
         renderItem={!loading && renderItem}
         key={'profile'}
+        contentContainerStyle={styles.paddingView}
         data={data}
         ListFooterComponent={loading && Loading}
       />

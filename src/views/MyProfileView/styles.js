@@ -6,8 +6,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
-    paddingHorizontal: vw * 3,
+  },
+  noteContainer: {
+    justifyContent: 'center',
+  },
+  paddingView: {
     paddingVertical: vh * 2,
+    paddingHorizontal: vw * 3,
   },
 });
 export default styles;

@@ -2,6 +2,7 @@ import React from 'react';
 import {Image, StyleSheet, View} from 'react-native';
 import {vh, vw} from '../../../theme/dimenstion';
 import {DMSansBold, DMSansMedium} from '../../../components';
+import {COLORS} from '../../../theme/colors';
 
 const SingleProfileView = ({icon, label, value}) => {
   return (
@@ -14,7 +15,7 @@ const SingleProfileView = ({icon, label, value}) => {
         />
         <DMSansBold style={styles.value} name={value && value?.toUpperCase()} />
       </View>
-</View>
+    </View>
   );
 };
 export default SingleProfileView;
@@ -32,14 +33,16 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   rightView: {
+    width: '80%',
     marginLeft: vw * 3,
   },
   label: {
+    color: COLORS.darkBlue,
     textAlign: 'left',
     fontSize: vh * 1.5,
   },
   value: {
     textAlign: 'left',
-    fontSize: vh * 1.8,
+    fontSize: vh * 1.7,
   },
 });
