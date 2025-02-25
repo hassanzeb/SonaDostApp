@@ -59,6 +59,7 @@ const englishTitles = {
   FFCTax: 'FFC',
   TopUpRequest: 'Top Up Request',
   SalesOrderRequest: 'Request Order',
+  CreateSaleOrder: 'Request Order',
 };
 
 const urduTitles = {
@@ -124,11 +125,19 @@ const CustomHeader = props => {
             name={englishTitles[props?.route?.name]}
           />
         </View>
-        {props?.route?.name == 'TopUpRequest' ? (
+        {props?.route?.name == 'TopUpRequest' ||
+        props?.route?.name == 'SalesOrderRequest' ? (
           <LinearGradient
             style={styles.gradientButton}
             colors={COLORS.gradientButton}>
-            <TouchableOpacity style={styles.inherit}>
+            <TouchableOpacity
+              onPress={() => {
+                if (props?.route?.name == 'SalesOrderRequest') {
+                  navigation.navigate('CreateSaleOrder');
+                } else {
+                }
+              }}
+              style={styles.inherit}>
               <Image style={styles.addIcon} source={icons.addIcon} />
               <DMSansSemiBold style={styles.newButton} name={'New'} />
             </TouchableOpacity>
