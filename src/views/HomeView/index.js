@@ -34,7 +34,7 @@ const HomeView = ({menus, onPressMenu, onPressDrawerIcon}) => {
         contentContainerStyle={styles.paddingView}
         style={styles.container}
         showsVerticalScrollIndicator={false}>
-        <SemiCircularWidget />
+        <SemiCircularWidget onPress={(item) => onPressMenu(item)}/>
         <View
           style={[
             styles.row,

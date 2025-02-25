@@ -40,4 +40,6 @@ export const COLORS = {
   orangeGradient: ['#FF9252', '#FF3F15'],
   stepperticker: '#A1A1A1',
   authBackgroundColor: ['#FFECE9', '#FFFFFF'],
+  borderColor: '#DCE1E5',
+  remarks: '#D9BF00',
 };

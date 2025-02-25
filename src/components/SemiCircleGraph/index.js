@@ -7,8 +7,9 @@ import DMSansRegular from '../DMSansRegular';
 import DMSansBold from '../DMSansBold';
 import DMSansMedium from '../DMSansMedium';
 
-const SemiCircularWidget = () => {
+const SemiCircularWidget = ({onPress}) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
+
   const handlePress = index => {
     setSelectedIndex(index);
   };
@@ -23,6 +24,7 @@ const SemiCircularWidget = () => {
       value: 'PKR 500,003',
       icon: meterIcons.meterIcon6,
       button: 'Top-up Request',
+      to: 'TopUpRequest',
     },
     {
       number: 0.143,
@@ -30,6 +32,7 @@ const SemiCircularWidget = () => {
       value: 'PKR 500,000',
       icon: meterIcons.meterIcon5,
       button: 'Top-up Request',
+      to: 'TopUpRequest',
     },
     {
       number: 0.286,
@@ -37,6 +40,7 @@ const SemiCircularWidget = () => {
       value: 'PKR 500,001',
       icon: meterIcons.meterIcon4,
       button: 'Top-up Request',
+      to: 'TopUpRequest',
     },
     {
       number: 0.429,
@@ -56,6 +60,7 @@ const SemiCircularWidget = () => {
       value: '100',
       icon: meterIcons.meterIcon3,
       button: 'Sales Order Request',
+      to: 'SalesOrderRequest',
     },
     {
       number: 0.857,
@@ -63,6 +68,7 @@ const SemiCircularWidget = () => {
       value: '20',
       icon: meterIcons.meterIcon2,
       button: 'Sales Order Request',
+      to: 'SalesOrderRequest',
     },
     {
       number: 1,
@@ -70,6 +76,7 @@ const SemiCircularWidget = () => {
       value: '10',
       icon: meterIcons.meterIcon1,
       button: 'Sales Order Request',
+      to: 'SalesOrderRequest',
     },
   ].map(fraction => ({
     ...fraction,
@@ -135,8 +142,7 @@ const SemiCircularWidget = () => {
             style={styles.amount}
             name={angles[selectedIndex].value}
           />
-          <TouchableOpacity style={styles.reqButton}
-       
+          <TouchableOpacity style={styles.reqButton} onPress={() => onPress(angles[selectedIndex].to)}
           >
             <DMSansBold
             style={styles.heading}

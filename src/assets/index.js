@@ -101,6 +101,8 @@ export const icons = {
   searchIcon: require('./icons/searchIcon.png'),
   drawer: require('./icons/drawer.png'),
   notifications: require('./icons/notification.png'),
+  order: require('./icons/order.png'),
+  remarks: require('./icons/remarks.png'),
 };
 
 export const tabIcons = {

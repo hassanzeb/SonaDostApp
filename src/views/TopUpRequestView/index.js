@@ -4,6 +4,7 @@ import SummaryContainer from '../../components/SummaryContainer';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
+import { DMSansBold, InputField } from '../../components';
 
 const TopUpRequestView = ({data}) => {
     const renderItem = ({item, index}) => {
@@ -13,7 +14,7 @@ const TopUpRequestView = ({data}) => {
             title={'Request ID'}
             subtitle={item?.requestId}
             status={'Pay Here'}
-            statusColor={COLORS.view}
+            statusColor={item?.status === 'Paid' ? COLORS.darkGrey : COLORS.view}
             details={[
               {
                 label: 'Payment Status',
@@ -31,6 +32,14 @@ const TopUpRequestView = ({data}) => {
     };
   return (
     <View style={styles.container}>
+    <View style={styles.searchContainer}>        
+      <InputField         
+      setIcon={icons.searchIcon}
+      placeholder="Search"
+      containerStyle={styles.search}
+      />
+    </View>
+     <DMSansBold style={styles.title} name={'Top Up Payments'}/>
        <FlatList
       data={data}
       keyExtractor={(item) => item?.id}

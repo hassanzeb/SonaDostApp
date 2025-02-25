@@ -1,0 +1,80 @@
+import React from 'react';
+import {FlatList, TouchableOpacity, View} from 'react-native';
+import SummaryContainer from '../../components/SummaryContainer';
+import {COLORS} from '../../theme/colors';
+import {icons} from '../../assets';
+import styles from './styles';
+import {DMSansSemiBold, InputField} from '../../components';
+
+const SalesOrderRequestView = ({
+  data,
+  filteredData,
+  setSelectedStatus,
+  selectedStatus,
+}) => {
+  const renderItem = ({item, index}) => {
+    return (
+      <SummaryContainer
+        key={index}
+        title={'Request ID'}
+        subtitle={item?.requestId}
+        product={item?.product}
+        status={'Order Now'}
+        statusColor={
+          item?.status === 'Approved' ? COLORS.view : COLORS.darkGrey
+        }
+        details={[
+          {
+            label: 'Order Status',
+            value: item?.status,
+            icon: icons.order,
+          },
+          {
+            label: 'Amount',
+            value: item?.amount,
+            icon: icons.coins,
+          },
+        ]}
+        remarks
+      />
+    );
+  };
+  return (
+    <View style={styles.container}>
+      <View style={styles.searchContainer}>
+        <InputField
+          setIcon={icons.searchIcon}
+          placeholder="Search"
+          containerStyle={styles.search}
+        />
+      </View>
+      <View style={styles.buttonContainer}>
+        {['Pending', 'Approved', 'Rejected'].map(status => (
+          <TouchableOpacity
+            key={status}
+            style={[
+              styles.button,
+              selectedStatus === status && styles.activeButton,
+            ]}
+            onPress={() => setSelectedStatus(status)}>
+            <DMSansSemiBold
+              style={
+                selectedStatus === status
+                  ? styles.activeText
+                  : styles.buttonText
+              }
+              name={status}
+            />
+          </TouchableOpacity>
+        ))}
+      </View>
+      <FlatList
+        data={filteredData}
+        keyExtractor={item => item?.id}
+        renderItem={renderItem}
+      />
+    </View>
+  );
+};
+
+export default SalesOrderRequestView;

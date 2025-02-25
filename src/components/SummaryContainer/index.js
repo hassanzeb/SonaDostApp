@@ -6,7 +6,7 @@ import { vw, vh } from '../../theme/dimenstion';
 import { icons } from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 
-const SummaryContainer = ({ title, requestId, subtitle, details, status, statusColor, product, balanceQuota }) => {
+const SummaryContainer = ({ title, requestId, subtitle, details, status, statusColor, product, balanceQuota, remarks }) => {
   return (
     <LinearGradient
         colors={[COLORS.summaryTopGradient, COLORS.white]} style={styles.container}>
@@ -54,10 +54,15 @@ const SummaryContainer = ({ title, requestId, subtitle, details, status, statusC
               <DMSansSemiBold style={styles.label} name="Product: " />
               <DMSansMedium style={styles.label} name={product} />
             </View>
-            <View style={styles.productColumn}>
+            {remarks ? (
+              <View style={styles.remarksColumn}>
+              <Image source={icons.remarks} style={styles.remarkIcon} />
+              <DMSansSemiBold style={styles.label} name="View Remarks" />
+              </View>
+            ) : (<View style={styles.productColumn}>
               <DMSansSemiBold style={styles.label} name="Balance Quota: " />
               <DMSansMedium style={styles.label} name={balanceQuota} />
-            </View>
+            </View>)}
           </View>
         )}
       </View>
@@ -130,6 +135,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginVertical: vh * 0.5,
+    width: vh * 15,
   },
   row:{
     alignItems: 'flex-start'
@@ -162,4 +168,19 @@ const styles = StyleSheet.create({
     width: '50%', 
     flexDirection: 'row',
   },
+  remarksColumn:{
+    flexDirection: 'row',
+    backgroundColor: COLORS.remarks,
+    width: '40%', 
+    justifyContent: 'flex-end',
+    paddingHorizontal: vw * 3,
+    paddingVertical: vh * 0.5,
+    borderRadius: 50,
+    marginLeft: vh * 4,
+  },
+  remarkIcon:{
+    width: vw * 4,
+    height: vw * 4,
+    marginRight: vw * 2,
+  }
 });

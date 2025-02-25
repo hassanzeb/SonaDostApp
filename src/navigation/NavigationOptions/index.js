@@ -56,6 +56,8 @@ const englishTitles = {
   InvoiceReport: 'Invoice Report',
   Pdf: 'PDF',
   FFCTax: 'FFC',
+  TopUpRequest: 'Top Up Request',
+  SalesOrderRequest: 'Request Order'
 };
 
 const urduTitles = {
