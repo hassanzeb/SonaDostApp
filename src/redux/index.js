@@ -6,7 +6,8 @@ import {authReducer} from './authSlice';
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-};
+};  
+//asdasd
 const rootReducer = combineReducers({
   auth: authReducer,
 });
