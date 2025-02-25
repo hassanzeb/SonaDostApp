@@ -22,18 +22,21 @@ const SemiCircularWidget = () => {
       label: 'DCF',
       value: 'PKR 500,003',
       icon: meterIcons.meterIcon6,
+      button: 'Top-up Request',
     },
     {
       number: 0.143,
       label: 'Credit',
       value: 'PKR 500,000',
       icon: meterIcons.meterIcon5,
+      button: 'Top-up Request',
     },
     {
       number: 0.286,
       label: 'Cash',
       value: 'PKR 500,001',
       icon: meterIcons.meterIcon4,
+      button: 'Top-up Request',
     },
     {
       number: 0.429,
@@ -52,18 +55,21 @@ const SemiCircularWidget = () => {
       label: 'Sales Order Request Pending',
       value: '100',
       icon: meterIcons.meterIcon3,
+      button: 'Sales Order Request',
     },
     {
       number: 0.857,
       label: 'Sales Order Request Approved',
       value: '20',
       icon: meterIcons.meterIcon2,
+      button: 'Sales Order Request',
     },
     {
       number: 1,
       label: 'Pending Sales Order',
       value: '10',
       icon: meterIcons.meterIcon1,
+      button: 'Sales Order Request',
     },
   ].map(fraction => ({
     ...fraction,
@@ -129,8 +135,15 @@ const SemiCircularWidget = () => {
             style={styles.amount}
             name={angles[selectedIndex].value}
           />
-        </View>
-        
+          <TouchableOpacity style={styles.reqButton}
+       
+          >
+            <DMSansBold
+            style={styles.heading}
+            name={angles[selectedIndex].button}
+          />     
+          </TouchableOpacity>
+        </View>        
       </View>
     </View>
   );
@@ -140,6 +153,7 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     height: vh * 15,
+    marginBottom: vh * 2,
   },
   headingContainer: {
     alignItems: 'center',
@@ -222,6 +236,15 @@ const styles = StyleSheet.create({
   },
   bottomSpace: {
     bottom: vh * 8,
+  },
+  reqButton:{
+    borderWidth: 1,
+    borderColor: COLORS.black,
+    borderRadius: vh * 4,
+    width: '44%',
+    alignSelf: 'center',
+    padding: '3%',
+    marginTop: vh,
   },
 });
 

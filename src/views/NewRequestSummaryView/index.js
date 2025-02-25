@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 import {FlatList, View} from 'react-native';
 import SummaryContainer from '../../components/SummaryContainer';
 import {COLORS} from '../../theme/colors';
@@ -6,30 +6,34 @@ import {icons} from '../../assets';
 import styles from './styles';
 
 const NewRequestSummaryView = ({data}) => {
-    const renderItem = ({item, index}) => (
-        <SummaryContainer
-        key={index}
-        requestId={item?.requestId}
-        subtitle={item?.dealerName}
-        product={item?.product}
-        balanceQuota={item?.balanceQuota}
-        status={'View'}
-        statusColor={COLORS.view}
-        details={[
-            { label: 'Product Quality', value: item?.productQuality, icon: icons.quota },
-            { label: 'Amount', value: item?.amount, icon: icons.coins },
-        ]}
-        />
-    );
+  const renderItem = ({item, index}) => (
+    <SummaryContainer
+      key={index}
+      requestId={item?.requestId}
+      subtitle={item?.dealerName}
+      product={item?.product}
+      balanceQuota={item?.balanceQuota}
+      status={'View'}
+      statusColor={COLORS.view}
+      details={[
+        {
+          label: 'Product Quality',
+          value: item?.productQuality,
+          icon: icons.quota,
+        },
+        {label: 'Amount', value: item?.amount, icon: icons.coins},
+      ]}
+    />
+  );
   return (
     <View style={styles.container}>
-    <FlatList
-    data={data}
-    keyExtractor={(item) => item?.id}
-    renderItem={renderItem}
-  />
-  </View>
-  )
-}
+      <FlatList
+        data={data}
+        keyExtractor={item => item?.id}
+        renderItem={renderItem}
+      />
+    </View>
+  );
+};
 
-export default NewRequestSummaryView
+export default NewRequestSummaryView;
