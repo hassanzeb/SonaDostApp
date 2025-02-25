@@ -19,10 +19,10 @@ const InputField = ({
   setIcon = null,
   placeholder,
   disabled = false,
+  textInInput = true,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const Wrapper = secureTextEntry ? TouchableOpacity : View;
-  const passwordIcon = showPassword ? icons.eyeIcon : icons.eyeIcon;
   return (
     <View
       style={[
@@ -31,7 +31,9 @@ const InputField = ({
         disabled && {backgroundColor: COLORS.grey},
       ]}>
       <View style={styles.textcontainer}>
-        <DMSansRegular name={inputLabel} style={styles.label} />
+        {textInInput && (
+          <DMSansRegular name={inputLabel} style={styles.label} />
+        )}
         <TextInput
           secureTextEntry={showPassword ? secureTextEntry : false}
           placeholder={placeholder}
@@ -46,7 +48,7 @@ const InputField = ({
           style={styles.iconView}>
           <Image
             style={styles.eyeIcon}
-            source={secureTextEntry ? passwordIcon : setIcon}
+            source={secureTextEntry ? icons.eyeIcon : setIcon}
           />
         </Wrapper>
       )}
