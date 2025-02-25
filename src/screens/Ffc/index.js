@@ -5,9 +5,15 @@ import useFfcViewModel from '../../viewmodels/useFfcViewModal';
 const Ffc = () => {
   const {states, functions} = useFfcViewModel();
   const {data, tab, loading} = states;
-  const {toggleTab} = functions;
+  const {toggleTab, onPressOpenLink} = functions;
   return (
-    <FfcView data={data} tab={tab} loading={loading} toggleTab={toggleTab} />
+    <FfcView
+      onPressOpenLink={onPressOpenLink}
+      data={data}
+      tab={tab}
+      loading={loading}
+      toggleTab={toggleTab}
+    />
   );
 };
 

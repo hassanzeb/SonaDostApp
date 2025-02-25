@@ -26,10 +26,10 @@ const useSalesProfileViewModel = () => {
           const type = match[2] === 'MSALE' ? 'monthSales' : 'yearSales';
           let item = transformedArray.find(item => item.name === name);
           if (!item) {
-            item = {name, monthSales: '0.000', yearSales: '0.000'};
+            item = {name, monthSales: '0.00', yearSales: '0.00'};
             transformedArray.push(item);
           }
-          item[type] = data[key];
+          item[type] = parseFloat(data[key]);
         }
       }
     });

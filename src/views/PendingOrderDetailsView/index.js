@@ -16,8 +16,9 @@ const PendingOrderDetailsView = ({
         details={pendingDetails(item)}
         onToggle={() => toggleAccordion(index)}
         isExpanded={item?.isOpen == undefined ? true : item?.isOpen}
-        title={item?.title}
-        expandable isBold
+        title={item?.PROD ?? '--'}
+        expandable
+        isBold
       />
     );
   };
@@ -33,7 +34,7 @@ const PendingOrderDetailsView = ({
       {data?.length > 0 && (
         <DMSansSemiBold
           style={styles.timestamp}
-          name={`As on ${moment().format('MMMM DD, YYYY HH:MM:SS A')}`}
+          name={`As on ${moment().format('MMMM DD, YYYY hh:m:ss A')}`}
         />
       )}
     </View>

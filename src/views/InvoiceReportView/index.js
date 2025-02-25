@@ -51,7 +51,7 @@ const InvoiceReportView = ({
   );
   return (
     <View style={styles.noteViewContainer}>
-      <NoteContainer note={'نیلے رنگ میں درج آرڈرز مکمل انوائس ہو چکے ہیں۔'} />
+      <NoteContainer note={"نوٹ: پچھلے تین دن تک کی پلانٹ / رپورٹ انوائسز درج نہیں ہیں۔"} />
       <View style={styles.container}>
         <FlatList
           data={data}

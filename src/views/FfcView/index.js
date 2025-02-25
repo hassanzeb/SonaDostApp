@@ -4,9 +4,13 @@ import styles from './styles';
 import {DMSansBold, DMSansRegular, Loading} from '../../components';
 import SingleTaxCertificateView from './component/SingleTaxCertificateView';
 
-const FfcView = ({data, toggleTab, tab, loading}) => {
-  const renderItem = ({item}) => (
-    <SingleTaxCertificateView key={item?.ROWID} data={item?.validity} />
+const FfcView = ({data, toggleTab, tab, loading, onPressOpenLink}) => {
+  const renderItem = ({item, index}) => (
+    <SingleTaxCertificateView
+      onPressLink={() => onPressOpenLink(item?.LINK)}
+      key={index}
+      data={item?.VALID}
+    />
   );
   const flatListHeader = () => (
     <View style={styles.headerContainer}>
@@ -75,7 +79,8 @@ const FfcView = ({data, toggleTab, tab, loading}) => {
       <FlatList
         renderItem={renderItem}
         data={data}
-        keyExtractor={item => item?.id}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={(item, index) => index?.toString()}
         ListHeaderComponent={flatListHeader}
         ListFooterComponent={loading ? Loading : flatListFooter}
         contentContainerStyle={styles.seperator}

@@ -2,6 +2,8 @@ import React from 'react';
 import {View} from 'react-native';
 import styles from './styles';
 import {DMSansBold, DMSansMedium, TableView} from '../../components';
+import {formatCurrency} from '../../utils';
+import moment from 'moment';
 
 const AccountBalanceView = ({
   headers,
@@ -17,7 +19,7 @@ const AccountBalanceView = ({
       <DMSansBold style={styles.dealerInfo} name={dealerName ?? '--'} />
       <DMSansMedium
         style={styles.dateTime}
-        name={'As on January 22,2025 11:09:01 AM'}
+        name={`As on ${moment().format('MMMM DD,YYYY hh:mm:ss A')}`}
       />
       <View style={styles.row}>
         <DMSansBold style={styles.disclaimer} name={'[Disclaimer'} />
@@ -33,18 +35,25 @@ const AccountBalanceView = ({
           <View style={styles.footer}>
             <DMSansMedium
               style={styles.amount}
-              name={`FFC Product Balance (Rs): ${returnBalances('ffc')}`}
+              name={`FFC Product Balance (Rs): ${formatCurrency(
+                returnBalances('ffc'),
+              )}`}
             />
           </View>
           <View style={styles.footer}>
             <DMSansMedium
               style={styles.amount}
-              name={`FFBL Product Balance (Rs): ${returnBalances('ffbl')}`}
+              name={`FFBL Product Balance (Rs): ${formatCurrency(
+                returnBalances('ffbl'),
+              )}`}
             />
           </View>
           <View style={styles.simpleSpaceBetween}>
             <DMSansBold style={styles.amountBold} name={'Total (Rs):'} />
-            <DMSansBold style={styles.amountBold} name={returnBalances()} />
+            <DMSansBold
+              style={styles.amountBold}
+              name={formatCurrency(returnBalances())}
+            />
           </View>
         </>
       )}

@@ -119,6 +119,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   rowCell: {
+    textAlign: 'left',
     paddingVertical: vh * 1.5,
   },
   rowText: {

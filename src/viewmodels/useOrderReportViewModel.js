@@ -10,6 +10,7 @@ const useOrderReportViewMdodel = () => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
+
   const getSalesOrders = async () => {
     let apiData = {
       'sap-client': '500',

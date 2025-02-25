@@ -4,6 +4,7 @@ import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {Linking} from 'react-native';
 import {useSelector} from 'react-redux';
+import moment from 'moment';
 
 const useInvoiceReportViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -37,7 +38,12 @@ const useInvoiceReportViewModel = () => {
 
   const getF1Details = item => [
     {label: 'Invoice Number:', value: item.INVNO ?? 'N/A'},
-    {label: 'Date:', value: item.BILLDATE ?? 'N/A'},
+    {
+      label: 'Date:',
+      value: item.BILLDATE
+        ? moment(item?.BILLDATE, 'DDMMYYYY').format('DD-MM-YYYY')
+        : 'N/A',
+    },
     {label: 'Product:', value: item.PROD ?? 'N/A'},
     {label: 'Quantity:', value: item.QTY ?? 'N/A'},
     {label: 'Plant/ Port/ Warehouse:', value: item.NAME ?? 'N/A'},

@@ -1,56 +1,55 @@
 import {useCallback, useState} from 'react';
 import endpoints from '../api/endpoints';
 import {get} from '../api';
-import { useFocusEffect } from '@react-navigation/native';
-
-
+import {useFocusEffect} from '@react-navigation/native';
+import {Linking} from 'react-native';
 
 const useFfcViewModel = () => {
   const [tab, setTab] = useState('ffc');
-  const [apiData, setApiData] = useState();
-  const [loading, setloading] = useState(true)
+  const [data, setData] = useState([]);
+  const [loading, setloading] = useState(false);
 
   const getTaxData = async () => {
     try {
-      let api_data = {
-          'sap-client': '500',
-          filter: `COMP eq 'FFC'`,
-          format: 'json',
-      }
-      const res = await get(endpoints?.tec?.getTaxData );
+      let apiData = {
+        'sap-client': '500',
+        $filter: `COMP eq '${tab == 'ffc' ? 'FFC' : 'FFBL'}'`,
+        $format: 'json',
+      };
+      setloading(true);
+      const res = await get(endpoints.tec.getTaxData, apiData);
       if (res?.d?.results) {
-        const formattedData = res.d.results.map((item, index) => ({
-          id: index + 1,
-          validity: item.VALID,
-          url: item.LINK,
-        }));
-        setApiData(formattedData);
+        setData(res?.d?.results);
       }
     } catch (error) {
       console.error('Error fetching tax data:', error);
-    }finally{
-      setloading(false)
+    } finally {
+      setloading(false);
     }
   };
 
+  const onPressOpenLink = url => {
+    Linking.openURL(url);
+  };
+
   const toggleTab = id => {
-    console.log(id);
     setTab(id);
   };
 
-   useFocusEffect(
-      useCallback(() => {
-        getTaxData();
-      }, []),
-    );
+  useFocusEffect(
+    useCallback(() => {
+      getTaxData();
+    }, [tab]),
+  );
   return {
     states: {
-      data: apiData,
+      data,
       tab,
-      loading
+      loading,
     },
     functions: {
       toggleTab,
+      onPressOpenLink,
     },
   };
 };

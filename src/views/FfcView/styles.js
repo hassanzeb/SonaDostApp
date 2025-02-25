@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
   activeTabContainer: {
     backgroundColor: COLORS.yellow,
     paddingHorizontal: vw * 2,
-    paddingVertical: vh * 1,
+    paddingVertical: vh,
     width: '50%',
     fontSize: vh * 2.5,
   },

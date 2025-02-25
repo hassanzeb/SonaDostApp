@@ -1,5 +1,5 @@
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {useCallback, useEffect, useState} from 'react';
+import {useNavigation} from '@react-navigation/native';
+import {useEffect, useState} from 'react';
 import {fonts} from '../assets/fonts';
 import {COLORS} from '../theme/colors';
 import {vh, vw} from '../theme/dimenstion';

@@ -30,6 +30,7 @@ const OrderReportView = ({
         read={item?.read}
         onToggle={() => toggleAccordion(index)}
         issuedDate={item?.issuedDate}
+        isDelivered={item?.DELIVERED == 'Yes' ? true : false}
         isExpanded={item?.isOpen == undefined ? true : item?.isOpen}
       />
     );

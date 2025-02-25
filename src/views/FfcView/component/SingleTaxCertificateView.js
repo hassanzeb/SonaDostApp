@@ -5,9 +5,12 @@ import {DMSansMedium, DMSansRegular} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
 
-const SingleTaxCertificateView = ({data}) => {
+const SingleTaxCertificateView = ({data, onPressLink}) => {
   return (
-    <TouchableOpacity style={styles.item}>
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={onPressLink}
+      style={styles.item}>
       <Image source={icons.download} />
       <View style={styles.textContainer}>
         <DMSansMedium name="Validity:" style={styles.text} />

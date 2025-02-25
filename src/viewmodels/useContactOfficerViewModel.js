@@ -3,15 +3,15 @@ import {Linking} from 'react-native';
 const useContactOfficerViewModel = () => {
   const data = [
     {
-      title: 'Head of sale district',
+      title: 'Head of Sale District',
       name: 'Sanaullah Khan',
-      cell: '03003875386',
+      cell: '0300 3875386',
       email: 'hos_multan@ffc.com.pk',
     },
     {
       title: 'Agri Services Officer',
       name: 'Niaz Ahmed',
-      cell: '03337202234',
+      cell: '0333 7202234',
       email: 'aso_multan@ffc.com.pk',
     },
   ];
