@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     width: '47%',
     height: vh * 15,
-    borderColor: COLORS.borderColor + '88',
+    borderColor: COLORS.borderColor,
     borderWidth: 1,
   },
   tocuhableContainer: {
