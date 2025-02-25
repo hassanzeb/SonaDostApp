@@ -19,26 +19,26 @@ const SemiCircularWidget = () => {
   const angles = [
     {
       number: 0,
-      label: 'ADASDASda',
-      value: 'PKR 500,000',
+      label: 'DCF',
+      value: 'PKR 500,003',
       icon: meterIcons.meterIcon6,
     },
     {
       number: 0.143,
-      label: '!@#!@31231',
-      value: 'PKR 500,001',
+      label: 'Credit',
+      value: 'PKR 500,000',
       icon: meterIcons.meterIcon5,
     },
     {
       number: 0.286,
-      label: 'ASDASDAWDASDa',
-      value: 'PKR 500,002',
+      label: 'Cash',
+      value: 'PKR 500,001',
       icon: meterIcons.meterIcon4,
     },
     {
       number: 0.429,
       label: '1231231231',
-      value: 'PKR 500,003',
+      value: 'PKR 500,002',
       icon: meterIcons.meterIcon4,
     },
     {
@@ -49,20 +49,20 @@ const SemiCircularWidget = () => {
     },
     {
       number: 0.714,
-      label: '!@#!@31231',
-      value: 'PKR 500,005',
+      label: 'Sales Order Request Pending',
+      value: '100',
       icon: meterIcons.meterIcon3,
     },
     {
       number: 0.857,
-      label: '!@#!@31231',
-      value: 'PKR 500,006',
+      label: 'Sales Order Request Approved',
+      value: '20',
       icon: meterIcons.meterIcon2,
     },
     {
       number: 1,
-      label: '!@#!@31231',
-      value: 'PKR 500,007',
+      label: 'Pending Sales Order',
+      value: '10',
       icon: meterIcons.meterIcon1,
     },
   ].map(fraction => ({
@@ -130,6 +130,7 @@ const SemiCircularWidget = () => {
             name={angles[selectedIndex].value}
           />
         </View>
+        
       </View>
     </View>
   );

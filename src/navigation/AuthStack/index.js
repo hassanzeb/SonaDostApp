@@ -12,11 +12,11 @@ const AuthStack = () => {
     <Stack.Navigator
       initialRouteName={'Welcome'}
       screenOptions={{headerShown: false}}>
-      {/* <Stack.Screen name="Welcome" component={Welcome} /> */}
-      {/* <Stack.Screen name="Disclaimer" component={Disclaimer} /> */}
-      {/* <Stack.Screen name="Signup" component={Signup} /> */}
-      {/* <Stack.Screen name="ForgotPassword" component={ForgetPassword} /> */}
-      {/* <Stack.Screen name="OtpVerification" component={OTPVerification} /> */}
+      <Stack.Screen name="Welcome" component={Welcome} />
+      <Stack.Screen name="Disclaimer" component={Disclaimer} />
+      <Stack.Screen name="Signup" component={Signup} />
+      <Stack.Screen name="ForgotPassword" component={ForgetPassword} />
+      <Stack.Screen name="OtpVerification" component={OTPVerification} />
       <Stack.Screen name="ResetPassword" component={ResetPassword} />
     </Stack.Navigator>
   );

@@ -1,16 +1,13 @@
-import {useSelector} from 'react-redux';
 import {icons} from '../assets';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useCallback, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
-
+import moment from 'moment';
 
 const useProfileViewModel = () => {
   const [profileData, setProfileData] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  const {user} = useSelector(state => state.auth);
 
   const getProfileData = async () => {
     let apiData = {
@@ -26,7 +23,6 @@ const useProfileViewModel = () => {
       }
     } catch (e) {
       console.log('EEe', e);
-
     } finally {
       setLoading(false);
     }
@@ -44,7 +40,13 @@ const useProfileViewModel = () => {
       label: 'Dealer Code',
       value: profileData?.CUSTCODE,
     },
-    {icon: icons.setUpDate, label: 'Set Up Date', value: profileData?.SETUPDAT},
+    {
+      icon: icons.setUpDate,
+      label: 'Set Up Date',
+      value: profileData?.SETUPDAT
+        ? moment(profileData?.SETUPDAT, 'DDMMYYYY').format('DD-MM-YYYY')
+        : '--',
+    },
     {
       icon: icons.proprietor,
       label: 'Proprietor',
@@ -60,15 +62,19 @@ const useProfileViewModel = () => {
     {
       icon: icons.call,
       label: 'Contact Person Cell Number',
-      value:profileData?.CONTCELL
+      value: profileData?.CONTCELL,
     },
-    {icon: icons.call, label: 'CNIC Number',   value: profileData?.CNIC},
+    {icon: icons.call, label: 'CNIC Number', value: profileData?.CNIC},
     {
       icon: icons.incomeTax,
       label: 'Income Tax Filer Status',
       value: profileData?.FILER,
     },
-    {icon: icons.ntnInfo, label: 'NTN Info', value: profileData?.NTN? profileData?.NTN : "n/a"},
+    {
+      icon: icons.ntnInfo,
+      label: 'NTN Info',
+      value: profileData?.NTN ? profileData?.NTN : 'n/a',
+    },
     {
       icon: icons.gstRegistrationsStatus,
       label: 'GST Registrations Status',
@@ -77,7 +83,7 @@ const useProfileViewModel = () => {
     {
       icon: icons.strnInfo,
       label: 'STRN Info',
-      value: profileData?.STRN? profileData?.STRN : "n/a",
+      value: profileData?.STRN ? profileData?.STRN : 'n/a',
     },
     {
       icon: icons.salesPoint,
@@ -104,7 +110,7 @@ const useProfileViewModel = () => {
   return {
     states: {
       data,
-      loading
+      loading,
     },
   };
 };
