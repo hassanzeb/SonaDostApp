@@ -10,6 +10,7 @@ import {vh, vw} from '../../theme/dimenstion';
 import {COLORS} from '../../theme/colors';
 import {DMSansSemiBold, NotoNastaliqSemiBold} from '../../components';
 import moment from 'moment';
+import LinearGradient from 'react-native-linear-gradient';
 
 const englishTitles = {
   Profile: 'My Profile',
@@ -57,7 +58,7 @@ const englishTitles = {
   Pdf: 'PDF',
   FFCTax: 'FFC',
   TopUpRequest: 'Top Up Request',
-  SalesOrderRequest: 'Request Order'
+  SalesOrderRequest: 'Request Order',
 };
 
 const urduTitles = {
@@ -123,10 +124,21 @@ const CustomHeader = props => {
             name={englishTitles[props?.route?.name]}
           />
         </View>
-        <NotoNastaliqSemiBold
-          name={urduTitles[props?.route?.name]}
-          style={[styles.title, {textAlign: 'right'}]}
-        />
+        {props?.route?.name == 'TopUpRequest' ? (
+          <LinearGradient
+            style={styles.gradientButton}
+            colors={COLORS.gradientButton}>
+            <TouchableOpacity style={styles.inherit}>
+              <Image style={styles.addIcon} source={icons.addIcon} />
+              <DMSansSemiBold style={styles.newButton} name={'New'} />
+            </TouchableOpacity>
+          </LinearGradient>
+        ) : (
+          <NotoNastaliqSemiBold
+            name={urduTitles[props?.route?.name]}
+            style={[styles.title, {textAlign: 'right'}]}
+          />
+        )}
       </View>
     </ImageBackground>
   );
@@ -169,5 +181,26 @@ const styles = StyleSheet.create({
   title: {
     color: COLORS.white,
     fontSize: vh * 2,
+  },
+  gradientButton: {
+    height: vh * 4.5,
+    width: vw * 22,
+    borderRadius: vw * 5,
+  },
+  inherit: {
+    flexDirection: 'row',
+    height: '100%',
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  addIcon: {
+    height: vh * 1.5,
+    width: vw * 7,
+    resizeMode: 'contain',
+  },
+  newButton: {
+    fontSize: vh * 1.7,
+    color: COLORS.white,
   },
 });

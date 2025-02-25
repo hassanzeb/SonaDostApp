@@ -42,4 +42,5 @@ export const COLORS = {
   authBackgroundColor: ['#FFECE9', '#FFFFFF'],
   borderColor: '#DCE1E5',
   remarks: '#D9BF00',
+  gradientButton: ['#FF9252', '#FF3F15'],
 };

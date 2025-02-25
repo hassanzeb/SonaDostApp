@@ -103,6 +103,7 @@ export const icons = {
   notifications: require('./icons/notification.png'),
   order: require('./icons/order.png'),
   remarks: require('./icons/remarks.png'),
+  addIcon: require('./icons/addIcon.png'),
 };
 
 export const tabIcons = {
