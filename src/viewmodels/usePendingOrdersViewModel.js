@@ -52,11 +52,72 @@ const usePendingOrdersViewModel = ({navigation}) => {
     navigation.navigate('PendingOrderDetails', {product: data[index].PROD});
   };
 
+  const chartData = [
+    {
+      value: 86.95,
+      label: 'Sona Urea',
+      color: '#8E8E93',
+      percentage: '4.71%',
+      strokeColor: '#8E8E93',
+      labelLineConfig: {color: '#8E8E93'},
+    },
+
+    {
+      value: 162.59,
+      label: 'Sona DAP',
+      color: '#34C9A5',
+      percentage: '8.81%',
+      strokeColor: '#34C9A5',
+      labelLineConfig: {color: '#34C9A5'},
+    },
+
+    {
+      value: 230.63,
+      label: 'FFC DAP',
+      color: '#FFD700',
+      percentage: '12.50%',
+      strokeColor: '#FFD700',
+      labelLineConfig: {color: '#FFD700'},
+    },
+
+    {
+      value: 121,
+      label: 'FFC SOP',
+      color: '#007AFF',
+      percentage: '6.56%',
+      labelLineConfig: {color: '#007AFF'},
+    },
+    {
+      value: 153.03,
+      label: 'FFC SOP',
+      color: '#FFA500',
+      percentage: '8.30%',
+      labelLineConfig: {color: '#FFA500'},
+    },
+
+    {
+      value: 131,
+      label: 'FFC MOP',
+      color: '#4B89DC',
+      percentage: '7.10%',
+      labelLineConfig: {color: '#4B89DC'},
+    },
+
+    {
+      value: 180.29,
+      label: 'Sona Zinc',
+      color: '#1ABC9C',
+      percentage: '9.77%',
+      labelLineConfig: {color: '#1ABC9C'},
+    },
+  ];
+
   return {
     states: {
       headers,
       loading,
       data,
+      chartData,
     },
     functions: {
       onPressEyeIcon,
