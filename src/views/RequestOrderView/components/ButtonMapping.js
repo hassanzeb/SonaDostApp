@@ -4,6 +4,7 @@ import {DMSansSemiBold} from '../../../components';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
+//
 
 const ButtonMapping = ({
   optionDetails,
