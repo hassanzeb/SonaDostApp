@@ -1,39 +1,57 @@
 import React from 'react';
-import { View, Image, StyleSheet } from 'react-native';
-import { DMSansBold, DMSansMedium, DMSansRegular, DMSansSemiBold } from '../../components';
-import { COLORS } from '../../theme/colors';
-import { vw, vh } from '../../theme/dimenstion';
-import { icons } from '../../assets';
+import {View, Image, StyleSheet, TouchableOpacity} from 'react-native';
+import {DMSansBold, DMSansMedium, DMSansSemiBold} from '../../components';
+import {COLORS} from '../../theme/colors';
+import {vw, vh} from '../../theme/dimenstion';
+import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 
-const SummaryContainer = ({ title, requestId, subtitle, details, status, statusColor, product, balanceQuota, remarks }) => {
+const SummaryContainer = ({
+  title,
+  requestId,
+  subtitle,
+  details,
+  status,
+  statusColor,
+  product,
+  balanceQuota,
+  remarks,
+  handlePress,
+  disabled = false,
+}) => {
   return (
     <LinearGradient
-        colors={[COLORS.summaryTopGradient, COLORS.white]} style={styles.container}>
+      colors={[COLORS.summaryTopGradient, COLORS.white]}
+      style={styles.container}>
       <View style={styles.header}>
-      <View style={styles.leftSection}>
-        <Image source={icons.dealer} style={styles.dealericon} />
-        {title && (<View style={styles.titleContainer}>
-            <DMSansBold style={styles.title} name={title}/>
-            <DMSansMedium style={styles.subtitle} name={subtitle}/>
-        </View>)}
-        {requestId && (
-          <View style={styles.requestRow}>
-          <View style={styles.reqContainer}>
-          <DMSansBold style={styles.subtitle} name={'Request ID: '}/>
-          <DMSansBold style={styles.subtitle} name={requestId}/>
-          </View>
-          <View style={styles.reqContainer}>
-          <DMSansBold style={styles.subtitle} name={'Dealer: '}/>
-          <DMSansBold style={styles.subtitle} name={subtitle}/>
-          </View>
-          </View>
-        )}
+        <View style={styles.leftSection}>
+          <Image source={icons.dealer} style={styles.dealericon} />
+          {title && (
+            <View style={styles.titleContainer}>
+              <DMSansBold style={styles.title} name={title} />
+              <DMSansMedium style={styles.subtitle} name={subtitle} />
+            </View>
+          )}
+          {requestId && (
+            <View style={styles.requestRow}>
+              <View style={styles.reqContainer}>
+                <DMSansBold style={styles.subtitle} name={'Request ID: '} />
+                <DMSansBold style={styles.subtitle} name={requestId} />
+              </View>
+              <View style={styles.reqContainer}>
+                <DMSansBold style={styles.subtitle} name={'Dealer: '} />
+                <DMSansBold style={styles.subtitle} name={subtitle} />
+              </View>
+            </View>
+          )}
         </View>
         {status && (
-          <View style={[styles.statusBadge, { backgroundColor: statusColor }]}>
-            <DMSansMedium style={styles.statusText} name={status}/>
-          </View>
+          <TouchableOpacity
+            style={[styles.statusBadge, {backgroundColor: statusColor}]}
+            onPress={handlePress}
+            disabled={disabled}>
+            <DMSansMedium style={styles.statusText} name={status} />
+          </TouchableOpacity>
         )}
       </View>
 
@@ -43,8 +61,8 @@ const SummaryContainer = ({ title, requestId, subtitle, details, status, statusC
             {item.icon && <Image source={item.icon} style={styles.icon} />}
 
             <View style={styles.row}>
-              <DMSansMedium style={styles.label} name={item.label}/>
-              <DMSansSemiBold style={styles.label} name={item.value}/>
+              <DMSansMedium style={styles.label} name={item.label} />
+              <DMSansSemiBold style={styles.label} name={item.value} />
             </View>
           </View>
         ))}
@@ -56,13 +74,15 @@ const SummaryContainer = ({ title, requestId, subtitle, details, status, statusC
             </View>
             {remarks ? (
               <View style={styles.remarksColumn}>
-              <Image source={icons.remarks} style={styles.remarkIcon} />
-              <DMSansSemiBold style={styles.label} name="View Remarks" />
+                <Image source={icons.remarks} style={styles.remarkIcon} />
+                <DMSansSemiBold style={styles.label} name="View Remarks" />
               </View>
-            ) : (<View style={styles.productColumn}>
-              <DMSansSemiBold style={styles.label} name="Balance Quota: " />
-              <DMSansMedium style={styles.label} name={balanceQuota} />
-            </View>)}
+            ) : (
+              <View style={styles.productColumn}>
+                <DMSansSemiBold style={styles.label} name="Balance Quota: " />
+                <DMSansMedium style={styles.label} name={balanceQuota} />
+              </View>
+            )}
           </View>
         )}
       </View>
@@ -87,7 +107,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 2,
     elevation: 5,
-    alignSelf: 'center', 
+    alignSelf: 'center',
   },
   header: {
     flexDirection: 'row',
@@ -99,13 +119,13 @@ const styles = StyleSheet.create({
   },
   leftSection: {
     flexDirection: 'row',
-    flex: 1, 
+    flex: 1,
   },
   titleContainer: {
     flex: 1,
-    alignItems: 'flex-start'
+    alignItems: 'flex-start',
   },
-  reqContainer:{
+  reqContainer: {
     flex: 1,
     alignItems: 'flex-start',
     flexDirection: 'row',
@@ -120,14 +140,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw * 3,
     paddingVertical: vh * 0.5,
     borderRadius: 50,
-  }, 
+  },
   statusText: {
     fontSize: vw * 3.5,
     color: COLORS.white,
   },
   detailsContainer: {
     flexDirection: 'row',
-    flexWrap: 'wrap', 
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     paddingHorizontal: vw,
   },
@@ -137,14 +157,14 @@ const styles = StyleSheet.create({
     marginVertical: vh * 0.5,
     width: vh * 15,
   },
-  row:{
-    alignItems: 'flex-start'
+  row: {
+    alignItems: 'flex-start',
   },
-  requestRow:{
+  requestRow: {
     alignItems: 'flex-start',
     marginRight: vh * 2,
   },
-  dealericon:{
+  dealericon: {
     width: vh * 5,
     height: vh * 5,
     objectFit: 'contain',
@@ -165,22 +185,22 @@ const styles = StyleSheet.create({
     borderColor: COLORS.borderColor,
   },
   productColumn: {
-    width: '50%', 
+    width: '50%',
     flexDirection: 'row',
   },
-  remarksColumn:{
+  remarksColumn: {
     flexDirection: 'row',
     backgroundColor: COLORS.remarks,
-    width: '40%', 
+    width: '40%',
     justifyContent: 'flex-end',
     paddingHorizontal: vw * 3,
     paddingVertical: vh * 0.5,
     borderRadius: 50,
     marginLeft: vh * 4,
   },
-  remarkIcon:{
+  remarkIcon: {
     width: vw * 4,
     height: vw * 4,
     marginRight: vw * 2,
-  }
+  },
 });

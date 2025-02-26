@@ -4,9 +4,9 @@ import ButtonMapping from './ButtonMapping';
 import OrderDetailView from './OrderDetailView';
 
 import {DMSansSemiBold} from '../../../components';
-import {icons} from '../../../assets';
 import {vh, vw} from '../../../theme/dimenstion';
 import StepNavigationButtonView from './StepNavigationButtonView';
+import {COLORS} from '../../../theme/colors';
 
 const LocationsView = ({
   id,
@@ -16,12 +16,9 @@ const LocationsView = ({
   toggleAccordion,
   orderDetails,
   handleCancelOrder,
+  locations,
 }) => {
   const [site, setSite] = useState('');
-  const locations = [
-    {label: 'Plant', value: 'Plant', icon: icons.factory},
-    {label: 'Warehouse', value: 'Warehouse', icon: icons.building},
-  ];
 
   const handlePress = () => {
     handleOrderDetail({value: site, property: 'location', step: step, id});
@@ -39,6 +36,7 @@ const LocationsView = ({
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
+        boxColor={COLORS.requestOrderTransportDetailsBox}
       />
       <StepNavigationButtonView
         handleNext={handlePress}

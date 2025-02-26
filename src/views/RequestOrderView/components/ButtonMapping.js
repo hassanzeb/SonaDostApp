@@ -13,7 +13,7 @@ const ButtonMapping = ({
 }) => {
   return (
     <View style={styles.container}>
-      {optionDetails.map((item, index) => (
+      {optionDetails?.map((item, index) => (
         <LinearGradient
           key={index}
           style={styles.subcontainer}
@@ -57,21 +57,22 @@ export default ButtonMapping;
 
 const styles = StyleSheet.create({
   container: {
+    width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'flex-start',
     marginBottom: vh * 2,
-    gap: vw * 2,
+    gap: '5%',
   },
   subcontainer: {
     display: 'flex',
     width: vw * 45,
-    borderRadius: vw * 3,
+    borderRadius: vw * 2.5,
     shadowColor: '#000000',
     shadowOffset: {width: 0, height: 5},
     shadowOpacity: 0.2,
     shadowRadius: 5,
-    elevation: 3,
+    elevation: 2,
   },
   button: {
     paddingVertical: vh * 2,

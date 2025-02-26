@@ -20,6 +20,7 @@ const SalesOrderRequestView = ({
         subtitle={item?.requestId}
         product={item?.product}
         status={'Order Now'}
+        disabled={item?.status !== 'Approved'}
         statusColor={
           item?.status === 'Approved' ? COLORS.view : COLORS.darkGrey
         }

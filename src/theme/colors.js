@@ -40,4 +40,7 @@ export const COLORS = {
   remarks: '#D9BF00',
   gradientButton: ['#FF9252', '#FF3F15'],
   modalCloseButton: '#8F8F8F',
+  requestOrderproductDetailsBox: ['#FFD9C0', '#FFFFFF00'],
+  requestOrderTransportDetailsBox: ['#EDEEFF', '#FFFFFF00'],
+
 };

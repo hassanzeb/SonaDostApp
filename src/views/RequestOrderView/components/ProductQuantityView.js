@@ -74,6 +74,8 @@ const ProductQuantityView = ({
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
+        boxColor={COLORS.requestOrderproductDetailsBox}
+        borderColor={{borderColor: COLORS.orange + 22}}
       />
       <StepNavigationButtonView
         handleNext={handleQuantity}

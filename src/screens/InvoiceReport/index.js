@@ -15,6 +15,7 @@ const InvoiceReport = () => {
       toggleAccordion={toggleAccordion}
       onPressViewInvoiceReport={onPressViewInvoiceReport}
     />
+    
   );
 };
 

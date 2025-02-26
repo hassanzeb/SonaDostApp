@@ -34,6 +34,7 @@ const DetailsContainer = ({
   issuedDate,
   read,
   isDelivered = false,
+  customStyleContainer,
 }) => {
   const handlePress = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -42,7 +43,7 @@ const DetailsContainer = ({
   return (
     <TouchableOpacity
       activeOpacity={0.8}
-      style={styles.container}
+      style={[styles.container, customStyleContainer]}
       onPress={handlePress}>
       {expandable && (
         <View style={styles.header}>

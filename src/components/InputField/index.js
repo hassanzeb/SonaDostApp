@@ -31,12 +31,11 @@ const InputField = ({
         disabled && {backgroundColor: COLORS.grey},
       ]}>
       <View style={styles.textcontainer}>
-        {textInInput && (
-          <DMSansRegular name={inputLabel} style={styles.label} />
-        )}
+        {inputLabel && <DMSansRegular name={inputLabel} style={styles.label} />}
         <TextInput
           secureTextEntry={showPassword ? secureTextEntry : false}
           placeholder={placeholder}
+          placeholderTextColor={COLORS.black}
           style={[styles.inputContainer]}
           editable={!disabled}
         />
@@ -63,10 +62,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginVertical: vh * 1.5,
+    marginVertical: vh * 0.5,
     backgroundColor: COLORS.white,
-    height: vh * 8,
-    paddingVertical: vh * 1,
+    height: vh * 7,
+    paddingVertical: vh,
     paddingLeft: vw * 3,
     borderRadius: vw * 4.5,
     borderColor: COLORS.black + 22,
@@ -76,10 +75,11 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'flex-start',
   },
-  label: {color: COLORS.black + 60, fontSize: vh * 1.5},
+  label: {color: COLORS.black, fontSize: vh * 1.5},
   inputContainer: {
+    padding: 0,
     width: '90%',
-    fontFamily: fonts.DMSans.regular,
+    fontFamily: fonts.DMSans.semibold,
     color: COLORS.textColor,
     fontSize: vh * 1.6,
   },

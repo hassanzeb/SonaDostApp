@@ -18,7 +18,6 @@ const OTPVerificationView = () => {
       <OtpInput
         numberOfDigits={4}
         focusColor="green"
-        // onFilled={onFillCode}
         focusStickBlinkingDuration={500}
         theme={{
           containerStyle: styles.otpContainer,

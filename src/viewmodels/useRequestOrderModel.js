@@ -1,7 +1,7 @@
 import {useState} from 'react';
-import {images} from '../assets';
+import {icons, images} from '../assets';
 
-const useRequestOrderModel = () => {
+const useRequestOrderModel = ({navigation}) => {
   const [expandedOrder, setExpandedOrder] = useState([]);
   const [currentStep, setCurrentStep] = useState(1.1);
 
@@ -53,7 +53,37 @@ const useRequestOrderModel = () => {
     });
   };
 
-  const handleCancelOrder = () => {};
+  const locations = [
+    {label: 'Plant', value: 'Plant', icon: icons.factory},
+    {label: 'Warehouse', value: 'Warehouse', icon: icons.building},
+  ];
+
+  const transportModes = [
+    ...(orderDetails[3.1]?.location === 'Plant'
+      ? [
+          {
+            label: 'Company Carriage',
+            value: 'companyCarriage',
+            icon: icons.companyTruck,
+          },
+        ]
+      : []),
+    {
+      label: 'Own Carriage',
+      value: 'ownCarriage',
+      icon: icons.personalTruck,
+    },
+  ];
+
+  const issuingStore = [
+    {label: 'Karachi', value: 'karachi'},
+    {label: 'Hyderabad', value: 'hyderabad'},
+    {label: 'Sajawala', value: 'Sajawala'},
+    {label: 'Mirpur', value: 'Mirpur'},
+    {label: 'Badin', value: 'Badin'},
+  ];
+
+  const handleCancelOrder = () => navigation.pop();
 
   return {
     states: {
@@ -61,6 +91,9 @@ const useRequestOrderModel = () => {
       expandedOrder,
       currentStep,
       products,
+      transportModes,
+      issuingStore,
+      locations,
     },
     functions: {
       toggleAccordion,

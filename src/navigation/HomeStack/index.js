@@ -34,6 +34,9 @@ import InvoiceReport from '../../screens/InvoiceReport';
 import Ffc from '../../screens/Ffc';
 import TopUpRequest from '../../screens/TopUpRequest';
 import SalesOrderRequest from '../../screens/SalesOrderRequest';
+import RequestOrder from '../../screens/RequestOrder';
+import OftRegistration from '../../screens/OftRegistration';
+
 
 const HomeStack = ({navigation}) => {
   const Stack = createStackNavigator();
@@ -108,6 +111,8 @@ const HomeStack = ({navigation}) => {
       <Stack.Screen name="FFCTax" component={Ffc} />
       <Stack.Screen name="TopUpRequest" component={TopUpRequest} />
       <Stack.Screen name="SalesOrderRequest" component={SalesOrderRequest} />
+      <Stack.Screen name="CreateSaleOrder" component={RequestOrder} />
+      <Stack.Screen name="OftRegistration" component={OftRegistration} />
      
     </Stack.Navigator>
   );
