@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'flex-start',
     marginBottom: vh * 2,
-    gap: vw * 2,
+    gap: '5%',
   },
   subcontainer: {
     display: 'flex',
