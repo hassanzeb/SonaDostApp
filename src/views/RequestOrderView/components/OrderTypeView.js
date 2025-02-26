@@ -12,6 +12,7 @@ const OrderTypeView = ({
   handleOrderDetail,
   toggleAccordion,
   expandedOrder,
+  handleCancelOrder,
 }) => {
   const handleApprove = () => {
     handleOrderDetail({property: 'status', value: 'approved', step: 5});
@@ -30,7 +31,10 @@ const OrderTypeView = ({
         <DMSansSemiBold style={styles.header} name="Remarks" />
         <TextInput placeholder="Enter remarks" style={styles.input} multiline />
       </View>
-      <StepNavigationButtonView handleNext={handleApprove} />
+      <StepNavigationButtonView
+        handleNext={handleApprove}
+        handleCancelOrder={handleCancelOrder}
+      />
     </View>
   );
 };

@@ -19,6 +19,7 @@ const RequestOrderView = ({
   handleOrderDetail,
   currentStep,
   products,
+  handleCancelOrder,
 }) => {
   const steps = [
     {
@@ -50,6 +51,7 @@ const RequestOrderView = ({
           orderDetails={orderDetails}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
+          handleCancelOrder={handleCancelOrder}
           step={3.1}
         />,
       ],
@@ -63,6 +65,7 @@ const RequestOrderView = ({
           orderDetails={orderDetails}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
+          handleCancelOrder={handleCancelOrder}
           step={3.2}
         />,
 
@@ -72,6 +75,7 @@ const RequestOrderView = ({
           orderDetails={orderDetails}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
+          handleCancelOrder={handleCancelOrder}
           step={4.1}
         />,
       ],

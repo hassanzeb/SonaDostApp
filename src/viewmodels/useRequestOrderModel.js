@@ -53,7 +53,7 @@ const useRequestOrderModel = () => {
     });
   };
 
-  console.log(orderDetails);
+  const handleCancelOrder = () => {};
 
   return {
     states: {
@@ -65,6 +65,7 @@ const useRequestOrderModel = () => {
     functions: {
       toggleAccordion,
       handleOrderDetail,
+      handleCancelOrder,
     },
   };
 };

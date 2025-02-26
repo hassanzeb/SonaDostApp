@@ -15,6 +15,7 @@ const LocationsView = ({
   expandedOrder,
   toggleAccordion,
   orderDetails,
+  handleCancelOrder,
 }) => {
   const [site, setSite] = useState('');
   const locations = [
@@ -39,7 +40,10 @@ const LocationsView = ({
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
       />
-      <StepNavigationButtonView handleNext={handlePress} />
+      <StepNavigationButtonView
+        handleNext={handlePress}
+        handleCancelOrder={handleCancelOrder}
+      />
     </View>
   );
 };

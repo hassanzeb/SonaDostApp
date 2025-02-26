@@ -5,7 +5,7 @@ import useRequestOrderModel from '../../viewmodels/useRequestOrderModel';
 const RequestOrder = () => {
   const {states, functions} = useRequestOrderModel();
   const {orderDetails, expandedOrder, currentStep, products} = states;
-  const {toggleAccordion, handleOrderDetail} = functions;
+  const {toggleAccordion, handleOrderDetail, handleCancelOrder} = functions;
   return (
     <RequestOrderView
       orderDetails={orderDetails}
@@ -14,6 +14,7 @@ const RequestOrder = () => {
       products={products}
       toggleAccordion={toggleAccordion}
       handleOrderDetail={handleOrderDetail}
+      handleCancelOrder={handleCancelOrder}
     />
   );
 };

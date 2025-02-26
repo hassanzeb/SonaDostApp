@@ -14,6 +14,7 @@ const ProductQuantityView = ({
   expandedOrder,
   step,
   id,
+  handleCancelOrder,
 }) => {
   const [quantity, setQuantity] = useState(100);
   const handleQuantity = () => {
@@ -38,43 +39,46 @@ const ProductQuantityView = ({
       <View
         // onPress={() => setExpendedOrder(!expandedOrder)}
         style={styles.accordion}>
-        <TouchableOpacity style={styles.headerRow}>
+        <View style={styles.headerRow}>
           <DMSansBold style={styles.title} name="Product Quantity" />
-          <Image
+          {/* <Image
             source={expandedOrder ? icons.upIcon : icons.downIcon}
             style={styles.accordionIcon}
-          />
-        </TouchableOpacity>
-        {expandedOrder && (
-          <View style={styles.quantityContainer}>
-            <View style={styles.productImage}>
-              <Image source={images.mopBag} style={styles.image} />
-            </View>
-            <View style={styles.selectionContainer}>
-              <DMSansSemiBold
-                style={styles.productName}
-                name={orderDetails?.product?.productName}
-              />
-              <View style={styles.quantitySelector}>
-                <TouchableOpacity style={styles.box} onPress={decrement}>
-                  <DMSansSemiBold style={styles.productName} name="-" />
-                </TouchableOpacity>
-                <DMSansSemiBold style={styles.productName} name={quantity} />
-                <TouchableOpacity style={styles.box} onPress={increment}>
-                  <DMSansSemiBold style={styles.productName} name="+" />
-                </TouchableOpacity>
-                <DMSansSemiBold style={styles.productName} name="Bags" />
-              </View>
+          /> */}
+        </View>
+        {/* {expandedOrder && ( */}
+        <View style={styles.quantityContainer}>
+          <View style={styles.productImage}>
+            <Image source={images.mopBag} style={styles.image} />
+          </View>
+          <View style={styles.selectionContainer}>
+            <DMSansSemiBold
+              style={styles.productName}
+              name={orderDetails?.product?.productName}
+            />
+            <View style={styles.quantitySelector}>
+              <TouchableOpacity style={styles.box} onPress={decrement}>
+                <DMSansSemiBold style={styles.productName} name="-" />
+              </TouchableOpacity>
+              <DMSansSemiBold style={styles.productName} name={quantity} />
+              <TouchableOpacity style={styles.box} onPress={increment}>
+                <DMSansSemiBold style={styles.productName} name="+" />
+              </TouchableOpacity>
+              <DMSansSemiBold style={styles.productName} name="Bags" />
             </View>
           </View>
-        )}
+        </View>
+        {/* )} */}
       </View>
       <OrderDetailView
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
       />
-      <StepNavigationButtonView handleNext={handleQuantity} />
+      <StepNavigationButtonView
+        handleNext={handleQuantity}
+        handleCancelOrder={handleCancelOrder}
+      />
     </>
   );
 };
