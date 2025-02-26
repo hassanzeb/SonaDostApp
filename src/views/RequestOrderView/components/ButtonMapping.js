@@ -4,7 +4,6 @@ import {DMSansSemiBold} from '../../../components';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
-//
 
 const ButtonMapping = ({
   optionDetails,
@@ -12,6 +11,7 @@ const ButtonMapping = ({
   showIcon = true,
   handleSelection,
 }) => {
+  //Test
   return (
     <View style={styles.container}>
       {optionDetails?.map((item, index) => (
@@ -58,17 +58,16 @@ export default ButtonMapping;
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'flex-start',
     marginBottom: vh * 2,
-    gap: '5%',
+    gap: vw * 2,
   },
   subcontainer: {
     display: 'flex',
-    width: vw * 45,
-    borderRadius: vw * 2.5,
+    width: '45%',
+    borderRadius: vw * 2,
     shadowColor: '#000000',
     shadowOffset: {width: 0, height: 5},
     shadowOpacity: 0.2,
