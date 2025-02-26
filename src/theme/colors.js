@@ -41,3 +41,5 @@ export const COLORS = {
   gradientButton: ['#FF9252', '#FF3F15'],
   modalCloseButton: '#8F8F8F',
 };
+ 
+ 

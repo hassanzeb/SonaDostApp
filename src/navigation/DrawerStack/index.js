@@ -203,13 +203,11 @@ const DrawerStack = () => {
         component={Tabs}
         name="Tabs"
       />
-
       <Drawer.Screen
         options={NavigationOptions}
         name="AccountBalance"
         component={AccountBalance}
       />
-
       <Drawer.Screen
         options={NavigationOptions}
         name="AboutApp"
@@ -220,16 +218,10 @@ const DrawerStack = () => {
         name="PrivacyPolicy"
         component={PrivacyPolicy}
       />
-
       <Drawer.Screen
         options={NavigationOptions}
         name="ContactOfficers"
         component={ContactOfficers}
-      />
-      <Drawer.Screen
-        options={NavigationOptions}
-        name="CreateSaleOrder"
-        component={RequestOrder}
       />
     </Drawer.Navigator>
   );
