@@ -11,6 +11,8 @@ import {COLORS} from '../../theme/colors';
 import {DMSansSemiBold, NotoNastaliqSemiBold} from '../../components';
 import moment from 'moment';
 import LinearGradient from 'react-native-linear-gradient';
+import {useDispatch} from 'react-redux';
+import {setModalState} from '../../redux/generalSlice';
 
 const englishTitles = {
   Profile: 'My Profile',
@@ -107,6 +109,7 @@ const urduTitles = {
 };
 
 const CustomHeader = props => {
+  const dispatch = useDispatch();
   return (
     <ImageBackground
       imageStyle={styles.curvedView}
@@ -133,8 +136,9 @@ const CustomHeader = props => {
             <TouchableOpacity
               onPress={() => {
                 if (props?.route?.name == 'SalesOrderRequest') {
-                  navigation.navigate('CreateSaleOrder');
+                  props?.navigation.navigate('CreateSaleOrder');
                 } else {
+                  dispatch(setModalState({type: 'topup', show: true}));
                 }
               }}
               style={styles.inherit}>
