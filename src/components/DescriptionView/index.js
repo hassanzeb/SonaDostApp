@@ -10,7 +10,7 @@ import {useNavigation} from '@react-navigation/native';
 
 
 const DescriptionView = ({description, noteDescription, bullets}) => {
-  const navigation = useNavigation();
+  // const navigation = useNavigation();
   return (
     <ScrollView
       contentContainerStyle={styles.textScrollView}
@@ -30,7 +30,10 @@ const DescriptionView = ({description, noteDescription, bullets}) => {
             />
           </View>
         ))}
-      <DMSansBold style={styles.boldNote} name={'[Note]'} />
+        {
+          noteDescription && ( <DMSansBold style={styles.boldNote} name={'[Note]'} />
+          )
+        }
       <DMSansRegular
         style={[styles.pendingOrderText, {marginTop: vh * 2}]}
         name={noteDescription}

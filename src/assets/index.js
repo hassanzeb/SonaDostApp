@@ -107,6 +107,7 @@ export const icons = {
   mcb: require('./icons/mcb.png'),
   documentCopy: require('./icons/documentCopy.png'),
   pending: require('./icons/pending.png'),
+  downloadApp: require('./icons/downloadApp.png'),
 
 };
 

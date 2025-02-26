@@ -36,6 +36,7 @@ import TopUpRequest from '../../screens/TopUpRequest';
 import SalesOrderRequest from '../../screens/SalesOrderRequest';
 import RequestOrder from '../../screens/RequestOrder';
 import OftRegistration from '../../screens/OftRegistration';
+import OFTRegMCB from '../../screens/OFTRegMCB';
 
 
 const HomeStack = ({navigation}) => {
@@ -113,7 +114,8 @@ const HomeStack = ({navigation}) => {
       <Stack.Screen name="SalesOrderRequest" component={SalesOrderRequest} />
       <Stack.Screen name="CreateSaleOrder" component={RequestOrder} />
       <Stack.Screen name="OftRegistration" component={OftRegistration} />
-     
+      <Stack.Screen name="OftRegMCB" component={OFTRegMCB} />
+
     </Stack.Navigator>
   );
 };

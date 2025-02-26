@@ -133,6 +133,7 @@ const useDashboardViewModel = () => {
       count: values[7]?.KPIVAL,
       label: 'Cash Vs. Credit',
       description: 'Ratios',
+      to: 'CashCreditRatios',
     },
   ];
   const [barData, setBarData] = useState([]);

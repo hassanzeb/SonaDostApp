@@ -64,7 +64,8 @@ const englishTitles = {
   TopUpRequest: 'Top Up Request',
   SalesOrderRequest: 'Request Order',
   CreateSaleOrder: 'Request Order',
-  OftRegistration : "OFT Registration"
+  OftRegistration : "OFT Registration",
+  CashCreditRatios : "Cash Credit Ratios",
 };
 
 const urduTitles = {
@@ -109,7 +110,8 @@ const urduTitles = {
   SalesCurrentMonth: 'جنوری 2025 کی سیلز',
   InvoiceReport: 'انوائس رپورٹ',
   FFCTax: ' ایف ایف سی ',
-  OftRegistration: "او ایف ٹی رجسٹریشن"
+  OftRegistration: "او ایف ٹی رجسٹریشن",
+  CashCreditRatios : "کیش کریڈٹ ریشوز",
 };
 
 const CustomHeader = props => {
