@@ -2,14 +2,16 @@ import {configureStore, combineReducers} from '@reduxjs/toolkit';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {persistReducer, persistStore} from 'redux-persist';
 import {authReducer} from './authSlice';
+import {generalReducer} from './generalSlice';
 
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-};  
+};
 //asdasd
 const rootReducer = combineReducers({
   auth: authReducer,
+  general: generalReducer,
 });
 export const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({
