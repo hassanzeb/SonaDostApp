@@ -1,11 +1,22 @@
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import {DetailsContainer, DMSansSemiBold} from '../../../components';
+import {
+  DetailsContainer,
+  DMSansRegular,
+  DMSansSemiBold,
+} from '../../../components';
 import {icons} from '../../../assets';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
+import LinearGradient from 'react-native-linear-gradient';
 
-const OrderDetailView = ({orderDetails, toggleAccordion, expandedOrder}) => {
+const OrderDetailView = ({
+  orderDetails,
+  toggleAccordion,
+  expandedOrder,
+  boxColor,
+  borderColor,
+}) => {
   let details = [
     {label: 'Order Type:', value: orderDetails[1.1]?.orderType ?? '--'},
     {label: 'Product:', value: orderDetails[2.1]?.product?.productName ?? '--'},
@@ -16,7 +27,7 @@ const OrderDetailView = ({orderDetails, toggleAccordion, expandedOrder}) => {
         ? `MPR: Rs ${orderDetails[2.1].product?.price}`
         : '--',
     },
-    {label: 'Location:', value: orderDetails[3.1]?.location},
+    {label: 'Location:', value: orderDetails[3.1]?.location ?? '--'},
     {
       label: 'Delivery Type:',
       value: orderDetails[3.2]?.transport?.deliveryType ?? '--',
@@ -29,21 +40,21 @@ const OrderDetailView = ({orderDetails, toggleAccordion, expandedOrder}) => {
           },
         ]
       : []),
-    {
-      label: 'Grand Total:',
-      value: orderDetails?.grandTotal ?? '---',
-      isBold: true,
-    },
   ];
+
+  const Wrapper = boxColor ? LinearGradient : View;
   return (
     <View>
       <DMSansSemiBold style={styles.header} name="Order Details" />
-      <View style={styles.accordion}>
+      <Wrapper
+        colors={boxColor}
+        style={[styles.accordion, borderColor ?? COLORS.white]}>
         <TouchableOpacity
           onPress={() => toggleAccordion(!expandedOrder)}
           style={[
             styles.headerRow,
             expandedOrder ? styles.expandedAccordion : null,
+            borderColor,
           ]}>
           <DMSansSemiBold style={styles.title} name="Order List" />
           <Image
@@ -51,8 +62,20 @@ const OrderDetailView = ({orderDetails, toggleAccordion, expandedOrder}) => {
             style={styles.accordionIcon}
           />
         </TouchableOpacity>
-        {expandedOrder && <DetailsContainer details={details} />}
-      </View>
+        {expandedOrder && (
+          <DetailsContainer
+            details={details}
+            customStyleContainer={styles.accordionBody}
+          />
+        )}
+        <View style={[styles.accordionFooter, borderColor]}>
+          <DMSansSemiBold style={styles.grandTotalLabel} name="Grand Total" />
+          <DMSansRegular
+            style={styles.grandTotalValue}
+            name={orderDetails?.grandTotal ?? '---'}
+          />
+        </View>
+      </Wrapper>
     </View>
   );
 };
@@ -71,12 +94,13 @@ const styles = StyleSheet.create({
     marginBottom: vh * 2,
     borderRadius: vw * 6,
     borderColor: COLORS.black + 22,
-    borderWidth: 2,
+    borderWidth: 1,
   },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingBottom: vh * 2,
   },
   expandedAccordion: {
     borderBottomWidth: 1,
@@ -88,5 +112,23 @@ const styles = StyleSheet.create({
   accordionIcon: {
     width: vw * 5,
     height: vh * 3,
+  },
+  accordionBody: {
+    backgroundColor: null,
+    padding: 0,
+  },
+  accordionFooter: {
+    borderTopWidth: 1,
+    borderColor: COLORS.black + 22,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingTop: vh * 2,
+  },
+  grandTotalLabel: {
+    fontSize: vw * 4.5,
+  },
+  grandTotalValue: {
+    fontSize: vw * 4.5,
   },
 });
