@@ -105,6 +105,9 @@ export const icons = {
   successCheck: require('./icons/successCheck.png'),
   hbl: require('./icons/hbl.png'),
   mcb: require('./icons/mcb.png'),
+  documentCopy: require('./icons/documentCopy.png'),
+  pending: require('./icons/pending.png'),
+
 };
 
 export const tabIcons = {

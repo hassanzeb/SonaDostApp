@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 
-const useSalesOrderRequestViewModel = () => {
-    const [selectedStatus, setSelectedStatus] = useState('Pending');
+const useSalesOrderRequestViewModel = (route) => {
+    const [selectedStatus, setSelectedStatus] = useState(route?.params?.status);
+    console.log(route)
     const data = [
         {
           id: 1,

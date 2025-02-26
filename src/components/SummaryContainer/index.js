@@ -18,6 +18,8 @@ const SummaryContainer = ({
   remarks,
   handlePress,
   disabled = false,
+  copyIcon,
+  paidIcon,
 }) => {
   return (
     <LinearGradient
@@ -29,7 +31,10 @@ const SummaryContainer = ({
           {title && (
             <View style={styles.titleContainer}>
               <DMSansBold style={styles.title} name={title} />
-              <DMSansMedium style={styles.subtitle} name={subtitle} />
+              <View style={styles.leftSection}>
+                <DMSansMedium style={styles.subtitle} name={subtitle} />
+                <Image source={copyIcon} style={styles.remarkIcon} />
+              </View>
             </View>
           )}
           {requestId && (
@@ -56,10 +61,9 @@ const SummaryContainer = ({
       </View>
 
       <View style={styles.detailsContainer}>
-        {details.map((item, index) => (
+        {details?.map((item, index) => (
           <View key={index} style={styles.detailRow}>
             {item.icon && <Image source={item.icon} style={styles.icon} />}
-
             <View style={styles.row}>
               <DMSansMedium style={styles.label} name={item.label} />
               <DMSansSemiBold style={styles.label} name={item.value} />
@@ -154,8 +158,8 @@ const styles = StyleSheet.create({
   detailRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingRight: vw * 3,
     marginVertical: vh * 0.5,
-    width: vh * 15,
   },
   row: {
     alignItems: 'flex-start',
@@ -201,6 +205,6 @@ const styles = StyleSheet.create({
   remarkIcon: {
     width: vw * 4,
     height: vw * 4,
-    marginRight: vw * 2,
+    marginHorizontal: vw,
   },
 });

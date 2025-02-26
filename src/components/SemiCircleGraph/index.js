@@ -61,6 +61,7 @@ const SemiCircularWidget = ({onPress}) => {
       icon: meterIcons.meterIcon3,
       button: 'Sales Order Request',
       to: 'SalesOrderRequest',
+      params: 'Pending',
     },
     {
       number: 0.857,
@@ -69,6 +70,7 @@ const SemiCircularWidget = ({onPress}) => {
       icon: meterIcons.meterIcon2,
       button: 'Sales Order Request',
       to: 'SalesOrderRequest',
+      params: 'Approved',
     },
     {
       number: 1,
@@ -77,6 +79,7 @@ const SemiCircularWidget = ({onPress}) => {
       icon: meterIcons.meterIcon1,
       button: 'Sales Order Request',
       to: 'SalesOrderRequest',
+      params: 'Rejected',
     },
   ].map(fraction => ({
     ...fraction,
@@ -142,7 +145,8 @@ const SemiCircularWidget = ({onPress}) => {
             style={styles.amount}
             name={angles[selectedIndex].value}
           />
-          <TouchableOpacity style={styles.reqButton} onPress={() => onPress(angles[selectedIndex].to)}
+          <TouchableOpacity style={styles.reqButton} onPress={() => {
+            onPress(angles[selectedIndex].to, angles[selectedIndex].params)}}
           >
             <DMSansBold
             style={styles.heading}
