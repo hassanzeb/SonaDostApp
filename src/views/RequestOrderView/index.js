@@ -1,5 +1,5 @@
 import React from 'react';
-import {View} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import styles from './styles';
 
 import {
@@ -20,6 +20,9 @@ const RequestOrderView = ({
   currentStep,
   products,
   handleCancelOrder,
+  issuingStore,
+  transportModes,
+  locations,
 }) => {
   const steps = [
     {
@@ -67,6 +70,7 @@ const RequestOrderView = ({
           toggleAccordion={toggleAccordion}
           handleCancelOrder={handleCancelOrder}
           step={3.2}
+          locations={locations}
         />,
 
         <TransportView
@@ -77,6 +81,8 @@ const RequestOrderView = ({
           toggleAccordion={toggleAccordion}
           handleCancelOrder={handleCancelOrder}
           step={4.1}
+          transportModes={transportModes}
+          issuingStore={issuingStore}
         />,
       ],
     },
@@ -101,14 +107,18 @@ const RequestOrderView = ({
   };
 
   return (
-    <View style={styles.container}>
-      <StepperView
-        steps={steps}
-        currentStep={currentStep}
-        handleOrderDetail={handleOrderDetail}
-      />
-      {renderComponent()}
-    </View>
+    <ScrollView
+      contentContainerStyle={styles.textScrollView}
+      showsVerticalScrollIndicator={false}>
+      <View style={styles.container}>
+        <StepperView
+          steps={steps}
+          currentStep={currentStep}
+          handleOrderDetail={handleOrderDetail}
+        />
+        {renderComponent()}
+      </View>
+    </ScrollView>
   );
 };
 

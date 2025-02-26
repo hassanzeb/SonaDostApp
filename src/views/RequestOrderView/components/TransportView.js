@@ -2,9 +2,7 @@ import {StyleSheet, View} from 'react-native';
 import React, {useState} from 'react';
 import ButtonMapping from './ButtonMapping';
 import OrderDetailView from './OrderDetailView';
-
 import {DMSansSemiBold} from '../../../components';
-import {icons} from '../../../assets';
 import {vh, vw} from '../../../theme/dimenstion';
 import StepNavigationButtonView from './StepNavigationButtonView';
 
@@ -15,32 +13,10 @@ const TransportView = ({
   expandedOrder,
   toggleAccordion,
   orderDetails,
+  transportModes,
+  issuingStore,
 }) => {
   const [transport, setTransport] = useState('own carriage');
-  const transportModes = [
-    ...(orderDetails[3.1]?.location === 'Plant'
-      ? [
-          {
-            label: 'Company Carriage',
-            value: 'companyCarriage',
-            icon: icons.companyTruck,
-          },
-        ]
-      : []),
-    {
-      label: 'Own Carriage',
-      value: 'ownCarriage',
-      icon: icons.personalTruck,
-    },
-  ];
-
-  const IssuingStore = [
-    {label: 'Karachi', value: 'karachi'},
-    {label: 'Hyderabad', value: 'hyderabad'},
-    {label: 'Sajawala', value: 'Sajawala'},
-    {label: 'Mirpur', value: 'Mirpur'},
-    {label: 'Badin', value: 'Badin'},
-  ];
 
   const handlePress = () => {
     handleOrderDetail({
@@ -64,7 +40,7 @@ const TransportView = ({
 
           <ButtonMapping
             showIcon={false}
-            optionDetails={IssuingStore}
+            optionDetails={issuingStore}
             state={transport.issuingStore}
             handleSelection={e => setTransport({...transport, issuingStore: e})}
           />

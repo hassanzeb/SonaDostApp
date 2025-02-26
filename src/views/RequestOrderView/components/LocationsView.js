@@ -16,12 +16,9 @@ const LocationsView = ({
   toggleAccordion,
   orderDetails,
   handleCancelOrder,
+  locations,
 }) => {
   const [site, setSite] = useState('');
-  const locations = [
-    {label: 'Plant', value: 'Plant', icon: icons.factory},
-    {label: 'Warehouse', value: 'Warehouse', icon: icons.building},
-  ];
 
   const handlePress = () => {
     handleOrderDetail({value: site, property: 'location', step: step, id});
