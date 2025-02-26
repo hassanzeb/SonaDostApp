@@ -57,15 +57,16 @@ export default ButtonMapping;
 
 const styles = StyleSheet.create({
   container: {
+    width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'flex-start',
     marginBottom: vh * 2,
-    gap: vw * 2,
+    gap: '5%',
   },
   subcontainer: {
     display: 'flex',
-    width: vw * 45,
+    width: '45%',
     borderRadius: vw * 3,
     shadowColor: '#000000',
     shadowOffset: {width: 0, height: 5},
