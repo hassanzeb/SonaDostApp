@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     tintColor: COLORS.black,
     width: vw * 10,
     height: vw * 10,
+    resizeMode: 'contain',
   },
   text: {
     fontSize: vw * 3.5,
