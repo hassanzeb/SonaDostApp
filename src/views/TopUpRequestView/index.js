@@ -21,21 +21,22 @@ const TopUpRequestView = ({
         key={index}
         title={'Request ID'}
         subtitle={item?.requestId}
-        status={'Pay Here'} copyIcon={icons.documentCopy} 
-        paidIcon={item?.status === 'Paid' ? icons.tickCircle : icons.pending}
+        status={'Pay Here'}
+        copyIcon={icons.documentCopy}
         statusColor={item?.status === 'Paid' ? COLORS.darkGrey : COLORS.view}
         details={[
           {
             label: 'Payment Status',
             value: item?.status,
             icon: icons.quota,
+            paymentIcon:
+              item?.status === 'Paid' ? icons.tickCircle : icons?.pending,
           },
           {
             label: 'Amount',
             value: item?.amount,
             icon: icons.coins,
           },
-          
         ]}
       />
     );
