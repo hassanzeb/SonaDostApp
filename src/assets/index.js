@@ -97,13 +97,11 @@ export const icons = {
   forgotPassword: require('./icons/forgotPassword.png'),
   idCard: require('./icons/idCard.png'),
   authArrowBack: require('./icons/authArrowBack.png'),
-  ab: require('./icons/ab.png'),
-  searchIcon: require('./icons/searchIcon.png'),
-  drawer: require('./icons/drawer.png'),
-  notifications: require('./icons/notification.png'),
   order: require('./icons/order.png'),
   remarks: require('./icons/remarks.png'),
   addIcon: require('./icons/addIcon.png'),
+  topup: require('./icons/topup.png'),
+  successCheck: require('./icons/successCheck.png'),
 };
 
 export const tabIcons = {
