@@ -9,7 +9,7 @@ import {vh, vw} from '../../../theme/dimenstion';
 
 const OrderPaymentView = ({id, handleOrderDetail, step}) => {
   const orderTypes = [
-    {label: 'Cash', value: 'Cash', icon: icons.cashOrderTwo},
+    {label: 'Cash', value: 'Cash', icon: icons.cashOrder},
     {label: 'Credit', value: 'Credit', icon: icons.credit},
     {label: 'DFC', value: 'DFC', icon: icons.dfc},
   ];
