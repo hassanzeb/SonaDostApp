@@ -10,8 +10,8 @@ import {SuccessModal, TopUpRequestModal} from './component';
 const TopUpRequestView = ({
   data,
   invoiceNumber,
-  showTopUpReqModal,
-  showTopUpSuccessModal,
+  showTopUpReqModal = false,
+  showTopUpSuccessModal = false,
   handleTopUpRequest,
   handleCloseModal,
 }) => {
