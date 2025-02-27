@@ -58,7 +58,7 @@ const DashboardView = ({data, onPressMenu, barData, loading}) => {
           <View style={styles.cardContainer}>
             {data?.map((item, index) => (
               <SingleDashboardCard
-                onPress={() => onPressMenu(item?.to)}
+                onPress={() => onPressMenu(item?.to, item)}
                 key={index}
                 count={item?.count}
                 label={item?.label}
