@@ -16,11 +16,12 @@ const styles = StyleSheet.create({
     textAlign: 'left',
     fontSize: vh * 1.7,
   },
-  Descontainer:{    
+  Descontainer: {
     paddingHorizontal: vw * 4,
     paddingVertical: vh * 2,
   },
-  buttonContainer:{
+  buttonContainer: {
+    width: '100%',
     borderRadius: vh,
   },
 });

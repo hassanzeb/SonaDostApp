@@ -42,8 +42,10 @@ const SalesOrderRequestView = ({
             icon: icons.coins,
           },
         ]}
-        remarks
         onPressRemarks={() => onPressRemarks(index)}
+        remarks={
+          item?.status === 'Approved' ? COLORS.remarksApproved : COLORS.remarks
+        }
       />
     );
   };

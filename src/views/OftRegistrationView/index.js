@@ -4,7 +4,7 @@ import styles from './style';
 import {DMSansBold, DMSansMedium, NotoNastaliqMedium} from '../../components';
 import {icons} from '../../assets';
 
-const OftRegistrationView = ({data}) => {
+const OftRegistrationView = ({data, onPressMenu}) => {
   return (
     <View style={styles.container}>
       <View style={styles.noteView}>
@@ -18,6 +18,7 @@ const OftRegistrationView = ({data}) => {
         <View style={styles.row}>
           {data?.map((item, index) => (
             <TouchableOpacity
+              onPress={() => onPressMenu(item?.to)}
               activeOpacity={0.8}
               key={index}
               style={styles.cardView}>

@@ -7,7 +7,7 @@ import {PersistGate} from 'redux-persist/integration/react';
 import MainStack from './src/navigation/MainStack';
 
 const App = () => {
-  //
+  
   return (
     <Provider store={store}>
       <PersistGate persistor={persistor} loading={null}>

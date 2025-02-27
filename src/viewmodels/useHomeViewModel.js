@@ -43,6 +43,8 @@ const useHomeViewModel = ({navigation}) => {
     },
   ];
 
+  const onPressNotification = () => navigation.navigate('Notifications');
+
   const onPressDrawerIcon = () => navigation.openDrawer();
 
   const onPressMenu = async (route, isUrl, params) => {
@@ -50,7 +52,7 @@ const useHomeViewModel = ({navigation}) => {
       await Linking.openURL(isUrl);
       return;
     }
-    navigation.navigate(route, { status: params });
+    navigation.navigate(route, {status: params});
   };
   return {
     states: {
@@ -59,6 +61,7 @@ const useHomeViewModel = ({navigation}) => {
     functions: {
       onPressMenu,
       onPressDrawerIcon,
+      onPressNotification,
     },
   };
 };

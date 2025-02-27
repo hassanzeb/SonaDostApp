@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
     fontSize: vw * 4,
   },
   titleUrdu: {
+    textAlign:'left',
     fontSize: vw * 3.5,
   },
   icon: {

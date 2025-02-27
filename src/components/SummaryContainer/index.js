@@ -30,7 +30,7 @@ const SummaryContainer = ({
           <Image source={icons.dealer} style={styles.dealericon} />
           {title && (
             <View style={styles.titleContainer}>
-              <DMSansMedium style={styles.title} name={title} />
+              <DMSansSemiBold style={styles.title} name={title} />
               <View style={styles.leftSection}>
                 <DMSansMedium style={styles.subtitle} name={subtitle} />
                 <Image source={copyIcon} style={styles.remarkIcon} />
@@ -40,12 +40,12 @@ const SummaryContainer = ({
           {requestId && (
             <View style={styles.requestRow}>
               <View style={styles.reqContainer}>
-                <DMSansBold style={styles.subtitle} name={'Request ID: '} />
-                <DMSansBold style={styles.subtitle} name={requestId} />
+                <DMSansSemiBold style={styles.subtitle} name={'Request ID: '} />
+                <DMSansSemiBold style={styles.subtitle} name={requestId} />
               </View>
               <View style={styles.reqContainer}>
-                <DMSansBold style={styles.subtitle} name={'Dealer: '} />
-                <DMSansBold style={styles.subtitle} name={subtitle} />
+                <DMSansSemiBold style={styles.subtitle} name={'Dealer: '} />
+                <DMSansSemiBold style={styles.subtitle} name={subtitle} />
               </View>
             </View>
           )}
@@ -67,6 +67,7 @@ const SummaryContainer = ({
             style={[
               styles.detailRow,
               index % 2 !== 0 && {justifyContent: 'flex-end'},
+              index === 1 && styles.borderRight,
             ]}>
             {item.icon && <Image source={item.icon} style={styles.icon} />}
             {item.paymentIcon && (
@@ -83,12 +84,12 @@ const SummaryContainer = ({
           <View style={styles.productRow}>
             <View style={styles.productColumn}>
               <DMSansSemiBold style={styles.label} name="Product: " />
-              <DMSansMedium style={styles.label} name={product} />
+              <DMSansBold style={styles.label} name={product} />
             </View>
             {remarks ? (
               <TouchableOpacity
-                style={styles.remarksColumn}
-                onPress={onPressRemarks}>
+                onPress={onPressRemarks}
+                style={[styles.remarksColumn, {backgroundColor: remarks}]}>
                 <Image source={icons.remarks} style={styles.remarkIcon} />
                 <DMSansSemiBold
                   style={[styles.label, styles.remakrsColor]}
@@ -115,7 +116,7 @@ const styles = StyleSheet.create({
     width: '96%',
     borderRadius: vw * 3,
     padding: vw * 2,
-    paddingVertical: vh * 2,
+    paddingVertical: vh * 1.5,
     marginVertical: vh * 1,
     shadowColor: '#000',
     shadowOffset: {
@@ -130,10 +131,11 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingBottom: vh,
-    borderBottomWidth: 1,
+    paddingBottom: vw,
+    borderBottomWidth: 2,
     borderColor: COLORS.borderColor,
     justifyContent: 'space-between',
+    paddingRight: vw,
   },
   leftSection: {
     flexDirection: 'row',
@@ -142,17 +144,19 @@ const styles = StyleSheet.create({
   titleContainer: {
     flex: 1,
     alignItems: 'flex-start',
+    marginLeft: vw,
   },
   reqContainer: {
-    flex: 1,
     alignItems: 'flex-start',
     flexDirection: 'row',
   },
   title: {
-    fontSize: vw * 4.5,
+    fontSize: vw * 4,
+    marginBottom: vw,
   },
   subtitle: {
-    fontSize: vw * 3.3,
+    fontSize: vw * 3.1,
+    marginBottom: vw,
   },
   statusBadge: {
     paddingHorizontal: vw * 3,
@@ -164,14 +168,13 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   detailsContainer: {
-    width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     paddingHorizontal: vw,
+    paddingTop: vw,
   },
   detailRow: {
-    width: '45%',
     flexDirection: 'row',
     alignItems: 'center',
     paddingRight: vw * 3,
@@ -185,14 +188,15 @@ const styles = StyleSheet.create({
     marginRight: vh * 2,
   },
   dealericon: {
-    width: vh * 5,
-    height: vh * 5,
+    width: vh * 6,
+    height: vh * 6,
     objectFit: 'contain',
   },
   icon: {
-    width: vw * 6,
-    height: vw * 6,
-    marginRight: vw * 3,
+    width: vh * 3,
+    height: vh * 3,
+    objectFit: 'contain',
+    marginRight: vw,
   },
   label: {
     fontSize: vw * 3.5,
@@ -201,6 +205,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingTop: vh,
+    marginTop: vw * 0.5,
     borderTopWidth: 1,
     borderColor: COLORS.borderColor,
   },
@@ -210,7 +215,6 @@ const styles = StyleSheet.create({
   },
   remarksColumn: {
     flexDirection: 'row',
-    backgroundColor: COLORS.remarks,
     width: '40%',
     justifyContent: 'flex-end',
     paddingHorizontal: vw * 3,
@@ -232,5 +236,10 @@ const styles = StyleSheet.create({
     height: vh * 1.6,
     width: vw * 6,
     resizeMode: 'contain',
+  },
+  borderRight: {
+    borderLeftWidth: 1,
+    borderColor: COLORS.borderColor,
+    paddingLeft: vh * 7,
   },
 });

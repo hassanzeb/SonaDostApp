@@ -8,7 +8,12 @@ import {COLORS} from '../../theme/colors';
 import SemiCircularWidget from '../../components/SemiCircleGraph';
 import {vh} from '../../theme/dimenstion';
 
-const HomeView = ({menus, onPressMenu, onPressDrawerIcon}) => {
+const HomeView = ({
+  menus,
+  onPressMenu,
+  onPressDrawerIcon,
+  onPressNotification,
+}) => {
   return (
     <LinearGradient style={styles.container} colors={COLORS.homeScreen}>
       <View style={styles.row}>
@@ -17,13 +22,14 @@ const HomeView = ({menus, onPressMenu, onPressDrawerIcon}) => {
           <DMSansBold style={styles.sonaDostHeading} name={'Sona Dost'} />
         </View>
         <View style={styles.simpleRow}>
-          <TouchableOpacity style={styles.circleView}>
-            <Image style={styles.circleIcon} source={icons.searchIcon} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.circleView}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={onPressNotification}
+            style={styles.circleView}>
             <Image style={styles.circleIcon} source={icons.notifications} />
           </TouchableOpacity>
           <TouchableOpacity
+            activeOpacity={0.8}
             onPress={onPressDrawerIcon}
             style={styles.circleView}>
             <Image style={styles.circleIcon} source={icons.drawer} />
@@ -34,7 +40,9 @@ const HomeView = ({menus, onPressMenu, onPressDrawerIcon}) => {
         contentContainerStyle={styles.paddingView}
         style={styles.container}
         showsVerticalScrollIndicator={false}>
-        <SemiCircularWidget onPress={(route, params) => onPressMenu(route, null, params)}/>
+        <SemiCircularWidget
+          onPress={(route, params) => onPressMenu(route, null, params)}
+        />
         <View
           style={[
             styles.row,

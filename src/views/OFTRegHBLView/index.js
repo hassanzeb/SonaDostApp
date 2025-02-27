@@ -1,10 +1,10 @@
-import React from 'react'
-import { View } from 'react-native'
-import styles from './styles'
-import { DescriptionView, DMSansMedium, IconButton } from '../../components'
-import { icons } from '../../assets'
+import React from 'react';
+import {View} from 'react-native';
+import styles from './styles';
+import {DescriptionView, DMSansMedium, IconButton} from '../../components';
+import {icons} from '../../assets';
 
-const OFTRegHBLView = () => {
+const OFTRegHBLView = ({onPressHBLIos, onPressHBLAndroid}) => {
   return (
     <View style={styles.container}>
       <View style={styles.noteView}>
@@ -14,22 +14,26 @@ const OFTRegHBLView = () => {
         />
       </View>
       <View style={styles.Descontainer}>
-      <DescriptionView
-        description={
+        <DescriptionView
+          description={
             'Download and install HBL Konnect app to register for online funds transfer.\n \nPlease tap on one of the following buttons to install HBL Konnect app.\n \nPlease contact your Head of Sales District for further detail.'
-        }
-      />
-      <IconButton
-      icon={icons.downloadApp}
-      buttonName={'Android Users'}
-      containerStyle={styles.buttonContainer}/>
-      <IconButton
-      icon={icons.downloadApp}
-      buttonName={'Apple Users'}
-      containerStyle={styles.buttonContainer}/>
+          }
+        />
+        <IconButton
+          onPress={onPressHBLAndroid}
+          icon={icons.downloadApp}
+          buttonName={'Android Users'}
+          containerStyle={styles.buttonContainer}
+        />
+        <IconButton
+          onPress={onPressHBLIos}
+          icon={icons.downloadApp}
+          buttonName={'Apple Users'}
+          containerStyle={styles.buttonContainer}
+        />
       </View>
     </View>
-  )
-}
+  );
+};
 
-export default OFTRegHBLView
+export default OFTRegHBLView;
