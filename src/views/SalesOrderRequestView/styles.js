@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-evenly',
-    marginBottom: vh,
+    marginVertical: vh,
   },
   button: {
     paddingVertical: vh,
