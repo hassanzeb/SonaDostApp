@@ -1,46 +1,22 @@
-import {Image, TouchableOpacity, View} from 'react-native';
+import {FlatList, Image, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import {
-  DetailsContainer,
-  DMSansRegular,
-  DMSansSemiBold,
-} from '../../components';
+import {DetailsContainer, DMSansBold, DMSansSemiBold} from '../../components';
 import styles from './style';
 import {icons} from '../../assets';
+import LinearGradient from 'react-native-linear-gradient';
+import {COLORS} from '../../theme/colors';
 
-const OrderSummaryView = (details, toggleAccordion, expandedOrder) => {
-  let orderDetails = [
-    {label: 'Order Type:', value: '--'},
-    {
-      label: 'Product:',
-      value: '--',
-    },
-    {label: 'Quantity (BAG):', value: '--'},
-    {
-      label: 'Price (BAG):',
-      value: '--',
-    },
-    {label: 'Location:', value: '--'},
-    {
-      label: 'Delivery Type:',
-      value: '--',
-    },
-    ...(details[3.2]?.transport?.deliveryType === 'ownCarriage'
-      ? [
-          {
-            label: 'Issuing Store:',
-            value: details[3.2]?.transport?.issuingStore,
-          },
-        ]
-      : []),
-  ];
-  let financialInstrumentDetails = [
-    {label: 'Instrument:', value: details?.orderType},
-    {label: 'Doc Date:', value: details?.product?.productName},
-    {label: 'Amount:', value: details?.grandTotal},
-  ];
-  return (
-    <View>
+const OrderSummaryView = ({
+  toggleAccordion,
+  expandedOrder = true,
+  fiData,
+  fiDetails,
+  orderDetails,
+  handleCancel,
+  handleSubmit,
+}) => {
+  const flatListHeader = () => (
+    <>
       <View style={styles.accordion}>
         <TouchableOpacity
           onPress={() => toggleAccordion(!expandedOrder)}
@@ -58,33 +34,64 @@ const OrderSummaryView = (details, toggleAccordion, expandedOrder) => {
           <DetailsContainer
             details={orderDetails}
             customStyleContainer={styles.accordionBody}
+            isBold
           />
         )}
-        <View style={styles.accordionFooter}>
-          <DMSansSemiBold style={styles.grandTotalLabel} name="Grand Total" />
-          <DMSansRegular
-            style={styles.grandTotalValue}
-            name={details?.grandTotal ?? '---'}
-          />
-        </View>
       </View>
-      <DMSansSemiBold style={styles.header} name="Order Details" />
-      <TouchableOpacity style={styles.accordion}>
-        <View
+      <DMSansSemiBold style={styles.header} name="Attached FI" />
+    </>
+  );
+
+  const renderItem = ({item, index}) => {
+    return (
+      <View style={styles.accordion}>
+        <TouchableOpacity
           style={[
             styles.headerRow,
             expandedOrder ? styles.expandedAccordion : null,
           ]}>
-          <DMSansSemiBold style={styles.title} name="Order List" />
+          <DMSansSemiBold
+            style={styles.title}
+            name={`Instrument Number: ${'123154798'}`}
+          />
           <Image
             source={expandedOrder ? icons.upIcon : icons.downIcon}
             style={styles.accordionIcon}
           />
-        </View>
+        </TouchableOpacity>
+        <DetailsContainer
+          onToggle={() => toggleAccordion(index)}
+          isExpanded={item?.isOpen === undefined ? true : item?.isOpen}
+          details={fiDetails(item)}
+          customStyleContainer={styles.accordionBody}
+        />
+      </View>
+    );
+  };
 
-        <DetailsContainer details={financialInstrumentDetails} />
-      </TouchableOpacity>
-    </View>
+  return (
+    <>
+      <View style={styles.container}>
+        <FlatList
+          ListHeaderComponent={flatListHeader}
+          data={fiData}
+          keyExtractor={item => item?.id}
+          renderItem={renderItem}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.paddingBottom}
+        />
+      </View>
+      <View style={styles.buttonContainer}>
+        <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
+          <TouchableOpacity onPress={handleSubmit} style={styles.nextButton}>
+            <DMSansBold name="Generate Sales Order" style={styles.nextText} />
+          </TouchableOpacity>
+        </LinearGradient>
+        <TouchableOpacity style={styles.cancel} onPress={handleCancel}>
+          <DMSansBold style={styles.cancelText} name="Cancel" />
+        </TouchableOpacity>
+      </View>
+    </>
   );
 };
 
