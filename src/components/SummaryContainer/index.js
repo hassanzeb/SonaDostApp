@@ -19,7 +19,6 @@ const SummaryContainer = ({
   handlePress,
   disabled = false,
   copyIcon,
-  paidIcon,
 }) => {
   return (
     <LinearGradient
@@ -30,7 +29,7 @@ const SummaryContainer = ({
           <Image source={icons.dealer} style={styles.dealericon} />
           {title && (
             <View style={styles.titleContainer}>
-              <DMSansBold style={styles.title} name={title} />
+              <DMSansMedium style={styles.title} name={title} />
               <View style={styles.leftSection}>
                 <DMSansMedium style={styles.subtitle} name={subtitle} />
                 <Image source={copyIcon} style={styles.remarkIcon} />
@@ -62,8 +61,17 @@ const SummaryContainer = ({
 
       <View style={styles.detailsContainer}>
         {details?.map((item, index) => (
-          <View key={index} style={styles.detailRow}>
+          <View
+            key={index}
+            style={[
+              styles.detailRow,
+              index % 2 !== 0 && {justifyContent: 'flex-end'},
+            ]}>
             {item.icon && <Image source={item.icon} style={styles.icon} />}
+            {item.paymentIcon && (
+              <Image source={item?.paymentIcon} style={styles.paymentIcon} />
+            )}
+
             <View style={styles.row}>
               <DMSansMedium style={styles.label} name={item.label} />
               <DMSansSemiBold style={styles.label} name={item.value} />
@@ -150,12 +158,14 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   detailsContainer: {
+    width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     paddingHorizontal: vw,
   },
   detailRow: {
+    width: '45%',
     flexDirection: 'row',
     alignItems: 'center',
     paddingRight: vw * 3,
@@ -206,5 +216,11 @@ const styles = StyleSheet.create({
     width: vw * 4,
     height: vw * 4,
     marginHorizontal: vw,
+  },
+  paymentIcon: {
+    top: vh,
+    height: vh * 1.6,
+    width: vw * 6,
+    resizeMode: 'contain',
   },
 });
