@@ -38,8 +38,9 @@ import RequestOrder from '../../screens/RequestOrder';
 import OftRegistration from '../../screens/OftRegistration';
 import OFTRegMCB from '../../screens/OFTRegMCB';
 import OrderSummary from '../../screens/OrderSummary';
+import OFTRegHBL from '../../screens/OFTRegHBL';
 
-const HomeStack = ({navigation}) => {
+const HomeStack = ({}) => {
   const Stack = createStackNavigator();
 
   // const state = useNavigationState(state => state);
@@ -116,7 +117,10 @@ const HomeStack = ({navigation}) => {
       <Stack.Screen name="OftRegistration" component={OftRegistration} />
       <Stack.Screen name="OftRegMCB" component={OFTRegMCB} />
       <Stack.Screen name="OrderSummary" component={OrderSummary} />
-      
+      <Stack.Screen name="OFTRegHBL" component={OFTRegHBL} />
+      <Stack.Screen name="OFTRegMCB" component={OFTRegMCB} />
+
+
     </Stack.Navigator>
   );
 };

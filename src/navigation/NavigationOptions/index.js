@@ -15,6 +15,7 @@ import {useDispatch} from 'react-redux';
 import {setModalState} from '../../redux/generalSlice';
 import {CommonActions} from '@react-navigation/native';
 
+
 const englishTitles = {
   Profile: 'My Profile',
   Ffc: 'Fertilizers',
@@ -67,6 +68,8 @@ const englishTitles = {
   OftRegistration: 'OFT Registration',
   CashCreditRatios: 'Cash Credit Ratios',
   OrderSummary: 'Order Summary',
+  OFTRegHBL : 'OFT Registration',
+  OFTRegMCB : 'OFT Registration'
 };
 
 const urduTitles = {
@@ -113,6 +116,11 @@ const urduTitles = {
   FFCTax: ' ایف ایف سی ',
   OftRegistration: 'او ایف ٹی رجسٹریشن',
   CashCreditRatios: 'کیش کریڈٹ ریشوز',
+  OFTRegHBL:"او ایف ٹی رجسٹریشن",
+  OFTRegMCB:"او ایف ٹی رجسٹریشن"
+
+  
+
 };
 
 const CustomHeader = props => {
