@@ -1,26 +1,28 @@
-const useCashCreditRatiosViewModel = () => {
-    const data = [
-        {
-            id: 1,
-            value: '100.0',
-            label: 'Cash Sale (MT)'
-        },
-        {
-            id: 2,
-            value: '0.0',
-            label: 'Credit Sale (MT)'
-        },
-        {
-            id: 3,
-            value: '100:0',
-            label: 'Cash Credit Ratios'
-        }
-    ]
+const useCashCreditRatiosViewModel = ({route}) => {
+  const {data: routeData} = route.params;
+  const splitCount = routeData.count.split(' : ');
+  const data = [
+    {
+      id: 1,
+      value: splitCount[0],
+      label: 'Cash Sale (MT)',
+    },
+    {
+      id: 2,
+      value: splitCount[1],
+      label: 'Credit Sale (MT)',
+    },
+    {
+      id: 3,
+      value: routeData.count,
+      label: 'Cash Credit Ratios',
+    },
+  ];
   return {
     states: {
-        data,
+      data,
     },
- }
-}
+  };
+};
 
-export default useCashCreditRatiosViewModel
+export default useCashCreditRatiosViewModel;

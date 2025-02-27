@@ -138,7 +138,8 @@ const useDashboardViewModel = () => {
   ];
   const [barData, setBarData] = useState([]);
 
-  const onPressMenu = route => navigation.navigate(route);
+  const onPressMenu = (route, routeData) =>
+    navigation.navigate(route, {data: routeData});
 
   return {
     states: {
