@@ -10,7 +10,6 @@ const TwoScreensHeader = () => {
   return (
     <>
       <View style={styles.row}>
-        <Image style={styles.ffcLogo} source={images.logo2} />
         <Image style={styles.sonaLogo} source={images.sonaDost} />
       </View>
       <DMSansMedium
@@ -39,8 +38,8 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   sonaLogo: {
-    width: vw * 13,
-    height: vh * 6,
+    width: vw * 15,
+    height: vh * 6.5,
     resizeMode: 'contain',
   },
   ffcHeading: {
