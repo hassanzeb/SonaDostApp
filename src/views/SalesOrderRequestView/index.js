@@ -5,12 +5,17 @@ import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
 import {DMSansSemiBold, InputField} from '../../components';
+import {RemarksModal} from './component';
 
 const SalesOrderRequestView = ({
   filteredData,
   setSelectedStatus,
   selectedStatus,
   onPressOrderNow,
+  onPressRemarks,
+  remarksDetails,
+  handleCloseModal,
+  showRemarksModal,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -38,9 +43,11 @@ const SalesOrderRequestView = ({
           },
         ]}
         remarks
+        onPressRemarks={() => onPressRemarks(index)}
       />
     );
   };
+
   return (
     <View style={styles.container}>
       <View style={styles.searchContainer}>
@@ -76,6 +83,11 @@ const SalesOrderRequestView = ({
         showsVerticalScrollIndicator={false}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
+      />
+      <RemarksModal
+        show={showRemarksModal}
+        data={remarksDetails}
+        handleClose={handleCloseModal}
       />
     </View>
   );

@@ -19,6 +19,7 @@ const SummaryContainer = ({
   handlePress,
   disabled = false,
   copyIcon,
+  onPressRemarks,
 }) => {
   return (
     <LinearGradient
@@ -85,10 +86,15 @@ const SummaryContainer = ({
               <DMSansMedium style={styles.label} name={product} />
             </View>
             {remarks ? (
-              <View style={styles.remarksColumn}>
+              <TouchableOpacity
+                style={styles.remarksColumn}
+                onPress={onPressRemarks}>
                 <Image source={icons.remarks} style={styles.remarkIcon} />
-                <DMSansSemiBold style={styles.label} name="View Remarks" />
-              </View>
+                <DMSansSemiBold
+                  style={[styles.label, styles.remakrsColor]}
+                  name="View Remarks"
+                />
+              </TouchableOpacity>
             ) : (
               <View style={styles.productColumn}>
                 <DMSansSemiBold style={styles.label} name="Balance Quota: " />
@@ -216,6 +222,10 @@ const styles = StyleSheet.create({
     width: vw * 4,
     height: vw * 4,
     marginHorizontal: vw,
+    tintColor: COLORS.white,
+  },
+  remakrsColor: {
+    color: COLORS.white,
   },
   paymentIcon: {
     top: vh,
