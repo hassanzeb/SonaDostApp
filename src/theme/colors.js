@@ -37,7 +37,7 @@ export const COLORS = {
   textColorLight: '#7B7B7B',
   homeCircleView: '#FFE5D7C7',
   borderColor: '#DCE1E5',
-  remarks: '#10B981',
+  remarks: '#FBE43B',
   gradientButton: ['#FF9252', '#FF3F15'],
   modalCloseButton: '#8F8F8F',
   requestOrderproductDetailsBox: ['#FFD9C0', '#FFFFFF00'],
