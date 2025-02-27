@@ -1,6 +1,7 @@
 import {useState} from 'react';
 
-const useOrderSummaryViewModel = () => {
+const useOrderSummaryViewModel = ({navigation}) => {
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [orderData, setOrderData] = useState([
     {
       id: 1,
@@ -62,14 +63,31 @@ const useOrderSummaryViewModel = () => {
     setOrderData(temp);
   };
 
+  const handleCloseModal = () => {
+    setShowSuccessModal(false);
+  };
+  const handleCancel = () => {
+    navigation.pop();
+  };
+  const handleSubmit = () => {
+    setShowSuccessModal(true);
+  };
+
+  const orderNumber = '129324549';
+
   return {
     states: {
       fiData,
       orderDetails,
+      showSuccessModal,
+      orderNumber,
     },
     functions: {
       toggleAccordion,
       fiDetails,
+      handleCloseModal,
+      handleCancel,
+      handleSubmit,
     },
   };
 };

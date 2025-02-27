@@ -5,6 +5,7 @@ import styles from './style';
 import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
+import {SuccessModal} from './component';
 
 const OrderSummaryView = ({
   toggleAccordion,
@@ -14,6 +15,9 @@ const OrderSummaryView = ({
   orderDetails,
   handleCancel,
   handleSubmit,
+  showSuccessModal,
+  handleCloseModal,
+  orderNumber,
 }) => {
   const flatListHeader = () => (
     <>
@@ -91,6 +95,11 @@ const OrderSummaryView = ({
           <DMSansBold style={styles.cancelText} name="Cancel" />
         </TouchableOpacity>
       </View>
+      <SuccessModal
+        show={showSuccessModal}
+        orderNumber={orderNumber}
+        handleClose={handleCloseModal}
+      />
     </>
   );
 };
