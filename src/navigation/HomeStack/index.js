@@ -28,6 +28,7 @@ import OFTRegHBL from '../../screens/OFTRegHBL';
 
 const HomeStack = () => {
   const Stack = createStackNavigator();
+
   return (
     <Stack.Navigator
       initialRouteName={'Home'}
@@ -69,7 +70,7 @@ const HomeStack = () => {
       <Stack.Screen name="OftRegistration" component={OftRegistration} />
       <Stack.Screen name="OftRegMCB" component={OFTRegMCB} />
       <Stack.Screen name="OrderSummary" component={OrderSummary} />
-      <Stack.Screen name="OftRegHBL" component={OFTRegHBL} />
+      <Stack.Screen name="OFTRegHBL" component={OFTRegHBL} />
       <Stack.Screen name="OFTRegMCB" component={OFTRegMCB} />
     </Stack.Navigator>
   );

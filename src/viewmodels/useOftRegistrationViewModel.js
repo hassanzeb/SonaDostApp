@@ -1,6 +1,4 @@
-import { useNavigation } from '@react-navigation/native';
 import {icons} from '../assets';
-
 
 const useOftRegistrationViewModel = ({navigation}) => {
   const data = [
@@ -8,14 +6,12 @@ const useOftRegistrationViewModel = ({navigation}) => {
     {icon: icons.mcb, to: 'OFTRegMCB'},
   ];
 
-    const onPressMenu = (route) => {
-     
-      if (route) {
-        navigation.navigate(route);
-        return;
-      }
-
-    };
+  const onPressMenu = route => {
+    if (route) {
+      navigation.navigate(route);
+      return;
+    }
+  };
 
   return {
     states: {

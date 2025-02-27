@@ -16,6 +16,7 @@ export const images = {
   sap: require('./images/sap.png'),
   ffcLogoDashed: require('./images/ffcLogoDashed.png'),
   mopBag: require('./images/mopBag.png'),
+  splash: require('./images/splash.png'),
 };
 
 export const icons = {
@@ -80,7 +81,7 @@ export const icons = {
   arc: require('./icons/arc.png'),
   motion: require('./icons/motion-01.png'),
   tec: require('./icons/taxExemptCer.png'),
-  oft : require('./icons/oft.png'),
+  oft: require('./icons/oft.png'),
   dealer: require('./icons/dealer.png'),
   quota: require('./icons/quota.png'),
   coins: require('./icons/coins.png'),
@@ -108,7 +109,6 @@ export const icons = {
   documentCopy: require('./icons/documentCopy.png'),
   pending: require('./icons/pending.png'),
   downloadApp: require('./icons/downloadApp.png'),
-
 };
 
 export const tabIcons = {
