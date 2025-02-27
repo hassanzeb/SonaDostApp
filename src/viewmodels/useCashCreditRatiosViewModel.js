@@ -1,5 +1,5 @@
 const useCashCreditRatiosViewModel = ({route}) => {
-  const {data: routeData} = route.params;
+  const {data: routeData} = route.params || {};
   const splitCount = routeData.count.split(' : ');
   const data = [
     {
