@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {icons, images} from '../assets';
 
-const useRequestOrderModel = () => {
+const useRequestOrderModel = ({navigation}) => {
   const [expandedOrder, setExpandedOrder] = useState([]);
   const [currentStep, setCurrentStep] = useState(1.1);
 
@@ -83,7 +83,7 @@ const useRequestOrderModel = () => {
     {label: 'Badin', value: 'Badin'},
   ];
 
-  const handleCancelOrder = () => {};
+  const handleCancelOrder = () => navigation.pop();
 
   return {
     states: {

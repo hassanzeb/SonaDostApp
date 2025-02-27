@@ -7,10 +7,10 @@ import styles from './styles';
 import {DMSansSemiBold, InputField} from '../../components';
 
 const SalesOrderRequestView = ({
-  data,
   filteredData,
   setSelectedStatus,
   selectedStatus,
+  onPressOrderNow,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -24,6 +24,7 @@ const SalesOrderRequestView = ({
         statusColor={
           item?.status === 'Approved' ? COLORS.view : COLORS.darkGrey
         }
+        handlePress={onPressOrderNow}
         details={[
           {
             label: 'Order Status',
@@ -70,8 +71,10 @@ const SalesOrderRequestView = ({
         ))}
       </View>
       <FlatList
+        key="saleOrderRequestList"
         data={filteredData}
-        keyExtractor={item => item?.id}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
       />
     </View>

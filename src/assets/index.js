@@ -80,6 +80,7 @@ export const icons = {
   arc: require('./icons/arc.png'),
   motion: require('./icons/motion-01.png'),
   tec: require('./icons/taxExemptCer.png'),
+  oft : require('./icons/oft.png'),
   dealer: require('./icons/dealer.png'),
   quota: require('./icons/quota.png'),
   coins: require('./icons/coins.png'),
@@ -102,6 +103,12 @@ export const icons = {
   addIcon: require('./icons/addIcon.png'),
   topup: require('./icons/topup.png'),
   successCheck: require('./icons/successCheck.png'),
+  hbl: require('./icons/hbl.png'),
+  mcb: require('./icons/mcb.png'),
+  documentCopy: require('./icons/documentCopy.png'),
+  pending: require('./icons/pending.png'),
+  downloadApp: require('./icons/downloadApp.png'),
+
 };
 
 export const tabIcons = {

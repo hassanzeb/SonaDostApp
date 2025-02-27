@@ -1,17 +1,20 @@
-import React from 'react'
-import useSalesOrderRequestViewModel from '../../viewmodels/useSalesOrderRequestViewModel'
-import SalesOrderRequestView from '../../views/SalesOrderRequestView'
+import React from 'react';
+import useSalesOrderRequestViewModel from '../../viewmodels/useSalesOrderRequestViewModel';
+import SalesOrderRequestView from '../../views/SalesOrderRequestView';
 
-const SalesOrderRequest = () => {
-    const {states} = useSalesOrderRequestViewModel();
-    const {data, filteredData, setSelectedStatus, selectedStatus} = states;
+const SalesOrderRequest = ({navigation}) => {
+  const {states, functions} = useSalesOrderRequestViewModel({navigation});
+  const {data, filteredData, selectedStatus} = states;
+  const {onPressOrderNow, setSelectedStatus} = functions;
   return (
-    <SalesOrderRequestView data={data} 
-    filteredData={filteredData}
-    setSelectedStatus={setSelectedStatus}
-    selectedStatus={selectedStatus}
+    <SalesOrderRequestView
+      data={data}
+      filteredData={filteredData}
+      setSelectedStatus={setSelectedStatus}
+      selectedStatus={selectedStatus}
+      onPressOrderNow={onPressOrderNow}
     />
-  )
-}
+  );
+};
 
-export default SalesOrderRequest
+export default SalesOrderRequest;

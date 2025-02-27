@@ -8,7 +8,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
-const SignupView = () => {
+const SignupView = ({payload, setpayload, handleSubmit}) => {
   const heading = 'Sign Up';
   const subHeading =
     'Please enter the email associated with your account to get started.';
@@ -27,18 +27,22 @@ const SignupView = () => {
         inputLabel="Dealer ID"
         placeholder="Enter Dealer ID"
         setIcon={icons.idCard}
+        value={payload.dealerId}
+        onChangeText={text => setpayload({...payload, dealerId: text})}
       />
       <InputField
         inputLabel="Password"
         placeholder="Enter Password"
         secureTextEntry
-        setIcon={icons.mail}
+        value={payload.password}
+        onChangeText={text => setpayload({...payload, password: text})}
       />
       <InputField
         inputLabel="Confirm Password"
         placeholder="Enter your password"
         secureTextEntry
-        setIcon={icons.mail}
+        value={payload.confirmPassword}
+        onChangeText={text => setpayload({...payload, confirmPassword: text})}
       />
       <View style={styles.requirements}>
         {passwordValidationText.map((text, index) => (

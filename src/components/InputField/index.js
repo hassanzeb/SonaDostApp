@@ -19,7 +19,8 @@ const InputField = ({
   setIcon = null,
   placeholder,
   disabled = false,
-  textInInput = true,
+  value,
+  onChangeText,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const Wrapper = secureTextEntry ? TouchableOpacity : View;
@@ -38,6 +39,8 @@ const InputField = ({
           placeholderTextColor={COLORS.black}
           style={[styles.inputContainer]}
           editable={!disabled}
+          onChangeText={onChangeText}
+          value={value}
         />
       </View>
       {(setIcon || secureTextEntry) && (

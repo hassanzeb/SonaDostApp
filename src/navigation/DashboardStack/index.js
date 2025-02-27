@@ -7,6 +7,7 @@ import SalesCurrentMonth from '../../screens/SalesCurrentMonth';
 import PendingOrders from '../../screens/PendingOrders';
 import AccountBalance from '../../screens/AccountBalance';
 import PendingOrderDetails from '../../screens/PendingOrderDetails';
+import CashCreditRatio from '../../screens/CashCreditRatio';
 
 const DashboardStack = () => {
   const Stack = createStackNavigator();
@@ -24,6 +25,7 @@ const DashboardStack = () => {
         name="PendingOrderDetails"
         component={PendingOrderDetails}
       />
+      <Stack.Screen name="CashCreditRatios" component={CashCreditRatio} />
     </Stack.Navigator>
   );
 };

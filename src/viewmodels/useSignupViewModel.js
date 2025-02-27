@@ -1,12 +1,17 @@
-import {View, Text} from 'react-native';
-import React from 'react';
+import {useState} from 'react';
 
 const useSignupViewModel = () => {
-  return (
-    <View>
-      <Text>useSignupViewModel</Text>
-    </View>
-  );
+  const [payload, setPayload] = useState({});
+  const handleSubmit = () => {};
+  return {
+    states: {
+      payload,
+    },
+    functions: {
+      setPayload,
+      handleSubmit,
+    },
+  };
 };
 
 export default useSignupViewModel;

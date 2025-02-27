@@ -21,7 +21,8 @@ const TopUpRequestView = ({
         key={index}
         title={'Request ID'}
         subtitle={item?.requestId}
-        status={'Pay Here'}
+        status={'Pay Here'} copyIcon={icons.documentCopy} 
+        paidIcon={item?.status === 'Paid' ? icons.tickCircle : icons.pending}
         statusColor={item?.status === 'Paid' ? COLORS.darkGrey : COLORS.view}
         details={[
           {
@@ -34,6 +35,7 @@ const TopUpRequestView = ({
             value: item?.amount,
             icon: icons.coins,
           },
+          
         ]}
       />
     );

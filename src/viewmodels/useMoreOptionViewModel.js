@@ -43,6 +43,14 @@ const useMoreOptionViewModel = () => {
       icon: icons.tec,
       to:'FFCTax'
     },
+
+    {
+      engName: 'OFT Registration',
+      urduName: 'ٹیکس استثنیٰ کا سرٹیفکیٹد',
+      icon: icons.oft,
+      to:'OftRegistration'
+    },
+
     {
       engName: 'User Guide',
       urduName: 'یوزر  گائیڈ',

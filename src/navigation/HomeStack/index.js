@@ -35,6 +35,9 @@ import Ffc from '../../screens/Ffc';
 import TopUpRequest from '../../screens/TopUpRequest';
 import SalesOrderRequest from '../../screens/SalesOrderRequest';
 import RequestOrder from '../../screens/RequestOrder';
+import OftRegistration from '../../screens/OftRegistration';
+import OFTRegMCB from '../../screens/OFTRegMCB';
+import OrderSummary from '../../screens/OrderSummary';
 
 const HomeStack = ({navigation}) => {
   const Stack = createStackNavigator();
@@ -110,6 +113,9 @@ const HomeStack = ({navigation}) => {
       <Stack.Screen name="TopUpRequest" component={TopUpRequest} />
       <Stack.Screen name="SalesOrderRequest" component={SalesOrderRequest} />
       <Stack.Screen name="CreateSaleOrder" component={RequestOrder} />
+      <Stack.Screen name="OftRegistration" component={OftRegistration} />
+      <Stack.Screen name="OftRegMCB" component={OFTRegMCB} />
+      <Stack.Screen name="OrderSummary" component={OrderSummary} />
     </Stack.Navigator>
   );
 };

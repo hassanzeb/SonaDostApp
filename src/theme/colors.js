@@ -42,4 +42,5 @@ export const COLORS = {
   modalCloseButton: '#8F8F8F',
   requestOrderproductDetailsBox: ['#FFD9C0', '#FFFFFF00'],
   requestOrderTransportDetailsBox: ['#EDEEFF', '#FFFFFF00'],
+
 };

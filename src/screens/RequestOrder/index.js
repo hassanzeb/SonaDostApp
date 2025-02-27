@@ -2,8 +2,8 @@ import React from 'react';
 import RequestOrderView from '../../views/RequestOrderView';
 import useRequestOrderModel from '../../viewmodels/useRequestOrderModel';
 
-const RequestOrder = () => {
-  const {states, functions} = useRequestOrderModel();
+const RequestOrder = ({navigation}) => {
+  const {states, functions} = useRequestOrderModel({navigation});
   const {
     orderDetails,
     expandedOrder,

@@ -4,6 +4,7 @@ import {DMSansSemiBold} from '../../../components';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
+//
 
 const ButtonMapping = ({
   optionDetails,
@@ -58,11 +59,12 @@ export default ButtonMapping;
 
 const styles = StyleSheet.create({
   container: {
+    width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'flex-start',
     marginBottom: vh * 2,
-    gap: vw * 2,
+    gap: '5%',
   },
   subcontainer: {
     display: 'flex',
