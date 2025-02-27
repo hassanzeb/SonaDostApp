@@ -102,7 +102,9 @@ const SummaryContainer = ({
                     : COLORS.remarks
                 }
                 style={styles.remarksColumn}>
-                <TouchableOpacity style={styles.inheritStyles}>
+                <TouchableOpacity
+                  onPress={onPressRemarks}
+                  style={styles.inheritStyles}>
                   <Image
                     source={
                       remarks === 'Approved'
