@@ -5,6 +5,7 @@ import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
 import {DMSansSemiBold, InputField} from '../../components';
+import LinearGradient from 'react-native-linear-gradient';
 
 const SalesOrderRequestView = ({
   filteredData,
@@ -22,7 +23,7 @@ const SalesOrderRequestView = ({
         status={'Order Now'}
         disabled={item?.status !== 'Approved'}
         statusColor={
-          item?.status === 'Approved' ? COLORS.view : COLORS.darkGrey
+          item?.status === 'Approved' ? 'gradient' : COLORS.darkGrey
         }
         handlePress={onPressOrderNow}
         details={[
@@ -30,6 +31,7 @@ const SalesOrderRequestView = ({
             label: 'Order Status',
             value: item?.status,
             icon: icons.order,
+            paymentIcon: item?.status === 'Approved' ? icons.tickCircle : (item?.status === 'Pending' ? icons?.pending : icons?.rejected),
           },
           {
             label: 'Amount',
@@ -37,9 +39,7 @@ const SalesOrderRequestView = ({
             icon: icons.coins,
           },
         ]}
-        remarks={
-          item?.status === 'Approved' ? COLORS.remarksApproved : COLORS.remarks
-        }
+        remarks={item?.status}
       />
     );
   };
@@ -56,19 +56,18 @@ const SalesOrderRequestView = ({
         {['Pending', 'Approved', 'Rejected'].map(status => (
           <TouchableOpacity
             key={status}
-            style={[
-              styles.button,
-              selectedStatus === status && styles.activeButton,
-            ]}
             onPress={() => setSelectedStatus(status)}>
-            <DMSansSemiBold
-              style={
-                selectedStatus === status
-                  ? styles.activeText
-                  : styles.buttonText
-              }
-              name={status}
-            />
+            {selectedStatus === status ? (
+              <LinearGradient
+                style={styles.gradientButton}
+                colors={COLORS.gradientButton}>
+                <DMSansSemiBold style={styles.activeText} name={status} />
+              </LinearGradient>
+            ) : (
+              <View style={styles.button}>
+                <DMSansSemiBold style={styles.buttonText} name={status} />
+              </View>
+            )}
           </TouchableOpacity>
         ))}
       </View>

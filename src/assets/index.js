@@ -108,6 +108,8 @@ export const icons = {
   documentCopy: require('./icons/documentCopy.png'),
   pending: require('./icons/pending.png'),
   downloadApp: require('./icons/downloadApp.png'),
+  approveRemarks: require('./icons/approveRemarks.png'),
+  rejected: require('./icons/rejected.png'),
 
 };
 
