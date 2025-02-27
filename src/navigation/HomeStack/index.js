@@ -1,13 +1,4 @@
 import {createStackNavigator} from '@react-navigation/stack';
-import HelpDesk from '../../screens/HelpDesk';
-import PendingOrderInfo from '../../screens/PendingOrderInfo';
-import ProductPriceListInfo from '../../screens/ProductPriceListInfo';
-import SalesOrderReportInfo from '../../screens/SalesOrderReportnfo';
-import InvoiceReportInfo from '../../screens/InvoiceReportInfo';
-import FfcFertilizerInfo from '../../screens/FfcFertilizerInfo';
-import DealerSalesPriceInfo from '../../screens/DealerSalesPriceInfo';
-import AccountBalanceInfo from '../../screens/AccountBalanceInfo';
-import DealerTransferPriceInfo from '../../screens/DealerTransferPriceInfo';
 import Home from '../../screens/Home';
 import PendingOrders from '../../screens/PendingOrders';
 import PendingOrderDetails from '../../screens/PendingOrderDetails';
@@ -16,12 +7,7 @@ import Notifications from '../../screens/Notifications';
 import MoreOption from '../../screens/MoreOptions';
 import NavigationOptions from '../NavigationOptions';
 import OrderReport from '../../screens/OrderReport';
-import {useLayoutEffect} from 'react';
-import {useNavigationState} from '@react-navigation/native';
-import {COLORS} from '../../theme/colors';
-import {vh, vw} from '../../theme/dimenstion';
 import SalesProifle from '../../screens/SalesProfile';
-import ContactOfficers from '../../screens/ContactOfficers';
 import NewOrders from '../../screens/NewOrders';
 import InvoiceNotification from '../../screens/InvoiceNotification';
 import CancelledOrder from '../../screens/CancelledOrders';
@@ -40,43 +26,8 @@ import OFTRegMCB from '../../screens/OFTRegMCB';
 import OrderSummary from '../../screens/OrderSummary';
 import OFTRegHBL from '../../screens/OFTRegHBL';
 
-
-const HomeStack = ({navigation}) => {
+const HomeStack = () => {
   const Stack = createStackNavigator();
-
-  // const state = useNavigationState(state => state);
-  // const homeStack = state.routes.find(route => route.name === 'HomeStack');
-  // const currentHomeStackRoute =
-  //   homeStack?.state?.routeNames[homeStack.state.index];
-
-  // useLayoutEffect(() => {
-  //   if (currentHomeStackRoute) {
-  //     const defaultTabBarStyle = {
-  //       backgroundColor: COLORS.white,
-  //       height: vh * 10,
-  //       borderWidth: 0,
-  //       borderTopLeftRadius: vw * 6,
-  //       borderTopRightRadius: vw * 6,
-  //     };
-  //     if (currentHomeStackRoute !== 'Home') {
-  //       navigation.setOptions({
-  //         tabBarStyle: {
-  //           ...defaultTabBarStyle,
-  //           display: 'none',
-  //         },
-  //       });
-  //     }
-  //     return () => {
-  //       navigation.setOptions({
-  //         tabBarStyle: {
-  //           ...defaultTabBarStyle,
-  //           display: 'flex',
-  //         },
-  //       });
-  //     };
-  //   }
-  // }, [currentHomeStackRoute]);
-
   return (
     <Stack.Navigator
       initialRouteName={'Home'}
@@ -119,7 +70,7 @@ const HomeStack = ({navigation}) => {
       <Stack.Screen name="OftRegMCB" component={OFTRegMCB} />
       <Stack.Screen name="OrderSummary" component={OrderSummary} />
       <Stack.Screen name="OftRegHBL" component={OFTRegHBL} />
-
+      <Stack.Screen name="OFTRegMCB" component={OFTRegMCB} />
     </Stack.Navigator>
   );
 };
