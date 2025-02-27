@@ -7,7 +7,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   const data = [
     {
       id: 1,
-      requestId: '47392856103928471056',
+      requestId: '47392856103',
       status: 'Approved',
       amount: '100,000.5',
       product: 'Sona Urea',
@@ -15,7 +15,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     },
     {
       id: 2,
-      requestId: '47392856103928471056',
+      requestId: '47392856103',
       status: 'Approved',
       amount: '1,520,000',
       product: 'Sona Urea',
@@ -23,7 +23,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     },
     {
       id: 3,
-      requestId: '47392856103928471056',
+      requestId: '47392856103',
       status: 'Approved',
       amount: '520,000',
       product: 'Sona Urea',
@@ -31,7 +31,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     },
     {
       id: 4,
-      requestId: '47392856103928471056',
+      requestId: '47392856103',
       status: 'Pending',
       amount: '520,000',
       product: 'Sona Urea',
@@ -39,7 +39,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     },
     {
       id: 5,
-      requestId: '47392856103928471056',
+      requestId: '47392856103',
       status: 'Pending',
       amount: '520,000',
       product: 'Sona Urea',
@@ -47,7 +47,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     },
     {
       id: 6,
-      requestId: '47392856103928471056',
+      requestId: '47392856103',
       status: 'Rejected',
       amount: '520,000',
       product: 'Sona Urea',

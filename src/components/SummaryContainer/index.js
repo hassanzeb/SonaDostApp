@@ -30,9 +30,9 @@ const SummaryContainer = ({
           <Image source={icons.dealer} style={styles.dealericon} />
           {title && (
             <View style={styles.titleContainer}>
-              <DMSansSemiBold style={styles.title} name={title} />
+              <DMSansMedium style={styles.title} name={title} />
               <View style={styles.leftSection}>
-                <DMSansMedium style={styles.subtitle} name={subtitle} />
+                <DMSansSemiBold style={styles.subtitle} name={subtitle} />
                 <Image source={copyIcon} style={styles.remarkIcon} />
               </View>
             </View>
@@ -51,11 +51,19 @@ const SummaryContainer = ({
           )}
         </View>
         {status && (
-          <TouchableOpacity
-            style={[styles.statusBadge, {backgroundColor: statusColor}]}
-            onPress={handlePress}
-            disabled={disabled}>
-            <DMSansMedium style={styles.statusText} name={status} />
+          <TouchableOpacity onPress={handlePress} disabled={disabled}>
+            {statusColor === 'gradient' ? (
+              <LinearGradient
+                colors={COLORS.gradientButton}
+                style={styles.statusBadge}>
+                <DMSansMedium style={styles.statusText} name={status} />
+              </LinearGradient>
+            ) : (
+              <View
+                style={[styles.statusBadge, {backgroundColor: statusColor}]}>
+                <DMSansMedium style={styles.statusText} name={status} />
+              </View>
+            )}
           </TouchableOpacity>
         )}
       </View>
@@ -87,15 +95,32 @@ const SummaryContainer = ({
               <DMSansBold style={styles.label} name={product} />
             </View>
             {remarks ? (
-              <TouchableOpacity
-                onPress={onPressRemarks}
-                style={[styles.remarksColumn, {backgroundColor: remarks}]}>
-                <Image source={icons.remarks} style={styles.remarkIcon} />
-                <DMSansSemiBold
-                  style={[styles.label, styles.remakrsColor]}
-                  name="View Remarks"
-                />
-              </TouchableOpacity>
+              <LinearGradient
+                colors={
+                  remarks === 'Approved'
+                    ? COLORS.remarksApproved
+                    : COLORS.remarks
+                }
+                style={styles.remarksColumn}>
+                <TouchableOpacity style={styles.inheritStyles}>
+                  <Image
+                    source={
+                      remarks === 'Approved'
+                        ? icons.approveRemarks
+                        : icons.remarks
+                    }
+                    style={styles.remarkIcon}
+                  />
+                  <DMSansSemiBold
+                    style={
+                      remarks === 'Approved'
+                        ? styles.approveLabel
+                        : styles.label
+                    }
+                    name="View Remarks"
+                  />
+                </TouchableOpacity>
+              </LinearGradient>
             ) : (
               <View style={styles.productColumn}>
                 <DMSansSemiBold style={styles.label} name="Balance Quota: " />
@@ -151,11 +176,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   title: {
-    fontSize: vw * 4,
+    fontSize: vw * 3.8,
     marginBottom: vw,
   },
   subtitle: {
-    fontSize: vw * 3.1,
+    fontSize: vw * 3.3,
     marginBottom: vw,
   },
   statusBadge: {
@@ -210,17 +235,20 @@ const styles = StyleSheet.create({
     borderColor: COLORS.borderColor,
   },
   productColumn: {
-    width: '50%',
+    width: '57%',
     flexDirection: 'row',
   },
   remarksColumn: {
-    flexDirection: 'row',
-    width: '40%',
-    justifyContent: 'flex-end',
-    paddingHorizontal: vw * 3,
-    paddingVertical: vh * 0.5,
+    // flexDirection: 'row',
+    // justifyContent: 'flex-end',
+    // paddingHorizontal: vw * 3,
+    // paddingVertical: vh * 0.5,
+    // paddingLeft: vh,
     borderRadius: 50,
-    marginLeft: vh * 4,
+    marginLeft: vh * 2,
+  },
+  approveLabel: {
+    color: COLORS.white,
   },
   remarkIcon: {
     width: vw * 4,
@@ -230,6 +258,8 @@ const styles = StyleSheet.create({
   },
   remakrsColor: {
     color: COLORS.white,
+    marginRight: vw * 2,
+    resizeMode: 'contain',
   },
   paymentIcon: {
     top: vh,
@@ -241,5 +271,12 @@ const styles = StyleSheet.create({
     borderLeftWidth: 1,
     borderColor: COLORS.borderColor,
     paddingLeft: vh * 7,
+  },
+  inheritStyles: {
+    flexDirection: 'row',
+    paddingHorizontal: vw * 3,
+    paddingVertical: vh * 0.5,
+    paddingLeft: vh,
+    borderRadius: vw * 4,
   },
 });

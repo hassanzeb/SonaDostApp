@@ -25,9 +25,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw * 4,
     borderRadius: vw * 2,
     backgroundColor: COLORS.white,
+    borderColor: COLORS.borderColor,
+    borderWidth: 1,
   },
-  activeButton: {
-    backgroundColor: COLORS.view,
+  gradientButton: {
+    paddingVertical: vh,
+    paddingHorizontal: vw * 4,
+    borderRadius: vw * 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   buttonText: {
     fontSize: vw * 4,
