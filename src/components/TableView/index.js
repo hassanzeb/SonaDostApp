@@ -20,7 +20,20 @@ const TableView = ({
   ListFooterComponent,
   loading,
   edit = false,
+  headerComponent,
 }) => {
+  const flatListHeader = () => (
+    <>
+      {headerComponent && headerComponent()}
+      <View style={styles.headerContainer}>
+        {headers?.map((header, index) => (
+          <View key={index} style={styles.headerCell}>
+            <DMSansSemiBold style={styles.headerText} name={header?.name} />
+          </View>
+        ))}
+      </View>
+    </>
+  );
   const renderItem = ({item, index}) => {
     return (
       <View key={item?.ROWID} style={styles.rowContainer}>
@@ -56,19 +69,13 @@ const TableView = ({
 
   return (
     <View style={styles.tableContainer}>
-      <View style={styles.headerContainer}>
-        {headers?.map((header, index) => (
-          <View key={index} style={styles.headerCell}>
-            <DMSansSemiBold style={styles.headerText} name={header?.name} />
-          </View>
-        ))}
-      </View>
       <FlatList
         data={data}
         keyExtractor={(item, index) => index}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.paddingBottom}
+        ListHeaderComponent={flatListHeader}
         ListFooterComponent={
           ListFooterComponent ? ListFooterComponent : loading && Loading
         }

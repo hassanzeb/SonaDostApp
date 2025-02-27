@@ -39,7 +39,9 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
   },
   chartLabel: {
+    width: '100%',
     fontSize: vw * 6,
+    textAlign: 'left',
   },
   divider: {
     width: '100%',
