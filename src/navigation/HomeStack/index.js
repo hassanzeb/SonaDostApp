@@ -116,6 +116,7 @@ const HomeStack = ({navigation}) => {
       <Stack.Screen name="OftRegistration" component={OftRegistration} />
       <Stack.Screen name="OftRegMCB" component={OFTRegMCB} />
       <Stack.Screen name="OrderSummary" component={OrderSummary} />
+      
     </Stack.Navigator>
   );
 };

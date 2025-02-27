@@ -32,7 +32,15 @@ const DrawerStack = () => {
   const Drawer = createDrawerNavigator();
 
   const routes = [
-    {id: 1, route: 'Home', name: 'Home', icon: drawerIcons.drawerHome},
+    {
+      id: 1,
+      route: 'Home',
+      name: 'Home',
+      icon: drawerIcons.drawerHome,
+      mainParent: 'Tabs',
+      stChild: 'HomeStack',
+      ndChild: 'Home',
+    },
     {
       id: 2,
       name: 'My Profile',

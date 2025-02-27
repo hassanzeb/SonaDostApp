@@ -13,6 +13,7 @@ import moment from 'moment';
 import LinearGradient from 'react-native-linear-gradient';
 import {useDispatch} from 'react-redux';
 import {setModalState} from '../../redux/generalSlice';
+import {CommonActions} from '@react-navigation/native';
 
 const englishTitles = {
   Profile: 'My Profile',
@@ -124,7 +125,22 @@ const CustomHeader = props => {
       <View style={styles.row}>
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <TouchableOpacity
-            onPress={() => props?.navigation?.goBack()}
+            onPress={() => {
+              const stackRoutes = props?.navigation?.getState()?.routes;
+              const currentRouteIndex = stackRoutes?.findIndex(
+                route => route.name === props.route.name,
+              );
+              if (currentRouteIndex == 0) {
+                props?.navigation?.dispatch(
+                  CommonActions.reset({
+                    index: 0,
+                    routes: [{name: 'HomeStack'}],
+                  }),
+                );
+              } else {
+                props?.navigation?.goBack();
+              }
+            }}
             activeOpacity={0.8}
             style={styles.backViewContainer}>
             <Image style={styles.headerBackArrow} source={icons.backArrow} />
