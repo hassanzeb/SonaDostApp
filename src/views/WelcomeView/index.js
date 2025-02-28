@@ -11,7 +11,7 @@ import {
 } from '../../components';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
-const WelcomeView = ({onPressLogin}) => {
+const WelcomeView = ({onPressLogin, deviceId}) => {
   return (
     <ImageBackground
       style={styles.imageContainer}
@@ -30,7 +30,7 @@ const WelcomeView = ({onPressLogin}) => {
             'آپ کی تصدیق نہیں ہو سکی۔ براہِ کرم نیچے دی گئی آئی ڈی افسر کو بھیجیں یا لاگ ان کے لیے پاس ورڈ درج کریں۔'
           }
         />
-        <DMSansRegular style={styles.uuid} name={'UUID = 97f8fdbf18fcec32'} />
+        <DMSansRegular style={styles.uuid} name={`UUID =${deviceId}`} />
 
         <IconButton
           containerStyle={styles.buttonContainer}

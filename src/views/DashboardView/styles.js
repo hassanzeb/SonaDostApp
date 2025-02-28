@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: vh * 1.6,
+    marginLeft: vw * 2,
   },
   description: {
     fontSize: vh * 1.3,
@@ -80,9 +81,6 @@ const styles = StyleSheet.create({
     width: vw * 2,
     borderRadius: (vw * 2) / 2,
     backgroundColor: COLORS.barChartColor2,
-  },
-  label: {
-    marginLeft: vw * 2,
   },
 });
 

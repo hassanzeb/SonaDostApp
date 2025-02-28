@@ -3,9 +3,10 @@ import WelcomeView from '../../views/WelcomeView';
 import useWelcomeViewModel from '../../viewmodels/useWelcomeViewModel';
 
 const Welcome = () => {
-  const {functions} = useWelcomeViewModel();
+  const {functions, states} = useWelcomeViewModel();
   const {onPressLogin} = functions;
-  return <WelcomeView onPressLogin={onPressLogin} />;
+  const {deviceId} = states;
+  return <WelcomeView deviceId={deviceId} onPressLogin={onPressLogin} />;
 };
 
 export default Welcome;

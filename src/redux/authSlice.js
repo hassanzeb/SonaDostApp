@@ -1,6 +1,7 @@
 import {createSlice} from '@reduxjs/toolkit';
 
 const initalState = {
+  deviceId: null,
   user: {
     __metadata: {
       id: 'https://FFCPORTAL.FFC.COM.PK:8856/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2043l)',
@@ -26,7 +27,10 @@ export const authSlice = createSlice({
     setToken: (state, action) => {
       state.token = action.payload;
     },
+    setDevieId: (state, action) => {
+      state.deviceId = action.payload;
+    },
   },
 });
-export const {setUser, setToken} = authSlice.actions;
+export const {setUser, setToken, setDevieId} = authSlice.actions;
 export const authReducer = authSlice.reducer;
