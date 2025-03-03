@@ -16,7 +16,7 @@ const DtpView = ({data, getF1Details, toggleAccordion, loading}) => {
         read={item?.read}
         onToggle={() => toggleAccordion(index)}
         issuedDate={item?.issuedDate}
-        isExpanded={item?.isOpen == undefined ? true : item?.isOpen}
+        isExpanded={item?.isOpen === undefined ? true : item?.isOpen}
       />
     );
   };

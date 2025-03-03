@@ -1,9 +1,44 @@
 import {useSelector} from 'react-redux';
 import {icons} from '../assets';
 import {Linking} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
+import {useCallback, useState} from 'react';
+import endpoints from '../api/endpoints';
+import {get} from '../api';
 
 const useHomeViewModel = ({navigation}) => {
   const {user} = useSelector(state => state.auth);
+  const [loading, setLoading] = useState(false);
+
+  const [notificationCount, setNotificationCount] = useState(0);
+  const getNotificationDetails = async () => {
+    let apiData = {
+      'sap-client': '500',
+      $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
+      $format: 'json',
+    };
+    try {
+      setLoading(true);
+      const res = await get(endpoints.notification.getNotif, apiData);
+      if (res?.d?.results?.length > 0) {
+        let totalNotifications = 0;
+        res?.d?.results?.forEach(element => {
+          totalNotifications =
+            totalNotifications + parseFloat(element?.NOTIFCOUNT);
+        });
+        setNotificationCount(totalNotifications);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+  useFocusEffect(
+    useCallback(() => {
+      getNotificationDetails();
+    }, []),
+  );
   const menus = [
     {
       engName: 'Pending Orders',
@@ -58,6 +93,8 @@ const useHomeViewModel = ({navigation}) => {
   return {
     states: {
       menus,
+      loading,
+      notificationCount,
     },
     functions: {
       onPressMenu,

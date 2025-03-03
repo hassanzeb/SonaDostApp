@@ -75,7 +75,7 @@ const useDashboardViewModel = () => {
         const match = key.match(/^([A-Z]+)YSALE$/);
         if (match) {
           const name = match[1];
-          let item = transformedArray.find(item => item.name === name);
+          let item = transformedArray.find(_item => _item.name === name);
           if (!item) {
             item = {
               name,

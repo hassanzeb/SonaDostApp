@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import {useState} from 'react';
 
 const useInvoiceCancellationViewModel = () => {
   const [data, setData] = useState([]);
@@ -11,13 +11,13 @@ const useInvoiceCancellationViewModel = () => {
     {label: 'Read:', value: item.read, isBold: true},
   ];
   const toggleAccordion = (index, isClose) => {
-    let temp = [...newOrdersData];
+    let temp = [...data];
     if (isClose) {
       temp[index].isOpen = false;
     } else {
       temp[index].isOpen = !temp[index].isOpen;
     }
-    setnewOrdersData(temp);
+    setData(temp);
   };
   return {
     states: {

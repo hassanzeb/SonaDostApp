@@ -6,6 +6,7 @@ import DMSansSemiBold from '../DMSansSemiBold';
 import NotoNastaliqRegular from '../NotoNastaliqRegular';
 import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
+import Loading from '../Loading';
 
 const Card = ({
   icon,
@@ -14,6 +15,8 @@ const Card = ({
   onPress,
   isLinear = false,
   isNotification,
+  notificationCount,
+  notificationLoading,
 }) => {
   const CardContainer = isLinear ? LinearGradient : View;
   return (
@@ -22,10 +25,23 @@ const Card = ({
         <View style={styles.container}>
           <View style={styles.imageWrapper}>
             <Image style={styles.mainIcon} source={icon} />
-            {isNotification && (
-              <View style={styles.notificationCountView}>
-                <DMSansSemiBold style={styles.notificationCount} name="1" />
-              </View>
+            {isNotification && notificationCount > 0 && (
+              <LinearGradient
+                colors={COLORS.orangeGradient}
+                style={styles.notificationCountView}>
+                {notificationLoading ? (
+                  <Loading
+                    containerStyle={styles.loaderStyle}
+                    color={COLORS.white}
+                    size="small"
+                  />
+                ) : (
+                  <DMSansSemiBold
+                    style={styles.notificationCount}
+                    name={notificationCount}
+                  />
+                )}
+              </LinearGradient>
             )}
           </View>
           <DMSansSemiBold style={styles.menuNameEng} name={englishName} />
@@ -93,9 +109,9 @@ const styles = StyleSheet.create({
     width: vw * 10,
   },
   notificationCountView: {
-    height: vw * 5,
-    width: vw * 5,
-    borderRadius: (vw * 5) / 2,
+    height: vw * 5.5,
+    width: vw * 5.5,
+    borderRadius: (vw * 5.5) / 2,
     right: -vw,
     justifyContent: 'center',
     alignItems: 'center',
@@ -104,5 +120,8 @@ const styles = StyleSheet.create({
   },
   notificationCount: {
     color: COLORS.white,
+  },
+  loaderStyle: {
+    marginTop: 0,
   },
 });

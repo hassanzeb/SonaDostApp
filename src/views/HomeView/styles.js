@@ -11,10 +11,6 @@ const styles = StyleSheet.create({
   paddingView: {
     paddingBottom: vh * 5,
   },
-  headerContainer: {
-    height: 100,
-    width: '100%',
-  },
   homeHeader: {
     paddingVertical: vh * 2,
   },
@@ -118,6 +114,10 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     height: vh * 3,
     width: vw * 10,
+  },
+  flexWrapStyle: {
+    flexWrap: 'wrap',
+    marginVertical: vh * 3,
   },
 });
 

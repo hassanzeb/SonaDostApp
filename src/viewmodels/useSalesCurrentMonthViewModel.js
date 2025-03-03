@@ -21,20 +21,20 @@ const useSalesCurrenMonthViewModel = () => {
     }, []),
   );
 
-  const transformData = data => {
+  const transformData = statsObj => {
     const transformedArray = [];
-    Object.keys(data).forEach(key => {
+    Object.keys(statsObj).forEach(key => {
       if (key !== 'DEALER' && !key.includes('__metadata')) {
         const match = key.match(/([A-Z]+)(MSALE|YSALE)/);
         if (match) {
           const name = match[1];
           const type = match[2] === 'MSALE' ? 'monthSales' : 'yearSales';
-          let item = transformedArray.find(item => item.name === name);
+          let item = transformedArray.find(_item => _item.name === name);
           if (!item) {
             item = {name, monthSales: '0.000', yearSales: '0.000'};
             transformedArray.push(item);
           }
-          item[type] = data[key];
+          item[type] = statsObj[key];
         }
       }
     });

@@ -1,16 +1,16 @@
-import React, { useCallback, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { get } from '../api';
+import {useCallback, useState} from 'react';
+import {useSelector} from 'react-redux';
+import {get} from '../api';
 import endpoints from '../api/endpoints';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
 
 const useInvoiceNotificationViewModel = () => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState(null);
-  
-  const getInvoice = async() => {
+
+  const getInvoice = async () => {
     let apiData = {
       'sap-client': '500',
       $filter: `DEALER eq '${user?.CUSTCODE}'`,
@@ -33,35 +33,37 @@ const useInvoiceNotificationViewModel = () => {
     } finally {
       setLoading(false);
     }
-  }
-   useFocusEffect(
-      useCallback(() => {
-        getInvoice();
-      }, []),
-    );
-  const getInvoiceDetails = (item) => [
-    { label: 'Invoice Number:', value: item?.INVNO },
-    { label: 'Created Date:', value: item?.BILLDATE },
-    { label: 'Quantity:', value: item?.QTY },
-    { label: 'Location:', value: item?.WAREH },
-    { label: 'Issued Date:', value: item?.BILLDATE },
-    { label: 'Read:', value: item?.READDATE, isBold: true },
+  };
+  useFocusEffect(
+    useCallback(() => {
+      getInvoice();
+    }, []),
+  );
+  const getInvoiceDetails = item => [
+    {label: 'Invoice Number:', value: item?.INVNO},
+    {label: 'Created Date:', value: item?.BILLDATE},
+    {label: 'Quantity:', value: item?.QTY},
+    {label: 'Location:', value: item?.WAREH},
+    {label: 'Issued Date:', value: item?.BILLDATE},
+    {label: 'Read:', value: item?.READDATE, isBold: true},
   ];
   const toggleAccordion = (index, isClose) => {
     let temp = [...data];
     if (isClose) {
-    temp[index].isOpen = false;
+      temp[index].isOpen = false;
     } else {
-    temp[index].isOpen = !temp[index].isOpen;
+      temp[index].isOpen = !temp[index].isOpen;
     }
     setData(temp);
-  };  
+  };
   return {
     states: {
-      data, loading
+      data,
+      loading,
     },
     functions: {
-      getInvoiceDetails, toggleAccordion
+      getInvoiceDetails,
+      toggleAccordion,
     },
   };
 };

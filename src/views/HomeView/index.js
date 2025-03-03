@@ -13,6 +13,8 @@ const HomeView = ({
   onPressMenu,
   onPressDrawerIcon,
   onPressNotification,
+  loading,
+  notificationCount,
 }) => {
   return (
     <LinearGradient style={styles.container} colors={COLORS.homeScreen}>
@@ -43,14 +45,7 @@ const HomeView = ({
         <SemiCircularWidget
           onPress={(route, params) => onPressMenu(route, null, params)}
         />
-        <View
-          style={[
-            styles.row,
-            {
-              flexWrap: 'wrap',
-              marginVertical: vh * 3,
-            },
-          ]}>
+        <View style={[styles.row, styles.flexWrapStyle]}>
           {menus?.map((item, index) => {
             return (
               <Card
@@ -61,6 +56,8 @@ const HomeView = ({
                 icon={item?.icon}
                 key={index}
                 isNotification={item?.isNotification}
+                notificationCount={notificationCount}
+                notificationLoading={loading}
               />
             );
           })}
