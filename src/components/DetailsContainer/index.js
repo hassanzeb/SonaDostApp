@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: COLORS.white,
     padding: vh * 2,
-    // marginBottom: vh * 2,
+    marginBottom: vh * 2,
     borderRadius: vw * 6,
   },
   header: {

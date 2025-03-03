@@ -7,13 +7,27 @@ import NotoNastaliqRegular from '../NotoNastaliqRegular';
 import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 
-const Card = ({icon, englishName, urduName, onPress, isLinear = false}) => {
+const Card = ({
+  icon,
+  englishName,
+  urduName,
+  onPress,
+  isLinear = false,
+  isNotification,
+}) => {
   const CardContainer = isLinear ? LinearGradient : View;
   return (
     <CardContainer colors={COLORS.cardColors} style={styles.touchableContainer}>
       <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
         <View style={styles.container}>
-          <Image style={styles.mainIcon} source={icon} />
+          <View style={styles.imageWrapper}>
+            <Image style={styles.mainIcon} source={icon} />
+            {isNotification && (
+              <View style={styles.notificationCountView}>
+                <DMSansSemiBold style={styles.notificationCount} name="1" />
+              </View>
+            )}
+          </View>
           <DMSansSemiBold style={styles.menuNameEng} name={englishName} />
           <View style={styles.row}>
             <NotoNastaliqRegular style={styles.menuNameUrdu} name={urduName} />
@@ -51,8 +65,8 @@ const styles = StyleSheet.create({
     borderRadius: vw * 4,
   },
   mainIcon: {
-    height: vh * 4,
-    width: vw * 10,
+    width: '100%',
+    height: '100%',
     resizeMode: 'contain',
   },
   menuNameEng: {
@@ -73,5 +87,22 @@ const styles = StyleSheet.create({
     height: vh * 2,
     resizeMode: 'contain',
     width: vw * 6,
+  },
+  imageWrapper: {
+    height: vh * 4,
+    width: vw * 10,
+  },
+  notificationCountView: {
+    height: vw * 5,
+    width: vw * 5,
+    borderRadius: (vw * 5) / 2,
+    right: -vw,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: COLORS.black,
+    position: 'absolute',
+  },
+  notificationCount: {
+    color: COLORS.white,
   },
 });

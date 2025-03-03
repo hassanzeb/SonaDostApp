@@ -16,4 +16,12 @@ const formatCurrency = amount => {
     });
 };
 
-export {getInitials, formatCurrency};
+const formatNumber = amount => {
+  if (amount !== ('' || undefined || null))
+    return amount?.toLocaleString('en-US', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+};
+
+export {getInitials, formatCurrency, formatNumber};

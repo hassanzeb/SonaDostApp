@@ -4,6 +4,7 @@ import endpoints from '../api/endpoints';
 import {useCallback, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
+import {formatCurrency, formatNumber} from '../utils';
 
 const useAccountBalacnceViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -21,6 +22,7 @@ const useAccountBalacnceViewModel = () => {
       if (res?.d?.results?.length > 0) {
         let _res = res?.d?.results?.map(item => ({
           ...item,
+          AMOUNT: item?.AMT ? formatNumber(parseFloat(item?.AMT)) : '--',
           FIDATE: item?.FIDATE
             ? moment(item?.FIDATE, 'DDMMMYYYY').format('DD-MM-YYYY')
             : '--',
@@ -43,7 +45,7 @@ const useAccountBalacnceViewModel = () => {
     {key: 'FITYPE', name: 'FI Type'},
     {key: 'FINO', name: 'FI Number'},
     {key: 'FIDATE', name: 'Date'},
-    {key: 'AMT', name: 'Amount (Rs)'},
+    {key: 'AMOUNT', name: 'Amount (Rs)'},
   ];
 
   const returnBalances = type => {

@@ -60,6 +60,7 @@ const HomeView = ({
                 englishName={item?.engName}
                 icon={item?.icon}
                 key={index}
+                isNotification={item?.isNotification}
               />
             );
           })}

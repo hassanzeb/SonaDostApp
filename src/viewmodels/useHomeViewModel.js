@@ -34,6 +34,7 @@ const useHomeViewModel = ({navigation}) => {
       urduNmae: 'اطلاعات',
       icon: icons.notification,
       to: 'Notifications',
+      isNotification: true,
     },
     {
       engName: 'More Options',
