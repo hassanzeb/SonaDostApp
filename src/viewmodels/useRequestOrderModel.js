@@ -4,6 +4,7 @@ import {icons, images} from '../assets';
 const useRequestOrderModel = ({navigation}) => {
   const [expandedOrder, setExpandedOrder] = useState([]);
   const [currentStep, setCurrentStep] = useState(1.1);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const allSteps = [1.1, 2.2, 2.2, 3.1, 3.2, 4.1];
 
@@ -84,6 +85,11 @@ const useRequestOrderModel = ({navigation}) => {
   ];
 
   const handleCancelOrder = () => navigation.pop();
+  const handleSubmit = () => {
+    handleOrderDetail({property: 'status', value: 'approved', step: 5});
+    //show success modal
+    setShowSuccessModal(true);
+  };
 
   return {
     states: {
@@ -94,11 +100,13 @@ const useRequestOrderModel = ({navigation}) => {
       transportModes,
       issuingStore,
       locations,
+      showSuccessModal,
     },
     functions: {
       toggleAccordion,
       handleOrderDetail,
       handleCancelOrder,
+      handleSubmit,
     },
   };
 };

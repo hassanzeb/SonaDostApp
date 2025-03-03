@@ -10,6 +10,7 @@ import {
   StepperView,
   LocationsView,
   TransportView,
+  SuccessModal,
 } from './components';
 
 const RequestOrderView = ({
@@ -23,6 +24,8 @@ const RequestOrderView = ({
   issuingStore,
   transportModes,
   locations,
+  handleSubmit,
+  showSuccessModal,
 }) => {
   const steps = [
     {
@@ -95,6 +98,8 @@ const RequestOrderView = ({
           handleOrderDetail={handleOrderDetail}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
+          handleSubmit={handleSubmit}
+          handleCancelOrder={handleCancelOrder}
         />,
       ],
     },
@@ -118,6 +123,7 @@ const RequestOrderView = ({
         />
         {renderComponent()}
       </View>
+      <SuccessModal show={showSuccessModal} handleClose={handleCancelOrder} />
     </ScrollView>
   );
 };

@@ -5,12 +5,15 @@ import {COLORS} from '../../../theme/colors';
 import {DMSansBold} from '../../../components';
 import LinearGradient from 'react-native-linear-gradient';
 
-const StepNavigationButtonView = ({handleNext, handleCancelOrder}) => {
+const StepNavigationButtonView = ({handleNext, handleCancelOrder, label}) => {
   return (
     <View style={styles.container}>
       <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
         <TouchableOpacity onPress={handleNext} style={styles.nextButton}>
-          <DMSansBold name="Next" style={styles.nextText} />
+          <DMSansBold
+            name={label ? 'Submit' : 'Next'}
+            style={styles.nextText}
+          />
         </TouchableOpacity>
       </LinearGradient>
       <TouchableOpacity style={styles.cancel} onPress={handleCancelOrder}>

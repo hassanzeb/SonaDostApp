@@ -13,10 +13,8 @@ const OrderTypeView = ({
   toggleAccordion,
   expandedOrder,
   handleCancelOrder,
+  handleSubmit,
 }) => {
-  const handleApprove = () => {
-    handleOrderDetail({property: 'status', value: 'approved', step: 5});
-  };
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
@@ -32,8 +30,9 @@ const OrderTypeView = ({
         <TextInput placeholder="Enter remarks" style={styles.input} multiline />
       </View>
       <StepNavigationButtonView
-        handleNext={handleApprove}
+        handleNext={handleSubmit}
         handleCancelOrder={handleCancelOrder}
+        label="Submit"
       />
     </View>
   );

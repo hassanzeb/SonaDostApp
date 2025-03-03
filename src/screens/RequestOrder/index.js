@@ -12,8 +12,10 @@ const RequestOrder = ({navigation}) => {
     transportModes,
     issuingStore,
     locations,
+    showSuccessModal,
   } = states;
-  const {toggleAccordion, handleOrderDetail, handleCancelOrder} = functions;
+  const {toggleAccordion, handleOrderDetail, handleCancelOrder, handleSubmit} =
+    functions;
   return (
     <RequestOrderView
       orderDetails={orderDetails}
@@ -26,6 +28,8 @@ const RequestOrder = ({navigation}) => {
       transportModes={transportModes}
       issuingStore={issuingStore}
       locations={locations}
+      handleSubmit={handleSubmit}
+      showSuccessModal={showSuccessModal}
     />
   );
 };
