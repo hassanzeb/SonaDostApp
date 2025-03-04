@@ -36,17 +36,11 @@ const ProductQuantityView = ({
   };
   return (
     <>
-      <View
-        // onPress={() => setExpendedOrder(!expandedOrder)}
-        style={styles.accordion}>
+      <View style={styles.accordion}>
         <View style={styles.headerRow}>
           <DMSansBold style={styles.title} name="Product Quantity" />
-          {/* <Image
-            source={expandedOrder ? icons.upIcon : icons.downIcon}
-            style={styles.accordionIcon}
-          /> */}
         </View>
-        {/* {expandedOrder && ( */}
+
         <View style={styles.quantityContainer}>
           <View style={styles.productImage}>
             <Image source={images.mopBag} style={styles.image} />
