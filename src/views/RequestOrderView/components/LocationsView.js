@@ -39,6 +39,7 @@ const LocationsView = ({
         boxColor={COLORS.requestOrderTransportDetailsBox}
       />
       <StepNavigationButtonView
+        isDisabled={site !== '' ? false : true}
         handleNext={handlePress}
         handleCancelOrder={handleCancelOrder}
       />

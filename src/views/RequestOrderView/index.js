@@ -113,6 +113,7 @@ const RequestOrderView = ({
 
   return (
     <ScrollView
+      style={styles.mainContainer}
       contentContainerStyle={styles.textScrollView}
       showsVerticalScrollIndicator={false}>
       <View style={styles.container}>

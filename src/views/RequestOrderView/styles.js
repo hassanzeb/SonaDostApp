@@ -6,7 +6,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
-    padding: vw * 4,
+    paddingHorizontal: vw * 4,
+    paddingVertical: vh * 2,
+  },
+  textScrollView: {
+    paddingBottom: vh * 10,
+  },
+  mainContainer: {
+    backgroundColor: COLORS.appBackground,
   },
 });
 

@@ -15,8 +15,12 @@ const TransportView = ({
   orderDetails,
   transportModes,
   issuingStore,
+  handleCancelOrder,
 }) => {
-  const [transport, setTransport] = useState('own carriage');
+  const [transport, setTransport] = useState({
+    issuingStore: '',
+    deliveryType: '',
+  });
 
   const handlePress = () => {
     handleOrderDetail({
@@ -34,7 +38,7 @@ const TransportView = ({
         state={transport.deliveryType}
         handleSelection={e => setTransport({...transport, deliveryType: e})}
       />
-      {transport.deliveryType === 'ownCarriage' ? (
+      {transport?.deliveryType === 'ownCarriage' ? (
         <>
           <DMSansSemiBold style={styles.header} name="Issuing Store" />
 
@@ -52,7 +56,17 @@ const TransportView = ({
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
       />
-      <StepNavigationButtonView handleNext={handlePress} />
+      <StepNavigationButtonView
+        handleNext={handlePress}
+        isDisabled={
+          transport?.deliveryType === '' ||
+          (transport?.deliveryType === 'ownCarriage' &&
+            transport?.issuingStore === '')
+            ? true
+            : false
+        }
+        handleCancelOrder={handleCancelOrder}
+      />
     </View>
   );
 };
