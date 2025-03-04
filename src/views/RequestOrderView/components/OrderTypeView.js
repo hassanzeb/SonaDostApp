@@ -9,7 +9,6 @@ import {images} from '../../../assets';
 
 const OrderTypeView = ({
   orderDetails,
-  handleOrderDetail,
   toggleAccordion,
   expandedOrder,
   handleCancelOrder,
