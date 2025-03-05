@@ -1,7 +1,7 @@
-import { StyleSheet } from "react-native";
-import { COLORS } from "../../theme/colors";
-import { vh, vw } from "../../theme/dimenstion";
-import { Colors } from "react-native/Libraries/NewAppScreen";
+import {StyleSheet} from 'react-native';
+import {COLORS} from '../../theme/colors';
+import {vh, vw} from '../../theme/dimenstion';
+import {Colors} from 'react-native/Libraries/NewAppScreen';
 
 const styles = StyleSheet.create({
   container: {
@@ -56,32 +56,34 @@ const styles = StyleSheet.create({
   buttonRowContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginBottom: vh * 2,
   },
-  approveButton: {
+  button: {
     backgroundColor: COLORS.approved,
     flex: 1,
     marginRight: vw * 2,
-    borderRadius: vh * 1.5,    
+    borderRadius: vh * 1.5,
   },
-  rejectButton: {
-    backgroundColor: COLORS.rejected,
-    flex: 1,
+  customButton: {
+    backgroundColor: null,
     marginRight: vw * 2,
-    borderRadius: vh * 1.5,    
+    borderRadius: vh * 1.5,
+    marginTop: null,
+    marginBottom: null,
   },
+
   saveButton: {
     backgroundColor: COLORS.buttonColor,
-    borderRadius: vh * 1.5,    
+    borderRadius: vh * 1.5,
   },
-  buttonContainer:{
+  buttonContainer: {
     paddingHorizontal: '7%',
     paddingBottom: '5%',
     height: 'auto',
-  }, 
-  screen:{
+  },
+  screen: {
     backgroundColor: COLORS.white,
-  }
+  },
 });
-
 
 export default styles;

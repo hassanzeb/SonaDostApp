@@ -44,4 +44,6 @@ export const COLORS = {
   requestOrderTransportDetailsBox: ['#EDEEFF', '#FFFFFF00'],
   remarksApproved: ['#10B981', '#089969'],
   disabled: ['#D9D9D9', '#D9D9D9'],
+  approvedButtonGradient: ['#28BC7E', '#018950'],
+  rejectedButtonGradient: ['#FF5757', '#C70000'],
 };
