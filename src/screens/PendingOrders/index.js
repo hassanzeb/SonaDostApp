@@ -4,7 +4,7 @@ import usePendingOrdersViewModel from '../../viewmodels/usePendingOrdersViewMode
 
 const PendingOrders = ({navigation}) => {
   const {states, functions} = usePendingOrdersViewModel({navigation});
-  const {headers, data, loading, chartData} = states;
+  const {headers, data, loading} = states;
   const {onPressEyeIcon, getSum} = functions;
 
   return (
@@ -14,7 +14,6 @@ const PendingOrders = ({navigation}) => {
       data={data}
       loading={loading}
       getSum={getSum}
-      chartData={chartData}
     />
   );
 };
