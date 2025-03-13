@@ -25,7 +25,6 @@ import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
 import {useSelector} from 'react-redux';
 import {getInitials} from '../../utils';
-import RequestOrder from '../../screens/RequestOrder';
 const DrawerStack = () => {
   const {user} = useSelector(state => state.auth);
 

@@ -3,6 +3,7 @@ import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useSelector} from 'react-redux';
 import {useFocusEffect} from '@react-navigation/native';
+import {CLIENT} from '../../config';
 
 const usePendingOrdersViewModel = ({navigation}) => {
   const {user} = useSelector(state => state.auth);
@@ -10,7 +11,7 @@ const usePendingOrdersViewModel = ({navigation}) => {
   const [data, setData] = useState([]);
   const getAllPendingOrders = async () => {
     let apiData = {
-      'sap-client': '500',
+      'sap-client': CLIENT,
       $filter: `KUNNR eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };

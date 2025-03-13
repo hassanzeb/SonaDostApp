@@ -1,16 +1,17 @@
 import axios from 'axios';
 import {store} from '../redux';
 import {EventRegister} from 'react-native-event-listeners';
+import {BASE_URL, PASSWORD, USER_NAME} from '../../config';
 const api = axios.create({
-  baseURL: 'https://ffcportal.ffc.com.pk:8856/sap/opu/odata/sap/',
+  baseURL: BASE_URL,
   timeout: 60000,
 });
 
 api.interceptors.request.use(
   config => {
     config.auth = {
-      username: 'BISRVUSR',
-      password: 'Initial@1',
+      username: USER_NAME,
+      password: PASSWORD,
     };
     const isFormData = config.data instanceof FormData;
     if (!isFormData) {
