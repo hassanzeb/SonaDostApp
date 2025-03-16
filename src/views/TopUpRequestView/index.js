@@ -15,6 +15,8 @@ const TopUpRequestView = ({
   handleTopUpRequest,
   handleCloseModal,
   setterForApiData,
+  apiData,
+  loading,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -62,6 +64,8 @@ const TopUpRequestView = ({
         setterForApiData={setterForApiData}
         show={showTopUpReqModal}
         handlePress={handleTopUpRequest}
+        apiData={apiData}
+        loading={loading}
         handleClose={() => handleCloseModal('topup')}
       />
       <SuccessModal

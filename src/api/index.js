@@ -19,6 +19,7 @@ api.interceptors.request.use(
     } else {
       config.headers['Content-Type'] = 'multipart/form-data';
     }
+    config.headers['X-Requested-With'] = 'x';
     const data = store?.getState();
     if (data) {
       if (data?.auth) {
@@ -42,7 +43,6 @@ api.interceptors.response.use(
   },
   error => {
     const {data, status} = error?.response || {};
-
     if (status == 401) {
       EventRegister.emit('logout');
     }

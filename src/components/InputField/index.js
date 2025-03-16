@@ -21,40 +21,48 @@ const InputField = ({
   disabled = false,
   value,
   onChangeText,
+  keyboardType = 'default',
+  error,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const Wrapper = secureTextEntry ? TouchableOpacity : View;
   return (
-    <View
-      style={[
-        styles.container,
-        containerStyle,
-        disabled && {backgroundColor: COLORS.grey},
-      ]}>
-      <View style={styles.textcontainer}>
-        {inputLabel && <DMSansRegular name={inputLabel} style={styles.label} />}
-        <TextInput
-          secureTextEntry={showPassword ? secureTextEntry : false}
-          placeholder={placeholder}
-          placeholderTextColor={COLORS.black}
-          style={[styles.inputContainer]}
-          editable={!disabled}
-          onChangeText={onChangeText}
-          value={value}
-        />
-      </View>
-      {(setIcon || secureTextEntry) && (
-        <Wrapper
-          onPress={() => setShowPassword(!showPassword)}
-          activeOpacity={0.8}
-          style={styles.iconView}>
-          <Image
-            style={styles.eyeIcon}
-            source={secureTextEntry ? icons.eyeIcon : setIcon}
+    <>
+      <View
+        style={[
+          styles.container,
+          containerStyle,
+          disabled && {backgroundColor: COLORS.grey},
+        ]}>
+        <View style={styles.textcontainer}>
+          {inputLabel && (
+            <DMSansRegular name={inputLabel} style={styles.label} />
+          )}
+          <TextInput
+            secureTextEntry={showPassword ? secureTextEntry : false}
+            placeholder={placeholder}
+            placeholderTextColor={COLORS.black}
+            style={[styles.inputContainer]}
+            editable={!disabled}
+            keyboardType={keyboardType}
+            onChangeText={onChangeText}
+            value={value}
           />
-        </Wrapper>
-      )}
-    </View>
+        </View>
+        {(setIcon || secureTextEntry) && (
+          <Wrapper
+            onPress={() => setShowPassword(!showPassword)}
+            activeOpacity={0.8}
+            style={styles.iconView}>
+            <Image
+              style={styles.eyeIcon}
+              source={secureTextEntry ? icons.eyeIcon : setIcon}
+            />
+          </Wrapper>
+        )}
+      </View>
+      {error && <DMSansRegular style={styles.errorText} name={error} />}
+    </>
   );
 };
 export default InputField;
@@ -94,5 +102,10 @@ const styles = StyleSheet.create({
     width: '60%',
     resizeMode: 'contain',
     height: '100%',
+  },
+  errorText: {
+    textAlign: 'left',
+    color: COLORS.rejected,
+    marginLeft: vw * 3,
   },
 });

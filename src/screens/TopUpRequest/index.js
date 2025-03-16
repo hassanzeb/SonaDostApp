@@ -4,7 +4,14 @@ import TopUpRequestView from '../../views/TopUpRequestView';
 
 const TopUpRequest = () => {
   const {states, functions} = useTopUpRequestViewModel();
-  const {data, invoiceNumber, topupreqModal, topupsuccessModal} = states;
+  const {
+    data,
+    invoiceNumber,
+    topupreqModal,
+    topupsuccessModal,
+    apiData,
+    loading,
+  } = states;
   const {handleTopUpRequest, handleCloseModal, setterForApiData} = functions;
 
   return (
@@ -16,6 +23,8 @@ const TopUpRequest = () => {
       handleCloseModal={handleCloseModal}
       handleTopUpRequest={handleTopUpRequest}
       setterForApiData={setterForApiData}
+      apiData={apiData}
+      loading={loading}
     />
   );
 };

@@ -1,27 +1,53 @@
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 
-const useErrorHandlingHook = (data) => {
+const useErrorHandlingHook = data => {
   const [apiData, setApiData] = useState(data);
+  const setterForApiData = (key, value) => {
+    if (value == '') {
+      setApiData({
+        ...apiData,
+        [key]: value,
+        [`error_${key}`]: `${key} is required`,
+      });
+    } else {
+      setApiData({
+        ...apiData,
+        [key]: value,
+        [`error_${key}`]: '',
+      });
+    }
+  };
 
-  const setterForApiData = (key, value) =>
-    setApiData({...apiData, [key]: value});
+  const resetStates = () => {
+    let temp = {...apiData};
+    for (let keys in temp) {
+      if (keys?.startsWith('error_')) {
+        delete temp[keys];
+      } else {
+        temp[keys] = '';
+      }
+    }
+    setApiData(temp);
+  };
 
   const checkForError = () => {
     let isAllowedForProceeding = true;
     for (let keys in apiData) {
-        console.log(apiData[keys]=='',apiData[keys]=='')
-      if (
-        apiData[keys] == null ||
-        apiData[keys] == undefined ||
-        apiData[keys] == ''
-      ) {
-        setApiData({
-          ...apiData,
-          [apiData[`error_${keys}`]]: `${apiData[keys]} is required`,
-        });
-        isAllowedForProceeding = false;
+      if (!keys.startsWith('error_')) {
+        if (
+          apiData[keys] == null ||
+          apiData[keys] == undefined ||
+          apiData[keys] == ''
+        ) {
+          setApiData({
+            ...apiData,
+            [`error_${keys}`]: `${keys} is required`,
+          });
+          isAllowedForProceeding = false;
+        }
       }
     }
+
     return isAllowedForProceeding;
   };
 
@@ -29,6 +55,7 @@ const useErrorHandlingHook = (data) => {
     apiData,
     setterForApiData,
     checkForError,
+    resetStates,
   };
 };
 export default useErrorHandlingHook;

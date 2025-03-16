@@ -1,10 +1,14 @@
 import {Image, Modal, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import {COLORS} from '../../../theme/colors';
-import {DMSansBold, DMSansSemiBold, InputField} from '../../../components';
+import {
+  DMSansBold,
+  DMSansSemiBold,
+  InputField,
+  Loading,
+} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import LinearGradient from 'react-native-linear-gradient';
-
 import {icons} from '../../../assets';
 
 const TopUpRequestModal = ({
@@ -12,6 +16,8 @@ const TopUpRequestModal = ({
   show,
   handleClose,
   setterForApiData,
+  apiData,
+  loading,
 }) => {
   return (
     <Modal
@@ -32,14 +38,33 @@ const TopUpRequestModal = ({
           />
           <View>
             <InputField inputLabel="Payment Option" placeholder="For order" />
-            <InputField inputLabel="Enter Amount" placeholder="000" />
+            <InputField
+              error={apiData?.error_Amount}
+              value={apiData?.Amount}
+              keyboardType="number-pad"
+              onChangeText={value => setterForApiData('Amount', value)}
+              inputLabel="Enter Amount"
+              placeholder="0.00"
+            />
           </View>
           <LinearGradient colors={COLORS.orangeGradient} style={styles.button}>
-            <TouchableOpacity style={styles.button} onPress={handlePress}>
-              <DMSansSemiBold style={styles.saveText} name="Save" />
+            <TouchableOpacity
+              disabled={loading}
+              style={styles.button}
+              onPress={handlePress}>
+              {loading ? (
+                <Loading
+                  containerStyle={styles.loader}
+                  size="small"
+                  color={COLORS.white}
+                />
+              ) : (
+                <DMSansSemiBold style={styles.saveText} name="Save" />
+              )}
             </TouchableOpacity>
           </LinearGradient>
           <TouchableOpacity
+            disabled={loading}
             style={[styles.button, styles.closeButton]}
             onPress={handleClose}>
             <DMSansSemiBold style={styles.closeText} name="Close" />
@@ -95,5 +120,8 @@ const styles = StyleSheet.create({
   closeText: {color: COLORS.modalCloseButton, fontSize: vw * 4},
   closeButton: {
     backgroundColor: COLORS.grey,
+  },
+  loader: {
+    marginTop: 0,
   },
 });
