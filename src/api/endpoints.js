@@ -38,5 +38,8 @@ const endpoints = {
   topup: {
     createNewTopUp: 'ZIX_TOPUP_SRV/TOPUPSet',
   },
+  contact: {
+    details: DIST => `ZSDACONTACT_SRV/ZSDAContact('${DIST}')`,
+  },
 };
 export default endpoints;

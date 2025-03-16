@@ -2,10 +2,9 @@ import React from 'react';
 import {FlatList, View} from 'react-native';
 import styles from './styles';
 import {SingleContactOfficerView} from './components';
-import {vw} from '../../theme/dimenstion';
-import {NoteContainer} from '../../components';
+import {Loading, NoteContainer} from '../../components';
 
-const ContactOfficerView = ({data, onPressItem}) => {
+const ContactOfficerView = ({data, onPressItem, loading}) => {
   const renderItem = ({item, index}) => (
     <SingleContactOfficerView
       onPressItem={onPressItem}
@@ -25,6 +24,7 @@ const ContactOfficerView = ({data, onPressItem}) => {
       />
       <View style={styles.container}>
         <FlatList
+          ListEmptyComponent={loading && Loading}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.containerPadding}
           key={'contactOfficerDetails'}
