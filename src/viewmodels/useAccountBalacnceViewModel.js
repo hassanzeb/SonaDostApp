@@ -5,6 +5,7 @@ import {useCallback, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
 import {formatCurrency, formatNumber} from '../utils';
+import {CLIENT} from '../../config';
 
 const useAccountBalacnceViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -12,7 +13,7 @@ const useAccountBalacnceViewModel = () => {
   const [data, setData] = useState(null);
   const getBalanceDetails = async () => {
     let apiData = {
-      'sap-client': '500',
+      'sap-client': CLIENT,
       $filter: `CUST eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };

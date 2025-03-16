@@ -3,6 +3,7 @@ import endpoints from '../api/endpoints';
 import {get} from '../api';
 import {useFocusEffect} from '@react-navigation/native';
 import {Linking} from 'react-native';
+import { CLIENT } from '../../config';
 
 const useFfcViewModel = () => {
   const [tab, setTab] = useState('ffc');
@@ -12,7 +13,7 @@ const useFfcViewModel = () => {
   const getTaxData = async () => {
     try {
       let apiData = {
-        'sap-client': '500',
+    'sap-client':CLIENT,
         $filter: `COMP eq '${tab == 'ffc' ? 'FFC' : 'FFBL'}'`,
         $format: 'json',
       };

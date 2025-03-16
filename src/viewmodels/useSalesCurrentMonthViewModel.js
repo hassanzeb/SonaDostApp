@@ -4,6 +4,7 @@ import {useSelector} from 'react-redux';
 import {useFocusEffect} from '@react-navigation/native';
 import {get} from '../api';
 import moment from 'moment';
+import { CLIENT } from '../../config';
 
 const useSalesCurrenMonthViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -53,7 +54,7 @@ const useSalesCurrenMonthViewModel = () => {
 
   const getCurrentMonthSales = async () => {
     let apiData = {
-      'sap-client': '500',
+  'sap-client':CLIENT,
       $format: 'json',
     };
     try {

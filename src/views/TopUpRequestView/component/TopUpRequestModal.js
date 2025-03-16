@@ -7,7 +7,12 @@ import LinearGradient from 'react-native-linear-gradient';
 
 import {icons} from '../../../assets';
 
-const TopUpRequestModal = ({handlePress, show, handleClose}) => {
+const TopUpRequestModal = ({
+  handlePress,
+  show,
+  handleClose,
+  setterForApiData,
+}) => {
   return (
     <Modal
       animationType="slide"

@@ -5,7 +5,7 @@ import TopUpRequestView from '../../views/TopUpRequestView';
 const TopUpRequest = () => {
   const {states, functions} = useTopUpRequestViewModel();
   const {data, invoiceNumber, topupreqModal, topupsuccessModal} = states;
-  const {handleTopUpRequest, handleCloseModal} = functions;
+  const {handleTopUpRequest, handleCloseModal, setterForApiData} = functions;
 
   return (
     <TopUpRequestView
@@ -15,6 +15,7 @@ const TopUpRequest = () => {
       showTopUpSuccessModal={topupsuccessModal}
       handleCloseModal={handleCloseModal}
       handleTopUpRequest={handleTopUpRequest}
+      setterForApiData={setterForApiData}
     />
   );
 };

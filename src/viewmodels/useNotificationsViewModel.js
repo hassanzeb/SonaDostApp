@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import endpoints from "../api/endpoints";
 import { useFocusEffect } from "@react-navigation/native";
 import { get } from "../api";
+import { CLIENT } from "../../config";
 
 const useNotificationsViewModel = ({navigation}) => {
   const {user} = useSelector(state => state.auth);
@@ -10,7 +11,7 @@ const useNotificationsViewModel = ({navigation}) => {
   const [data, setData] = useState([]);
   const getNotificationDetails = async() => {
     let apiData = {
-      'sap-client': '500',
+  'sap-client':CLIENT,
       $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };

@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import { get } from '../api';
 import endpoints from '../api/endpoints';
 import { useFocusEffect } from '@react-navigation/native';
+import { CLIENT } from '../../config';
 
 const useNewOrdersViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -11,7 +12,7 @@ const useNewOrdersViewModel = () => {
 
   const getNewOrderDetails = async() => {
     let apiData = {
-      'sap-client': '500',
+  'sap-client':CLIENT,
       $filter: `DEALER eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };

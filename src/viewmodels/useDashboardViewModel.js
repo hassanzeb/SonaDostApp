@@ -7,6 +7,7 @@ import moment from 'moment';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useSelector} from 'react-redux';
+import {CLIENT} from '../../config';
 
 const useDashboardViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -14,12 +15,12 @@ const useDashboardViewModel = () => {
   const [values, setValues] = useState({});
   const getDashboardData = async () => {
     let apiData = {
-      'sap-client': '500',
+      'sap-client': CLIENT,
       $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
     let saleApiData = {
-      'sap-client': '500',
+      'sap-client': CLIENT,
       $format: 'json',
     };
     try {

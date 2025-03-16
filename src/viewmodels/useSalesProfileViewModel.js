@@ -4,6 +4,7 @@ import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {useSelector} from 'react-redux';
 import moment from 'moment';
+import { CLIENT } from '../../config';
 
 const useSalesProfileViewModel = () => {
   const [loading, setLoading] = useState(false);
@@ -39,7 +40,7 @@ const useSalesProfileViewModel = () => {
 
   const getSalesProfile = async () => {
     let apiData = {
-      'sap-client': '500',
+  'sap-client':CLIENT,
       $format: 'json',
     };
     try {

@@ -4,6 +4,7 @@ import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
+import { CLIENT } from '../../config';
 
 const useInvoiceNotificationViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -12,7 +13,7 @@ const useInvoiceNotificationViewModel = () => {
 
   const getInvoice = async () => {
     let apiData = {
-      'sap-client': '500',
+  'sap-client':CLIENT,
       $filter: `DEALER eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };

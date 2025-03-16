@@ -5,6 +5,7 @@ import {useSelector} from 'react-redux';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
 import {Linking} from 'react-native';
+import { CLIENT } from '../../config';
 
 const useOrderReportViewMdodel = () => {
   const {user} = useSelector(state => state.auth);
@@ -13,7 +14,7 @@ const useOrderReportViewMdodel = () => {
 
   const getSalesOrders = async () => {
     let apiData = {
-      'sap-client': '500',
+  'sap-client':CLIENT,
       $filter: `DEALER eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };

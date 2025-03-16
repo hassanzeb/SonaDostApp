@@ -1,11 +1,22 @@
 import {useDispatch, useSelector} from 'react-redux';
 import {setModalState} from '../redux/generalSlice';
+import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
+import {post} from '../api';
+import endpoints from '../api/endpoints';
 
 const useTopUpRequestViewModel = () => {
+  const dispatch = useDispatch();
+  const {user} = useSelector(state => state.auth);
   const {topupreqModal, topupsuccessModal} = useSelector(
     state => state.general,
   );
-  const dispatch = useDispatch();
+  const {apiData, setterForApiData, checkForError} = useErrorHandlingHook({
+    Amount: '',
+    Customer: user?.CUSTCODE,
+    Reason: '',
+    Description: '',
+    Status: '02',
+  });
   const data = [
     {
       id: 1,
@@ -50,11 +61,15 @@ const useTopUpRequestViewModel = () => {
       amount: '520,000',
     },
   ];
-
   const invoiceNumber = '43827498237';
-  const handleTopUpRequest = () => {
-    dispatch(setModalState({type: 'topup', show: false}));
-    dispatch(setModalState({type: 'success', show: true}));
+
+  const handleTopUpRequest = async () => {
+    try {
+      let ada=checkForError()
+      console.log(ada)
+    } catch (e) {
+      dispatch(setModalState({type: 'topup', show: false}));
+    }
   };
   const handleCloseModal = type => {
     dispatch(setModalState({type: type, show: false}));
@@ -70,6 +85,7 @@ const useTopUpRequestViewModel = () => {
     functions: {
       handleTopUpRequest,
       handleCloseModal,
+      setterForApiData,
     },
   };
 };

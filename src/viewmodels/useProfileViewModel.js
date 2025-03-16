@@ -5,6 +5,7 @@ import {useCallback, useState} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
 import {useSelector} from 'react-redux';
+import { CLIENT } from '../../config';
 
 const useProfileViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -264,7 +265,7 @@ const useProfileViewModel = () => {
 
   const getProfileData = async () => {
     let apiData = {
-      'sap-client': '500',
+  'sap-client':CLIENT,
       $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };

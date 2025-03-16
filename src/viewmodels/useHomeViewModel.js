@@ -5,6 +5,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useCallback, useState} from 'react';
 import endpoints from '../api/endpoints';
 import {get} from '../api';
+import { CLIENT } from '../../config';
 
 const useHomeViewModel = ({navigation}) => {
   const {user} = useSelector(state => state.auth);
@@ -13,7 +14,7 @@ const useHomeViewModel = ({navigation}) => {
   const [notificationCount, setNotificationCount] = useState(0);
   const getNotificationDetails = async () => {
     let apiData = {
-      'sap-client': '500',
+  'sap-client':CLIENT,
       $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
