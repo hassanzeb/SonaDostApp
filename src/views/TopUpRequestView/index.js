@@ -4,7 +4,7 @@ import SummaryContainer from '../../components/SummaryContainer';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
-import {DMSansBold, InputField} from '../../components';
+import {DMSansBold, Loading} from '../../components';
 import {SuccessModal, TopUpRequestModal} from './component';
 
 const TopUpRequestView = ({
@@ -17,27 +17,28 @@ const TopUpRequestView = ({
   setterForApiData,
   apiData,
   loading,
+  topupLoading,
 }) => {
   const renderItem = ({item, index}) => {
     return (
       <SummaryContainer
         key={index}
         title={'Request ID'}
-        subtitle={item?.requestId}
+        subtitle={item?.Reqid}
         status={'Pay Here'}
         copyIcon={icons.documentCopy}
         statusColor={item?.status === 'Paid' ? COLORS.darkGrey : COLORS.view}
         details={[
           {
             label: 'Payment Status',
-            value: item?.status,
+            value: item?.Status == '02' ? 'Unpaid' : 'Paid',
             icon: icons.quota,
             paymentIcon:
               item?.status === 'Paid' ? icons.tickCircle : icons?.pending,
           },
           {
             label: 'Amount',
-            value: item?.amount,
+            value: item?.Amount,
             icon: icons.coins,
           },
         ]}
@@ -47,18 +48,12 @@ const TopUpRequestView = ({
 
   return (
     <View style={styles.container}>
-      <View style={styles.searchContainer}>
-        <InputField
-          setIcon={icons.searchIcon}
-          placeholder="Search"
-          containerStyle={styles.search}
-        />
-      </View>
       <DMSansBold style={styles.title} name={'Top Up Payments'} />
       <FlatList
         data={data}
         keyExtractor={item => item?.id}
         renderItem={renderItem}
+        ListFooterComponent={topupLoading && Loading}
       />
       <TopUpRequestModal
         setterForApiData={setterForApiData}

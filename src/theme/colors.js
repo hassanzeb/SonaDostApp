@@ -46,4 +46,9 @@ export const COLORS = {
   disabled: ['#D9D9D9', '#D9D9D9'],
   approvedButtonGradient: ['#28BC7E', '#018950'],
   rejectedButtonGradient: ['#FF5757', '#C70000'],
+  cashCardColorGradient: ['#FD9B5D', '#FC6B0E'],
+  creditCardColorGradient: ['#95A3DD', '#26258E'],
+  dcfCardColorGradient: ['#83CBCE', '#297D80'],
+  homeCardGradient: ['#FFFFFF', '#F1F1F1'],
+  homeHeaderColor: '#2A1970',
 };

@@ -34,7 +34,6 @@ const HomeStack = () => {
       initialRouteName={'Home'}
       screenOptions={NavigationOptions}>
       <Stack.Screen
-        options={{headerShown: false}}
         name="Home"
         component={Home}
       />

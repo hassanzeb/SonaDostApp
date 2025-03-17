@@ -4,6 +4,7 @@ import {
   View,
   Image,
   TouchableOpacity,
+  Pressable,
 } from 'react-native';
 import {icons, images} from '../../assets';
 import {vh, vw} from '../../theme/dimenstion';
@@ -14,7 +15,6 @@ import LinearGradient from 'react-native-linear-gradient';
 import {useDispatch} from 'react-redux';
 import {setModalState} from '../../redux/generalSlice';
 import {CommonActions} from '@react-navigation/native';
-
 
 const englishTitles = {
   Profile: 'My Profile',
@@ -68,8 +68,8 @@ const englishTitles = {
   OftRegistration: 'OFT Registration',
   CashCreditRatios: 'Cash Credit Ratios',
   OrderSummary: 'Order Summary',
-  OFTRegHBL : 'OFT Registration',
-  OFTRegMCB : 'OFT Registration'
+  OFTRegHBL: 'OFT Registration',
+  OFTRegMCB: 'OFT Registration',
 };
 
 const urduTitles = {
@@ -116,15 +116,37 @@ const urduTitles = {
   FFCTax: ' ایف ایف سی ',
   OftRegistration: 'او ایف ٹی رجسٹریشن',
   CashCreditRatios: 'کیش کریڈٹ ریشوز',
-  OFTRegHBL:"او ایف ٹی رجسٹریشن",
-  OFTRegMCB:"او ایف ٹی رجسٹریشن"
-
-  
-
+  OFTRegHBL: 'او ایف ٹی رجسٹریشن',
+  OFTRegMCB: 'او ایف ٹی رجسٹریشن',
 };
 
 const CustomHeader = props => {
   const dispatch = useDispatch();
+
+  if (props?.route?.name == 'Home') {
+    return (
+      <View style={styles.homeHeaderContainer}>
+        <View style={styles.simpleRow}>
+          <Image style={styles.sonaLogo} source={images.sonaDost} />
+          <DMSansSemiBold style={styles.sonaDostHeading} name="Sona Dost" />
+        </View>
+        <View style={styles.simpleRow}>
+          <Pressable
+            onPress={() => props?.navigation?.navigate('Notifications')}
+            android_ripple={true}
+            style={styles.circleView}>
+            <Image style={styles.circleIcons} source={icons.notification} />
+          </Pressable>
+          <Pressable
+            onPress={() => props?.navigation?.openDrawer()}
+            android_ripple={true}
+            style={styles.circleView}>
+            <Image style={styles.circleIcons} source={icons.drawer} />
+          </Pressable>
+        </View>
+      </View>
+    );
+  }
   return (
     <ImageBackground
       imageStyle={styles.curvedView}
@@ -198,6 +220,15 @@ const styles = StyleSheet.create({
     height: vh * 14,
     width: vw * 100,
   },
+  homeHeaderContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: vw * 3,
+    alignItems: 'center',
+    height: vh * 14,
+    backgroundColor: COLORS.homeHeaderColor,
+  },
 
   backViewContainer: {
     width: vw * 15,
@@ -245,5 +276,33 @@ const styles = StyleSheet.create({
   newButton: {
     fontSize: vh * 1.7,
     color: COLORS.white,
+  },
+  sonaLogo: {
+    height: vh * 6,
+    width: vw * 15,
+    resizeMode: 'contain',
+  },
+  simpleRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  sonaDostHeading: {
+    color: COLORS.white,
+    fontSize: vh * 2,
+    marginLeft: vw * 2,
+  },
+  circleView: {
+    height: vw * 10,
+    width: vw * 10,
+    marginRight: vw * 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: (vw * 10) / 2,
+    backgroundColor: COLORS.white,
+  },
+  circleIcons: {
+    height: '55%',
+    width: '55%',
+    resizeMode: 'contain',
   },
 });

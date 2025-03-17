@@ -225,9 +225,7 @@ const styles = StyleSheet.create({
     objectFit: 'contain',
     marginRight: vw,
   },
-  label: {
-    fontSize: vw * 3.5,
-  },
+
   productRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

@@ -111,6 +111,10 @@ export const icons = {
   downloadApp: require('./icons/downloadApp.png'),
   approveRemarks: require('./icons/approveRemarks.png'),
   rejected: require('./icons/rejected.png'),
+  cashCard: require('./icons/cashCard.png'),
+  creditCard: require('./icons/creditCard.png'),
+  dcfCard: require('./icons/dcfCard.png'),
+  cardArrow: require('./icons/cardArrow.png'),
 };
 
 export const tabIcons = {

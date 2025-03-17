@@ -5,16 +5,16 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useCallback, useState} from 'react';
 import endpoints from '../api/endpoints';
 import {get} from '../api';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
+import {COLORS} from '../theme/colors';
 
 const useHomeViewModel = ({navigation}) => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
-
   const [notificationCount, setNotificationCount] = useState(0);
   const getNotificationDetails = async () => {
     let apiData = {
-  'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
@@ -40,12 +40,33 @@ const useHomeViewModel = ({navigation}) => {
       getNotificationDetails();
     }, []),
   );
+
+  const ccdMenu = [
+    {
+      name: 'Cash',
+      value: '500,000',
+      icon: icons.cashCard,
+      colors: COLORS.cashCardColorGradient,
+    },
+    {
+      name: 'Credit',
+      icon: icons.creditCard,
+      value: '253,000',
+      colors: COLORS.creditCardColorGradient,
+    },
+    {
+      name: 'DCF',
+      icon: icons.dcfCard,
+      value: '800,000',
+      colors: COLORS.dcfCardColorGradient,
+    },
+  ];
   const menus = [
     {
       engName: 'Pending Orders',
       urduNmae: 'مزید اختیارات',
       icon: icons.pendingOrders,
-      to: 'PendingOrders',
+      to: 'TopUpRequest',
     },
     {
       engName: 'Account Balance',
@@ -96,6 +117,7 @@ const useHomeViewModel = ({navigation}) => {
       menus,
       loading,
       notificationCount,
+      ccdMenu,
     },
     functions: {
       onPressMenu,

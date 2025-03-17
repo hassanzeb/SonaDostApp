@@ -4,7 +4,7 @@ import useHomeViewModel from '../../viewmodels/useHomeViewModel';
 
 const Home = ({navigation}) => {
   const {states, functions} = useHomeViewModel({navigation});
-  const {menus, loading, notificationCount} = states;
+  const {menus, loading, notificationCount, ccdMenu} = states;
   const {onPressMenu, onPressDrawerIcon, onPressNotification} = functions;
   return (
     <HomeView
@@ -13,6 +13,7 @@ const Home = ({navigation}) => {
       menus={menus}
       loading={loading}
       notificationCount={notificationCount}
+      ccdMenu={ccdMenu}
       onPressNotification={onPressNotification}
     />
   );

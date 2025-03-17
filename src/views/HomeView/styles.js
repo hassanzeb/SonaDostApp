@@ -5,8 +5,8 @@ import {vh, vw} from '../../theme/dimenstion';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: COLORS.white,
     paddingHorizontal: vw * 2,
-    paddingVertical: vh * 8,
   },
   paddingView: {
     paddingBottom: vh * 5,
@@ -97,10 +97,9 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   balanceAmount: {
-    marginTop: vh,
-    marginLeft: vw,
-    fontSize: vh * 4,
+    fontSize: vh * 2.2,
     color: COLORS.white,
+    marginTop: vh,
     textAlign: 'left',
   },
   contentContainerStyle: {
@@ -117,7 +116,35 @@ const styles = StyleSheet.create({
   },
   flexWrapStyle: {
     flexWrap: 'wrap',
-    marginVertical: vh * 3,
+  },
+  cardContainer: {
+    paddingVertical: vh * 2,
+    paddingLeft: vw * 2,
+    borderRadius: vw * 3,
+    width: '32%',
+    marginLeft: '1%',
+  },
+  cardIcon: {
+    height: vh * 5,
+    width: vw * 10,
+    resizeMode: 'contain',
+  },
+  cardName: {
+    fontSize: vh * 1.8,
+    textAlign: 'left',
+    color: COLORS.white,
+    marginTop: vh,
+  },
+  cardLabel: {
+    textAlign: 'left',
+    color: COLORS.white,
+    marginTop: vh,
+  },
+  cardArrow: {
+    height: vh * 3,
+    width: vw * 4,
+    marginVertical: vh * 0.3,
+    resizeMode: 'contain',
   },
 });
 

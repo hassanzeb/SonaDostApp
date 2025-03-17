@@ -17,10 +17,13 @@ const Card = ({
   isNotification,
   notificationCount,
   notificationLoading,
+  colors,
 }) => {
   const CardContainer = isLinear ? LinearGradient : View;
   return (
-    <CardContainer colors={COLORS.cardColors} style={styles.touchableContainer}>
+    <CardContainer
+      colors={colors ? colors : COLORS.cardColors}
+      style={styles.touchableContainer}>
       <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
         <View style={styles.container}>
           <View style={styles.imageWrapper}>

@@ -37,6 +37,7 @@ const endpoints = {
   },
   topup: {
     createNewTopUp: 'ZIX_TOPUP_SRV/TOPUPSet',
+    getAllRequests: 'ZIX_TOPUP_SRV/GETTOPUPSet',
   },
   contact: {
     details: DIST => `ZSDACONTACT_SRV/ZSDAContact('${DIST}')`,

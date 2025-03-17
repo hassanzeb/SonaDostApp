@@ -11,6 +11,7 @@ const TopUpRequest = () => {
     topupsuccessModal,
     apiData,
     loading,
+    topupLoading,
   } = states;
   const {handleTopUpRequest, handleCloseModal, setterForApiData} = functions;
 
@@ -25,6 +26,7 @@ const TopUpRequest = () => {
       setterForApiData={setterForApiData}
       apiData={apiData}
       loading={loading}
+      topupLoading={topupLoading}
     />
   );
 };

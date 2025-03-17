@@ -1,14 +1,16 @@
 import {useDispatch, useSelector} from 'react-redux';
 import {setModalState} from '../redux/generalSlice';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
-import {post} from '../api';
+import {get, post} from '../api';
 import endpoints from '../api/endpoints';
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
 
 const useTopUpRequestViewModel = () => {
   const dispatch = useDispatch();
-
   const [loading, setLoading] = useState(false);
+  const [topupLoading, setTopUpLoading] = useState(false);
+  const [data, setData] = useState([]);
   const {user} = useSelector(state => state.auth);
   const {topupreqModal, topupsuccessModal} = useSelector(
     state => state.general,
@@ -17,51 +19,30 @@ const useTopUpRequestViewModel = () => {
     useErrorHandlingHook({
       Amount: '',
     });
-  const data = [
-    {
-      id: 1,
-      requestId: '47392856103928471056',
-      status: 'Unpaid',
-      amount: '100,000',
-    },
-    {
-      id: 2,
-      requestId: '47392856103928471056',
-      status: 'Paid',
-      amount: '520,000',
-    },
-    {
-      id: 3,
-      requestId: '47392856103928471056',
-      status: 'Paid',
-      amount: '520,000',
-    },
-    {
-      id: 4,
-      requestId: '47392856103928471056',
-      status: 'Paid',
-      amount: '520,000',
-    },
-    {
-      id: 5,
-      requestId: '47392856103928471056',
-      status: 'Paid',
-      amount: '520,000',
-    },
-    {
-      id: 6,
-      requestId: '47392856103928471056',
-      status: 'Paid',
-      amount: '520,000',
-    },
-    {
-      id: 7,
-      requestId: '47392856103928471056',
-      status: 'Paid',
-      amount: '520,000',
-    },
-  ];
+
   const invoiceNumber = '43827498237';
+
+  const fetchTopUpRequests = async () => {
+    try {
+      setTopUpLoading(true);
+      const res = await get(endpoints.topup.getAllRequests);
+      if (res?.d?.results?.length > 0) {
+        setData(res?.d?.results);
+        return;
+      }
+      setData([]);
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setTopUpLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchTopUpRequests();
+    }, [topupsuccessModal]),
+  );
 
   const handleTopUpRequest = async () => {
     try {
@@ -71,8 +52,9 @@ const useTopUpRequestViewModel = () => {
           Customer: user?.CUSTCODE,
           Reason: 'For Order',
           Status: '02',
-          Amount: apiData?.amount,
+          Amount: apiData?.Amount,
         };
+
         setLoading(true);
         let res = await post(endpoints.topup.createNewTopUp, data);
         if (res?.d) {
@@ -100,6 +82,7 @@ const useTopUpRequestViewModel = () => {
       topupsuccessModal,
       apiData,
       loading,
+      topupLoading,
     },
     functions: {
       handleTopUpRequest,
