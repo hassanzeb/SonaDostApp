@@ -1,30 +1,37 @@
 import React from 'react';
-import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
+import {Image, ScrollView, View} from 'react-native';
 import styles from './styles';
-import {
-  Card,
-  DMSansBold,
-  DMSansRegular,
-  DMSansSemiBold,
-} from '../../components';
-import {icons, images} from '../../assets';
+import {Card, DMSansBold, DMSansRegular, IconButton} from '../../components';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
-import SemiCircularWidget from '../../components/SemiCircleGraph';
-import {vh} from '../../theme/dimenstion';
+import {icons} from '../../assets';
 
 const HomeView = ({
   menus,
   onPressMenu,
-  onPressDrawerIcon,
-  onPressNotification,
   loading,
   notificationCount,
   ccdMenu,
+  onPressIconButton,
 }) => {
   return (
     <View style={styles.container}>
-      <View style={styles.simpleRow}></View>
+      <View style={[styles.simpleRow, styles.justifyFlexEnd]}>
+        <IconButton
+          onPress={() => onPressIconButton('TopUpRequest')}
+          icon={icons.topupReqIcon}
+          buttonNameStyle={styles.buttonNameStyle}
+          buttonName={'Top-up Request'}
+          containerStyle={styles.buttonContainer}
+        />
+        <IconButton
+          onPress={() => onPressIconButton('CreateSaleOrder')}
+          icon={icons.newOrder}
+          buttonNameStyle={styles.buttonNameStyle}
+          buttonName={'New Order'}
+          containerStyle={styles.buttonContainer}
+        />
+      </View>
       <View style={[styles.simpleRow, styles.topSpace]}>
         {ccdMenu?.map((cardItem, index) => (
           <LinearGradient

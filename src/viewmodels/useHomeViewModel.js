@@ -41,6 +41,8 @@ const useHomeViewModel = ({navigation}) => {
     }, []),
   );
 
+  const onPressIconButton = route => navigation.navigate(route);
+
   const ccdMenu = [
     {
       name: 'Cash',
@@ -66,7 +68,7 @@ const useHomeViewModel = ({navigation}) => {
       engName: 'Pending Orders',
       urduNmae: 'مزید اختیارات',
       icon: icons.pendingOrders,
-      to: 'TopUpRequest',
+      to: 'PendingOrders',
     },
     {
       engName: 'Account Balance',
@@ -101,10 +103,6 @@ const useHomeViewModel = ({navigation}) => {
     },
   ];
 
-  const onPressNotification = () => navigation.navigate('Notifications');
-
-  const onPressDrawerIcon = () => navigation.openDrawer();
-
   const onPressMenu = async (route, isUrl, params) => {
     if (isUrl) {
       await Linking.openURL(isUrl);
@@ -121,8 +119,8 @@ const useHomeViewModel = ({navigation}) => {
     },
     functions: {
       onPressMenu,
-      onPressDrawerIcon,
-      onPressNotification,
+
+      onPressIconButton,
     },
   };
 };

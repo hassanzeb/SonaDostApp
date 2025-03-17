@@ -146,6 +146,20 @@ const styles = StyleSheet.create({
     marginVertical: vh * 0.3,
     resizeMode: 'contain',
   },
+  buttonContainer: {
+    backgroundColor: 'transparent',
+    width: '48%',
+    height: vh * 4.8,
+    borderWidth: 1,
+    borderColor: COLORS.black + '22',
+  },
+  justifyFlexEnd: {
+    justifyContent: 'space-between',
+  },
+  buttonNameStyle: {
+    fontSize: vh * 1.5,
+    color: COLORS.black,
+  },
 });
 
 export default styles;

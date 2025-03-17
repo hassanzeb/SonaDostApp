@@ -115,6 +115,9 @@ export const icons = {
   creditCard: require('./icons/creditCard.png'),
   dcfCard: require('./icons/dcfCard.png'),
   cardArrow: require('./icons/cardArrow.png'),
+  topupReqIcon: require('./icons/topupReqIcon.png'),
+  newOrder: require('./icons/newOrder.png'),
+
 };
 
 export const tabIcons = {
