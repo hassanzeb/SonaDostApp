@@ -19,10 +19,10 @@ const TopUpRequestView = ({
   loading,
   topupLoading,
 }) => {
-  const renderItem = ({item, index}) => {
+  const renderItem = ({item}) => {
     return (
       <SummaryContainer
-        key={index}
+        key={item?.Reqid}
         title={'Request ID'}
         subtitle={item?.Reqid}
         status={'Pay Here'}
