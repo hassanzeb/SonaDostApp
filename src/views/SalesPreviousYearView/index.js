@@ -17,6 +17,7 @@ const SalesPreviousYearView = ({
   return (
     <View style={styles.container}>
       <TableView
+        loading={loading}
         ListFooterComponent={
           <>
             {loading && <Loading />}

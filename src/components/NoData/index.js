@@ -5,11 +5,14 @@ import {icons} from '../../assets';
 import DMSansMedium from '../DMSansMedium';
 import NotoNastaliqMedium from '../NotoNastaliqMedium';
 
-const NoDataView = () => {
+const NoData = () => {
   return (
     <View style={styles.contaienr}>
-      <Image source={icons.noData} />
-      <DMSansMedium style={styles.noDataText} name={'No Data Found'} />
+      <Image style={styles.noDataIcon} source={icons.noData} />
+      <DMSansMedium
+        style={[styles.noDataText, {marginTop: vh * 1.5}]}
+        name={'No Data Found'}
+      />
       <NotoNastaliqMedium
         style={styles.noDataText}
         name={'کوئی ڈیٹا نہیں ملا'}
@@ -17,7 +20,7 @@ const NoDataView = () => {
     </View>
   );
 };
-export default NoDataView;
+export default NoData;
 
 const styles = StyleSheet.create({
   contaienr: {
@@ -27,7 +30,7 @@ const styles = StyleSheet.create({
     marginTop: vh * 3,
   },
   noDataIcon: {
-    height: vh * 2.5,
+    height: vh * 6,
     width: vw * 15,
     resizeMode: 'contain',
   },

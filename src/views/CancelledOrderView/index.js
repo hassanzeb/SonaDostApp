@@ -37,11 +37,6 @@ const CancelledOrderView = ({data, getDetails, toggleAccordion}) => {
           <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
         }
       />
-      <IconButton
-        buttonName={'Back'}
-        icon={icons.forwardArrow}
-        containerStyle={styles.button}
-      />
     </View>
   );
 };

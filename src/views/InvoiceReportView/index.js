@@ -6,6 +6,7 @@ import {
   DMSansSemiBold,
   IconButton,
   Loading,
+  NoData,
   NoteContainer,
 } from '../../components';
 import {icons} from '../../assets';
@@ -51,7 +52,9 @@ const InvoiceReportView = ({
   );
   return (
     <View style={styles.noteViewContainer}>
-      <NoteContainer note={"نوٹ: پچھلے تین دن تک کی پلانٹ / رپورٹ انوائسز درج نہیں ہیں۔"} />
+      <NoteContainer
+        note={'نوٹ: پچھلے تین دن تک کی پلانٹ / رپورٹ انوائسز درج نہیں ہیں۔'}
+      />
       <View style={styles.container}>
         <FlatList
           data={data}
@@ -60,6 +63,7 @@ const InvoiceReportView = ({
           showsVerticalScrollIndicator={false}
           keyExtractor={item => item?.ROWID?.toString()}
           renderItem={renderItem}
+          ListEmptyComponent={!loading && NoData}
           ListFooterComponent={loading && Loading}
         />
       </View>

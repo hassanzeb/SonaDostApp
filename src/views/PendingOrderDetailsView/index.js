@@ -1,7 +1,12 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {DetailsContainer, DMSansSemiBold, Loading} from '../../components';
+import {
+  DetailsContainer,
+  DMSansSemiBold,
+  Loading,
+  NoData,
+} from '../../components';
 import moment from 'moment';
 
 const PendingOrderDetailsView = ({
@@ -30,6 +35,7 @@ const PendingOrderDetailsView = ({
         data={data}
         renderItem={renderItem}
         ListFooterComponent={loading && Loading}
+        ListEmptyComponent={!loading && NoData}
       />
       {data?.length > 0 && (
         <DMSansSemiBold

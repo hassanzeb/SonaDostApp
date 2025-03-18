@@ -20,3 +20,4 @@ export {default as NoteContainer} from './NoteContainer';
 export {default as Loading} from './Loading';
 export {default as SummaryContainer} from './SummaryContainer';
 export {default as AuthView} from './AuthView';
+export {default as NoData} from './NoData';

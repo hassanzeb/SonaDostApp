@@ -12,6 +12,7 @@ import {vh, vw} from '../../theme/dimenstion';
 import DMSansSemiBold from '../DMSansSemiBold';
 import DMSansRegular from '../DMSansRegular';
 import Loading from '../Loading';
+import NoData from '../NoData';
 
 const TableView = ({
   headers,
@@ -76,6 +77,7 @@ const TableView = ({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.paddingBottom}
         ListHeaderComponent={flatListHeader}
+        ListEmptyComponent={!loading && NoData}
         ListFooterComponent={
           ListFooterComponent ? ListFooterComponent : loading && Loading
         }

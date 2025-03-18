@@ -42,5 +42,8 @@ const endpoints = {
   contact: {
     details: DIST => `ZSDACONTACT_SRV/ZSDAContact('${DIST}')`,
   },
+  products: {
+    getList: 'ZIX_MAT_MASS_SRV/GETPRODUCTSSet',
+  },
 };
 export default endpoints;
