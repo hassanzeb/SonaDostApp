@@ -1,5 +1,5 @@
 import React from 'react';
-import SignupView from '../../views/SignupView.js';
+import SignupView from '../../views/SignupView';
 import useSignupViewModel from '../../viewmodels/useSignupViewModel.js';
 
 const Signup = () => {
