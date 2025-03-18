@@ -7,7 +7,9 @@ const useOTPVerifcationViewModal = ({route}) => {
   const navigation = useNavigation();
   const onPressResend = () => {};
   const onPressVerify = () =>
-    navigation.navigate(type === 'reset' ? 'ResetPassword' : 'Login');
+    type === 'reset'
+      ? navigation.replace('ResetPassword', {email})
+      : navigation.navigate('Login');
   const onFillCode = text => setCode(text);
   // const onPressBack = () =>
   //   navigation.popTo(type === 'reset' ? 'ForgotPassword' : 'Signup');
