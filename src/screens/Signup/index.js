@@ -5,12 +5,13 @@ import useSignupViewModel from '../../viewmodels/useSignupViewModel.js';
 const Signup = () => {
   const {states, functions} = useSignupViewModel();
   const {payload} = states;
-  const {setpayload, handleSubmit} = functions;
+  const {setpayload, handleSubmit, onPressBack} = functions;
   return (
     <SignupView
       payload={payload}
       setpayload={setpayload}
       handleSubmit={handleSubmit}
+      onPressBack={onPressBack}
     />
   );
 };

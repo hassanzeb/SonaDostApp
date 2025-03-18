@@ -1,4 +1,4 @@
-import {StyleSheet, View} from 'react-native';
+import {View} from 'react-native';
 import React from 'react';
 import AuthView from '../../components/AuthView.js/index.js';
 import {icons} from '../../assets/index.js';
@@ -7,8 +7,16 @@ import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
 import styles from './styles.js';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import SuccessModal from './component/SuccessModal.js';
 
-const ResetPasswordView = () => {
+const ResetPasswordView = ({
+  onPressReset,
+  setNewPassword,
+  setConfirmPassword,
+  showModal,
+  closeModal,
+  onPressBack,
+}) => {
   const heading = 'Reset Password';
   const subHeading =
     'Your new password must be unique from those previously used.';
@@ -28,11 +36,13 @@ const ResetPasswordView = () => {
         inputLabel="New Password"
         placeholder="Enter your new password"
         secureTextEntry
+        onChangeText={setNewPassword}
       />
       <InputField
         inputLabel="Confirm Password"
         placeholder="Enter your new password"
         secureTextEntry
+        onChangeText={setConfirmPassword}
       />
       <View style={styles.requirements}>
         {passwordValidationText.map((text, index) => (
@@ -59,7 +69,10 @@ const ResetPasswordView = () => {
           buttonText={buttonText}
           icon={image}
           urduText={urduText}
+          handlePress={onPressReset}
+          onPressBack={onPressBack}
         />
+        <SuccessModal show={showModal} handleClose={closeModal} />
       </KeyboardAwareScrollView>
     </LinearGradient>
   );

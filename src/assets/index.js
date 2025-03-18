@@ -117,7 +117,9 @@ export const icons = {
   cardArrow: require('./icons/cardArrow.png'),
   topupReqIcon: require('./icons/topupReqIcon.png'),
   newOrder: require('./icons/newOrder.png'),
-
+  faceID: require('./icons/faceID.png'),
+  touchID: require('./icons/touchID.png'),
+  resetModal: require('./icons/resetModal.png'),
 };
 
 export const tabIcons = {
