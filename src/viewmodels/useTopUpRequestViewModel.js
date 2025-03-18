@@ -23,9 +23,13 @@ const useTopUpRequestViewModel = () => {
   const invoiceNumber = '43827498237';
 
   const fetchTopUpRequests = async () => {
+    let apiData = {
+      $filter: `Customer eq '${user?.CUSTCODE}'`,
+    };
     try {
       setTopUpLoading(true);
-      const res = await get(endpoints.topup.getAllRequests);
+      
+      const res = await get(endpoints.topup.getAllRequests, apiData);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
         return;

@@ -8,6 +8,8 @@ import PendingOrders from '../../screens/PendingOrders';
 import AccountBalance from '../../screens/AccountBalance';
 import PendingOrderDetails from '../../screens/PendingOrderDetails';
 import CashCreditRatio from '../../screens/CashCreditRatio';
+import SalesProifle from '../../screens/SalesProfile';
+import SalesPreviousYear from '../../screens/SalesPreviousYear';
 
 const DashboardStack = () => {
   const Stack = createStackNavigator();
@@ -21,11 +23,13 @@ const DashboardStack = () => {
       <Stack.Screen name="OrderLast30Days" component={OrderLast30Days} />
       <Stack.Screen name="SalesCurrentMonth" component={SalesCurrentMonth} />
       <Stack.Screen name="PendingOrders" component={PendingOrders} />
+      <Stack.Screen name="SalesProifle" component={SalesProifle} />
       <Stack.Screen
         name="PendingOrderDetails"
         component={PendingOrderDetails}
       />
       <Stack.Screen name="CashCreditRatios" component={CashCreditRatio} />
+      <Stack.Screen name="SalesPreviousYear" component={SalesPreviousYear} />
     </Stack.Navigator>
   );
 };
