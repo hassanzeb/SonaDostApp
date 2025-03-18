@@ -28,7 +28,6 @@ const useTopUpRequestViewModel = () => {
     };
     try {
       setTopUpLoading(true);
-      
       const res = await get(endpoints.topup.getAllRequests, apiData);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);

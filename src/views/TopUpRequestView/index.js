@@ -51,7 +51,7 @@ const TopUpRequestView = ({
       <DMSansBold style={styles.title} name={'Top Up Payments'} />
       <FlatList
         data={data}
-        keyExtractor={item => item?.id}
+        keyExtractor={item => item?.Reqid}
         renderItem={renderItem}
         ListFooterComponent={topupLoading && Loading}
       />
