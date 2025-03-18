@@ -1,4 +1,4 @@
-package com.sondost
+package com.ffc.sona_dealer
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
