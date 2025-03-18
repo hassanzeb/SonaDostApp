@@ -14,21 +14,26 @@ const AuthView = ({
   handlePress,
   buttonText,
   urduText,
+  onPressBack,
 }) => {
   return (
     <View style={styles.container}>
-      <View style={styles.navigation}>
-        <TouchableOpacity style={styles.navButton} onPress={handlePress}>
-          <Image source={icons.authArrowBack} style={styles.arrow} />
-        </TouchableOpacity>
-      </View>
+      {typeof onPressBack === 'function' && (
+        <View style={styles.navigation}>
+          <TouchableOpacity style={styles.navButton} onPress={onPressBack}>
+            <Image source={icons.authArrowBack} style={styles.arrow} />
+          </TouchableOpacity>
+        </View>
+      )}
       <View>
         <Image style={styles.image} source={icon} />
         <DMSansRegular name={heading} style={styles.title} />
         <DMSansRegular style={styles.text} name={subheading} />
         <NotoNastaliqRegular name={urduText} style={styles.urduHeader} />
-        {renderView ?? renderView}
-        <LinearGradient colors={COLORS.orangeGradient} style={styles.button}>
+        <View style={styles.renderedItem}>{renderView ?? renderView}</View>
+        <LinearGradient
+          colors={COLORS.orangeGradient}
+          style={styles.buttonGradient}>
           <TouchableOpacity onPress={handlePress} style={styles.button}>
             <DMSansRegular name={buttonText} style={styles.buttonText} />
           </TouchableOpacity>
@@ -56,16 +61,21 @@ const styles = StyleSheet.create({
   title: {fontSize: vw * 10, marginBottom: vh * 2},
   text: {fontSize: vw * 4, marginBottom: vh * 1},
   image: {
-    height: vw * 30,
-    width: vw * 30,
+    height: vw * 25,
+    width: vw * 25,
     resizeMode: 'contain',
     alignSelf: 'center',
     marginBottom: vh * 2,
   },
-  button: {
+  buttonGradient: {
     width: vw * 92,
     height: vh * 7,
     borderRadius: vw * 3,
+    marginTop: vh * 1.25,
+  },
+  button: {
+    width: '100%',
+    height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   },

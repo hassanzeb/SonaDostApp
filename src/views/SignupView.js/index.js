@@ -7,9 +7,17 @@ import styles from './styles.js';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {SuccessModal} from './component/index.js';
 
-const SignupView = ({payload, setpayload, handleSubmit}) => {
-  const heading = 'Sign Up';
+const SignupView = ({
+  payload,
+  setpayload,
+  handleSubmit,
+  showModal,
+  closeModal,
+  onPressBack,
+}) => {
+  const heading = 'Signup';
   const subHeading =
     'Please enter the email associated with your account to get started.';
   const urduText =
@@ -27,21 +35,21 @@ const SignupView = ({payload, setpayload, handleSubmit}) => {
         inputLabel="Dealer ID"
         placeholder="Enter Dealer ID"
         setIcon={icons.idCard}
-        value={payload.dealerId}
+        value={payload?.dealerId}
         onChangeText={text => setpayload({...payload, dealerId: text})}
       />
       <InputField
         inputLabel="Password"
         placeholder="Enter Password"
         secureTextEntry
-        value={payload.password}
+        value={payload?.password}
         onChangeText={text => setpayload({...payload, password: text})}
       />
       <InputField
         inputLabel="Confirm Password"
         placeholder="Enter your password"
         secureTextEntry
-        value={payload.confirmPassword}
+        value={payload?.confirmPassword}
         onChangeText={text => setpayload({...payload, confirmPassword: text})}
       />
       <View style={styles.requirements}>
@@ -69,6 +77,8 @@ const SignupView = ({payload, setpayload, handleSubmit}) => {
           subheading={subHeading}
           buttonText={buttonText}
           urduText={urduText}
+          handlePress={handleSubmit}
+          onPressBack={onPressBack}
         />
         <View style={styles.divider} />
         <View style={styles.deviceIdContainer}>
@@ -86,6 +96,7 @@ const SignupView = ({payload, setpayload, handleSubmit}) => {
           </View>
           <DMSansBold style={styles.label} name={`Device Name: ${'Samsung'}`} />
         </View>
+        {/* <SuccessModal show={showModal} handleClose={closeModal} /> */}
       </KeyboardAwareScrollView>
     </LinearGradient>
   );

@@ -31,8 +31,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: vh * 2,
     gap: vw * 2,
+    marginBottom: vh,
   },
   label: {fontSize: vw * 4, color: COLORS.black + 88},
   timer: {fontSize: vw * 4, color: COLORS.black + 77},
+  resendButton: {justifyContent: 'center', alignItems: 'center'},
+  resend: {fontSize: vw * 4, color: COLORS.black},
 });
 export default styles;

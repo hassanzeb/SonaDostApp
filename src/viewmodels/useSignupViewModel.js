@@ -1,8 +1,12 @@
+import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 
 const useSignupViewModel = () => {
   const [payload, setPayload] = useState({});
-  const handleSubmit = () => {};
+  const navigation = useNavigation();
+  const handleSubmit = () =>
+    navigation.replace('OtpVerification', {type: 'signup'});
+  const onPressBack = () => navigation.goBack();
   return {
     states: {
       payload,
@@ -10,6 +14,7 @@ const useSignupViewModel = () => {
     functions: {
       setPayload,
       handleSubmit,
+      onPressBack,
     },
   };
 };

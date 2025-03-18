@@ -13,7 +13,7 @@ const MainStack = () => {
 
   const fetchAndStoreDevieInfo = async () => {
     try {
-      const uniqueId = await DeviceInfo.getAndroidId();
+      const uniqueId = await DeviceInfo.getUniqueId();
       dispatch(setDevieId(uniqueId));
     } catch (error) {
       console.log('Error while generating device id', error);

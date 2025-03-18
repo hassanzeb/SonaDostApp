@@ -11,8 +11,14 @@ import {COLORS} from '../../theme/colors.js';
 import styles from './styles.js';
 import {TouchableOpacity, View} from 'react-native';
 
-const ForgotPasswordView = () => {
-  const [sent, setSent] = useState(false);
+const ForgotPasswordView = ({
+  email,
+  onPressForgotPassword,
+  onChangeText,
+  onPressLogin,
+  sent,
+  onPressBack,
+}) => {
   const heading = 'Forgot Password?';
   const subHeading = sent
     ? `We’ve sent a code to ${'ta******ses@gmail.com'}`
@@ -27,37 +33,37 @@ const ForgotPasswordView = () => {
         inputLabel="Email Address"
         placeholder="Enter your email address"
         setIcon={icons.mail}
+        onChangeText={onChangeText}
+        value={email}
       />
     </>
   );
   const image = icons.forgotPassword;
 
-  const handlePress = () => {
-    setSent(true);
-  };
   return (
     <LinearGradient
       colors={COLORS.authBackgroundColor}
       style={styles.container}>
       <View style={styles.subContainer}>
         <AuthView
-          handlePress={handlePress}
+          handlePress={onPressForgotPassword}
           renderView={renderView}
           heading={heading}
           subheading={subHeading}
           buttonText={buttonText}
           icon={image}
           urduText={urduText}
+          onPressBack={onPressBack}
         />
       </View>
       <View style={styles.textContainer}>
         <DMSansRegular style={styles.text} name="Remember password?" />
-        <TouchableOpacity>
+        <TouchableOpacity onPress={onPressLogin}>
           <DMSansRegular style={styles.textButton} name=" Log in" />
         </TouchableOpacity>
       </View>
       <View style={styles.textContainer}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={onPressLogin}>
           <NotoNastaliqSemiBold style={styles.textButton} name="لاگ ان کریں۔" />
         </TouchableOpacity>
         <NotoNastaliqSemiBold
