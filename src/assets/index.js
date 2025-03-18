@@ -120,6 +120,7 @@ export const icons = {
   faceID: require('./icons/faceID.png'),
   touchID: require('./icons/touchID.png'),
   resetModal: require('./icons/resetModal.png'),
+  noData: require('./icons/noData.png'),
 };
 
 export const tabIcons = {

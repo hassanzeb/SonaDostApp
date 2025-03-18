@@ -4,11 +4,23 @@ import useSignupViewModel from '../../viewmodels/useSignupViewModel.js';
 
 const Signup = () => {
   const {states, functions} = useSignupViewModel();
-  const {payload} = states;
+  const {
+    payload,
+    buttonText,
+    heading,
+    passwordValidationText,
+    subHeading,
+    urduText,
+  } = states;
   const {setpayload, handleSubmit, onPressBack} = functions;
   return (
     <SignupView
       payload={payload}
+      heading={heading}
+      buttonText={buttonText}
+      passwordValidationText={passwordValidationText}
+      subHeading={subHeading}
+      urduText={urduText}
       setpayload={setpayload}
       handleSubmit={handleSubmit}
       onPressBack={onPressBack}

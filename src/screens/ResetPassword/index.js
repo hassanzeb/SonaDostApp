@@ -4,7 +4,14 @@ import useResetPasswordViewModal from '../../viewmodels/useResetPasswordViewModa
 
 const ResetPassword = () => {
   const {states, functions} = useResetPasswordViewModal();
-  const {showModal} = states;
+  const {
+    showModal,
+    buttonText,
+    heading,
+    passwordValidationText,
+    subHeading,
+    urduText,
+  } = states;
   const {
     setNewPassword,
     setConfirmPassword,
@@ -20,6 +27,11 @@ const ResetPassword = () => {
       showModal={showModal}
       onPressBack={onPressBack}
       closeModal={closeModal}
+      buttonText={buttonText}
+      heading={heading}
+      passwordValidationText={passwordValidationText}
+      subHeading={subHeading}
+      urduText={urduText}
     />
   );
 };

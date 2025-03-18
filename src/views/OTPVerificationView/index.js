@@ -1,11 +1,14 @@
 import React from 'react';
-import AuthView from '../../components/AuthView.js';
 import {icons} from '../../assets/index.js';
 import {OtpInput} from 'react-native-otp-entry';
 import styles from './styles.js';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
-import {DMSansRegular, DMSansSemiBold} from '../../components/index.js';
+import {
+  AuthView,
+  DMSansRegular,
+  DMSansSemiBold,
+} from '../../components/index.js';
 import {TouchableOpacity, View} from 'react-native';
 
 const OTPVerificationView = ({

@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {icons} from '../../assets';
-import AuthView from '../../components/AuthView.js';
 import {
+  AuthView,
   DMSansRegular,
   InputField,
   NotoNastaliqSemiBold,
@@ -9,24 +9,20 @@ import {
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
 import styles from './styles.js';
-import {TouchableOpacity, View} from 'react-native';
+import {KeyboardAvoidingView, TouchableOpacity, View} from 'react-native';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const ForgotPasswordView = ({
   email,
   onPressForgotPassword,
   onChangeText,
   onPressLogin,
-  sent,
   onPressBack,
+  buttonText,
+  heading,
+  subHeading,
+  urduText,
 }) => {
-  const heading = 'Forgot Password?';
-  const subHeading = sent
-    ? `We’ve sent a code to ${'ta******ses@gmail.com'}`
-    : 'Enter your email, and follow the reset link to create a new password.';
-  const buttonText = 'Reset';
-  const urduText = sent
-    ? `ہم نے کوڈ ${'ta******ses@gmail.com'} پر بھیج دیا ہے۔`
-    : 'اپنا ای میل درج کریں، اور نیا پاسورڈ بنانے کے لیے ریسٹ لنک پر کلک کریں۔';
   const renderView = (
     <>
       <InputField
@@ -44,18 +40,23 @@ const ForgotPasswordView = ({
     <LinearGradient
       colors={COLORS.authBackgroundColor}
       style={styles.container}>
-      <View style={styles.subContainer}>
-        <AuthView
-          handlePress={onPressForgotPassword}
-          renderView={renderView}
-          heading={heading}
-          subheading={subHeading}
-          buttonText={buttonText}
-          icon={image}
-          urduText={urduText}
-          onPressBack={onPressBack}
-        />
-      </View>
+      <KeyboardAwareScrollView
+        showsVerticalScrollIndicator={false}
+        enableOnAndroid>
+        <View style={styles.subContainer}>
+          <AuthView
+            handlePress={onPressForgotPassword}
+            renderView={renderView}
+            heading={heading}
+            subheading={subHeading}
+            buttonText={buttonText}
+            icon={image}
+            urduText={urduText}
+            onPressBack={onPressBack}
+          />
+        </View>
+      </KeyboardAwareScrollView>
+
       <View style={styles.textContainer}>
         <DMSansRegular style={styles.text} name="Remember password?" />
         <TouchableOpacity onPress={onPressLogin}>
