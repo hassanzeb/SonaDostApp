@@ -1,8 +1,7 @@
 import {View} from 'react-native';
 import React from 'react';
-import AuthView from '../../components/AuthView.js/index.js';
 import {icons} from '../../assets/index.js';
-import {DMSansRegular, InputField} from '../../components/index.js';
+import {AuthView, DMSansRegular, InputField} from '../../components/index.js';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
 import styles from './styles.js';
@@ -16,20 +15,12 @@ const ResetPasswordView = ({
   showModal,
   closeModal,
   onPressBack,
+  buttonText,
+  heading,
+  passwordValidationText,
+  subHeading,
+  urduText,
 }) => {
-  const heading = 'Reset Password';
-  const subHeading =
-    'Your new password must be unique from those previously used.';
-  const urduText =
-    'آپ کا نیا پاسورڈ پچھلے استعمال شدہ پاسورڈز سے منفرد ہونا چاہیے۔';
-  const buttonText = 'Reset Password';
-
-  const passwordValidationText = [
-    'Minimum length of 8 characters, including upper and lower-case letters digits, and punctuation.',
-    'Digits, and punctuation (e.g., !@#$%^&*()_+|~-=`{}[]:";\'<>?,./).',
-    'Case sensitivity is mandatory.',
-  ];
-
   const renderView = (
     <>
       <InputField

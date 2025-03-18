@@ -1,20 +1,51 @@
 import React from 'react';
-import {View} from 'react-native';
 import styles from './style';
-import {DMSansMedium, NotoNastaliqMedium, TableView} from '../../components';
+import {
+  DMSansMedium,
+  Loading,
+  NotoNastaliqMedium,
+  TableView,
+} from '../../components';
+import {View} from 'react-native';
 
-const SalesPreviousYearView = ({data, header}) => {
+const SalesPreviousYearView = ({
+  data,
+  header,
+  loading,
+  retrnSalesCountForMonthAndYear,
+}) => {
   return (
     <View style={styles.container}>
-      <TableView data={data} headers={header} />
-      <View style={styles.footer}>
-        <DMSansMedium style={styles.total} name={'Total Sales(Rs):'} />
-        <DMSansMedium style={styles.total} name={'0'} />
-        <DMSansMedium style={styles.total} name={'804'} />
-      </View>
-      <NotoNastaliqMedium
-        style={styles.urduText}
-        name={'نوٹ: مقدار میٹرک ٹن میں ہے۔'}
+      <TableView
+        ListFooterComponent={
+          <>
+            {loading && <Loading />}
+            {!loading && (
+              <>
+                <View style={styles.footer}>
+                  <DMSansMedium style={styles.total} name={'Total Sales'} />
+                  <DMSansMedium
+                    style={styles.total}
+                    name={retrnSalesCountForMonthAndYear('ytd')}
+                  />
+                  <DMSansMedium
+                    style={styles.total}
+                    name={retrnSalesCountForMonthAndYear()}
+                  />
+                </View>
+
+                <NotoNastaliqMedium
+                  style={styles.urduText}
+                  name={
+                    'نوٹ: مقدار میٹرک ٹن میں ہے اور سیلز ماہ/سال کے آج کے دن تک ہے۔'
+                  }
+                />
+              </>
+            )}
+          </>
+        }
+        data={data}
+        headers={header}
       />
     </View>
   );

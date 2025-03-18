@@ -1,12 +1,12 @@
 import React from 'react';
 import {icons} from '../../assets/index.js';
 import {
+  AuthView,
   DMSansRegular,
   DMSansSemiBold,
   InputField,
   NotoNastaliqSemiBold,
 } from '../../components/index.js';
-import AuthView from '../../components/AuthView.js/index.js';
 import {Image, TouchableOpacity, View} from 'react-native';
 import styles from './styles.js';
 import LinearGradient from 'react-native-linear-gradient';
@@ -15,18 +15,15 @@ import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const LoginView = ({
   payload,
-  setpayload,
   onPressLogin,
   onPressSignUp,
   onPressForgotPassword,
+  buttonText,
+  heading,
+  urduText,
+  subHeading,
+  onChangeText,
 }) => {
-  const heading = 'Login';
-  const subHeading =
-    'Please enter the dealer ID associated with your account to log in.';
-  const urduText =
-    'براہ کرم اپنے اکاؤنٹ سے وابستہ ڈیلر آئی ڈی درج کریں تاکہ آپ لاگ ان کر سکیں۔';
-  const buttonText = 'Login';
-
   const renderView = (
     <>
       <InputField
@@ -34,14 +31,14 @@ const LoginView = ({
         placeholder="Enter Dealer ID"
         setIcon={icons.idCard}
         value={payload?.dealerId}
-        onChangeText={text => setpayload({...payload, dealerId: text})}
+        onChangeText={text => onChangeText('dealerId', text)}
       />
       <InputField
         inputLabel="Password"
         placeholder="Enter Password"
         secureTextEntry
         value={payload?.password}
-        onChangeText={text => setpayload({...payload, password: text})}
+        onChangeText={text => onChangeText('password', text)}
       />
       <TouchableOpacity
         style={styles.forgotPasswordContainer}

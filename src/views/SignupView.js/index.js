@@ -1,34 +1,28 @@
 import React from 'react';
 import {icons} from '../../assets';
-import {DMSansBold, DMSansRegular, InputField} from '../../components';
-import AuthView from '../../components/AuthView.js';
+import {
+  AuthView,
+  DMSansBold,
+  DMSansRegular,
+  InputField,
+} from '../../components';
 import {Image, TouchableOpacity, View} from 'react-native';
 import styles from './styles.js';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
-import {SuccessModal} from './component/index.js';
 
 const SignupView = ({
   payload,
   setpayload,
   handleSubmit,
-  showModal,
-  closeModal,
   onPressBack,
+  heading,
+  subHeading,
+  buttonText,
+  urduText,
+  passwordValidationText,
 }) => {
-  const heading = 'Signup';
-  const subHeading =
-    'Please enter the email associated with your account to get started.';
-  const urduText =
-    'براہ کرم اپنا ڈیلر آئی ڈی درج کریں اور اپنے اکاؤنٹ تک رسائی کے لیے ایک محفوظ پاس ورڈ بنائیں۔';
-  const buttonText = 'Next';
-  const passwordValidationText = [
-    'Minimum length of 8 characters, including upper and lower-case letters digits, and punctuation.',
-    'Digits, and punctuation (e.g., !@#$%^&*()_+|~-=`{}[]:";\'<>?,./).',
-    'Case sensitivity is mandatory.',
-  ];
-
   const renderView = (
     <>
       <InputField
@@ -53,7 +47,7 @@ const SignupView = ({
         onChangeText={text => setpayload({...payload, confirmPassword: text})}
       />
       <View style={styles.requirements}>
-        {passwordValidationText.map((text, index) => (
+        {passwordValidationText?.map((text, index) => (
           <View style={styles.textContainer} key={index}>
             <DMSansRegular name="." style={styles.dot} />
             <DMSansRegular name={text} style={styles.text} />
@@ -96,7 +90,6 @@ const SignupView = ({
           </View>
           <DMSansBold style={styles.label} name={`Device Name: ${'Samsung'}`} />
         </View>
-        {/* <SuccessModal show={showModal} handleClose={closeModal} /> */}
       </KeyboardAwareScrollView>
     </LinearGradient>
   );

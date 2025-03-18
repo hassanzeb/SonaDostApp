@@ -70,6 +70,7 @@ const englishTitles = {
   OrderSummary: 'Order Summary',
   OFTRegHBL: 'OFT Registration',
   OFTRegMCB: 'OFT Registration',
+  SalesPreviousYear: `Sales ${moment().year() - 1}`,
 };
 
 const urduTitles = {
@@ -118,6 +119,7 @@ const urduTitles = {
   CashCreditRatios: 'کیش کریڈٹ ریشوز',
   OFTRegHBL: 'او ایف ٹی رجسٹریشن',
   OFTRegMCB: 'او ایف ٹی رجسٹریشن',
+  SalesPreviousYear: `سیلز  ${moment().year() - 1}`,
 };
 
 const CustomHeader = props => {

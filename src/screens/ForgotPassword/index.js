@@ -2,9 +2,9 @@ import React from 'react';
 import ForgotPasswordView from '../../views/ForgotPasswordView';
 import useForgotPasswordViewModel from '../../viewmodels/useForgotPasswordViewModal';
 
-const ForgetPassword = () => {
+const ForgotPassword = () => {
   const {states, functions} = useForgotPasswordViewModel();
-  const {email, sent} = states;
+  const {email, sent, buttonText, heading, subHeading, urduText} = states;
   const {onPressForgotPassword, onChangeText, onPressLogin, onPressBack} =
     functions;
   return (
@@ -14,9 +14,13 @@ const ForgetPassword = () => {
       onChangeText={onChangeText}
       onPressLogin={onPressLogin}
       sent={sent}
+      buttonText={buttonText}
+      heading={heading}
+      subHeading={subHeading}
+      urduText={urduText}
       onPressBack={onPressBack}
     />
   );
 };
 
-export default ForgetPassword;
+export default ForgotPassword;
