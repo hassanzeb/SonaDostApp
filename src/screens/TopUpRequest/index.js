@@ -6,19 +6,18 @@ const TopUpRequest = () => {
   const {states, functions} = useTopUpRequestViewModel();
   const {
     data,
-    invoiceNumber,
     topupreqModal,
     topupsuccessModal,
     apiData,
     loading,
     topupLoading,
+    billId,
   } = states;
   const {handleTopUpRequest, handleCloseModal, setterForApiData} = functions;
 
   return (
     <TopUpRequestView
       data={data}
-      invoiceNumber={invoiceNumber}
       showTopUpReqModal={topupreqModal}
       showTopUpSuccessModal={topupsuccessModal}
       handleCloseModal={handleCloseModal}
@@ -26,6 +25,7 @@ const TopUpRequest = () => {
       setterForApiData={setterForApiData}
       apiData={apiData}
       loading={loading}
+      billId={billId}
       topupLoading={topupLoading}
     />
   );
