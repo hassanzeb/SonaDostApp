@@ -6,6 +6,7 @@ import {
   DMSansSemiBold,
   IconButton,
   Loading,
+  NoData,
   NoteContainer,
 } from '../../components';
 import {icons} from '../../assets';
@@ -61,6 +62,7 @@ const OrderReportView = ({
           showsVerticalScrollIndicator={false}
           keyExtractor={item => item?.ROWID?.toString()}
           renderItem={renderItem}
+          ListEmptyComponent={!loading && NoData}
           ListFooterComponent={loading && Loading}
         />
       </View>

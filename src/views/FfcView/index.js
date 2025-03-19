@@ -1,7 +1,7 @@
 import React from 'react';
 import {FlatList, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
-import {DMSansBold, DMSansRegular, Loading} from '../../components';
+import {DMSansBold, DMSansRegular, Loading, NoData} from '../../components';
 import SingleTaxCertificateView from './component/SingleTaxCertificateView';
 
 const FfcView = ({data, toggleTab, tab, loading, onPressOpenLink}) => {
@@ -82,7 +82,10 @@ const FfcView = ({data, toggleTab, tab, loading, onPressOpenLink}) => {
         showsVerticalScrollIndicator={false}
         keyExtractor={(item, index) => index?.toString()}
         ListHeaderComponent={flatListHeader}
-        ListFooterComponent={loading ? Loading : flatListFooter}
+        ListFooterComponent={
+          loading ? Loading : data?.length > 0 && flatListFooter
+        }
+        ListEmptyComponent={!loading && NoData}
         contentContainerStyle={styles.seperator}
       />
     </View>

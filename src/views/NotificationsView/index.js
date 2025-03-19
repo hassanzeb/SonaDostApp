@@ -2,9 +2,9 @@ import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {SingleNotificationView} from './components';
-import { Loading } from '../../components';
+import {Loading, NoData} from '../../components';
 
-const NotificationsView = ({data,loading, onPressMenu}) => {
+const NotificationsView = ({data, loading, onPressMenu}) => {
   const renderItem = ({item, index}) => (
     <SingleNotificationView
       onPress={() => onPressMenu(item?.to)}
@@ -22,7 +22,8 @@ const NotificationsView = ({data,loading, onPressMenu}) => {
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.ROWID.toString()}
         renderItem={renderItem}
-        ListEmptyComponent={loading && Loading}
+        ListFooterComponent={loading && Loading}
+        ListEmptyComponent={!loading && NoData}
       />
     </View>
   );

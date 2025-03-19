@@ -17,10 +17,11 @@ const SalesProifleView = ({
   return (
     <View style={styles.container}>
       <TableView
+        loading={loading}
         ListFooterComponent={
           <>
             {loading && <Loading />}
-            {!loading && (
+            {!loading && data?.length > 0 && (
               <>
                 <View style={styles.footer}>
                   <DMSansMedium style={styles.total} name={'Total Sales'} />

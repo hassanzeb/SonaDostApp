@@ -30,7 +30,7 @@ const AccountBalanceView = ({
       </View>
 
       <TableView loading={loading} data={data} headers={headers} />
-      {!loading && data && (
+      {!loading && data?.length > 0 && (
         <>
           <View style={styles.footer}>
             <DMSansMedium

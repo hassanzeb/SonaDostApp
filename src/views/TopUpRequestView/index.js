@@ -4,7 +4,7 @@ import SummaryContainer from '../../components/SummaryContainer';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
-import {DMSansBold, Loading} from '../../components';
+import {DMSansBold, Loading, NoData} from '../../components';
 import {SuccessModal, TopUpRequestModal} from './component';
 
 const TopUpRequestView = ({
@@ -48,12 +48,15 @@ const TopUpRequestView = ({
 
   return (
     <View style={styles.container}>
-      <DMSansBold style={styles.title} name={'Top Up Payments'} />
+      {data?.length > 0 && (
+        <DMSansBold style={styles.title} name={'Top Up Payments'} />
+      )}
       <FlatList
         data={data}
         keyExtractor={item => item?.Reqid}
         renderItem={renderItem}
         ListFooterComponent={topupLoading && Loading}
+        ListEmptyComponent={!loading && NoData}
       />
       <TopUpRequestModal
         setterForApiData={setterForApiData}

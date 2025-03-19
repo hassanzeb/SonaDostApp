@@ -1,7 +1,7 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {DetailsContainer, Loading} from '../../components';
+import {DetailsContainer, Loading, NoData} from '../../components';
 
 const DtpView = ({data, getF1Details, toggleAccordion, loading}) => {
   const renderItem = ({item, index}) => {
@@ -27,7 +27,8 @@ const DtpView = ({data, getF1Details, toggleAccordion, loading}) => {
         data={data}
         showsVerticalScrollIndicator={false}
         renderItem={renderItem}
-        ListEmptyComponent={loading && Loading}
+        ListEmptyComponent={!loading && NoData}
+        ListFooterComponent={loading && Loading}
       />
     </View>
   );

@@ -2,7 +2,7 @@ import React from 'react';
 import {FlatList, View} from 'react-native';
 import styles from './styles';
 import {SingleProfileView} from './components';
-import {Loading, NoteContainer} from '../../components';
+import {Loading, NoData, NoteContainer} from '../../components';
 
 const MyProfileView = ({data, loading, onPressCall}) => {
   const renderItem = ({item, index}) => (
@@ -27,6 +27,7 @@ const MyProfileView = ({data, loading, onPressCall}) => {
         key={'profile'}
         contentContainerStyle={styles.paddingView}
         data={data}
+        ListEmptyComponent={!loading && NoData}
         ListFooterComponent={loading && Loading}
       />
     </View>
