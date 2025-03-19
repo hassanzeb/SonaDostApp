@@ -13,6 +13,7 @@ const RequestOrder = ({navigation}) => {
     issuingStore,
     locations,
     showSuccessModal,
+    productsLoading,
   } = states;
   const {toggleAccordion, handleOrderDetail, handleCancelOrder, handleSubmit} =
     functions;
@@ -30,6 +31,7 @@ const RequestOrder = ({navigation}) => {
       locations={locations}
       handleSubmit={handleSubmit}
       showSuccessModal={showSuccessModal}
+      productsLoading={productsLoading}
     />
   );
 };

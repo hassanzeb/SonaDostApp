@@ -56,7 +56,7 @@ const TopUpRequestView = ({
         keyExtractor={item => item?.Reqid}
         renderItem={renderItem}
         ListFooterComponent={topupLoading && Loading}
-        ListEmptyComponent={!loading && NoData}
+        ListEmptyComponent={!topupLoading && NoData}
       />
       <TopUpRequestModal
         setterForApiData={setterForApiData}

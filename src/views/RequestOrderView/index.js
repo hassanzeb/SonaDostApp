@@ -26,6 +26,7 @@ const RequestOrderView = ({
   locations,
   handleSubmit,
   showSuccessModal,
+  productsLoading,
 }) => {
   const steps = [
     {
@@ -46,6 +47,7 @@ const RequestOrderView = ({
           id={2.1}
           handleOrderDetail={handleOrderDetail}
           products={products}
+          productsLoading={productsLoading}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
           step={2.2}
