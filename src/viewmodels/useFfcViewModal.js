@@ -23,7 +23,7 @@ const useFfcViewModel = () => {
         setData(res?.d?.results);
       }
     } catch (error) {
-      console.error('Error fetching tax data:', error);
+      console.log('Error fetching tax data:', error);
     } finally {
       setloading(false);
     }
