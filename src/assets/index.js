@@ -117,6 +117,13 @@ export const icons = {
   cardArrow: require('./icons/cardArrow.png'),
   topupReqIcon: require('./icons/topupReqIcon.png'),
   newOrder: require('./icons/newOrder.png'),
+  calender: require('./icons/calender.png'),
+  newRequest: require('./icons/newRequest.png'),
+  approvedRequest: require('./icons/approvedRequest.png'),
+  activity: require('./icons/activity.png'),
+  quotaSummary: require('./icons/quotaSummary.png'),
+  arrowTiltedDown: require('./icons/arrowTiltedDown.png'),
+  rejectedRequest: require('./icons/rejectedRequest.png'),
 
 };
 

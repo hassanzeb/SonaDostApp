@@ -4,8 +4,9 @@ import SummaryContainer from '../../components/SummaryContainer';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
+import DatePicker from '../../components/DatePicker';
 
-const QuotaSummaryView = ({data}) => {
+const QuotaSummaryView = ({data, apiData, onSelectDate}) => {
   const renderItem = ({item, index}) => {
     return (
       <SummaryContainer
@@ -31,6 +32,22 @@ const QuotaSummaryView = ({data}) => {
   };
   return (
     <View style={styles.container}>
+      <View style={styles.row}>
+        <DatePicker
+          value={apiData?.from}
+          onSelectValue={date => onSelectDate(date, 'from')}
+          containerStyle={styles.valuePicker}
+          placeholder={'Start Date'}
+          label={'Start Date'}
+        />
+        <DatePicker
+          value={apiData?.to}
+          onSelectValue={date => onSelectDate(date, 'to')}
+          containerStyle={styles.valuePicker}
+          placeholder={'End Date'}
+          label={'End Date'}
+        />
+      </View>
        <FlatList
       data={data}
       keyExtractor={(item) => item?.id}
