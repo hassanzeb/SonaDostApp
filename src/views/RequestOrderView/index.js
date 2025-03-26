@@ -12,6 +12,7 @@ import {
   TransportView,
   SuccessModal,
 } from './components';
+import {LoadingModal} from '../../components';
 
 const RequestOrderView = ({
   orderDetails,
@@ -27,6 +28,10 @@ const RequestOrderView = ({
   handleSubmit,
   showSuccessModal,
   productsLoading,
+  fetchOrderPrice,
+  priceLoading,
+  fetchIssingStores,
+  issuingStoreLoading,
 }) => {
   const steps = [
     {
@@ -77,7 +82,6 @@ const RequestOrderView = ({
           step={3.2}
           locations={locations}
         />,
-
         <TransportView
           id={3.2}
           handleOrderDetail={handleOrderDetail}
@@ -87,6 +91,9 @@ const RequestOrderView = ({
           handleCancelOrder={handleCancelOrder}
           step={4.1}
           transportModes={transportModes}
+          fetchOrderPrice={fetchOrderPrice}
+          fetchIssingStores={fetchIssingStores}
+          issuingStoreLoading={issuingStoreLoading}
           issuingStore={issuingStore}
         />,
       ],
@@ -127,6 +134,7 @@ const RequestOrderView = ({
         {renderComponent()}
       </View>
       <SuccessModal show={showSuccessModal} handleClose={handleCancelOrder} />
+      <LoadingModal show={priceLoading || issuingStoreLoading} />
     </ScrollView>
   );
 };

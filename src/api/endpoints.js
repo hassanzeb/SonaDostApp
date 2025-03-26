@@ -6,6 +6,7 @@ const endpoints = {
     getLast60DaysOrder: 'ZSDA60ORDERS_SRV/ZSDA60Orders',
     getSaleOrderReport: 'ZSDAORDERSS_SRV/ZSDAOrderss',
     getOrders: 'ZSDAORDNOTNEW_SRV/ZSDAOrdNotNew',
+    getOrderPrice: 'ZIX_PRICE_SIMULATE_SRV/GETPRICESet',
   },
   dtp: {
     getTax: custCode => `ZSDATAX_SRV/ZSDATax('${custCode}')`,
@@ -21,6 +22,7 @@ const endpoints = {
   },
   account: {
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
+    issuingStore: 'ZWHCAPN_SRV/ZWhCap',
   },
   invoice: {
     getInvoice: 'ZSDAINVOICES_SRV/ZSDAInvoices',

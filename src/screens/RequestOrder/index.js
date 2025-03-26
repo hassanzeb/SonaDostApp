@@ -14,9 +14,17 @@ const RequestOrder = ({navigation}) => {
     locations,
     showSuccessModal,
     productsLoading,
+    priceLoading,
+    issuingStoreLoading,
   } = states;
-  const {toggleAccordion, handleOrderDetail, handleCancelOrder, handleSubmit} =
-    functions;
+  const {
+    toggleAccordion,
+    handleOrderDetail,
+    handleCancelOrder,
+    handleSubmit,
+    fetchOrderPrice,
+    fetchIssingStores,
+  } = functions;
   return (
     <RequestOrderView
       orderDetails={orderDetails}
@@ -32,6 +40,10 @@ const RequestOrder = ({navigation}) => {
       handleSubmit={handleSubmit}
       showSuccessModal={showSuccessModal}
       productsLoading={productsLoading}
+      priceLoading={priceLoading}
+      fetchOrderPrice={fetchOrderPrice}
+      fetchIssingStores={fetchIssingStores}
+      issuingStoreLoading={issuingStoreLoading}
     />
   );
 };
