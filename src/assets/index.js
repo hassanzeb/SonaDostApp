@@ -121,6 +121,14 @@ export const icons = {
   touchID: require('./icons/touchID.png'),
   resetModal: require('./icons/resetModal.png'),
   noData: require('./icons/noData.png'),
+  calender: require('./icons/calender.png'),
+  newRequest: require('./icons/newRequest.png'),
+  approvedRequest: require('./icons/approvedRequest.png'),
+  activity: require('./icons/activity.png'),
+  quotaSummary: require('./icons/quotaSummary.png'),
+  arrowTiltedDown: require('./icons/arrowTiltedDown.png'),
+  rejectedRequest: require('./icons/rejectedRequest.png'),
+
 };
 
 export const tabIcons = {

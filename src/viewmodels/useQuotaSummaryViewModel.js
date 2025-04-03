@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const useQuotaSummaryViewModel = () => {
   const data = [
     {
@@ -43,11 +45,26 @@ const useQuotaSummaryViewModel = () => {
       availableQuota: '580 MT',
     },
   ];
+  const [apiData, setApiData] = useState({
+    type: null,
+    from: null,
+    to: null,
+  });
+  const onSelectDate = (date, type) => {
+    if (type === 'from') {
+      setApiData({...apiData, from: date});
+    } else {
+      setApiData({...apiData, to: date});
+    }
+  };
 
   return {
     states: {
-      data,
+      data, apiData
     },
+    functions:{
+      onSelectDate
+    }
   };
 };
 
