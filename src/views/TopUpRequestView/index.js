@@ -9,7 +9,6 @@ import {SuccessModal, TopUpRequestModal} from './component';
 
 const TopUpRequestView = ({
   data,
-  invoiceNumber,
   showTopUpReqModal = false,
   showTopUpSuccessModal = false,
   handleTopUpRequest,
@@ -18,6 +17,7 @@ const TopUpRequestView = ({
   apiData,
   loading,
   topupLoading,
+  billId,
 }) => {
   const renderItem = ({item}) => {
     return (
@@ -53,10 +53,11 @@ const TopUpRequestView = ({
       )}
       <FlatList
         data={data}
+        showsVerticalScrollIndicator={false}
         keyExtractor={item => item?.Reqid}
         renderItem={renderItem}
         ListFooterComponent={topupLoading && Loading}
-        ListEmptyComponent={!loading && NoData}
+        ListEmptyComponent={!topupLoading && NoData}
       />
       <TopUpRequestModal
         setterForApiData={setterForApiData}
@@ -68,7 +69,7 @@ const TopUpRequestView = ({
       />
       <SuccessModal
         show={showTopUpSuccessModal}
-        invoiceNumber={invoiceNumber}
+        billId={billId}
         handleClose={() => handleCloseModal('success')}
       />
     </View>

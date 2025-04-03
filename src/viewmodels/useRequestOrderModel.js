@@ -1,13 +1,22 @@
-import {useState} from 'react';
-import {icons, images} from '../assets';
+import {useCallback, useState} from 'react';
+import {icons} from '../assets';
+import {get, post} from '../api';
+import endpoints from '../api/endpoints';
+import {useFocusEffect} from '@react-navigation/native';
+import {useSelector} from 'react-redux';
+import {CLIENT} from '../../config';
 
 const useRequestOrderModel = ({navigation}) => {
+  const {user} = useSelector(state => state.auth);
   const [expandedOrder, setExpandedOrder] = useState([]);
   const [currentStep, setCurrentStep] = useState(1.1);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-
-  const allSteps = [1.1, 2.2, 2.2, 3.1, 3.2, 4.1];
-
+  const [productsLoading, setProductsLoading] = useState(false);
+  const [products, setProducts] = useState([]);
+  const [issuingStore, setIssuingStores] = useState([]);
+  const [issuingStoreLoading, setIssuingStoresLoading] = useState(false);
+  const [priceLoading, setPriceLoading] = useState(false);
+  const allSteps = [1.1, 2.1, 2.2, 3.1, 3.2, 4.1];
   const [orderDetails, setOrderDetails] = useState({
     orderType: '---',
     product: '---',
@@ -17,25 +26,90 @@ const useRequestOrderModel = ({navigation}) => {
     transport: '---',
   });
 
-  const products = [
-    {id: 1, productName: 'Sona Urea', price: 13000, image: images.sonaUrea},
-    {
-      id: 2,
-      productName: 'Sona DAP & FFC DAP',
-      price: 8000,
-      image: images.ffcDap,
-    },
-    {id: 3, productName: 'FFC SOP', price: 14500, image: images.ffcSop},
-    {id: 4, productName: 'FFC MOP', price: 12300, image: images.ffcMop},
-    {id: 5, productName: 'Sona Boron', price: 15020, image: images.sonaBoron},
-    {id: 6, productName: 'Sona Zinc', price: 12058, image: images.sonaZinc},
-  ];
+  const fetchProducts = async () => {
+    try {
+      setProductsLoading(true);
+      const res = await get(endpoints.products.getList);
+      if (res?.d?.results?.length > 0) {
+        setProducts(res?.d?.results);
+      } else {
+        setProducts([]);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setProductsLoading(false);
+    }
+  };
+
+  const fetchIssingStores = async () => {
+    try {
+      let apiData = {
+        'sap-client': CLIENT,
+        $format: 'json',
+      };
+      setIssuingStoresLoading(true);
+      const res = await get(endpoints.account.issuingStore, apiData);
+      if (res?.d?.results?.length > 0) {
+        setIssuingStores(
+          res?.d?.results
+            ?.filter(store => store?.DIST == user?.SDIST)
+            ?.map(store => ({label: store?.NAME, value: store?.NAME})),
+        );
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setIssuingStoresLoading(false);
+    }
+  };
+
+  const fetchOrderPrice = async () => {
+    let apiData = {
+      Product: orderDetails['2.1']?.product?.Material,
+      Customer: '1000096',
+      PaymentMode:
+        orderDetails['1.1']?.orderType === 'Cash'
+          ? '01'
+          : orderDetails['1.1']?.orderType === 'Credit'
+          ? '02'
+          : '03',
+      Location: orderDetails['3.1']?.location === 'Plant' ? '01' : '01',
+      Quantity: orderDetails['2.2']?.quantity?.toString(),
+    };
+
+    try {
+      setPriceLoading(true);
+      const res = await post(endpoints.order.getOrderPrice, apiData);
+      setOrderDetails({
+        ...orderDetails,
+        [2.1]: {
+          product: {
+            ...orderDetails[2.1].product,
+            price: res?.d?.Price,
+          },
+        },
+      });
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setPriceLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (currentStep == 2.1) {
+        fetchProducts();
+      }
+    }, [currentStep]),
+  );
 
   const toggleAccordion = expand => {
     setExpandedOrder(expand);
   };
 
-  const handleOrderDetail = item => {
+  const handleOrderDetail = async item => {
     setCurrentStep(item?.step);
     if (orderDetails[item.step]) {
       let bac = allSteps?.filter(step => item?.step < step);
@@ -44,7 +118,6 @@ const useRequestOrderModel = ({navigation}) => {
       bac.forEach(step => {
         delete temp[step];
       });
-
       setOrderDetails(temp);
       return;
     }
@@ -76,18 +149,9 @@ const useRequestOrderModel = ({navigation}) => {
     },
   ];
 
-  const issuingStore = [
-    {label: 'Karachi', value: 'karachi'},
-    {label: 'Hyderabad', value: 'hyderabad'},
-    {label: 'Sajawala', value: 'Sajawala'},
-    {label: 'Mirpur', value: 'Mirpur'},
-    {label: 'Badin', value: 'Badin'},
-  ];
-
   const handleCancelOrder = () => navigation.pop();
   const handleSubmit = () => {
     handleOrderDetail({property: 'status', value: 'approved', step: 5});
-    //show success modal
     setShowSuccessModal(true);
   };
 
@@ -101,12 +165,17 @@ const useRequestOrderModel = ({navigation}) => {
       issuingStore,
       locations,
       showSuccessModal,
+      productsLoading,
+      priceLoading,
+      issuingStoreLoading,
     },
     functions: {
       toggleAccordion,
       handleOrderDetail,
       handleCancelOrder,
       handleSubmit,
+      fetchOrderPrice,
+      fetchIssingStores,
     },
   };
 };

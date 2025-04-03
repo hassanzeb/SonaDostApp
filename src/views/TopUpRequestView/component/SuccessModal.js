@@ -4,7 +4,7 @@ import {COLORS} from '../../../theme/colors';
 import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import {icons} from '../../../assets';
-const SuccessModal = ({show, handleClose, invoiceNumber}) => {
+const SuccessModal = ({show, handleClose, billId}) => {
   return (
     <Modal
       animationType="slide"
@@ -22,16 +22,16 @@ const SuccessModal = ({show, handleClose, invoiceNumber}) => {
             style={styles.text}
             name="Top Up request has been submitted successfully for approval."
           />
-          <View>
-            <DMSansBold style={styles.text} name="1BILL Invoice No:" />
-            <View style={styles.copyInput}>
-              <DMSansBold style={styles.inputText} name={invoiceNumber} />
-              <TouchableOpacity style={styles.copyButton}>
-                <Image source={icons.copy} style={styles.buttonImage} />
-                <DMSansBold style={styles.buttonText} name="Copy" />
-              </TouchableOpacity>
-            </View>
+
+          <DMSansBold style={styles.text} name="1BILL Top-up No" />
+          <View style={styles.copyInput}>
+            <DMSansBold style={styles.inputText} name={billId} />
+            <TouchableOpacity activeOpacity={0.8} style={styles.copyButton}>
+              <Image source={icons.copy} style={styles.buttonImage} />
+              <DMSansBold style={styles.buttonText} name="Copy" />
+            </TouchableOpacity>
           </View>
+
           <TouchableOpacity style={styles.closeButton} onPress={handleClose}>
             <DMSansSemiBold style={styles.closeText} name="Close" />
           </TouchableOpacity>
@@ -77,21 +77,21 @@ const styles = StyleSheet.create({
   title: {fontSize: vw * 5},
   text: {fontSize: vw * 3.25, textAlign: 'left'},
   copyButton: {
+    paddingVertical: vh,
+    paddingHorizontal: vw * 2,
     borderWidth: 1,
     backgroundColor: COLORS.black,
     borderRadius: vw * 2,
     flexDirection: 'row',
-    justifyContent: 'space-around',
-    width: vw * 20,
+    width: '30%',
     alignItems: 'center',
-    height: vw * 8,
   },
 
   copyInput: {
     marginTop: vw,
     alignItems: 'center',
     borderRadius: vw * 2,
-    borderColor: COLORS.black,
+    borderColor: COLORS.black + '88',
     borderWidth: 1,
     height: vh * 6,
     padding: vw * 2,
@@ -100,8 +100,8 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   buttonImage: {height: vw * 4, width: vw * 4, resizeMode: 'contain'},
-  inputText: {fontSize: vw * 4},
-  buttonText: {ontSize: vw * 3, color: COLORS.white},
+  inputText: {fontSize: vh * 1.4, width: '70%', textAlign: 'left'},
+  buttonText: {ontSize: vh * 1.7, color: COLORS.white, marginLeft: vw},
 
   closeText: {color: COLORS.modalCloseButton, fontSize: vw * 4},
   closeButton: {

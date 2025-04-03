@@ -9,9 +9,15 @@ import React from 'react';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
 import {icons, images} from '../../../assets';
-import {DMSansSemiBold} from '../../../components';
+import {DMSansSemiBold, Loading} from '../../../components';
 
-const ProductSelectionView = ({handleOrderDetail, products, step, id}) => {
+const ProductSelectionView = ({
+  handleOrderDetail,
+  products,
+  step,
+  id,
+  productsLoading,
+}) => {
   const handlePress = item => {
     handleOrderDetail({value: item, property: 'product', step: step, id: id});
   };
@@ -22,19 +28,21 @@ const ProductSelectionView = ({handleOrderDetail, products, step, id}) => {
         <Image source={icons.search} />
       </View>
       <DMSansSemiBold style={styles.header} name="Related Products" />
+      {productsLoading && <Loading />}
       <View style={styles.productsContainer}>
-        {products?.map(product => (
-          <TouchableOpacity
-            onPress={() => handlePress(product)}
-            style={styles.product}
-            key={product?.id}>
-            <Image source={images.mopBag} style={styles.productImage} />
-            <DMSansSemiBold
-              style={styles.productLabel}
-              name={product?.productName}
-            />
-          </TouchableOpacity>
-        ))}
+        {products?.length > 0 &&
+          products?.map(product => (
+            <TouchableOpacity
+              onPress={() => handlePress(product)}
+              style={styles.product}
+              key={product?.Material}>
+              <Image source={images.mopBag} style={styles.productImage} />
+              <DMSansSemiBold
+                style={styles.productLabel}
+                name={product?.Description}
+              />
+            </TouchableOpacity>
+          ))}
       </View>
     </View>
   );
@@ -78,11 +86,12 @@ const styles = StyleSheet.create({
     marginHorizontal: '2%',
     alignItems: 'center',
     borderRadius: vw * 2,
+    paddingHorizontal: vw,
     marginBottom: vh,
     backgroundColor: COLORS.white,
     paddingVertical: vh * 2,
   },
-  productLabel: {fontSize: vw * 3},
+  productLabel: {fontSize: vw * 3, marginTop: vh},
   productImage: {
     height: vh * 15,
     width: vw * 29,

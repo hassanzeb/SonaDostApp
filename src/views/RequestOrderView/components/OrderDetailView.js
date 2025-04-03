@@ -19,7 +19,7 @@ const OrderDetailView = ({
 }) => {
   let details = [
     {label: 'Order Type:', value: orderDetails[1.1]?.orderType ?? '--'},
-    {label: 'Product:', value: orderDetails[2.1]?.product?.productName ?? '--'},
+    {label: 'Product:', value: orderDetails[2.1]?.product?.Description ?? '--'},
     {label: 'Quantity (BAG):', value: orderDetails[2.2]?.quantity ?? '--'},
     {
       label: 'Price (BAG):',

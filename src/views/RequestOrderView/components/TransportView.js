@@ -16,6 +16,8 @@ const TransportView = ({
   transportModes,
   issuingStore,
   handleCancelOrder,
+  fetchOrderPrice,
+  fetchIssingStores,
 }) => {
   const [transport, setTransport] = useState({
     issuingStore: '',
@@ -36,7 +38,14 @@ const TransportView = ({
       <ButtonMapping
         optionDetails={transportModes}
         state={transport.deliveryType}
-        handleSelection={e => setTransport({...transport, deliveryType: e})}
+        handleSelection={e => {
+          if (e == 'ownCarriage') {
+            fetchIssingStores();
+          } else {
+            fetchOrderPrice();
+          }
+          setTransport({...transport, deliveryType: e});
+        }}
       />
       {transport?.deliveryType === 'ownCarriage' ? (
         <>

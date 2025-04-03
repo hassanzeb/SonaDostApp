@@ -11,6 +11,7 @@ const useTopUpRequestViewModel = () => {
   const [loading, setLoading] = useState(false);
   const [topupLoading, setTopUpLoading] = useState(false);
   const [data, setData] = useState([]);
+  const [billId, setBillId] = useState(null);
   const {user} = useSelector(state => state.auth);
   const {topupreqModal, topupsuccessModal} = useSelector(
     state => state.general,
@@ -19,8 +20,6 @@ const useTopUpRequestViewModel = () => {
     useErrorHandlingHook({
       Amount: '',
     });
-
-  const invoiceNumber = '43827498237';
 
   const fetchTopUpRequests = async () => {
     let apiData = {
@@ -61,6 +60,7 @@ const useTopUpRequestViewModel = () => {
         setLoading(true);
         let res = await post(endpoints.topup.createNewTopUp, data);
         if (res?.d) {
+          setBillId(res?.d?.Reqid);
           dispatch(setModalState({type: 'topup', show: false}));
           resetStates();
           dispatch(setModalState({type: 'topupsuccessModal', show: true}));
@@ -80,12 +80,12 @@ const useTopUpRequestViewModel = () => {
   return {
     states: {
       data,
-      invoiceNumber,
       topupreqModal,
       topupsuccessModal,
       apiData,
       loading,
       topupLoading,
+      billId,
     },
     functions: {
       handleTopUpRequest,
