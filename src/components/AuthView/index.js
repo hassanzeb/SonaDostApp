@@ -4,7 +4,7 @@ import {DMSansRegular, NotoNastaliqRegular} from '../../components';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
-import {icons} from '../../assets';
+import {icons, images} from '../../assets';
 
 const AuthView = ({
   renderView,
@@ -23,6 +23,7 @@ const AuthView = ({
           <TouchableOpacity style={styles.navButton} onPress={onPressBack}>
             <Image source={icons.authArrowBack} style={styles.arrow} />
           </TouchableOpacity>
+          <Image source={images.sonaDost} style={styles.logo} />
         </View>
       )}
       <View>
@@ -46,7 +47,11 @@ const AuthView = ({
 export default AuthView;
 
 const styles = StyleSheet.create({
-  navigation: {justifyContent: 'flex-start', alignItems: 'flex-start'},
+  navigation: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
   navButton: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -57,15 +62,17 @@ const styles = StyleSheet.create({
     width: vw * 11,
     height: vw * 11,
   },
+  logo: {resizeMode: 'contain', height: vw * 11, width: vw * 11},
   arrow: {resizeMode: 'contain', height: vw * 5, width: vw * 5},
-  title: {fontSize: vw * 10, marginBottom: vh * 2},
-  text: {fontSize: vw * 4, marginBottom: vh * 1},
+  title: {fontSize: vw * 10, marginBottom: vh * 2, color: COLORS.white},
+  text: {fontSize: vw * 4, marginBottom: vh * 1, color: COLORS.white},
   image: {
     height: vw * 25,
     width: vw * 25,
     resizeMode: 'contain',
     alignSelf: 'center',
     marginBottom: vh * 2,
+    tintColor: COLORS.white,
   },
   buttonGradient: {
     width: vw * 92,
@@ -88,5 +95,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: vw * 4,
     marginBottom: vh * 0.5,
+    color: COLORS.white,
   },
 });
