@@ -23,12 +23,13 @@ import AccountBalance from '../../screens/AccountBalance';
 import AboutApp from '../../screens/AboutApp';
 import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {getInitials} from '../../utils';
-import SalesOfficerDashboard from '../../screens/SalesOfficerDashboard';
+import SalesOfficerStack from '../SalesOfficerStack';
+import {setUser} from '../../redux/authSlice';
 const DrawerStack = () => {
+  const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
-
   const Drawer = createDrawerNavigator();
 
   const routes = [
@@ -189,7 +190,12 @@ const DrawerStack = () => {
               />
             </View>
           </View>
-          <TouchableOpacity activeOpacity={0.8} style={styles.row}>
+          <TouchableOpacity
+            onPress={() => {
+              dispatch(setUser(null));
+            }}
+            activeOpacity={0.8}
+            style={styles.row}>
             <Image style={styles.icon} source={drawerIcons.drawerLogout} />
             <DMSansSemiBold style={styles.title} name={'Logout'} />
           </TouchableOpacity>
@@ -230,9 +236,9 @@ const DrawerStack = () => {
       type: 'DEALER',
     },
     {
-      options: NavigationOptions,
-      name: 'SalesOfficerDashboard',
-      component: SalesOfficerDashboard,
+      options: {headerShown: false},
+      name: 'SalesOfficerStack',
+      component: SalesOfficerStack,
       type: 'SALES',
     },
   ];
@@ -244,6 +250,7 @@ const DrawerStack = () => {
     if (user?.TYPE === 'DEALER') {
       return stackToRender?.filter(stack => stack?.type == 'DEALER');
     }
+    return stackToRender;
   };
 
   return (
@@ -253,11 +260,10 @@ const DrawerStack = () => {
         drawerPosition: 'right',
         drawerStyle: styles.container,
       }}
-      initialRouteName={
-        user?.TYPE == 'SALES' ? 'SalesOfficerDashboard' : 'Tabs'
-      }>
+      initialRouteName={user?.TYPE == 'SALES' ? 'SalesOfficerStack' : 'Tabs'}>
       {returnStackBasedOnRole()?.map((stack, index) => (
         <Drawer.Screen
+          key={index}
           options={stack?.options}
           component={stack?.component}
           name={stack?.name}

@@ -6,7 +6,7 @@ import {vh, vw} from '../../theme/dimenstion';
 const Splash = ({navigation}) => {
   useEffect(() => {
     setTimeout(() => {
-      navigation.replace('AuthStack');
+      navigation.replace('Login');
     }, 4000);
   }, []);
   return (

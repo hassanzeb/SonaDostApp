@@ -1,6 +1,6 @@
-import React from 'react'
-import QuotaSummaryView from '../../views/QuotaSummaryView'
-import useQuotaSummaryViewModel from '../../viewmodels/useQuotaSummaryViewModel'
+import React from 'react';
+import QuotaSummaryView from '../../views/QuotaSummaryView';
+import useQuotaSummaryViewModel from '../../viewmodels/useQuotaSummaryViewModel';
 
 const QuotaSummary = () => {
   const {states, functions} = useQuotaSummaryViewModel();
@@ -8,10 +8,12 @@ const QuotaSummary = () => {
   const {onSelectDate} = functions;
 
   return (
-    <QuotaSummaryView data={data} apiData={apiData}
-    onSelectDate={onSelectDate} 
+    <QuotaSummaryView
+      data={data}
+      apiData={apiData}
+      onSelectDate={onSelectDate}
     />
-  )
-}
+  );
+};
 
-export default QuotaSummary
+export default QuotaSummary;

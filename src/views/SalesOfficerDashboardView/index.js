@@ -1,36 +1,69 @@
-import React from 'react'
-import { ScrollView } from 'react-native'
-import styles from './styles'
-import { DMSansBold, DMSansMedium } from '../../components'
-import { ProductWiseChart, QuotaOverviewChart, SaleOrdersChart, SalesPieChart, SingleOverview } from './components'
+import React from 'react';
+import {ScrollView} from 'react-native';
+import styles from './styles';
+import {DMSansBold, DMSansMedium} from '../../components';
+import {
+  ProductWiseChart,
+  QuotaOverviewChart,
+  SaleOrdersChart,
+  SalesPieChart,
+  SingleOverview,
+} from './components';
 
-const SalesOfficerDashboardView = ({data, newOrderData, approvedData, allocatedQuotaData, usedQuotaData,
-  productWiseData, salesPieData
+const SalesOfficerDashboardView = ({
+  data,
+  newOrderData,
+  approvedData,
+  allocatedQuotaData,
+  usedQuotaData,
+  productWiseData,
+  salesPieData,
+  onPressTile,
 }) => {
   return (
-    <ScrollView style={styles.container}> 
-      <DMSansBold style={styles.nameHeading} name={'Tahir Jamal'}/>
-      <DMSansMedium style={styles.subHeading} name={'Sales Officer'}/>
-      <DMSansBold style={styles.nameHeading} name={'Order Overview'}/>
+    <ScrollView style={styles.container}>
+      <DMSansBold style={styles.nameHeading} name={'Tahir Jamal'} />
+      <DMSansMedium style={styles.subHeading} name={'Sales Officer'} />
+      <DMSansBold style={styles.nameHeading} name={'Order Overview'} />
       {data?.orderOverview?.map((item, index) => (
-      <SingleOverview key={index} title={item?.title} 
-      value={item?.value} percentage={item?.percentage} duration={item?.duration} icon={item?.icon}
-      />
-    ))}
+        <SingleOverview
+          onPress={() => onPressTile(item?.to)}
+          key={index}
+          title={item?.title}
+          value={item?.value}
+          percentage={item?.percentage}
+          duration={item?.duration}
+          icon={item?.icon}
+        />
+      ))}
 
       <DMSansBold style={styles.nameHeading} name={'Quota Overview'} />
-      <SingleOverview title={data?.quotaSummary?.title} icon={data?.quotaSummary?.icon}/>
+      <SingleOverview
+        onPress={() => onPressTile('QuotaSummary')}
+        title={data?.quotaSummary?.title}
+        icon={data?.quotaSummary?.icon}
+      />
 
       <DMSansBold style={styles.nameHeading} name={'Notifications'} />
-      <SingleOverview title={data?.notifications?.title} icon={data?.notifications?.icon}/>
+      <SingleOverview
+        onPress={() => onPressTile('NewRequestSummary')}
+        title={data?.notifications?.title}
+        icon={data?.notifications?.icon}
+      />
 
-      <DMSansBold style={styles.heading} name={'Activity Summary'}/>
-      <SaleOrdersChart newOrderData={newOrderData} approvedData={approvedData}/>
-      <QuotaOverviewChart usedQuotaData={usedQuotaData} allocatedQuotaData={allocatedQuotaData}/>
-      <ProductWiseChart productWiseData={productWiseData}/>
-      <SalesPieChart salesPieData={salesPieData}/>
+      <DMSansBold style={styles.heading} name={'Activity Summary'} />
+      <SaleOrdersChart
+        newOrderData={newOrderData}
+        approvedData={approvedData}
+      />
+      <QuotaOverviewChart
+        usedQuotaData={usedQuotaData}
+        allocatedQuotaData={allocatedQuotaData}
+      />
+      <ProductWiseChart productWiseData={productWiseData} />
+      <SalesPieChart salesPieData={salesPieData} />
     </ScrollView>
-  )
-}
+  );
+};
 
-export default SalesOfficerDashboardView
+export default SalesOfficerDashboardView;

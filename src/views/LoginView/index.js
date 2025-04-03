@@ -14,7 +14,7 @@ import {COLORS} from '../../theme/colors.js';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const LoginView = ({
-  payload,
+  data,
   onPressLogin,
   onPressSignUp,
   onPressForgotPassword,
@@ -22,7 +22,7 @@ const LoginView = ({
   heading,
   urduText,
   subHeading,
-  onChangeText,
+  setterForApiData,
 }) => {
   const renderView = (
     <>
@@ -30,15 +30,17 @@ const LoginView = ({
         inputLabel="Dealer ID"
         placeholder="Enter Dealer ID"
         setIcon={icons.idCard}
-        value={payload?.dealerId}
-        onChangeText={text => onChangeText('dealerId', text)}
+        value={data?.dealerId}
+        error={data?.error_dealerId}
+        onChangeText={text => setterForApiData('dealerId', text)}
       />
       <InputField
         inputLabel="Password"
         placeholder="Enter Password"
         secureTextEntry
-        value={payload?.password}
-        onChangeText={text => onChangeText('password', text)}
+        value={data?.password}
+        error={data?.error_password}
+        onChangeText={text => setterForApiData('password', text)}
       />
       <TouchableOpacity
         style={styles.forgotPasswordContainer}

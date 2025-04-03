@@ -32,6 +32,7 @@ const useErrorHandlingHook = data => {
 
   const checkForError = () => {
     let isAllowedForProceeding = true;
+    const temp = {...apiData};
     for (let keys in apiData) {
       if (!keys.startsWith('error_')) {
         if (
@@ -39,14 +40,12 @@ const useErrorHandlingHook = data => {
           apiData[keys] == undefined ||
           apiData[keys] == ''
         ) {
-          setApiData({
-            ...apiData,
-            [`error_${keys}`]: `${keys} is required`,
-          });
+          temp[`error_${keys}`] = `${keys} is required`;
           isAllowedForProceeding = false;
         }
       }
     }
+    setApiData(temp)
 
     return isAllowedForProceeding;
   };

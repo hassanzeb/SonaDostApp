@@ -1,19 +1,33 @@
-import React from 'react'
-import SalesOfficerDashboardView from '../../views/SalesOfficerDashboardView'
-import useSalesOfficerDashboardViewModel from '../../viewmodels/useSalesOfficerDashboardViewModel'
+import React from 'react';
+import SalesOfficerDashboardView from '../../views/SalesOfficerDashboardView';
+import useSalesOfficerDashboardViewModel from '../../viewmodels/useSalesOfficerDashboardViewModel';
 
 const SalesOfficerDashboard = () => {
-  const {states} = useSalesOfficerDashboardViewModel();
-  const {data, newOrderData, approvedData, allocatedQuotaData, usedQuotaData,
-    productWiseData, salesPieData
+  const {states, functions} = useSalesOfficerDashboardViewModel();
+  const {
+    data,
+    newOrderData,
+    approvedData,
+    allocatedQuotaData,
+    usedQuotaData,
+    productWiseData,
+    salesPieData,
   } = states;
 
-  return (
-    <SalesOfficerDashboardView data={data} newOrderData={newOrderData}
-    approvedData={approvedData} usedQuotaData={usedQuotaData} allocatedQuotaData={allocatedQuotaData}
-    productWiseData={productWiseData} salesPieData={salesPieData}
-    />
-  )
-}
+  const {onPressTile} = functions;
 
-export default SalesOfficerDashboard
+  return (
+    <SalesOfficerDashboardView
+      data={data}
+      newOrderData={newOrderData}
+      approvedData={approvedData}
+      usedQuotaData={usedQuotaData}
+      allocatedQuotaData={allocatedQuotaData}
+      productWiseData={productWiseData}
+      salesPieData={salesPieData}
+      onPressTile={onPressTile}
+    />
+  );
+};
+
+export default SalesOfficerDashboard;
