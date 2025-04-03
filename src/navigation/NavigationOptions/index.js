@@ -1,6 +1,6 @@
+import React from 'react';
 import {
   StyleSheet,
-  ImageBackground,
   View,
   Image,
   TouchableOpacity,
@@ -150,10 +150,7 @@ const CustomHeader = props => {
     );
   }
   return (
-    <ImageBackground
-      imageStyle={styles.curvedView}
-      style={styles.headerImage}
-      source={images.homeHeader}>
+    <View imageStyle={styles.curvedView} style={styles.headerImage}>
       <View style={styles.row}>
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <TouchableOpacity
@@ -207,7 +204,7 @@ const CustomHeader = props => {
           />
         )}
       </View>
-    </ImageBackground>
+    </View>
   );
 };
 
@@ -221,6 +218,7 @@ const styles = StyleSheet.create({
   headerImage: {
     height: vh * 14,
     width: vw * 100,
+    backgroundColor: COLORS.screenHeaderColor,
   },
   homeHeaderContainer: {
     width: '100%',
