@@ -11,7 +11,6 @@ import {Provider} from 'react-redux';
 import {persistor, store} from './src/redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import MainStack from './src/navigation/MainStack';
-import SalesOfficerDashboard from './src/screens/SalesOfficerDashboard';
 
 const App = () => {
   if (
@@ -21,21 +20,20 @@ const App = () => {
     UIManager.setLayoutAnimationEnabledExperimental(true);
   }
   return (
-    // <Provider store={store}>
-    //   <PersistGate persistor={persistor} loading={null}>
-    //     <SafeAreaView style={styles.container}>
-    //       <StatusBar
-    //         barStyle="light-content"
-    //         translucent={true}
-    //         backgroundColor="transparent"
-    //       />
-    //       <NavigationContainer>
-    //         <MainStack />
-    //       </NavigationContainer>
-    //     </SafeAreaView>
-    //   </PersistGate>
-    // </Provider>
-    <SalesOfficerDashboard/>
+    <Provider store={store}>
+      <PersistGate persistor={persistor} loading={null}>
+        <SafeAreaView style={styles.container}>
+          <StatusBar
+            barStyle="light-content"
+            translucent={true}
+            backgroundColor="transparent"
+          />
+          <NavigationContainer>
+            <MainStack />
+          </NavigationContainer>
+        </SafeAreaView>
+      </PersistGate>
+    </Provider>
   );
 };
 

@@ -8,6 +8,7 @@ const initalState = {
       uri: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2040l)',
       type: 'ZSDADEALVERIF_SRV.ZSDADealVerifType',
     },
+    TYPE: 'SALES',
     ROWID: '2040',
     CUSTCODE: '1007983',
     SDIST: 'MUL',

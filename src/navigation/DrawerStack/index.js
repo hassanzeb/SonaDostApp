@@ -25,6 +25,7 @@ import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
 import {useSelector} from 'react-redux';
 import {getInitials} from '../../utils';
+import SalesOfficerDashboard from '../../screens/SalesOfficerDashboard';
 const DrawerStack = () => {
   const {user} = useSelector(state => state.auth);
 
@@ -197,6 +198,54 @@ const DrawerStack = () => {
     );
   };
 
+  const stackToRender = [
+    {
+      options: {headerShown: false},
+      name: 'Tabs',
+      component: Tabs,
+      type: 'DEALER',
+    },
+    {
+      options: NavigationOptions,
+      name: 'AccountBalance',
+      component: AccountBalance,
+      type: 'DEALER',
+    },
+    {
+      options: NavigationOptions,
+      name: 'AboutApp',
+      component: AboutApp,
+      type: 'DEALER',
+    },
+    {
+      options: NavigationOptions,
+      name: 'PrivacyPolicy',
+      component: PrivacyPolicy,
+      type: 'DEALER',
+    },
+    {
+      options: NavigationOptions,
+      name: 'ContactOfficers',
+      component: ContactOfficers,
+      type: 'DEALER',
+    },
+    {
+      options: NavigationOptions,
+      name: 'SalesOfficerDashboard',
+      component: SalesOfficerDashboard,
+      type: 'SALES',
+    },
+  ];
+
+  const returnStackBasedOnRole = () => {
+    if (user?.TYPE === 'SALES') {
+      return stackToRender?.filter(stack => stack?.type == 'SALES');
+    }
+    if (user?.TYPE === 'DEALER') {
+      return stackToRender?.filter(stack => stack?.type == 'DEALER');
+    }
+  };
+
   return (
     <Drawer.Navigator
       drawerContent={DrawerContent}
@@ -204,32 +253,16 @@ const DrawerStack = () => {
         drawerPosition: 'right',
         drawerStyle: styles.container,
       }}
-      initialRouteName="Tabs">
-      <Drawer.Screen
-        options={{headerShown: false}}
-        component={Tabs}
-        name="Tabs"
-      />
-      <Drawer.Screen
-        options={NavigationOptions}
-        name="AccountBalance"
-        component={AccountBalance}
-      />
-      <Drawer.Screen
-        options={NavigationOptions}
-        name="AboutApp"
-        component={AboutApp}
-      />
-      <Drawer.Screen
-        options={NavigationOptions}
-        name="PrivacyPolicy"
-        component={PrivacyPolicy}
-      />
-      <Drawer.Screen
-        options={NavigationOptions}
-        name="ContactOfficers"
-        component={ContactOfficers}
-      />
+      initialRouteName={
+        user?.TYPE == 'SALES' ? 'SalesOfficerDashboard' : 'Tabs'
+      }>
+      {returnStackBasedOnRole()?.map((stack, index) => (
+        <Drawer.Screen
+          options={stack?.options}
+          component={stack?.component}
+          name={stack?.name}
+        />
+      ))}
     </Drawer.Navigator>
   );
 };
