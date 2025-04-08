@@ -38,7 +38,7 @@ const DetailsContainer = ({
 }) => {
   const handlePress = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    onToggle();
+    typeof onToggle == 'function' && onToggle();
   };
   return (
     <TouchableOpacity

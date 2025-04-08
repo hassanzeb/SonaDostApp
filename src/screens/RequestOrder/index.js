@@ -16,6 +16,7 @@ const RequestOrder = ({navigation}) => {
     productsLoading,
     priceLoading,
     issuingStoreLoading,
+    saleOrderLoading,
   } = states;
   const {
     toggleAccordion,
@@ -44,6 +45,7 @@ const RequestOrder = ({navigation}) => {
       fetchOrderPrice={fetchOrderPrice}
       fetchIssingStores={fetchIssingStores}
       issuingStoreLoading={issuingStoreLoading}
+      saleOrderLoading={saleOrderLoading}
     />
   );
 };

@@ -33,10 +33,7 @@ const HomeStack = () => {
     <Stack.Navigator
       initialRouteName={'Home'}
       screenOptions={NavigationOptions}>
-      <Stack.Screen
-        name="Home"
-        component={Home}
-      />
+      <Stack.Screen name="Home" component={Home} />
       <Stack.Screen name="PendingOrders" component={PendingOrders} />
       <Stack.Screen name="Dtp" component={Dtp} />
       <Stack.Screen name="Notifications" component={Notifications} />
@@ -62,9 +59,9 @@ const HomeStack = () => {
       <Stack.Screen name="OtherNotifications" component={OtherNotifications} />
       <Stack.Screen name="AccountBalance" component={AccountBalance} />
       <Stack.Screen name="InvoiceReport" component={InvoiceReport} />
+      <Stack.Screen name="SalesOrderRequest" component={SalesOrderRequest} />
       <Stack.Screen name="FFCTax" component={Ffc} />
       <Stack.Screen name="TopUpRequest" component={TopUpRequest} />
-      <Stack.Screen name="SalesOrderRequest" component={SalesOrderRequest} />
       <Stack.Screen name="CreateSaleOrder" component={RequestOrder} />
       <Stack.Screen name="OftRegistration" component={OftRegistration} />
       <Stack.Screen name="OftRegMCB" component={OFTRegMCB} />

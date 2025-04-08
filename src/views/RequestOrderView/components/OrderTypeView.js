@@ -13,7 +13,13 @@ const OrderTypeView = ({
   expandedOrder,
   handleCancelOrder,
   handleSubmit,
+  handleOrderDetail,
+  id,
+  step,
 }) => {
+  const onChangeText = value => {
+    handleOrderDetail({value, property: 'Remarks', step, id});
+  };
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
@@ -26,7 +32,12 @@ const OrderTypeView = ({
       />
       <View style={styles.remarkContainer}>
         <DMSansSemiBold style={styles.header} name="Remarks" />
-        <TextInput placeholder="Enter remarks" style={styles.input} multiline />
+        <TextInput
+          onChangeText={onChangeText}
+          placeholder="Enter remarks"
+          style={styles.input}
+          multiline
+        />
       </View>
       <StepNavigationButtonView
         handleNext={handleSubmit}

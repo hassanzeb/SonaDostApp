@@ -16,6 +16,7 @@ const useRequestOrderModel = ({navigation}) => {
   const [issuingStore, setIssuingStores] = useState([]);
   const [issuingStoreLoading, setIssuingStoresLoading] = useState(false);
   const [priceLoading, setPriceLoading] = useState(false);
+  const [saleOrderLoading, setSaleOrderLoading] = useState(false);
   const allSteps = [1.1, 2.1, 2.2, 3.1, 3.2, 4.1];
   const [orderDetails, setOrderDetails] = useState({
     orderType: '---',
@@ -41,7 +42,6 @@ const useRequestOrderModel = ({navigation}) => {
       setProductsLoading(false);
     }
   };
-
   const fetchIssingStores = async () => {
     try {
       let apiData = {
@@ -74,7 +74,7 @@ const useRequestOrderModel = ({navigation}) => {
           : orderDetails['1.1']?.orderType === 'Credit'
           ? '02'
           : '03',
-      Location: orderDetails['3.1']?.location === 'Plant' ? '01' : '01',
+      Location: orderDetails['3.1']?.location === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
     };
 
@@ -150,9 +150,36 @@ const useRequestOrderModel = ({navigation}) => {
   ];
 
   const handleCancelOrder = () => navigation.pop();
-  const handleSubmit = () => {
-    handleOrderDetail({property: 'status', value: 'approved', step: 5});
-    setShowSuccessModal(true);
+  const handleSubmit = async () => {
+    try {
+      setSaleOrderLoading(true);
+      let apiData = {
+        Product: orderDetails['2.1']?.product?.Material,
+        Customer: '1000096',
+        Deliverytype: 'CC',
+        PaymentMode:
+          orderDetails['1.1']?.orderType === 'Cash'
+            ? '01'
+            : orderDetails['1.1']?.orderType === 'Credit'
+            ? '02'
+            : '03',
+        Location: orderDetails['3.1']?.location === 'Plant' ? '01' : '02',
+        Quantity: orderDetails['2.2']?.quantity?.toString(),
+        Status: '01',
+      };
+      if (orderDetails['4.1'].remarks) {
+        apiData.Remarks = orderDetails['4.1'].remarks;
+      }
+      const res = await post(endpoints.sales.createOrder, apiData);
+      if (res) {
+        setShowSuccessModal(true);
+        console.log(res);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setSaleOrderLoading(false);
+    }
   };
 
   return {
@@ -168,6 +195,7 @@ const useRequestOrderModel = ({navigation}) => {
       productsLoading,
       priceLoading,
       issuingStoreLoading,
+      saleOrderLoading,
     },
     functions: {
       toggleAccordion,

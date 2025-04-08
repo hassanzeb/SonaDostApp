@@ -19,6 +19,7 @@ const endpoints = {
     profile: custCode => `ZDSALE_NSRV/ZDealerSale('${custCode}')`,
     previousYear: custCode =>
       `ZSDASALEPREVYRNEW_SRV/ZSDASalePrevYrNew('${custCode}')`,
+    createOrder: `ZIX_SO_REQ_SRV/SalesOrderRequestLogSet`,
   },
   account: {
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',

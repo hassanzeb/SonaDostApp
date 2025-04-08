@@ -25,7 +25,7 @@ const HomeView = ({
           containerStyle={styles.buttonContainer}
         />
         <IconButton
-          onPress={() => onPressIconButton('CreateSaleOrder')}
+          onPress={() => onPressIconButton('SalesOrderRequest')}
           icon={icons.newOrder}
           buttonNameStyle={styles.buttonNameStyle}
           buttonName={'New Order'}

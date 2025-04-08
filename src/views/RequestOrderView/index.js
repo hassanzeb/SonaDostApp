@@ -32,6 +32,7 @@ const RequestOrderView = ({
   priceLoading,
   fetchIssingStores,
   issuingStoreLoading,
+  saleOrderLoading,
 }) => {
   const steps = [
     {
@@ -98,11 +99,13 @@ const RequestOrderView = ({
         />,
       ],
     },
+
     {
       label: 'Order\nSummary',
       components: [
         <OrderTypeView
           id={4.1}
+          step={4.1}
           orderDetails={orderDetails}
           handleOrderDetail={handleOrderDetail}
           expandedOrder={expandedOrder}
@@ -134,7 +137,9 @@ const RequestOrderView = ({
         {renderComponent()}
       </View>
       <SuccessModal show={showSuccessModal} handleClose={handleCancelOrder} />
-      <LoadingModal show={priceLoading || issuingStoreLoading} />
+      <LoadingModal
+        show={priceLoading || issuingStoreLoading || saleOrderLoading}
+      />
     </ScrollView>
   );
 };
