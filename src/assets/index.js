@@ -128,7 +128,13 @@ export const icons = {
   quotaSummary: require('./icons/quotaSummary.png'),
   arrowTiltedDown: require('./icons/arrowTiltedDown.png'),
   rejectedRequest: require('./icons/rejectedRequest.png'),
-
+  cashCircleIcon: require('./icons/cashCircleIcon.png'),
+  creditCircleIcon: require('./icons/creditCircleIcon.png'),
+  dcfCircleIcon: require('./icons/dcfCircleIcon.png'),
+  orderStatus: require('./icons/orderStatus.png'),
+  amount: require('./icons/amount.png'),
+  pending: require('./icons/pending.png'),
+  cross: require('./icons/cross.png'),
 };
 
 export const tabIcons = {

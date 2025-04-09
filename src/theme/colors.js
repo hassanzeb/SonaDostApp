@@ -30,6 +30,7 @@ export const COLORS = {
   rejected: '#C70000',
   green: '#34C759',
   orangeGradient: ['#FF9252', '#FF3F15'],
+  buttonGradient: ['#FF9252', '#F55813'],
   stepperticker: '#A1A1A1',
   authBackgroundColor: ['#292D92', '#292D92', '#FFFFFF', '#FFFFFF'],
   homeScreen: ['#FFEDE3', '#FFFCFA'],
@@ -62,4 +63,5 @@ export const COLORS = {
   PieConsumed: '#5056F3',
   PieBalance: '#FF853D',
   PieAllocate: '#CCE0EF',
+  darkGreen: '#23A26D',
 };

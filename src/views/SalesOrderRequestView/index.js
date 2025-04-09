@@ -4,7 +4,13 @@ import SummaryContainer from '../../components/SummaryContainer';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
-import {DMSansSemiBold, InputField, Loading, NoData} from '../../components';
+import {
+  DMSansSemiBold,
+  InputField,
+  Loading,
+  NoData,
+  SingleRequestView,
+} from '../../components';
 import {RemarksModal} from './component';
 import LinearGradient from 'react-native-linear-gradient';
 
@@ -22,40 +28,47 @@ const SalesOrderRequestView = ({
 }) => {
   const renderItem = ({item, index}) => {
     return (
-      <SummaryContainer
+      <SingleRequestView
         key={index}
+        leftTitleValue={
+          item?.Status == '01'
+            ? 'Pending'
+            : item?.Status == '02'
+            ? 'Approved'
+            : 'Rejected'
+        }
+        onPressButton={() => onPressOrderNow(item)}
+        smallCirlceIcon={
+          item?.Status == '01'
+            ? icons.pending
+            : item?.Status == '02'
+            ? icons.stepperTick
+            : icons.cross
+        }
+        rightIcon={icons.amount}
+        circleColor={
+          item?.Status == '01'
+            ? COLORS.yellow
+            : item?.Status == '02'
+            ? COLORS.approved
+            : COLORS.rejected
+        }
+        rightTitle={'Amount'}
+        rightTitleValue={item?.Price ?? '--'}
+        topSideButtonName={'Order Now'}
         title={'Request ID'}
-        subtitle={item?.ReqId}
-        product={item?.ProductDesc}
-        status={'Order Now'}
-        disabled={item?.Status !== '02'}
-        statusColor={item?.Status === '02' ? 'gradient' : COLORS.darkGrey}
-        handlePress={() => onPressOrderNow(item)}
-        details={[
-          {
-            label: 'Order Status',
-            value:
-              item?.Status === '01'
-                ? 'Pending'
-                : item?.Status === '02'
-                ? 'Approved'
-                : 'Rejected',
-            icon: icons.order,
-            paymentIcon:
-              item?.Status === '02'
-                ? icons.tickCircle
-                : item?.Status === '01'
-                ? icons?.pending
-                : icons?.rejected,
-          },
-          {
-            label: 'Amount',
-            value: item?.Price,
-            icon: icons.coins,
-          },
-        ]}
-        onPressRemarks={() => onPressRemarks(index)}
-        remarks={item?.Remarks}
+        leftTitle={'Order Status'}
+        leftIcon={icons.orderStatus}
+        titleValue={item?.ReqId}
+        lastRowLeftTitle={'Product:'}
+        lastRowLeftTitleValue={item?.ProductDesc}
+        iconInCircleView={
+          item?.PaymentMode == '01'
+            ? icons.cashCircleIcon
+            : item?.PaymentMode == '02'
+            ? icons.creditCircleIcon
+            : icons.dcfCircleIcon
+        }
       />
     );
   };
