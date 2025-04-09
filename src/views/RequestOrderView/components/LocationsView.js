@@ -17,10 +17,9 @@ const LocationsView = ({
   orderDetails,
   handleCancelOrder,
   locations,
+  scrollToTop,
 }) => {
   const [site, setSite] = useState('');
-
-
 
   const handlePress = () => {
     handleOrderDetail({value: site, property: 'location', step: step, id});
@@ -43,6 +42,7 @@ const LocationsView = ({
       <StepNavigationButtonView
         isDisabled={site !== '' ? false : true}
         handleNext={handlePress}
+        scrollToTop={scrollToTop}
         handleCancelOrder={handleCancelOrder}
       />
     </View>

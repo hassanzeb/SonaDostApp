@@ -17,6 +17,8 @@ const RequestOrder = ({navigation}) => {
     priceLoading,
     issuingStoreLoading,
     saleOrderLoading,
+    scrollViewRef,
+    orderResponce,
   } = states;
   const {
     toggleAccordion,
@@ -26,6 +28,7 @@ const RequestOrder = ({navigation}) => {
     fetchOrderPrice,
     fetchIssingStores,
     resetIssuingStores,
+    scrollToTop,
   } = functions;
   return (
     <RequestOrderView
@@ -48,6 +51,9 @@ const RequestOrder = ({navigation}) => {
       issuingStoreLoading={issuingStoreLoading}
       saleOrderLoading={saleOrderLoading}
       resetIssuingStores={resetIssuingStores}
+      scrollViewRef={scrollViewRef}
+      scrollToTop={scrollToTop}
+      orderResponce={orderResponce}
     />
   );
 };

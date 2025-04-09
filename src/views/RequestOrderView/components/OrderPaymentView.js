@@ -11,7 +11,7 @@ const OrderPaymentView = ({id, handleOrderDetail, step}) => {
   const orderTypes = [
     {label: 'Cash', value: 'Cash', icon: icons.cashOrder},
     {label: 'Credit', value: 'Credit', icon: icons.credit},
-    {label: 'DFC', value: 'DFC', icon: icons.dfc},
+    {label: 'DCF', value: 'DCF', icon: icons.dfc},
   ];
 
   const handlePress = item => {

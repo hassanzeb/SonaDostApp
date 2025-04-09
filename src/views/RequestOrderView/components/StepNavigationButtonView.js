@@ -10,6 +10,7 @@ const StepNavigationButtonView = ({
   handleCancelOrder,
   label,
   isDisabled,
+  scrollToTop,
 }) => {
   return (
     <View style={styles.container}>
@@ -17,7 +18,10 @@ const StepNavigationButtonView = ({
         colors={isDisabled ? COLORS.disabled : COLORS?.orangeGradient}
         style={styles.next}>
         <TouchableOpacity
-          onPress={handleNext}
+          onPress={() => {
+            scrollToTop();
+            handleNext();
+          }}
           style={styles.nextButton}
           disabled={isDisabled}>
           <DMSansBold

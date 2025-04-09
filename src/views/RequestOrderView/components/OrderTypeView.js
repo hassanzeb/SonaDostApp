@@ -16,10 +16,12 @@ const OrderTypeView = ({
   handleOrderDetail,
   id,
   step,
+  scrollToTop,
 }) => {
   const onChangeText = value => {
     handleOrderDetail({value, property: 'remarks', step, id});
   };
+
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
@@ -41,6 +43,7 @@ const OrderTypeView = ({
       </View>
       <StepNavigationButtonView
         handleNext={handleSubmit}
+        scrollToTop={scrollToTop}
         handleCancelOrder={handleCancelOrder}
         label="Submit"
       />

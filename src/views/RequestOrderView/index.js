@@ -34,6 +34,9 @@ const RequestOrderView = ({
   issuingStoreLoading,
   saleOrderLoading,
   resetIssuingStores,
+  scrollViewRef,
+  scrollToTop,
+  orderResponce,
 }) => {
   const steps = [
     {
@@ -62,6 +65,7 @@ const RequestOrderView = ({
 
         <ProductQuantityView
           id={2.2}
+          scrollToTop={scrollToTop}
           handleOrderDetail={handleOrderDetail}
           orderDetails={orderDetails}
           expandedOrder={expandedOrder}
@@ -76,6 +80,7 @@ const RequestOrderView = ({
       components: [
         <LocationsView
           id={3.1}
+          scrollToTop={scrollToTop}
           handleOrderDetail={handleOrderDetail}
           orderDetails={orderDetails}
           expandedOrder={expandedOrder}
@@ -86,6 +91,7 @@ const RequestOrderView = ({
         />,
         <TransportView
           id={3.2}
+          scrollToTop={scrollToTop}
           handleOrderDetail={handleOrderDetail}
           orderDetails={orderDetails}
           expandedOrder={expandedOrder}
@@ -108,6 +114,7 @@ const RequestOrderView = ({
         <OrderTypeView
           id={4.1}
           step={4.1}
+          scrollToTop={scrollToTop}
           orderDetails={orderDetails}
           handleOrderDetail={handleOrderDetail}
           expandedOrder={expandedOrder}
@@ -127,6 +134,7 @@ const RequestOrderView = ({
 
   return (
     <ScrollView
+      ref={scrollViewRef}
       style={styles.mainContainer}
       contentContainerStyle={styles.textScrollView}
       showsVerticalScrollIndicator={false}>
@@ -138,7 +146,11 @@ const RequestOrderView = ({
         />
         {renderComponent()}
       </View>
-      <SuccessModal show={showSuccessModal} handleClose={handleCancelOrder} />
+      <SuccessModal
+        data={orderResponce}
+        show={showSuccessModal}
+        handleClose={handleCancelOrder}
+      />
       <LoadingModal
         show={priceLoading || issuingStoreLoading || saleOrderLoading}
       />

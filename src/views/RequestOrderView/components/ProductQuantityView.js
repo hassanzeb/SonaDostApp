@@ -15,8 +15,8 @@ const ProductQuantityView = ({
   step,
   id,
   handleCancelOrder,
+  scrollToTop,
 }) => {
-
   const [quantity, setQuantity] = useState(100);
   const handleQuantity = () => {
     handleOrderDetail({
@@ -74,6 +74,7 @@ const ProductQuantityView = ({
         borderColor={{borderColor: COLORS.orange + 22}}
       />
       <StepNavigationButtonView
+        scrollToTop={scrollToTop}
         handleNext={handleQuantity}
         handleCancelOrder={handleCancelOrder}
       />

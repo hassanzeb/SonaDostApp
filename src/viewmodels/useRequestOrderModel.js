@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useRef, useState} from 'react';
 import {icons} from '../assets';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
@@ -7,6 +7,7 @@ import {useSelector} from 'react-redux';
 import {CLIENT} from '../../config';
 
 const useRequestOrderModel = ({navigation}) => {
+  const scrollViewRef = useRef(null);
   const {user} = useSelector(state => state.auth);
   const [expandedOrder, setExpandedOrder] = useState([]);
   const [currentStep, setCurrentStep] = useState(1.1);
@@ -18,6 +19,7 @@ const useRequestOrderModel = ({navigation}) => {
   const [priceLoading, setPriceLoading] = useState(false);
   const [saleOrderLoading, setSaleOrderLoading] = useState(false);
   const allSteps = [1.1, 2.1, 2.2, 3.1, 3.2, 4.1];
+  const [orderResponce, setOrderResponce] = useState(null);
   const [orderDetails, setOrderDetails] = useState({
     orderType: '---',
     product: '---',
@@ -32,6 +34,7 @@ const useRequestOrderModel = ({navigation}) => {
       setProductsLoading(true);
       const res = await get(endpoints.products.getList);
       if (res?.d?.results?.length > 0) {
+        console.log(res?.d?.results);
         setProducts(res?.d?.results);
       } else {
         setProducts([]);
@@ -181,13 +184,19 @@ const useRequestOrderModel = ({navigation}) => {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrder, apiData);
       if (res) {
-        console.log('rESs', res);
+        setOrderResponce(res?.d);
         setShowSuccessModal(true);
       }
     } catch (e) {
       console.log('Error', e);
     } finally {
       setSaleOrderLoading(false);
+    }
+  };
+
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({y: 0, animated: true});
     }
   };
   return {
@@ -204,6 +213,8 @@ const useRequestOrderModel = ({navigation}) => {
       priceLoading,
       issuingStoreLoading,
       saleOrderLoading,
+      scrollViewRef,
+      orderResponce,
     },
     functions: {
       toggleAccordion,
@@ -213,6 +224,7 @@ const useRequestOrderModel = ({navigation}) => {
       fetchOrderPrice,
       fetchIssingStores,
       resetIssuingStores,
+      scrollToTop,
     },
   };
 };

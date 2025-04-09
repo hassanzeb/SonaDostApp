@@ -19,6 +19,7 @@ const TransportView = ({
   fetchOrderPrice,
   fetchIssingStores,
   resetIssuingStores,
+  scrollToTop,
 }) => {
   const [transport, setTransport] = useState({
     issuingStore: '',
@@ -72,6 +73,7 @@ const TransportView = ({
       />
       <StepNavigationButtonView
         handleNext={handlePress}
+        scrollToTop={scrollToTop}
         isDisabled={
           transport?.deliveryType === '' ||
           (transport?.deliveryType === 'ownCarriage' &&

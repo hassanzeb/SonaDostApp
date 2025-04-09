@@ -17,7 +17,6 @@ const OrderDetailView = ({
   boxColor,
   borderColor,
 }) => {
-  console.log(orderDetails);
   let details = [
     {
       label: 'Order Type:',
@@ -27,20 +26,20 @@ const OrderDetailView = ({
     {label: 'Quantity (BAG):', value: orderDetails[2.2]?.quantity ?? '--'},
     {
       label: 'Price (BAG):',
-      value: orderDetails[2.1].product?.price
-        ? `MPR: Rs ${orderDetails[2.1].product?.price}`
+      value: orderDetails[2.1]?.product?.price
+        ? `MPR: Rs ${orderDetails[2.1]?.product?.price}`
         : '--',
     },
     {label: 'Location:', value: orderDetails[3.1]?.location?.value ?? '--'},
     {
       label: 'Delivery Type:',
-      value: orderDetails[3.2]?.transport?.deliveryType?.value ?? '--',
+      value: orderDetails[3.2]?.transport?.deliveryType?.label ?? '--',
     },
     ...(orderDetails[3.2]?.transport?.deliveryType?.value === 'ownCarriage'
       ? [
           {
             label: 'Issuing Store:',
-          value: orderDetails[3.2]?.transport?.issuingStore?.value,
+            value: orderDetails[3.2]?.transport?.issuingStore?.label,
           },
         ]
       : []),
@@ -74,9 +73,13 @@ const OrderDetailView = ({
         )}
         <View style={[styles.accordionFooter, borderColor]}>
           <DMSansSemiBold style={styles.grandTotalLabel} name="Grand Total" />
-          <DMSansRegular
+          <DMSansSemiBold
             style={styles.grandTotalValue}
-            name={orderDetails?.grandTotal ?? '---'}
+            name={
+              orderDetails[2.1]?.product?.price
+                ? `MPR:Rs.${orderDetails[2.1]?.product?.price}`
+                : '--'
+            }
           />
         </View>
       </Wrapper>

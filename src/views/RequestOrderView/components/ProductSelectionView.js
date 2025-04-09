@@ -9,7 +9,11 @@ import React from 'react';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
 import {icons, images} from '../../../assets';
-import {DMSansSemiBold, Loading} from '../../../components';
+import {
+  DMSansSemiBold,
+  Loading,
+  NotoNastaliqRegular,
+} from '../../../components';
 
 const ProductSelectionView = ({
   handleOrderDetail,
@@ -40,6 +44,10 @@ const ProductSelectionView = ({
               <DMSansSemiBold
                 style={styles.productLabel}
                 name={product?.Description}
+              />
+              <NotoNastaliqRegular
+                style={styles.productLabel}
+                name={product?.UrduDesc}
               />
             </TouchableOpacity>
           ))}

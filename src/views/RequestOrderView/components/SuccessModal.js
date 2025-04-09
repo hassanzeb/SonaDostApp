@@ -5,7 +5,7 @@ import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import {icons} from '../../../assets';
 import LinearGradient from 'react-native-linear-gradient';
-const SuccessModal = ({show, handleClose, requestNumber}) => {
+const SuccessModal = ({show, handleClose, data}) => {
   return (
     <Modal
       animationType="slide"
@@ -19,13 +19,10 @@ const SuccessModal = ({show, handleClose, requestNumber}) => {
             <Image source={icons.successCheck} style={styles.image} />
             <DMSansBold style={styles.title} name="Success" />
           </View>
-          <DMSansSemiBold
-            style={styles.text}
-            name="Your Sales Order Request has been submitted successfully."
-          />
+          <DMSansSemiBold style={styles.text} name={data?.Msg} />
           <View style={styles.orderNumberText}>
             <DMSansBold style={styles.text} name="Request ID: " />
-            <DMSansBold style={styles.text} name={requestNumber} />
+            <DMSansBold style={styles.text} name={data?.ReqId} />
           </View>
           <LinearGradient colors={COLORS.orangeGradient} style={styles.button}>
             <TouchableOpacity style={styles.button} onPress={handleClose}>
