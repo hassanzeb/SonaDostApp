@@ -91,7 +91,7 @@ const SummaryContainer = ({
         {product && (
           <View style={styles.productRow}>
             <View style={styles.productColumn}>
-              <DMSansSemiBold style={styles.label} name="Product: " />
+              <DMSansSemiBold style={styles.label} name="Product:" />
               <DMSansBold style={styles.label} name={product} />
             </View>
             {remarks ? (

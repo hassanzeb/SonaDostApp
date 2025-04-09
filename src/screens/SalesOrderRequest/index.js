@@ -4,21 +4,28 @@ import SalesOrderRequestView from '../../views/SalesOrderRequestView';
 
 const SalesOrderRequest = ({navigation}) => {
   const {states, functions} = useSalesOrderRequestViewModel({navigation});
-  const {data, filteredData, selectedStatus, showRemarksModal, remarksDetails} =
-    states;
-  const {onPressOrderNow, setSelectedStatus, onPressRemarks, handleCloseModal} =
+  const {
+    data,
+    selectedStatus,
+    showRemarksModal,
+    remarksDetails,
+    loading,
+    tabs,
+  } = states;
+  const {onPressOrderNow, onPressRemarks, handleCloseModal, onSelectTab} =
     functions;
   return (
     <SalesOrderRequestView
       data={data}
-      filteredData={filteredData}
-      setSelectedStatus={setSelectedStatus}
       selectedStatus={selectedStatus}
       onPressOrderNow={onPressOrderNow}
       onPressRemarks={onPressRemarks}
       showRemarksModal={showRemarksModal}
       handleCloseModal={handleCloseModal}
       remarksDetails={remarksDetails}
+      loading={loading}
+      onSelectTab={onSelectTab}
+      tabs={tabs}
     />
   );
 };

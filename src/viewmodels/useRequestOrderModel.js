@@ -173,23 +173,22 @@ const useRequestOrderModel = ({navigation}) => {
     if (orderDetails['3.2']?.transport?.issuingStore?.value) {
       apiData.Store = orderDetails['3.2']?.transport?.issuingStore?.value;
     }
-    if (orderDetails['4.1'].remarks) {
+    if (orderDetails['4.1']?.remarks) {
       apiData.Remarks = orderDetails['4.1'].remarks;
     }
-    console.log(apiData)
 
-    // try {
-    //   setSaleOrderLoading(true);
-    //   const res = await post(endpoints.sales.createOrder, apiData);
-    //   if (res) {
-    //     console.log('rESs', res);
-    //     setShowSuccessModal(true);
-    //   }
-    // } catch (e) {
-    //   console.log('Error', e);
-    // } finally {
-    //   setSaleOrderLoading(false);
-    // }
+    try {
+      setSaleOrderLoading(true);
+      const res = await post(endpoints.sales.createOrder, apiData);
+      if (res) {
+        console.log('rESs', res);
+        setShowSuccessModal(true);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setSaleOrderLoading(false);
+    }
   };
   return {
     states: {

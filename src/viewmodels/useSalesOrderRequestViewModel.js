@@ -1,71 +1,50 @@
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
+import {useFocusEffect} from '@react-navigation/native';
 
 const useSalesOrderRequestViewModel = ({navigation}) => {
   const [remarksDetails, setRemarksDetails] = useState('');
   const [showRemarksModal, setShowRemarksModal] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState('Pending');
-  const data = [
-    {
-      id: 1,
-      requestId: '47392856103',
-      status: 'Approved',
-      amount: '100,000.5',
-      product: 'Sona Urea',
-      remarks: {text: 'This is a test remarks', date: '2 days ago'},
-    },
-    {
-      id: 2,
-      requestId: '47392856103',
-      status: 'Approved',
-      amount: '1,520,000',
-      product: 'Sona Urea',
-      remarks: {text: 'This is a test remarks', date: '2 days ago'},
-    },
-    {
-      id: 3,
-      requestId: '47392856103',
-      status: 'Approved',
-      amount: '520,000',
-      product: 'Sona Urea',
-      remarks: {text: 'This is a test remarks', date: '2 days ago'},
-    },
-    {
-      id: 4,
-      requestId: '47392856103',
-      status: 'Pending',
-      amount: '520,000',
-      product: 'Sona Urea',
-      remarks: {text: 'This is a test remarks', date: '2 days ago'},
-    },
-    {
-      id: 5,
-      requestId: '47392856103',
-      status: 'Pending',
-      amount: '520,000',
-      product: 'Sona Urea',
-      remarks: {text: 'This is a test remarks', date: '2 days ago'},
-    },
-    {
-      id: 6,
-      requestId: '47392856103',
-      status: 'Rejected',
-      amount: '520,000',
-      product: 'Sona Urea',
-      remarks: {text: 'This is a test remarks', date: '2 days ago'},
-    },
-    {
-      id: 7,
-      requestId: '47392856103928471056',
-      status: 'Rejected',
-      amount: '520,000',
-      product: 'Sona Urea',
-      remarks: {text: 'This is a test remarks', date: '2 days ago'},
-    },
-  ];
-  const filteredData = data.filter(item => item.status === selectedStatus);
+  const [data, setData] = useState([]);
+
+  const tabs = ['Pending', 'Approved', 'Rejected'];
+
+  const getSalesOrderRequests = async tab => {
+    try {
+      let apiData = {
+        $filter: `Customer eq '1000096' and Status eq '${
+          tab === 'Pending' ? '01' : tab === 'Approved' ? '02' : '03'
+        }'`,
+        $format: 'json',
+      };
+      setLoading(true);
+      let res = await get(endpoints.sales.getSalesOrderRequest, apiData);
+      if (res?.d?.results?.length > 0) {
+        setData(res?.d?.results);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getSalesOrderRequests();
+    }, []),
+  );
+
+  const onSelectTab = tab => {
+    setData([]);
+    setSelectedStatus(tab);
+    getSalesOrderRequests(tab);
+  };
   const onPressOrderNow = () => navigation.navigate('OrderSummary');
   const onPressRemarks = index => {
-    setRemarksDetails(filteredData[index]?.remarks);
     setShowRemarksModal(true);
   };
   const handleCloseModal = () => setShowRemarksModal(false);
@@ -73,14 +52,15 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   return {
     states: {
       data,
-      filteredData,
       selectedStatus,
       showRemarksModal,
       remarksDetails,
+      loading,
+      tabs,
     },
     functions: {
       onPressOrderNow,
-      setSelectedStatus,
+      onSelectTab,
       onPressRemarks,
       handleCloseModal,
     },

@@ -4,51 +4,58 @@ import SummaryContainer from '../../components/SummaryContainer';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
-import {DMSansSemiBold, InputField} from '../../components';
+import {DMSansSemiBold, InputField, Loading, NoData} from '../../components';
 import {RemarksModal} from './component';
 import LinearGradient from 'react-native-linear-gradient';
 
 const SalesOrderRequestView = ({
-  filteredData,
-  setSelectedStatus,
+  onSelectTab,
   selectedStatus,
   onPressOrderNow,
   onPressRemarks,
   remarksDetails,
   handleCloseModal,
   showRemarksModal,
+  data,
+  loading,
+  tabs,
 }) => {
   const renderItem = ({item, index}) => {
     return (
       <SummaryContainer
         key={index}
         title={'Request ID'}
-        subtitle={item?.requestId}
-        product={item?.product}
+        subtitle={item?.ReqId}
+        product={item?.ProductDesc}
         status={'Order Now'}
-        disabled={item?.status !== 'Approved'}
-        statusColor={item?.status === 'Approved' ? 'gradient' : COLORS.darkGrey}
+        disabled={item?.Status !== '02'}
+        statusColor={item?.Status === '02' ? 'gradient' : COLORS.darkGrey}
         handlePress={onPressOrderNow}
         details={[
           {
             label: 'Order Status',
-            value: item?.status,
+            value:
+              item?.Status === '01'
+                ? 'Pending'
+                : item?.Status === '02'
+                ? 'Approved'
+                : 'Rejected',
             icon: icons.order,
             paymentIcon:
-              item?.status === 'Approved'
+              item?.Status === '02'
                 ? icons.tickCircle
-                : item?.status === 'Pending'
+                : item?.Status === '01'
                 ? icons?.pending
                 : icons?.rejected,
           },
           {
             label: 'Amount',
-            value: item?.amount,
+            value: item?.Price,
             icon: icons.coins,
           },
         ]}
         onPressRemarks={() => onPressRemarks(index)}
-        remarks={item?.status}
+        remarks={item?.Remarks}
       />
     );
   };
@@ -63,10 +70,8 @@ const SalesOrderRequestView = ({
         />
       </View>
       <View style={styles.buttonContainer}>
-        {['Pending', 'Approved', 'Rejected'].map(status => (
-          <TouchableOpacity
-            key={status}
-            onPress={() => setSelectedStatus(status)}>
+        {tabs?.map(status => (
+          <TouchableOpacity key={status} onPress={() => onSelectTab(status)}>
             {selectedStatus === status ? (
               <LinearGradient
                 style={styles.gradientButton}
@@ -83,10 +88,12 @@ const SalesOrderRequestView = ({
       </View>
       <FlatList
         key="saleOrderRequestList"
-        data={filteredData}
+        data={data}
         showsVerticalScrollIndicator={false}
+        ListFooterComponent={loading && Loading}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
+        ListEmptyComponent={!loading && NoData}
       />
       <RemarksModal
         show={showRemarksModal}
