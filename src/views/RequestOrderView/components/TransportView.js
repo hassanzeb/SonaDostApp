@@ -18,6 +18,7 @@ const TransportView = ({
   handleCancelOrder,
   fetchOrderPrice,
   fetchIssingStores,
+  resetIssuingStores,
 }) => {
   const [transport, setTransport] = useState({
     issuingStore: '',
@@ -32,6 +33,7 @@ const TransportView = ({
       id,
     });
   };
+
   return (
     <View>
       <DMSansSemiBold style={styles.header} name="Transport" />
@@ -39,23 +41,26 @@ const TransportView = ({
         optionDetails={transportModes}
         state={transport.deliveryType}
         handleSelection={e => {
-          if (e == 'ownCarriage') {
+          resetIssuingStores();
+          if (e?.value == 'ownCarriage') {
             fetchIssingStores();
           } else {
             fetchOrderPrice();
           }
-          setTransport({...transport, deliveryType: e});
+          setTransport({...transport, issuingStore: '', deliveryType: e});
         }}
       />
-      {transport?.deliveryType === 'ownCarriage' ? (
+      {transport?.deliveryType?.value === 'ownCarriage' ? (
         <>
           <DMSansSemiBold style={styles.header} name="Issuing Store" />
-
           <ButtonMapping
             showIcon={false}
             optionDetails={issuingStore}
             state={transport.issuingStore}
-            handleSelection={e => setTransport({...transport, issuingStore: e})}
+            handleSelection={e => {
+              setTransport({...transport, issuingStore: e});
+              fetchOrderPrice(e);
+            }}
           />
         </>
       ) : null}

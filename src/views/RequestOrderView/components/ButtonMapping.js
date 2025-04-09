@@ -11,7 +11,6 @@ const ButtonMapping = ({
   showIcon = true,
   handleSelection,
 }) => {
-  //Test
   return (
     <View style={styles.container}>
       {optionDetails?.map((item, index) => (
@@ -19,12 +18,12 @@ const ButtonMapping = ({
           key={index}
           style={styles.subcontainer}
           colors={
-            state === item?.value
+            state?.value === item?.value
               ? COLORS.orangeGradient
               : [COLORS.white, COLORS.white]
           }>
           <TouchableOpacity
-            onPress={() => handleSelection(item?.value)}
+            onPress={() => handleSelection(item)}
             style={styles.button}>
             {showIcon && (
               <Image
@@ -32,7 +31,9 @@ const ButtonMapping = ({
                   styles.image,
                   {
                     tintColor:
-                      state !== item?.value ? COLORS.orange : COLORS.white,
+                      state?.value !== item?.value
+                        ? COLORS.orange
+                        : COLORS.white,
                   },
                 ]}
                 source={item?.icon}
@@ -41,7 +42,7 @@ const ButtonMapping = ({
             <DMSansSemiBold
               style={[
                 styles.text,
-                state === item?.value && {
+                state?.value === item?.value && {
                   color: COLORS.white,
                 },
               ]}

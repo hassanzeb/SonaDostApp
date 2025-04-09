@@ -20,6 +20,8 @@ const LocationsView = ({
 }) => {
   const [site, setSite] = useState('');
 
+
+
   const handlePress = () => {
     handleOrderDetail({value: site, property: 'location', step: step, id});
   };

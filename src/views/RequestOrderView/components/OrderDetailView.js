@@ -17,8 +17,12 @@ const OrderDetailView = ({
   boxColor,
   borderColor,
 }) => {
+  console.log(orderDetails);
   let details = [
-    {label: 'Order Type:', value: orderDetails[1.1]?.orderType ?? '--'},
+    {
+      label: 'Order Type:',
+      value: orderDetails[1.1]?.orderType?.value ?? '--',
+    },
     {label: 'Product:', value: orderDetails[2.1]?.product?.Description ?? '--'},
     {label: 'Quantity (BAG):', value: orderDetails[2.2]?.quantity ?? '--'},
     {
@@ -27,16 +31,16 @@ const OrderDetailView = ({
         ? `MPR: Rs ${orderDetails[2.1].product?.price}`
         : '--',
     },
-    {label: 'Location:', value: orderDetails[3.1]?.location ?? '--'},
+    {label: 'Location:', value: orderDetails[3.1]?.location?.value ?? '--'},
     {
       label: 'Delivery Type:',
-      value: orderDetails[3.2]?.transport?.deliveryType ?? '--',
+      value: orderDetails[3.2]?.transport?.deliveryType?.value ?? '--',
     },
-    ...(orderDetails[3.2]?.transport?.deliveryType === 'ownCarriage'
+    ...(orderDetails[3.2]?.transport?.deliveryType?.value === 'ownCarriage'
       ? [
           {
             label: 'Issuing Store:',
-            value: orderDetails[3.2]?.transport?.issuingStore,
+          value: orderDetails[3.2]?.transport?.issuingStore?.value,
           },
         ]
       : []),

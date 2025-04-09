@@ -25,6 +25,7 @@ const RequestOrder = ({navigation}) => {
     handleSubmit,
     fetchOrderPrice,
     fetchIssingStores,
+    resetIssuingStores,
   } = functions;
   return (
     <RequestOrderView
@@ -46,6 +47,7 @@ const RequestOrder = ({navigation}) => {
       fetchIssingStores={fetchIssingStores}
       issuingStoreLoading={issuingStoreLoading}
       saleOrderLoading={saleOrderLoading}
+      resetIssuingStores={resetIssuingStores}
     />
   );
 };

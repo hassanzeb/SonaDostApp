@@ -16,6 +16,7 @@ const ProductQuantityView = ({
   id,
   handleCancelOrder,
 }) => {
+
   const [quantity, setQuantity] = useState(100);
   const handleQuantity = () => {
     handleOrderDetail({
@@ -34,6 +35,7 @@ const ProductQuantityView = ({
       setQuantity(prevState => prevState - 100);
     }
   };
+
   return (
     <>
       <View style={styles.accordion}>

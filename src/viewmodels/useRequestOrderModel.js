@@ -54,7 +54,7 @@ const useRequestOrderModel = ({navigation}) => {
         setIssuingStores(
           res?.d?.results
             ?.filter(store => store?.DIST == user?.SDIST)
-            ?.map(store => ({label: store?.NAME, value: store?.NAME})),
+            ?.map(store => ({label: store?.NAME, value: store?.WH})),
         );
       }
     } catch (e) {
@@ -69,15 +69,14 @@ const useRequestOrderModel = ({navigation}) => {
       Product: orderDetails['2.1']?.product?.Material,
       Customer: '1000096',
       PaymentMode:
-        orderDetails['1.1']?.orderType === 'Cash'
+        orderDetails['1.1']?.orderType?.value === 'Cash'
           ? '01'
-          : orderDetails['1.1']?.orderType === 'Credit'
+          : orderDetails['1.1']?.orderType?.value === 'Credit'
           ? '02'
           : '03',
-      Location: orderDetails['3.1']?.location === 'Plant' ? '01' : '02',
+      Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
     };
-
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
@@ -109,6 +108,8 @@ const useRequestOrderModel = ({navigation}) => {
     setExpandedOrder(expand);
   };
 
+  const resetIssuingStores = () => setIssuingStores([]);
+
   const handleOrderDetail = async item => {
     setCurrentStep(item?.step);
     if (orderDetails[item.step]) {
@@ -133,7 +134,7 @@ const useRequestOrderModel = ({navigation}) => {
   ];
 
   const transportModes = [
-    ...(orderDetails[3.1]?.location === 'Plant'
+    ...(orderDetails[3.1]?.location?.value === 'Plant'
       ? [
           {
             label: 'Company Carriage',
@@ -151,37 +152,45 @@ const useRequestOrderModel = ({navigation}) => {
 
   const handleCancelOrder = () => navigation.pop();
   const handleSubmit = async () => {
-    try {
-      setSaleOrderLoading(true);
-      let apiData = {
-        Product: orderDetails['2.1']?.product?.Material,
-        Customer: '1000096',
-        Deliverytype: 'CC',
-        PaymentMode:
-          orderDetails['1.1']?.orderType === 'Cash'
-            ? '01'
-            : orderDetails['1.1']?.orderType === 'Credit'
-            ? '02'
-            : '03',
-        Location: orderDetails['3.1']?.location === 'Plant' ? '01' : '02',
-        Quantity: orderDetails['2.2']?.quantity?.toString(),
-        Status: '01',
-      };
-      if (orderDetails['4.1'].remarks) {
-        apiData.Remarks = orderDetails['4.1'].remarks;
-      }
-      const res = await post(endpoints.sales.createOrder, apiData);
-      if (res) {
-        setShowSuccessModal(true);
-        console.log(res);
-      }
-    } catch (e) {
-      console.log('Error', e);
-    } finally {
-      setSaleOrderLoading(false);
+    let apiData = {
+      Product: orderDetails['2.1']?.product?.Material,
+      Customer: '1000096',
+      Deliverytype:
+        orderDetails['3.2']?.transport?.deliveryType?.value ===
+        'companyCarriage'
+          ? 'CC'
+          : 'OC',
+      PaymentMode:
+        orderDetails['1.1']?.orderType?.value === 'Cash'
+          ? '01'
+          : orderDetails['1.1']?.orderType?.value === 'Credit'
+          ? '02'
+          : '03',
+      Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
+      Quantity: orderDetails['2.2']?.quantity?.toString(),
+      Status: '01',
+    };
+    if (orderDetails['3.2']?.transport?.issuingStore?.value) {
+      apiData.Store = orderDetails['3.2']?.transport?.issuingStore?.value;
     }
-  };
+    if (orderDetails['4.1'].remarks) {
+      apiData.Remarks = orderDetails['4.1'].remarks;
+    }
+    console.log(apiData)
 
+    // try {
+    //   setSaleOrderLoading(true);
+    //   const res = await post(endpoints.sales.createOrder, apiData);
+    //   if (res) {
+    //     console.log('rESs', res);
+    //     setShowSuccessModal(true);
+    //   }
+    // } catch (e) {
+    //   console.log('Error', e);
+    // } finally {
+    //   setSaleOrderLoading(false);
+    // }
+  };
   return {
     states: {
       orderDetails,
@@ -204,6 +213,7 @@ const useRequestOrderModel = ({navigation}) => {
       handleSubmit,
       fetchOrderPrice,
       fetchIssingStores,
+      resetIssuingStores,
     },
   };
 };

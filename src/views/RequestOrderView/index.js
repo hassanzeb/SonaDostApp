@@ -33,6 +33,7 @@ const RequestOrderView = ({
   fetchIssingStores,
   issuingStoreLoading,
   saleOrderLoading,
+  resetIssuingStores,
 }) => {
   const steps = [
     {
@@ -92,6 +93,7 @@ const RequestOrderView = ({
           handleCancelOrder={handleCancelOrder}
           step={4.1}
           transportModes={transportModes}
+          resetIssuingStores={resetIssuingStores}
           fetchOrderPrice={fetchOrderPrice}
           fetchIssingStores={fetchIssingStores}
           issuingStoreLoading={issuingStoreLoading}

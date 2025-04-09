@@ -18,7 +18,7 @@ const OrderTypeView = ({
   step,
 }) => {
   const onChangeText = value => {
-    handleOrderDetail({value, property: 'Remarks', step, id});
+    handleOrderDetail({value, property: 'remarks', step, id});
   };
   return (
     <View style={styles.container}>
