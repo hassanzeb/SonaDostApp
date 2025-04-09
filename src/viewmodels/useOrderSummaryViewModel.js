@@ -5,29 +5,9 @@ import {useFocusEffect} from '@react-navigation/native';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
   const item = route?.params || {};
-
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [orderData, setOrderData] = useState([
-    {
-      id: 1,
-      orderType: 'Cash',
-      product: 'SONA UREA',
-      quantity: '100',
-      price: '11800',
-      location: 'Plant',
-      deliveryType: 'Company Carriage',
-    },
-    {
-      id: 2,
-      orderType: 'Cash',
-      product: 'Sona DAP & FFC DAP',
-      quantity: '200',
-      price: '8000',
-      location: 'Plant',
-      deliveryType: 'Company Carriage',
-    },
-  ]);
+  const [fiData, setfiData] = useState([]);
 
   const getFis = async () => {
     let apiData = {
@@ -37,8 +17,8 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     try {
       setLoading(true);
       const res = await get(endpoints.fi.getFi, apiData);
-      if (res) {
-        console.log('res', res);
+      if (res?.d?.results?.length > 0) {
+        setfiData(res?.d?.results);
       }
     } catch (e) {
       console.log('Error fetching data:', e);
@@ -53,35 +33,33 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     }, []),
   );
   let orderDetails = [
-    {label: 'Order Type:', value: orderData?.orderType ?? '--'},
+    {
+      label: 'Order Type:',
+      value:
+        item?.PaymentMode == '01'
+          ? 'Cash'
+          : item?.PaymentMode == '02'
+          ? 'Credit'
+          : 'DCF',
+    },
     {
       label: 'Product:',
-      value: orderData?.product ?? '--',
+      value: item?.ProductDesc ?? '--',
     },
-    {label: 'Quantity(BAG):', value: orderData?.quantity ?? '--'},
-    {label: 'price', value: orderData?.price ?? '--'},
-    {label: 'Location:', value: orderData?.location ?? '--'},
-    {label: 'Delivery Type:', value: orderData?.deliveryType ?? '--'},
-    ...(orderData?.deliveryType === 'ownCarriage'
-      ? [
-          {
-            label: 'Issuing Store:',
-            value: orderData.issuingStore,
-          },
-        ]
-      : []),
-    {label: 'Grand Total', value: orderData.total ?? '--', isBold: true},
+    {label: 'Quantity(BAG):', value: item?.Quantity ?? '--'},
+    {label: 'Price', value: item?.Price ?? '--'},
+    {label: 'Location:', value: item?.Location == '01' ? 'Plant' : 'Warehouse'},
+    {
+      label: 'Grand Total',
+      value: item.Price ? 'MRP' + item?.Price : '--',
+      isBold: true,
+    },
   ];
 
-  const [fiData, setfiData] = useState([
-    {id: 1, orderType: 'Cash', doc: '12.12.2020', amount: '124,000'},
-    {id: 2, orderType: 'Cheque', doc: '12.12.2020', amount: '124,000'},
-    {id: 3, orderType: 'Transfer', doc: '12.12.2020', amount: '124,000'},
-  ]);
   const fiDetails = item => [
-    {label: 'Instrument:', value: item?.orderType},
-    {label: 'Doc Date:', value: item?.doc},
-    {label: 'Amount:', value: item?.amount},
+    {label: 'Instrument:', value: item?.FI_No    },
+    {label: 'Doc Date:', value: item?.EnteredOn},
+    {label: 'Amount:', value: item?.Amount},
   ];
   const toggleAccordion = (index, isClose) => {
     let temp = [...fiData];

@@ -4,6 +4,7 @@ import OrderSummaryView from '../../views/OrderSummaryView';
 
 const OrderSummary = ({navigation, route}) => {
   const {states, functions} = useOrderSummaryViewModel({navigation, route});
+  const data = route?.params || {};
   const {fiData, orderDetails, orderNumber, showSuccessModal, loading} = states;
   const {
     toggleAccordion,
@@ -12,7 +13,6 @@ const OrderSummary = ({navigation, route}) => {
     handleCancel,
     handleSubmit,
   } = functions;
-
   return (
     <OrderSummaryView
       orderDetails={orderDetails}
@@ -25,6 +25,7 @@ const OrderSummary = ({navigation, route}) => {
       orderNumber={orderNumber}
       showSuccessModal={showSuccessModal}
       loading={loading}
+      data={data}
     />
   );
 };

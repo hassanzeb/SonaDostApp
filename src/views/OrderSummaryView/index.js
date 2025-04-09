@@ -24,6 +24,7 @@ const OrderSummaryView = ({
   handleCloseModal,
   orderNumber,
   loading,
+  data,
 }) => {
   const flatListHeader = () => (
     <>
@@ -62,7 +63,7 @@ const OrderSummaryView = ({
           ]}>
           <DMSansSemiBold
             style={styles.title}
-            name={`Instrument Number: ${'123154798'}`}
+            name={`Instrument Number: ${item?.FI_No}`}
           />
           <Image
             source={expandedOrder ? icons.upIcon : icons.downIcon}
@@ -81,17 +82,21 @@ const OrderSummaryView = ({
 
   return (
     <Fragment>
-      <View style={styles.container}>
-        <FlatList
-          ListHeaderComponent={flatListHeader}
-          data={fiData}
-          keyExtractor={item => item?.id}
-          renderItem={renderItem}
-          ListFooterComponent={loading && Loading}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.paddingBottom}
-        />
-      </View>
+      {loading ? (
+        <Loading />
+      ) : (
+        <View style={styles.container}>
+          <FlatList
+            ListHeaderComponent={flatListHeader}
+            data={fiData}
+            keyExtractor={item => item?.id}
+            renderItem={renderItem}
+            ListFooterComponent={loading && Loading}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.paddingBottom}
+          />
+        </View>
+      )}
       {!loading && (
         <View style={styles.buttonContainer}>
           <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
