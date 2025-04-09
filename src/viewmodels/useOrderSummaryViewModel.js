@@ -1,7 +1,13 @@
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
+import {useFocusEffect} from '@react-navigation/native';
 
-const useOrderSummaryViewModel = ({navigation}) => {
+const useOrderSummaryViewModel = ({navigation, route}) => {
+  const item = route?.params || {};
+
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [orderData, setOrderData] = useState([
     {
       id: 1,
@@ -22,6 +28,30 @@ const useOrderSummaryViewModel = ({navigation}) => {
       deliveryType: 'Company Carriage',
     },
   ]);
+
+  const getFis = async () => {
+    let apiData = {
+      $filter: `ReqId eq '${item?.ReqId}' and PaymentMode eq '${item?.PaymentMode}'`,
+      $format: 'json',
+    };
+    try {
+      setLoading(true);
+      const res = await get(endpoints.fi.getFi, apiData);
+      if (res) {
+        console.log('res', res);
+      }
+    } catch (e) {
+      console.log('Error fetching data:', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getFis();
+    }, []),
+  );
   let orderDetails = [
     {label: 'Order Type:', value: orderData?.orderType ?? '--'},
     {
@@ -81,6 +111,7 @@ const useOrderSummaryViewModel = ({navigation}) => {
       orderDetails,
       showSuccessModal,
       orderNumber,
+      loading,
     },
     functions: {
       toggleAccordion,

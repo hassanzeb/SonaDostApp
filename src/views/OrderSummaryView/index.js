@@ -1,6 +1,11 @@
 import {FlatList, Image, TouchableOpacity, View} from 'react-native';
-import React from 'react';
-import {DetailsContainer, DMSansBold, DMSansSemiBold} from '../../components';
+import React, {Fragment} from 'react';
+import {
+  DetailsContainer,
+  DMSansBold,
+  DMSansSemiBold,
+  Loading,
+} from '../../components';
 import styles from './style';
 import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
@@ -18,6 +23,7 @@ const OrderSummaryView = ({
   showSuccessModal,
   handleCloseModal,
   orderNumber,
+  loading,
 }) => {
   const flatListHeader = () => (
     <>
@@ -74,33 +80,36 @@ const OrderSummaryView = ({
   };
 
   return (
-    <>
+    <Fragment>
       <View style={styles.container}>
         <FlatList
           ListHeaderComponent={flatListHeader}
           data={fiData}
           keyExtractor={item => item?.id}
           renderItem={renderItem}
+          ListFooterComponent={loading && Loading}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.paddingBottom}
         />
       </View>
-      <View style={styles.buttonContainer}>
-        <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
-          <TouchableOpacity onPress={handleSubmit} style={styles.nextButton}>
-            <DMSansBold name="Generate Sales Order" style={styles.nextText} />
+      {!loading && (
+        <View style={styles.buttonContainer}>
+          <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
+            <TouchableOpacity onPress={handleSubmit} style={styles.nextButton}>
+              <DMSansBold name="Generate Sales Order" style={styles.nextText} />
+            </TouchableOpacity>
+          </LinearGradient>
+          <TouchableOpacity style={styles.cancel} onPress={handleCancel}>
+            <DMSansBold style={styles.cancelText} name="Cancel" />
           </TouchableOpacity>
-        </LinearGradient>
-        <TouchableOpacity style={styles.cancel} onPress={handleCancel}>
-          <DMSansBold style={styles.cancelText} name="Cancel" />
-        </TouchableOpacity>
-      </View>
+        </View>
+      )}
       <SuccessModal
         show={showSuccessModal}
         orderNumber={orderNumber}
         handleClose={handleCloseModal}
       />
-    </>
+    </Fragment>
   );
 };
 

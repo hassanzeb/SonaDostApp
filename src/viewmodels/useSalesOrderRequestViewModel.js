@@ -34,7 +34,11 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
 
   useFocusEffect(
     useCallback(() => {
-      getSalesOrderRequests();
+      getSalesOrderRequests('Pending');
+      return () => {
+        setData([]);
+        setSelectedStatus('Pending');
+      };
     }, []),
   );
 
@@ -43,7 +47,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     setSelectedStatus(tab);
     getSalesOrderRequests(tab);
   };
-  const onPressOrderNow = () => navigation.navigate('OrderSummary');
+  const onPressOrderNow = item => navigation.navigate('OrderSummary', item);
   const onPressRemarks = index => {
     setShowRemarksModal(true);
   };

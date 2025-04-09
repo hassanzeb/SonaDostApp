@@ -30,7 +30,7 @@ const SalesOrderRequestView = ({
         status={'Order Now'}
         disabled={item?.Status !== '02'}
         statusColor={item?.Status === '02' ? 'gradient' : COLORS.darkGrey}
-        handlePress={onPressOrderNow}
+        handlePress={() => onPressOrderNow(item)}
         details={[
           {
             label: 'Order Status',

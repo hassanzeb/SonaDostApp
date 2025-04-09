@@ -2,9 +2,9 @@ import React from 'react';
 import useOrderSummaryViewModel from '../../viewmodels/useOrderSummaryViewModel';
 import OrderSummaryView from '../../views/OrderSummaryView';
 
-const OrderSummary = ({navigation}) => {
-  const {states, functions} = useOrderSummaryViewModel({navigation});
-  const {fiData, orderDetails, orderNumber, showSuccessModal} = states;
+const OrderSummary = ({navigation, route}) => {
+  const {states, functions} = useOrderSummaryViewModel({navigation, route});
+  const {fiData, orderDetails, orderNumber, showSuccessModal, loading} = states;
   const {
     toggleAccordion,
     fiDetails,
@@ -24,6 +24,7 @@ const OrderSummary = ({navigation}) => {
       handleCloseModal={handleCloseModal}
       orderNumber={orderNumber}
       showSuccessModal={showSuccessModal}
+      loading={loading}
     />
   );
 };

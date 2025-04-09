@@ -20,16 +20,6 @@ api.interceptors.request.use(
       config.headers['Content-Type'] = 'multipart/form-data';
     }
     config.headers['X-Requested-With'] = 'x';
-    const data = store?.getState();
-    if (data) {
-      if (data?.auth) {
-        if (data?.auth?.token != null) {
-          if (data?.auth?.token) {
-            config.headers['Authorization'] = 'Bearer ' + data?.auth?.token;
-          }
-        }
-      }
-    }
     return config;
   },
   error => {

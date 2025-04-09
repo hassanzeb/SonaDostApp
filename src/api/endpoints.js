@@ -49,5 +49,8 @@ const endpoints = {
   products: {
     getList: 'ZIX_MAT_MASS_SRV/GETPRODUCTSSet',
   },
+  fi: {
+    getFi: 'ZIX_FI_SRV/GETFISet',
+  },
 };
 export default endpoints;
