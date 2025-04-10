@@ -24,7 +24,7 @@ const OrderSummaryView = ({
   handleCloseModal,
   orderNumber,
   loading,
-  data,
+  onSelectFi,
 }) => {
   const flatListHeader = () => (
     <>
@@ -55,16 +55,28 @@ const OrderSummaryView = ({
 
   const renderItem = ({item, index}) => {
     return (
-      <View style={styles.accordion}>
+      <View key={index} style={styles.accordion}>
         <TouchableOpacity
           style={[
             styles.headerRow,
             expandedOrder ? styles.expandedAccordion : null,
           ]}>
-          <DMSansSemiBold
-            style={styles.title}
-            name={`Instrument Number: ${item?.FI_No}`}
-          />
+          <View style={styles.simpleRow}>
+            {item?.PaymentMode !== 'CASH' && (
+              <TouchableOpacity
+                onPress={() => onSelectFi(index)}
+                style={[
+                  styles.checkBoxView,
+                  item?.Checked && {backgroundColor: COLORS.homeHeaderColor},
+                ]}>
+                <Image style={styles.tickIcon} source={icons.stepperTick} />
+              </TouchableOpacity>
+            )}
+            <DMSansSemiBold
+              style={styles.title}
+              name={'Financial Instrument'}
+            />
+          </View>
           <Image
             source={expandedOrder ? icons.upIcon : icons.downIcon}
             style={styles.accordionIcon}

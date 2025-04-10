@@ -48,7 +48,8 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     getSalesOrderRequests(tab);
   };
   const onPressOrderNow = item => navigation.navigate('OrderSummary', item);
-  const onPressRemarks = index => {
+  const onPressRemarks = item => {
+    setRemarksDetails(item?.Remarks);
     setShowRemarksModal(true);
   };
   const handleCloseModal = () => setShowRemarksModal(false);

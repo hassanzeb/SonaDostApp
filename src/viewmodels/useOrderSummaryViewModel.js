@@ -36,9 +36,9 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     {
       label: 'Order Type:',
       value:
-        item?.PaymentMode == '01'
+        item?.PaymentMode === '01'
           ? 'Cash'
-          : item?.PaymentMode == '02'
+          : item?.PaymentMode === '02'
           ? 'Credit'
           : 'DCF',
     },
@@ -48,7 +48,10 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     },
     {label: 'Quantity(BAG):', value: item?.Quantity ?? '--'},
     {label: 'Price', value: item?.Price ?? '--'},
-    {label: 'Location:', value: item?.Location == '01' ? 'Plant' : 'Warehouse'},
+    {
+      label: 'Location:',
+      value: item?.Location === '01' ? 'Plant' : 'Warehouse',
+    },
     {
       label: 'Grand Total',
       value: item.Price ? 'MRP' + item?.Price : '--',
@@ -57,7 +60,8 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   ];
 
   const fiDetails = item => [
-    {label: 'Instrument:', value: item?.FI_No    },
+    {label: 'FI Type:', value: item?.PaymentMode ?? '--'},
+    {label: 'Instrument Number:', value: item?.FI_No ?? '--'},
     {label: 'Doc Date:', value: item?.EnteredOn},
     {label: 'Amount:', value: item?.Amount},
   ];
@@ -70,15 +74,26 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     }
     setOrderData(temp);
   };
+  const onSelectFi = index => {
+    let temp = [...fiData];
+    temp[index].Checked = !temp[index]?.Checked;
+    setfiData(temp);
+  };
 
-  const handleCloseModal = () => {
-    setShowSuccessModal(false);
-  };
-  const handleCancel = () => {
-    navigation.pop();
-  };
+  const handleCloseModal = () => setShowSuccessModal(false);
+
+  const handleCancel = () => navigation.pop();
+
   const handleSubmit = () => {
-    setShowSuccessModal(true);
+    const totalPrice = item?.Price ? parseFloat(item?.Price) : 0;
+    let totalAmounForFi = 0;
+    fiData.forEach(_item => {
+      if (_item?.Checked) {
+        totalAmounForFi += parseFloat(item?.Amount);
+      }
+    });
+    if (totalAmounForFi < totalPrice) {
+    }
   };
 
   const orderNumber = '129324549';
@@ -97,6 +112,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       handleCloseModal,
       handleCancel,
       handleSubmit,
+      onSelectFi,
     },
   };
 };

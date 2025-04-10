@@ -23,3 +23,4 @@ export {default as AuthView} from './AuthView';
 export {default as NoData} from './NoData';
 export {default as LoadingModal} from './LoadingModal';
 export {default as SingleRequestView} from './SingleRequestView';
+export {default as ErrorModal} from './ErrorModal';

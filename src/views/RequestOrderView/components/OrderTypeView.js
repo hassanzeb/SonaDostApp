@@ -18,9 +18,9 @@ const OrderTypeView = ({
   step,
   scrollToTop,
 }) => {
-  const onChangeText = value => {
-    handleOrderDetail({value, property: 'remarks', step, id});
-  };
+  // const onChangeText = value => {
+  //   handleOrderDetail({value, property: 'remarks', step, id});
+  // };
 
   return (
     <View style={styles.container}>
@@ -32,15 +32,6 @@ const OrderTypeView = ({
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
       />
-      <View style={styles.remarkContainer}>
-        <DMSansSemiBold style={styles.header} name="Remarks" />
-        <TextInput
-          onChangeText={onChangeText}
-          placeholder="Enter remarks"
-          style={styles.input}
-          multiline
-        />
-      </View>
       <StepNavigationButtonView
         handleNext={handleSubmit}
         scrollToTop={scrollToTop}

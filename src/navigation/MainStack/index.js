@@ -21,7 +21,7 @@ const MainStack = () => {
   };
 
   useEffect(() => {
-    fetchAndStoreDevieInfo(); 
+    fetchAndStoreDevieInfo();
   }, []);
 
   return (

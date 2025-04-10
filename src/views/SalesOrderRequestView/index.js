@@ -31,28 +31,31 @@ const SalesOrderRequestView = ({
       <SingleRequestView
         key={index}
         leftTitleValue={
-          item?.Status == '01'
+          item?.Status === '01'
             ? 'Pending'
-            : item?.Status == '02'
+            : item?.Status === '02'
             ? 'Approved'
             : 'Rejected'
         }
         onPressButton={() => onPressOrderNow(item)}
         smallCirlceIcon={
-          item?.Status == '01'
+          item?.Status === '01'
             ? icons.pending
-            : item?.Status == '02'
+            : item?.Status === '02'
             ? icons.stepperTick
             : icons.cross
         }
+        onPressLastRowRightButton={() => onPressRemarks(item)}
         rightIcon={icons.amount}
         circleColor={
-          item?.Status == '01'
+          item?.Status === '01'
             ? COLORS.yellow
-            : item?.Status == '02'
+            : item?.Status === '02'
             ? COLORS.approved
             : COLORS.rejected
         }
+        disableTopRightButton={item?.Status !== '02'}
+        showLastRightButton={item?.Remarks ? true : false}
         rightTitle={'Amount'}
         rightTitleValue={item?.Price ?? '--'}
         topSideButtonName={'Order Now'}
@@ -61,11 +64,13 @@ const SalesOrderRequestView = ({
         leftIcon={icons.orderStatus}
         titleValue={item?.ReqId}
         lastRowLeftTitle={'Product:'}
+        lastRowRightTitleValue={'View Remarks'}
         lastRowLeftTitleValue={item?.ProductDesc}
+        lastRowRightIcon={icons.remarks}
         iconInCircleView={
-          item?.PaymentMode == '01'
+          item?.PaymentMode === '01'
             ? icons.cashCircleIcon
-            : item?.PaymentMode == '02'
+            : item?.PaymentMode === '02'
             ? icons.creditCircleIcon
             : icons.dcfCircleIcon
         }

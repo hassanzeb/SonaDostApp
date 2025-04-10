@@ -18,7 +18,7 @@ const RemarksModal = ({show, handleClose, data}) => {
 
           <View style={styles.subheading}>
             <DMSansBold style={styles.text} name="Sales Officer: " />
-            <DMSansMedium style={styles.date} name={data?.date} />
+            <DMSansMedium style={styles.date} name={data} />
           </View>
           <DMSansMedium name={data.text} style={styles.remarks} />
           <LinearGradient colors={COLORS.orangeGradient} style={styles.button}>

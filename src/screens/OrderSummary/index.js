@@ -12,6 +12,7 @@ const OrderSummary = ({navigation, route}) => {
     handleCloseModal,
     handleCancel,
     handleSubmit,
+    onSelectFi,
   } = functions;
   return (
     <OrderSummaryView
@@ -26,6 +27,7 @@ const OrderSummary = ({navigation, route}) => {
       showSuccessModal={showSuccessModal}
       loading={loading}
       data={data}
+      onSelectFi={onSelectFi}
     />
   );
 };

@@ -3,6 +3,8 @@ import {createSlice} from '@reduxjs/toolkit';
 const initalState = {
   topupreqModal: false,
   topupsuccessModal: false,
+  showErrorModal: false,
+  errorMessage: null,
 };
 export const generalSlice = createSlice({
   name: 'generalSlice',
@@ -15,7 +17,13 @@ export const generalSlice = createSlice({
         state.topupsuccessModal = payload.show;
       }
     },
+    setErrorModal: (state, {payload}) => {
+      state.showErrorModal = payload?.show;
+      if (payload?.message) {
+        state.errorMessage = payload.message;
+      }
+    },
   },
 });
-export const {setModalState} = generalSlice.actions;
+export const {setModalState, setErrorModal} = generalSlice.actions;
 export const generalReducer = generalSlice.reducer;

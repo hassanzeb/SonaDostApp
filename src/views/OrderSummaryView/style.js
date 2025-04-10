@@ -24,6 +24,7 @@ const styles = StyleSheet.create({
   },
   headerRow: {
     flexDirection: 'row',
+    paddingVertical: vh * 1.5,
     justifyContent: 'space-between',
     alignItems: 'center',
   },
@@ -32,6 +33,7 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.black + 22,
   },
   title: {
+    marginLeft: vw * 2,
     fontSize: vw * 4.5,
   },
   accordionIcon: {
@@ -79,6 +81,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     paddingVertical: vh * 1.5,
+  },
+  checkBoxView: {
+    height: vh * 2,
+    width: vw * 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: vw,
+    borderColor: COLORS.black + '66',
+  },
+  simpleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  tickIcon: {
+    height: '50%',
+    width: '50%',
+    resizeMode: 'contain',
   },
 });
 

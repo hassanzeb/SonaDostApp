@@ -1,11 +1,10 @@
-import React, {version} from 'react';
+import React from 'react';
 import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import DMSansMedium from '../DMSansMedium';
 import DMSansBold from '../DMSansBold';
-import DMSansRegular from '../DMSansRegular';
 
 const SingleRequestView = ({
   iconInCircleView,
@@ -23,6 +22,11 @@ const SingleRequestView = ({
   onPressButton,
   lastRowLeftTitle,
   lastRowLeftTitleValue,
+  lastRowRightTitleValue,
+  lastRowRightIcon,
+  onPressLastRowRightButton,
+  showLastRightButton,
+  disableTopRightButton,
 }) => {
   return (
     <LinearGradient
@@ -40,10 +44,20 @@ const SingleRequestView = ({
         </View>
         <LinearGradient
           style={styles.topSideButton}
-          colors={COLORS.buttonGradient}>
-          <TouchableOpacity onPress={onPressButton} activeOpacity={0.8}>
+          colors={
+            disableTopRightButton
+              ? COLORS.disabledButton
+              : COLORS.buttonGradient
+          }>
+          <TouchableOpacity
+            disabled={disableTopRightButton}
+            onPress={onPressButton}
+            activeOpacity={0.8}>
             <DMSansBold
-              style={styles.topSideButtonName}
+              style={[
+                styles.topSideButtonName,
+                disableTopRightButton && {color: COLORS.black + '88'},
+              ]}
               name={topSideButtonName}
             />
           </TouchableOpacity>
@@ -92,10 +106,22 @@ const SingleRequestView = ({
             name={lastRowLeftTitle}
           />
           <DMSansBold
-            style={[styles.lastRowLeftTitle, {marginLeft: vw}]}
+            style={[styles.lastRowLeftTitle, {marginLeft: vw, width: '50%'}]}
             name={lastRowLeftTitleValue}
           />
         </View>
+        {showLastRightButton && (
+          <TouchableOpacity
+            onPress={onPressLastRowRightButton}
+            activeOpacity={0.8}
+            style={styles.simpleRow}>
+            <Image style={styles.lastRowRightIcon} source={lastRowRightIcon} />
+            <DMSansBold
+              style={[styles.lastRowLeftTitle, {marginLeft: vw}]}
+              name={lastRowRightTitleValue}
+            />
+          </TouchableOpacity>
+        )}
       </View>
     </LinearGradient>
   );
@@ -197,7 +223,12 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   lastRowLeftTitle: {
-    fontSize: vh * 1.5,
+    fontSize: vh * 1.45,
     textAlign: 'left',
+  },
+  lastRowRightIcon: {
+    height: vh * 2,
+    width: vw * 5,
+    resizeMode: 'contain',
   },
 });
