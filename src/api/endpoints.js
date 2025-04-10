@@ -20,7 +20,8 @@ const endpoints = {
     getSalesOrderRequest: `ZIX_SO_REQ_SRV/GetSORequestLogSet`,
     previousYear: custCode =>
       `ZSDASALEPREVYRNEW_SRV/ZSDASalePrevYrNew('${custCode}')`,
-    createOrder: `ZIX_SO_REQ_SRV/SalesOrderRequestLogSet`,
+    createOrderRequest: `ZIX_SO_REQ_SRV/SalesOrderRequestLogSet`,
+    createOrder: 'ZIX_SO_SRV/SALESORDERSet',
   },
   account: {
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',

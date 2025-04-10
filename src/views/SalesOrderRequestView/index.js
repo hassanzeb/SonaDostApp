@@ -54,7 +54,7 @@ const SalesOrderRequestView = ({
             ? COLORS.approved
             : COLORS.rejected
         }
-        disableTopRightButton={item?.Status !== '02'}
+        disableTopRightButton={item?.Status === '02' ? false : true}
         showLastRightButton={item?.Remarks ? true : false}
         rightTitle={'Amount'}
         rightTitleValue={item?.Price ?? '--'}

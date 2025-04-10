@@ -1,11 +1,15 @@
 import {useCallback, useState} from 'react';
-import {get} from '../api';
+import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
+import {useDispatch} from 'react-redux';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
+  const dispatch = useDispatch();
   const item = route?.params || {};
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [createOrderLoading, setCreateOrderLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fiData, setfiData] = useState([]);
 
@@ -84,15 +88,38 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
 
   const handleCancel = () => navigation.pop();
 
-  const handleSubmit = () => {
-    const totalPrice = item?.Price ? parseFloat(item?.Price) : 0;
-    let totalAmounForFi = 0;
-    fiData.forEach(_item => {
-      if (_item?.Checked) {
-        totalAmounForFi += parseFloat(item?.Amount);
+  const handleSubmit = async () => {
+    let apiData = {
+      ReqId: item?.ReqId,
+      RETURNSet: [],
+    };
+    try {
+      if (item?.PaymentMode !== '01') {
+        const totalPrice = item?.Price ? parseFloat(item?.Price) : 0;
+        let totalAmounForFi = 0;
+        const selectedFis = [];
+        fiData.forEach(_item => {
+          if (_item?.Checked) {
+            totalAmounForFi += parseFloat(_item?.Amount);
+            selectedFis.push({FidNo: _item?.FI_No});
+          }
+        });
+        if (selectedFis.length === 0) {
+          throw new Error('Please select at least one FI');
+        }
+        if (totalAmounForFi < totalPrice) {
+          throw new Error('Total amount for FI is less than the total price');
+        }
+        apiData.FIDSet = selectedFis;
       }
-    });
-    if (totalAmounForFi < totalPrice) {
+      setCreateOrderLoading(true);
+      const res = await post(endpoints.sales.createOrder, apiData);
+      console.log('RESS', res);
+    } catch (e) {
+      console.log('RRRR', e);
+      dispatch(setErrorModal({show: true, message: e.message}));
+    } finally {
+      setCreateOrderLoading(false);
     }
   };
 
@@ -105,6 +132,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       showSuccessModal,
       orderNumber,
       loading,
+      createOrderLoading,
     },
     functions: {
       toggleAccordion,

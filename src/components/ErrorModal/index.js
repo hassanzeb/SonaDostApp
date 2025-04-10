@@ -6,10 +6,13 @@ import {icons} from '../../assets';
 import DMSansBold from '../DMSansBold';
 import LinearGradient from 'react-native-linear-gradient';
 import DMSansMedium from '../DMSansMedium';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
+import {setErrorModal} from '../../redux/generalSlice';
 
 const ErrorModal = () => {
   const {showErrorModal, errorMessage} = useSelector(state => state.general);
+
+  const dispatch = useDispatch();
   return (
     <Modal
       animationType="slide"
@@ -28,7 +31,10 @@ const ErrorModal = () => {
           <LinearGradient
             style={styles.button}
             colors={COLORS.errorButtonGradient}>
-            <TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                dispatch(setErrorModal({show: false}));
+              }}>
               <DMSansBold style={styles.continueText} name="Continue" />
             </TouchableOpacity>
           </LinearGradient>
@@ -47,7 +53,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   subContainer: {
-    width: '85%',
+    width: '90%',
     paddingTop: vh * 4,
     paddingBlock: vh * 2,
     paddingHorizontal: vw * 3,
@@ -81,6 +87,7 @@ const styles = StyleSheet.create({
     fontSize: vh * 1.8,
   },
   errorMessage: {
+    marginVertical: vh,
     textAlign: 'left',
     fontSize: vh * 1.9,
   },

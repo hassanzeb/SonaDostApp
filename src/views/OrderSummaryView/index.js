@@ -5,6 +5,7 @@ import {
   DMSansBold,
   DMSansSemiBold,
   Loading,
+  LoadingModal,
 } from '../../components';
 import styles from './style';
 import {icons} from '../../assets';
@@ -25,6 +26,8 @@ const OrderSummaryView = ({
   orderNumber,
   loading,
   onSelectFi,
+  data,
+  createOrderLoading = false,
 }) => {
   const flatListHeader = () => (
     <>
@@ -62,7 +65,7 @@ const OrderSummaryView = ({
             expandedOrder ? styles.expandedAccordion : null,
           ]}>
           <View style={styles.simpleRow}>
-            {item?.PaymentMode !== 'CASH' && (
+            {data?.PaymentMode !== '01' && (
               <TouchableOpacity
                 onPress={() => onSelectFi(index)}
                 style={[
@@ -101,9 +104,9 @@ const OrderSummaryView = ({
           <FlatList
             ListHeaderComponent={flatListHeader}
             data={fiData}
-            keyExtractor={item => item?.id}
             renderItem={renderItem}
             ListFooterComponent={loading && Loading}
+            keyExtractor={(item, index) => index.toString()}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.paddingBottom}
           />
@@ -126,6 +129,7 @@ const OrderSummaryView = ({
         orderNumber={orderNumber}
         handleClose={handleCloseModal}
       />
+      <LoadingModal show={createOrderLoading} />
     </Fragment>
   );
 };

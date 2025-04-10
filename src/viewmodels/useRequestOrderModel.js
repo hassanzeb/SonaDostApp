@@ -182,7 +182,7 @@ const useRequestOrderModel = ({navigation}) => {
 
     try {
       setSaleOrderLoading(true);
-      const res = await post(endpoints.sales.createOrder, apiData);
+      const res = await post(endpoints.sales.createOrderRequest, apiData);
       if (res) {
         setOrderResponce(res?.d);
         setShowSuccessModal(true);
