@@ -1,0 +1,308 @@
+import React from 'react';
+import {
+  StyleSheet,
+  View,
+  Image,
+  TouchableOpacity,
+  Pressable,
+} from 'react-native';
+import {icons, images} from '../../assets';
+import {vh, vw} from '../../theme/dimenstion';
+import {COLORS} from '../../theme/colors';
+import {DMSansSemiBold, NotoNastaliqSemiBold} from '../../components';
+import moment from 'moment';
+import LinearGradient from 'react-native-linear-gradient';
+import {useDispatch} from 'react-redux';
+import {setModalState} from '../../redux/generalSlice';
+import {CommonActions} from '@react-navigation/native';
+
+const englishTitles = {
+  Profile: 'My Profile',
+  Ffc: 'Fertilizers',
+  FfcSonaUrea: 'Sona Urea',
+  FfcZinc: 'FFC Zinc',
+  FfcMop: 'FFC MOP',
+  FfcSop: 'FFC SOP',
+  FfcDap: 'FFC DAP',
+  FfcSonaBoron: 'Sona Boron',
+  HelpDesk: 'Help Topic',
+  PendingOrderInfo: 'Pending Orders',
+  DealerTransferPriceInfo: 'Dealer Transfer\n Price',
+  AccountBalanceInfo: 'Account Balance',
+  ProductPriceListInfo: 'Product Price\n List',
+  DealerSalesPriceInfo: 'Dealer Sales\nProfile',
+  SalesOrderReportInfo: 'Sales Order\n Report',
+  InvoiceReportInfo: 'Invoice Report',
+  FfcFertilizerInfo: "FFC's Fertilizers",
+  PendingOrders: 'Pending Orders',
+  PendingOrderDetails: 'Pending Order',
+  Dtp: 'DTP',
+  Notifications: 'Notifications',
+  MoreOptions: 'More Options',
+  OrderReport: 'Order Report',
+  SalesProifle: 'Sales Profile',
+  ContactOfficers: 'Contact Officers',
+  NewOrders: 'New Orders',
+  InvoiceNotification: 'Invoice Notification',
+  CancelledOrder: 'Cancelled Orders',
+  InvoiceCancellation: 'Cancelled Invoice',
+  FiNotification: 'FI Notification',
+  FICancellations: 'Cancelled FI',
+  OtherNotifications: 'Other Notifications',
+  Dashboard: 'Dashboard',
+  AccountBalance: 'Account Balance',
+  AboutApp: 'About App',
+  PrivacyPolicy: 'Privacy Policy',
+  OrderLast30Days: 'Order Last\n30 Days',
+  OrderLast60Days: 'Order Last\n60 Days',
+  SalesCurrentMonth: `Sales ${moment().format('MMMM')}\n ${moment().format(
+    'YYYY',
+  )}`,
+  InvoiceReport: 'Invoice Report',
+  Pdf: 'PDF',
+  FFCTax: 'FFC',
+  OFTRegistration: 'OFT Registration',
+  TopUpRequest: 'Top Up Request',
+  SalesOrderRequest: 'Request Order',
+  CreateSaleOrder: 'Request Order',
+  OftRegistration: 'OFT Registration',
+  CashCreditRatios: 'Cash Credit Ratios',
+  OrderSummary: 'Order Summary',
+  OFTRegHBL: 'OFT Registration',
+  OFTRegMCB: 'OFT Registration',
+  SalesPreviousYear: `Sales ${moment().year() - 1}`,
+};
+
+const urduTitles = {
+  Profile: 'میرا پروفائل',
+  Ffc: 'کھاد',
+  FfcSonaUrea: 'سونا یوریا',
+  FfcZinc: 'ایف ایف سی زنک',
+  FfcMop: 'ایف ایف سی ایم او پی',
+  FfcSop: 'ایف ایف سی ایس او پی',
+  FfcDap: 'ایف ایف سی ڈی اے پی',
+  FfcSonaBoron: 'سونا بوران',
+  HelpDesk: 'مدد کے عنوانات',
+  PendingOrderInfo: 'زیر التواء احکامات',
+  DealerTransferPriceInfo: 'ڈیلر کی منتقلی کی قیمت',
+  AccountBalanceInfo: 'اکاؤنٹ بیلنس',
+  ProductPriceListInfo: 'مصنوعات کی قیمت کی\nفہرست',
+  DealerSalesPriceInfo: 'ڈیلر سیلز پروفائل',
+  SalesOrderReportInfo: 'سیلز آرڈر کی رپورٹ',
+  InvoiceReportInfo: 'انوائس رپورٹ',
+  FfcFertilizerInfo: 'ایف ایف سی کی کھاد',
+  PendingOrders: 'زیر التواء احکامات',
+  PendingOrderDetails: 'زیر التواء احکامات',
+  Dtp: 'ڈی ٹی پی',
+  Notifications: 'اطلاعات',
+  MoreOptions: 'دیگر اختیارات',
+  OrderReport: 'آرڈر کی رپورٹ',
+  SalesProifle: 'سیلز پروفائل',
+  ContactOfficers: 'افسران سے رابطہ کریں',
+  NewOrders: 'آرڈر کی اطلاع',
+  InvoiceNotification: 'انوائس کی اطلاع',
+  CancelledOrder: 'منسوخ شدہ احکامات',
+  InvoiceCancellation: 'منسوخ شدہ رسید',
+  FiNotification: 'ایف آئی کی اطلاع',
+  FICancellations: 'منسوخ شدہ ایف آئی',
+  OtherNotifications: 'دیگر اطلاعات',
+  Dashboard: 'ڈیش  بورڈ',
+  AccountBalance: 'اکاؤنٹ بیلنس',
+  AboutApp: 'ایپ کے بارے میں',
+  PrivacyPolicy: 'رازداری کی پالیسی',
+  OrderLast30Days: 'آخری 30 دنوں کے آرڈر',
+  OrderLast60Days: 'آخری 60 دنوں کے آرڈر',
+  SalesCurrentMonth: 'جنوری 2025 کی سیلز',
+  InvoiceReport: 'انوائس رپورٹ',
+  FFCTax: ' ایف ایف سی ',
+  OftRegistration: 'او ایف ٹی رجسٹریشن',
+  CashCreditRatios: 'کیش کریڈٹ ریشوز',
+  OFTRegHBL: 'او ایف ٹی رجسٹریشن',
+  OFTRegMCB: 'او ایف ٹی رجسٹریشن',
+  SalesPreviousYear: `سیلز  ${moment().year() - 1}`,
+};
+
+const CustomHeader = props => {
+  const dispatch = useDispatch();
+
+  if (props?.route?.name == 'Home') {
+    return (
+      <View style={styles.homeHeaderContainer}>
+        <View style={styles.simpleRow}>
+          <Image style={styles.sonaLogo} source={images.sonaDost} />
+          <DMSansSemiBold style={styles.sonaDostHeading} name="Sona Dost" />
+        </View>
+        <View style={styles.simpleRow}>
+          <Pressable
+            onPress={() => props?.navigation?.navigate('Notifications')}
+            android_ripple={true}
+            style={styles.circleView}>
+            <Image style={styles.circleIcons} source={icons.notification} />
+          </Pressable>
+          <Pressable
+            onPress={() => props?.navigation?.openDrawer()}
+            android_ripple={true}
+            style={styles.circleView}>
+            <Image style={styles.circleIcons} source={icons.drawer} />
+          </Pressable>
+        </View>
+      </View>
+    );
+  }
+  return (
+    <View imageStyle={styles.curvedView} style={styles.headerImage}>
+      <View style={styles.row}>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <TouchableOpacity
+            onPress={() => {
+              const stackRoutes = props?.navigation?.getState()?.routes;
+              const currentRouteIndex = stackRoutes?.findIndex(
+                route => route.name === props.route.name,
+              );
+              if (currentRouteIndex == 0) {
+                props?.navigation?.dispatch(
+                  CommonActions.reset({
+                    index: 0,
+                    routes: [{name: 'HomeStack'}],
+                  }),
+                );
+              } else {
+                props?.navigation?.goBack();
+              }
+            }}
+            activeOpacity={0.8}
+            style={styles.backViewContainer}>
+            <Image style={styles.headerBackArrow} source={icons.backArrow} />
+          </TouchableOpacity>
+          <DMSansSemiBold
+            style={[styles.title, {marginLeft: vw * 4, textAlign: 'left'}]}
+            name={englishTitles[props?.route?.name]}
+          />
+        </View>
+        {props?.route?.name == 'TopUpRequest' ||
+        props?.route?.name == 'SalesOrderRequest' ? (
+          <LinearGradient
+            style={styles.gradientButton}
+            colors={COLORS.gradientButton}>
+            <TouchableOpacity
+              onPress={() => {
+                if (props?.route?.name == 'SalesOrderRequest') {
+                  props?.navigation.navigate('CreateSaleOrder');
+                } else {
+                  dispatch(setModalState({type: 'topup', show: true}));
+                }
+              }}
+              style={styles.inherit}>
+              <Image style={styles.addIcon} source={icons.addIcon} />
+              <DMSansSemiBold style={styles.newButton} name={'New'} />
+            </TouchableOpacity>
+          </LinearGradient>
+        ) : (
+          <NotoNastaliqSemiBold
+            name={urduTitles[props?.route?.name]}
+            style={[styles.title, {textAlign: 'right'}]}
+          />
+        )}
+      </View>
+    </View>
+  );
+};
+
+export default NavigationOptions = props => {
+  return {
+    header: () => <CustomHeader {...props} />,
+  };
+};
+
+const styles = StyleSheet.create({
+  headerImage: {
+    height: vh * 14,
+    width: vw * 100,
+    backgroundColor: COLORS.screenHeaderColor,
+  },
+  homeHeaderContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: vw * 3,
+    alignItems: 'center',
+    height: vh * 14,
+    backgroundColor: COLORS.homeHeaderColor,
+  },
+
+  backViewContainer: {
+    width: vw * 15,
+    borderRadius: vw * 5,
+    height: vh * 4.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: COLORS.white,
+  },
+  row: {
+    width: '100%',
+    paddingHorizontal: vw * 3,
+    marginTop: vh,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    height: '100%',
+  },
+  headerBackArrow: {
+    height: vh * 1.5,
+    width: vw * 10,
+    resizeMode: 'contain',
+  },
+  title: {
+    color: COLORS.white,
+    fontSize: vh * 2,
+  },
+  gradientButton: {
+    height: vh * 4.5,
+    width: vw * 22,
+    borderRadius: vw * 5,
+  },
+  inherit: {
+    flexDirection: 'row',
+    height: '100%',
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  addIcon: {
+    height: vh * 1.5,
+    width: vw * 7,
+    resizeMode: 'contain',
+  },
+  newButton: {
+    fontSize: vh * 1.7,
+    color: COLORS.white,
+  },
+  sonaLogo: {
+    height: vh * 6,
+    width: vw * 15,
+    resizeMode: 'contain',
+  },
+  simpleRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  sonaDostHeading: {
+    color: COLORS.white,
+    fontSize: vh * 2,
+    marginLeft: vw * 2,
+  },
+  circleView: {
+    height: vw * 10,
+    width: vw * 10,
+    marginRight: vw * 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: (vw * 10) / 2,
+    backgroundColor: COLORS.white,
+  },
+  circleIcons: {
+    height: '55%',
+    width: '55%',
+    resizeMode: 'contain',
+  },
+});

@@ -1,0 +1,45 @@
+import React from 'react';
+import SignupView from '../../views/SignupView';
+import useSignupViewModel from '../../viewmodels/useSignupViewModel.js';
+
+const Signup = () => {
+  const {states, functions} = useSignupViewModel();
+  const {
+    payload,
+    buttonText,
+    heading,
+    passwordValidationText,
+    subHeading,
+    urduText,
+    data,
+    deviceId,
+    loading,
+  } = states;
+  const {
+    setpayload,
+    handleSubmit,
+    onPressBack,
+    checkForError,
+    setterForApiData,
+  } = functions;
+  return (
+    <SignupView
+      payload={payload}
+      heading={heading}
+      buttonText={buttonText}
+      passwordValidationText={passwordValidationText}
+      subHeading={subHeading}
+      urduText={urduText}
+      setpayload={setpayload}
+      handleSubmit={handleSubmit}
+      onPressBack={onPressBack}
+      checkForError={checkForError}
+      setterForApiData={setterForApiData}
+      data={data}
+      deviceId={deviceId}
+      loading={loading}
+    />
+  );
+};
+
+export default Signup;

@@ -1,0 +1,58 @@
+const endpoints = {
+  order: {
+    getPendingOrders: 'ZSDAPOSUMM_SRV/ZSDAPOSumm',
+    getPendingOrderDetails: 'ZSDAPODET_SRV/ZSDAPODet',
+    getLast30DaysOrder: 'ZSDA30ORDERS_SRV/ZSDA30Orders',
+    getLast60DaysOrder: 'ZSDA60ORDERS_SRV/ZSDA60Orders',
+    getSaleOrderReport: 'ZSDAORDERSS_SRV/ZSDAOrderss',
+    getOrders: 'ZSDAORDNOTNEW_SRV/ZSDAOrdNotNew',
+    getOrderPrice: 'ZIX_PRICE_SIMULATE_SRV/GETPRICESet',
+  },
+  dtp: {
+    getTax: custCode => `ZSDATAX_SRV/ZSDATax('${custCode}')`,
+    getDtp: 'ZDTP_SRV/ZDTP',
+  },
+  profile: {
+    getProfile: 'ZSDAPROFILE1_SRV/ZSDAProfile1',
+  },
+  sales: {
+    profile: custCode => `ZDSALE_NSRV/ZDealerSale('${custCode}')`,
+    getSalesOrderRequest: `ZIX_SO_REQ_SRV/GetSORequestLogSet`,
+    previousYear: custCode =>
+      `ZSDASALEPREVYRNEW_SRV/ZSDASalePrevYrNew('${custCode}')`,
+    createOrderRequest: `ZIX_SO_REQ_SRV/SalesOrderRequestLogSet`,
+    createOrder: 'ZIX_SO_SRV/SALESORDERSet',
+  },
+  account: {
+    signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
+    balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
+    issuingStore: 'ZWHCAPN_SRV/ZWhCap',
+  },
+  invoice: {
+    getInvoice: 'ZSDAINVOICES_SRV/ZSDAInvoices',
+    invoiceNotif: 'ZSDAINVNOTNEW_SRV/ZSDAInvNotNew',
+  },
+  dashboard: {
+    getStats: 'ZSDAKPISUMMARY_SRV/ZSDAKPISummary',
+  },
+  notification: {
+    getNotif: 'ZSDANOTIFTILES_SRV/ZSDANotifTiles',
+  },
+  tec: {
+    getTaxData: 'ZVASSTAXCERT_SRV/ZVASSTaxCert',
+  },
+  topup: {
+    createNewTopUp: 'ZIX_TOPUP_SRV/TOPUPSet',
+    getAllRequests: 'ZIX_TOPUP_SRV/GETTOPUPSet',
+  },
+  contact: {
+    details: DIST => `ZSDACONTACT_SRV/ZSDAContact('${DIST}')`,
+  },
+  products: {
+    getList: 'ZIX_MAT_MASS_SRV/GETPRODUCTSSet',
+  },
+  fi: {
+    getFi: 'ZIX_FI_SRV/GETFISet',
+  },
+};
+export default endpoints;

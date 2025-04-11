@@ -1,0 +1,50 @@
+import React from 'react';
+import {ImageBackground, ScrollView, View} from 'react-native';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {
+  DMSansBold,
+  DMSansRegular,
+  IconButton,
+  TwoScreensHeader,
+} from '../../components';
+import styles from './styles';
+import {icons, images} from '../../assets';
+import {vh} from '../../theme/dimenstion';
+
+const DisclaimerView = ({onPresssIAgree}) => {
+  return (
+    <ImageBackground
+      style={styles.imageContainer}
+      source={images.welcomeScreen}>
+      <KeyboardAwareScrollView enableOnAndroid style={styles.container}>
+        <TwoScreensHeader />
+        <ScrollView
+          contentContainerStyle={styles.padding}
+          style={styles.dislaimerView}>
+          <DMSansBold
+            style={[styles.boldText, {marginTop: 0, marginVertical: vh}]}
+            name="[Sona Dost Disclaimer]"
+          />
+          <DMSansRegular
+            style={styles.dislaimerText}
+            name={
+              'This mobile application has been developed for the sole purpose of facilitating our dealers in their businesses and providing dealers valuable information related to Fertilizers and Agri services. This mobile application has been developed, is owned and run by the Fauji Fertilizer Company Ltd. The user’s access to this app is subject to the terms and conditions laid down in this disclaim\n \n \nBy using this application and availing its services is in any way, the user is agreeing to comply with and be bound by all the rules laid down in the agreement. If you are unwilling to be bound by these rules in any way whatsoever, please do not use this application in any way.'
+            }
+          />
+          <DMSansBold
+            style={styles.boldText}
+            name={'Intellectual Property Rights'}
+          />
+        </ScrollView>
+        <IconButton
+          onPress={onPresssIAgree}
+          icon={icons.checked}
+          buttonName={'I agree to Terms and Conditions'}
+          containerStyle={styles.buttonContainer}
+        />
+      </KeyboardAwareScrollView>
+    </ImageBackground>
+  );
+};
+
+export default DisclaimerView;
