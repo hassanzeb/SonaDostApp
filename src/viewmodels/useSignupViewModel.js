@@ -1,11 +1,51 @@
 import {useNavigation} from '@react-navigation/native';
+import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
+import {useDispatch, useSelector} from 'react-redux';
+import {setErrorModal} from '../redux/generalSlice';
+import {post} from '../api';
+import endpoints from '../api/endpoints';
 import {useState} from 'react';
 
 const useSignupViewModel = () => {
-  const [payload, setPayload] = useState({});
+  const dispatch = useDispatch();
   const navigation = useNavigation();
-  const handleSubmit = () =>
-    navigation.replace('OtpVerification', {type: 'signup'});
+  const {deviceId} = useSelector(state => state.auth);
+  const {
+    checkForError,
+    apiData: data,
+    setterForApiData,
+  } = useErrorHandlingHook({
+    dealerId: '',
+    password: '',
+    confirmPassword: '',
+  });
+  const [loading, setLoading] = useState(false);
+  const handleSubmit = async () => {
+    try {
+      const allowedToProceed = checkForError();
+      if (allowedToProceed) {
+        let apiData = {
+          ID: data?.dealerId,
+          Password: data?.password,
+          UUID: deviceId,
+        };
+        if (data?.password !== data?.confirmPassword) {
+          throw new Error('Password & Confirm Password must be same');
+        }
+        setLoading(true);
+        const res = await post(endpoints.account.signup, apiData);
+        if (res?.d?.MSG !== 'FAILED') {
+          navigation.replace('OtpVerification', {type: 'signup'});
+          return;
+        }
+        throw new Error('Something went wrong, please try again');
+      }
+    } catch (e) {
+      dispatch(setErrorModal({show: true, message: e?.message}));
+    } finally {
+      setLoading(false);
+    }
+  };
   const onPressBack = () => navigation.goBack();
 
   const heading = 'Signup';
@@ -21,17 +61,20 @@ const useSignupViewModel = () => {
   ];
   return {
     states: {
-      payload,
       heading,
       subHeading,
       urduText,
       buttonText,
       passwordValidationText,
+      deviceId,
+      data,
+      loading,
     },
     functions: {
-      setPayload,
       handleSubmit,
       onPressBack,
+      checkForError,
+      setterForApiData,
     },
   };
 };

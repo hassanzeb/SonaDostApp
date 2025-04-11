@@ -13,15 +13,17 @@ import {COLORS} from '../../theme/colors.js';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const SignupView = ({
-  payload,
-  setpayload,
   handleSubmit,
   onPressBack,
   heading,
   subHeading,
   buttonText,
   urduText,
+  data,
   passwordValidationText,
+  setterForApiData,
+  deviceId,
+  loading,
 }) => {
   const renderView = (
     <>
@@ -29,22 +31,26 @@ const SignupView = ({
         inputLabel="Dealer ID"
         placeholder="Enter Dealer ID"
         setIcon={icons.idCard}
-        value={payload?.dealerId}
-        onChangeText={text => setpayload({...payload, dealerId: text})}
+        error={data?.error_dealerId}
+        value={data?.dealerId}
+        keyboardType="number-pad"
+        onChangeText={text => setterForApiData('dealerId', text)}
       />
       <InputField
         inputLabel="Password"
         placeholder="Enter Password"
         secureTextEntry
-        value={payload?.password}
-        onChangeText={text => setpayload({...payload, password: text})}
+        error={data?.error_password}
+        value={data?.password}
+        onChangeText={text => setterForApiData('password', text)}
       />
       <InputField
         inputLabel="Confirm Password"
         placeholder="Enter your password"
         secureTextEntry
-        value={payload?.confirmPassword}
-        onChangeText={text => setpayload({...payload, confirmPassword: text})}
+        value={data?.confirmPassword}
+        error={data?.error_confirmPassword}
+        onChangeText={text => setterForApiData('confirmPassword', text)}
       />
       <View style={styles.requirements}>
         {passwordValidationText?.map((text, index) => (
@@ -65,6 +71,7 @@ const SignupView = ({
         contentContainerStyle={styles.paadingView}
         showsVerticalScrollIndicator={false}>
         <AuthView
+          loading={loading}
           icon={icons.signup}
           renderView={renderView}
           heading={heading}
@@ -78,7 +85,7 @@ const SignupView = ({
         <View style={styles.deviceIdContainer}>
           <DMSansBold style={styles.label} name="Device ID" />
           <View style={styles.deviceId}>
-            <DMSansBold style={styles.deviceIdValue} name="1234567890" />
+            <DMSansBold style={styles.deviceIdValue} name={deviceId ?? '--'} />
             <LinearGradient
               style={styles.copyButtonGradient}
               colors={COLORS.orangeGradient}>

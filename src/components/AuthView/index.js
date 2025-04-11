@@ -1,6 +1,6 @@
 import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import {DMSansRegular, NotoNastaliqRegular} from '../../components';
+import {DMSansRegular, Loading, NotoNastaliqRegular} from '../../components';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
@@ -15,6 +15,7 @@ const AuthView = ({
   buttonText,
   urduText,
   onPressBack,
+  loading,
 }) => {
   return (
     <View style={styles.container}>
@@ -35,9 +36,13 @@ const AuthView = ({
         <LinearGradient
           colors={COLORS.orangeGradient}
           style={styles.buttonGradient}>
-          <TouchableOpacity onPress={handlePress} style={styles.button}>
-            <DMSansRegular name={buttonText} style={styles.buttonText} />
-          </TouchableOpacity>
+          {loading ? (
+            <Loading color={COLORS.white} />
+          ) : (
+            <TouchableOpacity onPress={handlePress} style={styles.button}>
+              <DMSansRegular name={buttonText} style={styles.buttonText} />
+            </TouchableOpacity>
+          )}
         </LinearGradient>
       </View>
     </View>

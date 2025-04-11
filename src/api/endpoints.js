@@ -24,6 +24,7 @@ const endpoints = {
     createOrder: 'ZIX_SO_SRV/SALESORDERSet',
   },
   account: {
+    signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
     issuingStore: 'ZWHCAPN_SRV/ZWhCap',
   },

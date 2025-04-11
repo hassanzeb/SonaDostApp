@@ -11,8 +11,17 @@ const Signup = () => {
     passwordValidationText,
     subHeading,
     urduText,
+    data,
+    deviceId,
+    loading,
   } = states;
-  const {setpayload, handleSubmit, onPressBack} = functions;
+  const {
+    setpayload,
+    handleSubmit,
+    onPressBack,
+    checkForError,
+    setterForApiData,
+  } = functions;
   return (
     <SignupView
       payload={payload}
@@ -24,6 +33,11 @@ const Signup = () => {
       setpayload={setpayload}
       handleSubmit={handleSubmit}
       onPressBack={onPressBack}
+      checkForError={checkForError}
+      setterForApiData={setterForApiData}
+      data={data}
+      deviceId={deviceId}
+      loading={loading}
     />
   );
 };

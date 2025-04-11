@@ -24,7 +24,7 @@ const InputField = ({
   keyboardType = 'default',
   error,
 }) => {
-  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(true);
   const Wrapper = secureTextEntry ? TouchableOpacity : View;
   return (
     <>

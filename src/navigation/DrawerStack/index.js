@@ -17,7 +17,6 @@ import {
   DMSansMedium,
   DMSansRegular,
   DMSansSemiBold,
-  ErrorModal,
 } from '../../components';
 import NavigationOptions from '../NavigationOptions';
 import AccountBalance from '../../screens/AccountBalance';
@@ -201,7 +200,6 @@ const DrawerStack = () => {
             <DMSansSemiBold style={styles.title} name={'Logout'} />
           </TouchableOpacity>
         </ScrollView>
-        <ErrorModal />
       </LinearGradient>
     );
   };
