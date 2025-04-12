@@ -13,13 +13,6 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import {icons} from '../../assets';
 
-if (
-  Platform.OS === 'android' &&
-  UIManager.setLayoutAnimationEnabledExperimental
-) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
-
 const DetailsContainer = ({
   details,
   showSerialNumber = false,

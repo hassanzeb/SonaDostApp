@@ -16,7 +16,6 @@ export const images = {
   sap: require('./images/sap.png'),
   ffcLogoDashed: require('./images/ffcLogoDashed.png'),
   mopBag: require('./images/mopBag.png'),
-  splash: require('./images/splash.png'),
 };
 
 export const icons = {

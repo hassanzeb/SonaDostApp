@@ -5,15 +5,13 @@ import ResetPassword from '../../screens/ResetPassword';
 import OTPVerification from '../../screens/OTPVerification';
 import Login from '../../screens/Login';
 import ForgotPassword from '../../screens/ForgotPassword';
-import Splash from '../../screens/Splash';
 
 const AuthStack = () => {
   const Stack = createStackNavigator();
   return (
     <Stack.Navigator
-      initialRouteName="Splash"
+      initialRouteName="Login"
       screenOptions={{headerShown: false}}>
-      <Stack.Screen name="Splash" component={Splash} />
       <Stack.Screen name="Login" component={Login} />
       <Stack.Screen name="Disclaimer" component={Disclaimer} />
       <Stack.Screen name="Signup" component={Signup} />
