@@ -122,6 +122,18 @@ const urduTitles = {
   SalesPreviousYear: `سیلز  ${moment().year() - 1}`,
 };
 
+const returnTitle = props => {
+  if (props?.route?.name == 'OrderRequests') {
+    if (props?.route?.params?.status == '01') {
+      return 'New Request Summary';
+    }
+    if (props?.route?.params?.status == '02') {
+      return 'Approve Request Summary';
+    }
+    return 'Rejected Request Summry';
+  }
+  return englishTitles[props?.route?.name];
+};
 const CustomHeader = props => {
   const dispatch = useDispatch();
 
@@ -149,6 +161,7 @@ const CustomHeader = props => {
       </View>
     );
   }
+
   return (
     <View imageStyle={styles.curvedView} style={styles.headerImage}>
       <View style={styles.row}>
@@ -176,7 +189,7 @@ const CustomHeader = props => {
           </TouchableOpacity>
           <DMSansSemiBold
             style={[styles.title, {marginLeft: vw * 4, textAlign: 'left'}]}
-            name={englishTitles[props?.route?.name]}
+            name={returnTitle(props)}
           />
         </View>
         {props?.route?.name == 'TopUpRequest' ||

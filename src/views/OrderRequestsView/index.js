@@ -21,7 +21,6 @@ const OrderRequestsView = ({data, loading, status}) => {
       topButtonIcon={
         status == '02' ? icons.stepperTick : status == '03' ? icons.close : null
       }
-      disableTopRightButton={status !== '01'}
       topButtonIconTintColor={COLORS.white}
       leftTitle={'Product Quantity'}
       leftTitleValue={`${item?.Quantity} Bags`}
