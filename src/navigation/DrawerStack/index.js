@@ -31,7 +31,6 @@ const DrawerStack = () => {
   const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
-
   const routes = [
     {
       id: 1,
@@ -252,6 +251,8 @@ const DrawerStack = () => {
     }
     return stackToRender;
   };
+
+  if (!user) return null;
 
   return (
     <Drawer.Navigator

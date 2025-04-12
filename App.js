@@ -1,19 +1,12 @@
 import React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
-import {
-  StyleSheet,
-  SafeAreaView,
-  StatusBar,
-  Platform,
-  UIManager,
-} from 'react-native';
+import {StyleSheet, SafeAreaView, StatusBar} from 'react-native';
 import {Provider} from 'react-redux';
 import {persistor, store} from './src/redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import MainStack from './src/navigation/MainStack';
 
 const App = () => {
-
   return (
     <Provider store={store}>
       <PersistGate persistor={persistor} loading={null}>
