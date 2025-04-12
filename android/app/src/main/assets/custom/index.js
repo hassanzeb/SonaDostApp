@@ -1,7 +1,7 @@
 import {Platform} from 'react-native';
 
 export const fonts = {
-  roboto: {
+  DMSans: {
     bold: Platform.select({
       android: 'DMSans_18pt-Bold',
       ios: 'DMSans_18pt-Bold',
@@ -14,9 +14,9 @@ export const fonts = {
       android: 'DMSans_18pt-Medium',
       ios: 'DMSans_18pt-Medium',
     }),
-    light: Platform.select({
-      android: 'DMSans_18pt-Light',
-      ios: 'DMSans_18pt-Light',
+    semibold: Platform.select({
+      android: 'DMSans_18pt-SemiBold',
+      ios: 'DMSans_18pt-SemiBold',
     }),
   },
   NotoNastaliqUrdu: {
@@ -32,9 +32,9 @@ export const fonts = {
       android: 'NotoNastaliqUrdu-Medium',
       ios: 'NotoNastaliqUrdu-Medium',
     }),
-    light: Platform.select({
-      android: 'NotoNastaliqUrdu-Light',
-      ios: 'NotoNastaliqUrdu-Light',
+    semibold: Platform.select({
+      android: 'NotoNastaliqUrdu-SemidBold',
+      ios: 'NotoNastaliqUrdu-SemidBold',
     }),
   },
 };

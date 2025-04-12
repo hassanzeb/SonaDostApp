@@ -1,8 +1,8 @@
 // const CURRENT_ENVIORNMENT = 'PROD';
 const CURRENT_ENVIORNMENT = 'DEV';
 
-const PORT = CURRENT_ENVIORNMENT == 'PROD' ? '8856' : '8853';
-const CLIENT = CURRENT_ENVIORNMENT == 'PROD' ? '500' : '200';
+const PORT = CURRENT_ENVIORNMENT === 'PROD' ? '8856' : '8853';
+const CLIENT = CURRENT_ENVIORNMENT === 'PROD' ? '500' : '200';
 const BASE_URL = `https://ffcportal.ffc.com.pk:${PORT}/sap/opu/odata/sap/`;
 
 const USER_NAME = CURRENT_ENVIORNMENT === 'PROD' ? 'BISRVUSR' : 'IEXPINTG';
