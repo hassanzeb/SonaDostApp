@@ -2,8 +2,9 @@ import {createStackNavigator} from '@react-navigation/stack';
 import React from 'react';
 import NavigationOptions from '../NavigationOptions';
 import SalesOfficerDashboard from '../../screens/SalesOfficerDashboard';
-import NewRequestSummary from '../../screens/NewRequestSummary';
+import NewRequestSummary from '../../screens/OrderRequests';
 import QuotaSummary from '../../screens/QuotaSummary';
+import OrderRequests from '../../screens/OrderRequests';
 
 const SalesOfficerStack = () => {
   const Stack = createStackNavigator();
@@ -18,7 +19,7 @@ const SalesOfficerStack = () => {
         component={SalesOfficerDashboard}
       />
       <Stack.Screen name="QuotaSummary" component={QuotaSummary} />
-      <Stack.Screen name="NewRequestSummary" component={NewRequestSummary} />
+      <Stack.Screen name="OrderRequests" component={OrderRequests} />
     </Stack.Navigator>
   );
 };

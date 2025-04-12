@@ -9,7 +9,8 @@ const useSalesOfficerDashboardViewModel = () => {
       {
         title: 'New Request',
         value: 160,
-        to: 'NewRequestSummary',
+        to: 'OrderRequests',
+        params: '01',
         percentage: 2.84,
         duration: 'since last week',
         icon: icons.newRequest,
@@ -17,16 +18,18 @@ const useSalesOfficerDashboardViewModel = () => {
       {
         title: 'Approved Request',
         value: 348,
-        to: 'NewRequestSummary',
+        to: 'OrderRequests',
         percentage: 48.12,
+        params: '02',
         duration: 'since last month',
         icon: icons.approvedRequest,
       },
       {
         title: 'Rejected Request',
         value: 37,
-        to: 'NewRequestSummary',
+        to: 'OrderRequests',
         percentage: 6.23,
+        params: '03',
         duration: 'last month',
         icon: icons.rejectedRequest,
       },
@@ -39,7 +42,7 @@ const useSalesOfficerDashboardViewModel = () => {
     notifications: {
       title: 'Activity Notification',
       icon: icons.activity,
-      to: 'NewRequestSummary',
+      to: 'OrderRequests',
     },
   };
   const allocatedQuotaData = [
@@ -155,7 +158,8 @@ const useSalesOfficerDashboardViewModel = () => {
     {value: 1200, color: COLORS.PieAllocate, label: 'Allocated'},
   ];
 
-  const onPressTile = to => navigation.navigate(to);
+  const onPressTile = item =>
+    navigation.navigate(item?.to, {status: item?.params});
 
   return {
     states: {

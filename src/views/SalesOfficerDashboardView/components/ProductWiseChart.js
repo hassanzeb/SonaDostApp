@@ -1,11 +1,11 @@
 import React from 'react';
-import { View } from 'react-native';
-import { BarChart } from 'react-native-gifted-charts';
+import {View} from 'react-native';
+import {BarChart} from 'react-native-gifted-charts';
 import styles from '../styles';
-import { COLORS } from '../../../theme/colors';
-import { DMSansBold, DMSansMedium } from '../../../components';
+import {COLORS} from '../../../theme/colors';
+import {DMSansBold, DMSansMedium} from '../../../components';
 
-const ProductWiseChart = ({ productWiseData }) => {
+const ProductWiseChart = ({productWiseData}) => {
   return (
     <View style={styles.chartContainer}>
       <DMSansBold style={styles.chartTitle} name="Product Wise Quota" />
@@ -17,17 +17,18 @@ const ProductWiseChart = ({ productWiseData }) => {
         yAxisTextStyle={styles.yAxisStyle}
         noOfSections={5}
         xAxisLabelTextStyle={{
-            fontSize: 9, width: 50
-          }}
+          fontSize: 9,
+          width: 50,
+        }}
       />
       <View style={styles.legendContainer}>
         {[
-          { color: COLORS.barConsumed, label: 'Consumed' },
-          { color: COLORS.barBalanced, label: 'Balance' },
+          {color: COLORS.barConsumed, label: 'Consumed'},
+          {color: COLORS.barBalanced, label: 'Balance'},
         ].map((item, index) => (
           <View key={index} style={styles.legendItem}>
-            <View style={[styles.legendColor, { backgroundColor: item.color }]} />
-            <DMSansMedium style={styles.legendText} name={item.label}/>
+            <View style={[styles.legendColor, {backgroundColor: item.color}]} />
+            <DMSansMedium style={styles.legendText} name={item.label} />
           </View>
         ))}
       </View>

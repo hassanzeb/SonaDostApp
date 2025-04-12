@@ -67,4 +67,5 @@ export const COLORS = {
   PieBalance: '#FF853D',
   PieAllocate: '#CCE0EF',
   darkGreen: '#23A26D',
+  approvedGradient: ['#28BC7E', '#018950'],
 };

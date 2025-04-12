@@ -27,7 +27,7 @@ const SalesOfficerDashboardView = ({
       <DMSansBold style={styles.nameHeading} name={'Order Overview'} />
       {data?.orderOverview?.map((item, index) => (
         <SingleOverview
-          onPress={() => onPressTile(item?.to)}
+          onPress={() => onPressTile(item)}
           key={index}
           title={item?.title}
           value={item?.value}

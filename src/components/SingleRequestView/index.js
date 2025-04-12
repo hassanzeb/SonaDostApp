@@ -27,6 +27,11 @@ const SingleRequestView = ({
   onPressLastRowRightButton,
   showLastRightButton,
   disableTopRightButton,
+  titleStyle = {},
+  topButtonIcon,
+  topButtonIconTintColor,
+  topButtonTextColor,
+  topButtonColor,
 }) => {
   return (
     <LinearGradient
@@ -38,14 +43,22 @@ const SingleRequestView = ({
             <Image style={styles.iconInCircle} source={iconInCircleView} />
           </View>
           <View>
-            <DMSansMedium style={styles.title} name={title ?? '--'} />
-            <DMSansBold style={styles.title} name={titleValue ?? '--'} />
+            <DMSansMedium
+              style={[styles.title, titleStyle]}
+              name={title ?? '--'}
+            />
+            <DMSansBold
+              style={[styles.title, titleStyle]}
+              name={titleValue ?? '--'}
+            />
           </View>
         </View>
         <LinearGradient
           style={styles.topSideButton}
           colors={
-            disableTopRightButton
+            topButtonColor
+              ? topButtonColor
+              : disableTopRightButton
               ? COLORS.disabledButton
               : COLORS.buttonGradient
           }>
@@ -53,13 +66,30 @@ const SingleRequestView = ({
             disabled={disableTopRightButton}
             onPress={onPressButton}
             activeOpacity={0.8}>
-            <DMSansBold
-              style={[
-                styles.topSideButtonName,
-                disableTopRightButton && {color: COLORS.black + '88'},
-              ]}
-              name={topSideButtonName}
-            />
+            <View style={styles.simpleRow}>
+              {topButtonIcon && (
+                <Image
+                  style={[
+                    styles.topButtonIconStyle,
+                    {tintColor: topButtonIconTintColor},
+                  ]}
+                  source={topButtonIcon}
+                />
+              )}
+              <DMSansBold
+                style={[
+                  styles.topSideButtonName,
+                  {
+                    color: topButtonTextColor
+                      ? topButtonTextColor
+                      : disableTopRightButton
+                      ? COLORS.black + '88'
+                      : COLORS.black,
+                  },
+                ]}
+                name={topSideButtonName}
+              />
+            </View>
           </TouchableOpacity>
         </LinearGradient>
       </View>
@@ -69,18 +99,27 @@ const SingleRequestView = ({
           <Image style={styles.leftIcon} source={leftIcon} />
           <View>
             <DMSansMedium style={styles.title} name={leftTitle ?? '--'} />
+
             <View style={styles.simpleRow}>
-              <View
+              {smallCirlceIcon && (
+                <View
+                  style={[
+                    styles.smallCirlceView,
+                    {backgroundColor: circleColor},
+                  ]}>
+                  <Image
+                    style={styles.smallCirlceIcon}
+                    source={smallCirlceIcon}
+                  />
+                </View>
+              )}
+              <DMSansBold
                 style={[
-                  styles.smallCirlceView,
-                  {backgroundColor: circleColor},
-                ]}>
-                <Image
-                  style={styles.smallCirlceIcon}
-                  source={smallCirlceIcon}
-                />
-              </View>
-              <DMSansBold style={styles.leftTtileValue} name={leftTitleValue} />
+                  styles.leftTtileValue,
+                  !smallCirlceIcon && {marginLeft: vw * 2},
+                ]}
+                name={leftTitleValue}
+              />
             </View>
           </View>
         </View>
@@ -182,10 +221,10 @@ const styles = StyleSheet.create({
   topSideButton: {
     borderRadius: vw * 4,
     paddingVertical: vh * 0.4,
-    paddingHorizontal: vw * 2.5,
+    paddingHorizontal: vw * 3,
   },
   topSideButtonName: {
-    fontSize: vh * 1.5,
+    fontSize: vh * 1.4,
     color: COLORS.white,
   },
   singleLineView: {
@@ -228,6 +267,11 @@ const styles = StyleSheet.create({
   },
   lastRowRightIcon: {
     height: vh * 2,
+    width: vw * 5,
+    resizeMode: 'contain',
+  },
+  topButtonIconStyle: {
+    height: vh,
     width: vw * 5,
     resizeMode: 'contain',
   },
