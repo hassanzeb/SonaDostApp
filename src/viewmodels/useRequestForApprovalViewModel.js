@@ -1,53 +1,85 @@
-import React, { useState } from 'react'
+import React, {useCallback, useState} from 'react';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
+import {useFocusEffect} from '@react-navigation/native';
 
-const useRequestForApprovalViewModel = () => {
+const useRequestForApprovalViewModel = ({route}) => {
+  const item = route?.params || {};
   const [isOrderExpanded, setIsOrderExpanded] = useState(true);
-    const data = {
-      dealerDetails: {            
-          requestId: '1990841635',
-          dealerName: 'Tariq Enterprises',
-          dealerCode: "1006635",
-          requestedDate: "10-02-2025",
-          time: '06:30 PM',
-      },
-      orderDetails: {            
-          orderType: 'Cash Order',
-          product: 'SONA UREA',
-          quantity: 100,
-          price: "MRP: Rs 11,859.67",
-          deliveryType: 'Company Carriage',
-          location: 'Plant',
-          grandTotal: 'MRP Rs.592,983.5',
-      },
-    };
-    const getDealerDetails = [
-      { label: 'Request ID:', value: data.dealerDetails.requestId },
-      { label: 'Dealer Name:', value: data.dealerDetails.dealerName },
-      { label: 'Dealer Code:', value: data.dealerDetails.dealerCode },
-      { label: 'Requested Date:', value: data.dealerDetails.requestedDate },
-      { label: 'Time:', value: data.dealerDetails.time },
-      { label: 'Dealer Quota:', value: 'View Quota', isLink: true }, 
-    ];
-  
-    const getOrderDetails = [
-      { label: 'Order Type:', value: data.orderDetails.orderType },
-      { label: 'Product:', value: data.orderDetails.product },
-      { label: 'Quantity (Bag):', value: data.orderDetails.quantity },
-      { label: 'Price (Bag):', value: data.orderDetails.price },
-      { label: 'Location:', value: data.orderDetails.location },
-      { label: 'Delivery Type:', value: data.orderDetails.deliveryType },
-      { label: 'Grand Total:', value: data.orderDetails.grandTotal, isBold: true},
-    ];
-    const toggleAccordion = () => {
-      setIsOrderExpanded((prev) => !prev);
-    };
-      return {
-        states: {
-          data,isOrderExpanded, getDealerDetails, getOrderDetails
-        },
-        functions: {
-          toggleAccordion,
-        },
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      getSoRequestDetails();
+    }, []),
+  );
+
+  const getSoRequestDetails = async () => {
+    try {
+      let apiData = {
+        $filter: `ReqId eq '${item?.ReqId}' `,
+        $format: 'json',
       };
-    };
-export default useRequestForApprovalViewModel
+      setLoading(true);
+      const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
+      if (res?.d?.results?.length > 0) {
+        setData(res?.d?.results[0]);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getDealerDetails = [
+    {label: 'Request ID:', value: data?.ReqId ?? '--'},
+    {label: 'Dealer Name:', value: data?.CustomerDesc ?? '--'},
+    {label: 'Dealer Code:', value: data?.Customer ?? '--'},
+    {label: 'Requested Date:', value: data?.Createon ?? '--'},
+    {label: 'Time:', value: data?.Createtime ?? '--'},
+    {label: 'Dealer Quota:', value: 'View Quota', isLink: true},
+  ];
+
+  const getOrderDetails = [
+    {
+      label: 'Order Type:',
+      value:
+        data?.PaymentMode === '01'
+          ? 'Cash'
+          : data?.PaymentMode === '02'
+          ? 'Credit'
+          : 'DCF',
+    },
+    {label: 'Product:', value: data?.ProductDesc ?? '--'},
+    {label: 'Quantity (Bag):', value: data?.Quantity ?? '--'},
+    {label: 'Price (Bag):', value: data?.Price},
+    {label: 'Location:', value: data?.Location == '02' ? 'Warehouse' : 'Plant'},
+    {
+      label: 'Delivery Type:',
+      value: data?.Store ? 'Company Carriage' : 'Own Carriage',
+    },
+    {
+      label: 'Grand Total:',
+      value: data?.Price,
+      isBold: true,
+    },
+  ];
+  const toggleAccordion = () => {
+    setIsOrderExpanded(prev => !prev);
+  };
+  return {
+    states: {
+      data,
+      isOrderExpanded,
+      getDealerDetails,
+      getOrderDetails,
+      loading,
+    },
+    functions: {
+      toggleAccordion,
+    },
+  };
+};
+export default useRequestForApprovalViewModel;

@@ -7,8 +7,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
-    padding: '3%',
-    paddingBottom: vh * 4,
+    paddingHorizontal: vw * 3,
+    paddingVertical: vh * 2,
   },
   detailsContainer: {
     backgroundColor: COLORS.white,

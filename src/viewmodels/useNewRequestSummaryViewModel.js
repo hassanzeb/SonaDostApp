@@ -3,7 +3,7 @@ import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 
-const useOrderRequestViewModel = ({route}) => {
+const useOrderRequestViewModel = ({navigation, route}) => {
   const {status} = route?.params || {};
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
@@ -33,10 +33,17 @@ const useOrderRequestViewModel = ({route}) => {
     }, []),
   );
 
+  const onPressView = item => {
+    navigation.navigate('RequestForApproval', item);
+  };
+
   return {
     states: {
       data,
       loading,
+    },
+    functions: {
+      onPressView,
     },
   };
 };

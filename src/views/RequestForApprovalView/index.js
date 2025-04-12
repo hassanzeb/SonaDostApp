@@ -24,6 +24,7 @@ const RequestForApprovalView = ({
   getDealerDetails,
   toggleAccordion,
 }) => {
+
   return (
     <ScrollView style={styles.screen}>
       <View style={styles.container}>

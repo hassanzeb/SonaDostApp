@@ -71,6 +71,7 @@ const englishTitles = {
   OFTRegHBL: 'OFT Registration',
   OFTRegMCB: 'OFT Registration',
   SalesPreviousYear: `Sales ${moment().year() - 1}`,
+  RequestForApproval: 'Request For Approval',
 };
 
 const urduTitles = {
