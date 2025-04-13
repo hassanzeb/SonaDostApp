@@ -4,6 +4,8 @@ import {COLORS} from '../theme/colors';
 
 const useSalesOfficerDashboardViewModel = () => {
   const navigation = useNavigation();
+
+  const onPressDrawer = () => navigation.openDrawer();
   const data = {
     orderOverview: [
       {
@@ -173,6 +175,7 @@ const useSalesOfficerDashboardViewModel = () => {
     },
     functions: {
       onPressTile,
+      onPressDrawer,
     },
   };
 };

@@ -11,13 +11,9 @@ import {setErrorModal} from '../../redux/generalSlice';
 
 const ErrorModal = () => {
   const {showErrorModal, errorMessage} = useSelector(state => state.general);
-
   const dispatch = useDispatch();
   return (
-    <Modal
-      animationType="slide"
-      visible={showErrorModal === undefined ? false : showErrorModal}
-      transparent>
+    <Modal animationType="slide" visible={showErrorModal} transparent>
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <View style={styles.row}>

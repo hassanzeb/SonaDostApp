@@ -1,5 +1,5 @@
-import React, {useCallback, useState} from 'react';
-import {get} from '../api';
+import {useCallback, useState} from 'react';
+import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 
@@ -8,12 +8,51 @@ const useRequestForApprovalViewModel = ({route}) => {
   const [isOrderExpanded, setIsOrderExpanded] = useState(true);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState(null);
+  const [remarksLoading, setRemarksLoading] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       getSoRequestDetails();
     }, []),
   );
+
+  const onPressSave = async () => {
+    let apiData = {
+      ReqId: data?.ReqId,
+      Product: data?.Product,
+      Customer: data?.Customer,
+      Deliverytype: data?.Location == '02' ? (data?.Store ? 'OC' : 'CC') : '',
+      PaymentMode: data?.PaymentMode,
+      SalesOfficer: data?.SalesOfficer,
+      Location: data?.Location,
+      Store: data?.Store,
+      Quantity: data?.Quantity,
+      Status: data?.Status,
+      Remarks: data?.Remarks,
+    };
+    if (data?.Location == '01') {
+      delete apiData.Store;
+    }
+    try {
+      if (!data?.Remarks) {
+        throw new Error('Please Enter Remarks to Save');
+      }
+      const res = await post(endpoints.sales.createOrderRequest, apiData);
+      if (res) {
+   
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setRemarksLoading(false);
+    }
+  };
+
+  const onChangeText = text => {
+    let temp = {...data};
+    temp.Remarks = text?.trim();
+    setData(temp);
+  };
 
   const getSoRequestDetails = async () => {
     try {
@@ -76,9 +115,12 @@ const useRequestForApprovalViewModel = ({route}) => {
       getDealerDetails,
       getOrderDetails,
       loading,
+      remarksLoading,
     },
     functions: {
       toggleAccordion,
+      onChangeText,
+      onPressSave,
     },
   };
 };

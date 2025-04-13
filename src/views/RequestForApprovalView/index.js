@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {Fragment} from 'react';
 import {
   Image,
   ScrollView,
@@ -11,6 +11,8 @@ import {
   DetailsContainer,
   DMSansMedium,
   DMSansSemiBold,
+  Loading,
+  LoadingModal,
 } from '../../components';
 import styles from './styles';
 import {icons} from '../../assets';
@@ -18,79 +20,96 @@ import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
 
 const RequestForApprovalView = ({
-  data,
   isOrderExpanded,
   getOrderDetails,
   getDealerDetails,
   toggleAccordion,
+  loading,
+  remarksLoading,
+  onChangeText,
+  onPressSave,
+  data,
 }) => {
-
   return (
-    <ScrollView style={styles.screen}>
-      <View style={styles.container}>
-        <DMSansSemiBold style={styles.remarksTitle} name={'Dealer Details'} />
-        <View style={styles.detailsContainer}>
-          {getDealerDetails.map((item, index) => (
-            <View key={index} style={styles.detailRow}>
-              <DMSansMedium style={styles.label} name={item.label} />
-              {item.isLink ? (
-                <TouchableOpacity style={styles.linkContainer}>
-                  <Image source={icons.eyeIcon} style={styles.pendingIcon} />
+    <ScrollView showsVerticalScrollIndicator={false}>
+      {loading ? (
+        <Loading />
+      ) : (
+        <View style={styles.container}>
+          <DMSansSemiBold style={styles.remarksTitle} name={'Dealer Details'} />
+          <View style={styles.detailsContainer}>
+            {getDealerDetails?.map((item, index) => (
+              <View key={index} style={styles.detailRow}>
+                <DMSansMedium style={styles.label} name={item.label} />
+                {item?.isLink ? (
+                  <TouchableOpacity style={styles.linkContainer}>
+                    <Image source={icons.eyeIcon} style={styles.pendingIcon} />
+                    <DMSansMedium style={styles.label} name={item.value} />
+                  </TouchableOpacity>
+                ) : (
                   <DMSansMedium style={styles.label} name={item.value} />
-                </TouchableOpacity>
-              ) : (
-                <DMSansMedium style={styles.label} name={item.value} />
-              )}
-            </View>
-          ))}
-        </View>
-        <DMSansSemiBold style={styles.remarksTitle} name={'Order Details'} />
-        <DetailsContainer
-          title={'Order List'}
-          details={getOrderDetails}
-          onToggle={() => toggleAccordion()}
-          isExpanded={isOrderExpanded}
-          expandable
-          isBold
-        />
-        <DMSansSemiBold style={styles.remarksTitle} name={'Remarks'} />
-        <View>
-          <TextInput
-            multiline
-            style={styles.remarksInput}
-            value="Add Boron as well with quantity 100 Bag then your request will be approved."
+                )}
+              </View>
+            ))}
+          </View>
+          <DMSansSemiBold style={styles.remarksTitle} name={'Order Details'} />
+          <DetailsContainer
+            title={'Order List'}
+            details={getOrderDetails}
+            onToggle={() => toggleAccordion()}
+            isExpanded={isOrderExpanded}
+            expandable
+            isBold
           />
-        </View>
-      </View>
-      <View style={styles.buttonContainer}>
-        <View style={styles.buttonRowContainer}>
-          <LinearGradient
-            style={styles.button}
-            colors={COLORS.approvedButtonGradient}>
-            <Button
-              onPress={() => {}}
-              buttonName={'Approve'}
-              containerStyle={styles.customButton}
+          <DMSansSemiBold style={styles.remarksTitle} name={'Remarks'} />
+          <View>
+            <TextInput
+              editable={data?.Status == '01'}
+              placeholderTextColor={COLORS.black + '88'}
+              onChangeText={onChangeText}
+              multiline
+              value={data?.Remarks}
+              placeholder="Enter Remarks"
+              style={styles.remarksInput}
             />
-          </LinearGradient>
-          <LinearGradient
-            colors={COLORS.rejectedButtonGradient}
-            style={styles.button}>
-            <Button
-              onPress={() => {}}
-              buttonName={'Reject'}
-              containerStyle={styles.customButton}
-            />
-          </LinearGradient>
+          </View>
+          {data?.Status == '01' && (
+            <Fragment>
+              <View style={styles.buttonRowContainer}>
+                <LinearGradient
+                  style={styles.button}
+                  colors={COLORS.approvedButtonGradient}>
+                  <Button
+                    onPress={() => {}}
+                    buttonName={'Approve'}
+                    containerStyle={styles.customButton}
+                  />
+                </LinearGradient>
+                <LinearGradient
+                  colors={COLORS.rejectedButtonGradient}
+                  style={styles.button}>
+                  <Button
+                    onPress={() => {}}
+                    buttonName={'Reject'}
+                    containerStyle={styles.customButton}
+                  />
+                </LinearGradient>
+              </View>
+
+              <LinearGradient
+                style={[styles.button, {width: '100%', marginTop: 0}]}
+                colors={COLORS.orangeGradient}>
+                <Button
+                  onPress={onPressSave}
+                  buttonName={'Save'}
+                  containerStyle={styles.customButton}
+                />
+              </LinearGradient>
+            </Fragment>
+          )}
         </View>
-        <LinearGradient style={styles.button} colors={COLORS.orangeGradient}>
-          <Button
-            onPress={() => {}}
-            buttonName={'Save'}
-            containerStyle={styles.customButton}
-          />
-        </LinearGradient>
-      </View>
+      )}
+      <LoadingModal show={remarksLoading} />
     </ScrollView>
   );
 };

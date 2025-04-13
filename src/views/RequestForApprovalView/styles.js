@@ -44,6 +44,7 @@ const styles = StyleSheet.create({
   },
   remarksInput: {
     backgroundColor: COLORS.white,
+    color: COLORS.black,
     padding: vw * 4,
     textAlignVertical: 'top',
     borderRadius: vw * 6,
@@ -59,17 +60,14 @@ const styles = StyleSheet.create({
     marginBottom: vh * 2,
   },
   button: {
+    width: '49%',
+    marginTop: vh * 2,
     backgroundColor: COLORS.approved,
-    flex: 1,
-    marginRight: vw * 2,
+    paddingVertical: vh * 0.5,
     borderRadius: vh * 1.5,
   },
   customButton: {
-    backgroundColor: null,
-    marginRight: vw * 2,
-    borderRadius: vh * 1.5,
-    marginTop: null,
-    marginBottom: null,
+    backgroundColor: 'transparent',
   },
 
   saveButton: {
@@ -80,9 +78,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: '7%',
     paddingBottom: '5%',
     height: 'auto',
-  },
-  screen: {
-    backgroundColor: COLORS.white,
   },
 });
 

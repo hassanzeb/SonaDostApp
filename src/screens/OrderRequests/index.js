@@ -1,6 +1,6 @@
 import React from 'react';
-import useOrderRequestViewModel from '../../viewmodels/useNewRequestSummaryViewModel';
 import OrderRequestsView from '../../views/OrderRequestsView';
+import useOrderRequestViewModel from '../../viewmodels/useOrderRequestViewModel';
 
 const OrderRequests = ({route, navigation}) => {
   const {status} = route?.params || {};

@@ -1,20 +1,20 @@
-import { StyleSheet } from "react-native";
-import { COLORS } from "../../theme/colors";
-import { vh, vw } from "../../theme/dimenstion";
+import {StyleSheet} from 'react-native';
+import {COLORS} from '../../theme/colors';
+import {vh, vw} from '../../theme/dimenstion';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.salesDashboardBg,
-    padding: '2%',
-    paddingTop: '4%'
+    paddingVertical: vh * 2,
+    paddingHorizontal: vw * 3,
   },
-  nameHeading:{
+  nameHeading: {
     fontSize: vh * 2,
     textAlign: 'left',
     marginVertical: vh,
   },
-  subHeading:{
+  subHeading: {
     fontSize: vh * 1.5,
     textAlign: 'left',
     paddingBottom: vh,
@@ -49,16 +49,16 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-start', 
+    justifyContent: 'flex-start',
   },
   percentage: {
     color: COLORS.rejected,
     textAlign: 'left',
     marginHorizontal: vw,
   },
-  iconContainer:{
-    backgroundColor: COLORS.iconsBg, 
-    borderRadius: '50%', 
+  iconContainer: {
+    backgroundColor: COLORS.iconsBg,
+    borderRadius: '50%',
     justifyContent: 'center',
     alignItems: 'center',
     padding: vh,
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     height: vh * 3.3,
     objectFit: 'contain',
   },
-  heading:{
+  heading: {
     fontSize: vh * 2.5,
     textAlign: 'left',
     paddingVertical: vh,
@@ -112,9 +112,20 @@ const styles = StyleSheet.create({
   legendText: {
     fontSize: vh * 1.5,
   },
-  pieContainer:{
-    alignSelf: 'center'
-  }
+  pieContainer: {
+    alignSelf: 'center',
+  },
+  drawerView: {
+    height: vh * 3,
+    width: vw * 10,
+    resizeMode: 'contain',
+  },
+  drawerIcon: {
+    tintColor: COLORS.black,
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
+  },
 });
 
 export default styles;

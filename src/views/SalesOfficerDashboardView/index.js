@@ -1,5 +1,5 @@
 import React from 'react';
-import {ScrollView} from 'react-native';
+import {ScrollView, View, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import {DMSansBold, DMSansMedium} from '../../components';
 import {
@@ -9,6 +9,7 @@ import {
   SalesPieChart,
   SingleOverview,
 } from './components';
+import {icons} from '../../assets';
 
 const SalesOfficerDashboardView = ({
   data,
@@ -19,10 +20,17 @@ const SalesOfficerDashboardView = ({
   productWiseData,
   salesPieData,
   onPressTile,
+  onPressDrawer,
 }) => {
   return (
     <ScrollView style={styles.container}>
-      <DMSansBold style={styles.nameHeading} name={'Tahir Jamal'} />
+      <View
+        style={[styles.row, {width: '100%', justifyContent: 'space-between'}]}>
+        <DMSansBold style={styles.nameHeading} name={'Tahir Jamal'} />
+        <TouchableOpacity onPress={onPressDrawer} style={styles.drawerView}>
+          <Image style={styles.drawerIcon} source={icons.drawerIcon} />
+        </TouchableOpacity>
+      </View>
       <DMSansMedium style={styles.subHeading} name={'Sales Officer'} />
       <DMSansBold style={styles.nameHeading} name={'Order Overview'} />
       {data?.orderOverview?.map((item, index) => (

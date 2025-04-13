@@ -4,7 +4,6 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import DMSansSemiBold from '../DMSansSemiBold';
 
-
 const Button = ({
   onPress,
   containerStyle = {},
@@ -27,10 +26,8 @@ export default Button;
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: vh * 1.5,
-    marginBottom: vh * 1.5,
+    marginVertical: vh * 1.5,
     backgroundColor: COLORS.buttonColor,
-    height: vh * 6,
     borderRadius: vw * 8,
     justifyContent: 'center',
     alignItems: 'center',
