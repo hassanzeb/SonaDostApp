@@ -11,9 +11,10 @@ const RequestForApproval = ({route}) => {
     getOrderDetails,
     loading,
     remarksLoading,
+    approveRejectLoading,
   } = states;
-  const {toggleAccordion, onChangeText, onPressSave} = functions;
-
+  const {toggleAccordion, onChangeText, onPressSave, onPressApproveReject} =
+    functions;
   return (
     <RequestForApprovalView
       data={data}
@@ -25,6 +26,8 @@ const RequestForApproval = ({route}) => {
       onChangeText={onChangeText}
       onPressSave={onPressSave}
       remarksLoading={remarksLoading}
+      approveRejectLoading={approveRejectLoading}
+      onPressApproveReject={onPressApproveReject}
     />
   );
 };

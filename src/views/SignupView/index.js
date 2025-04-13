@@ -24,17 +24,23 @@ const SignupView = ({
   setterForApiData,
   deviceId,
   loading,
+  onPressRole,
+  selectedRole,
 }) => {
   const renderView = (
     <>
       <InputField
-        inputLabel="Dealer ID"
-        placeholder="Enter Dealer ID"
+        inputLabel={`${
+          selectedRole === 'dealer' ? 'Dealer' : 'Sales Officer'
+        } Id`}
+        placeholder={`Enter ${
+          selectedRole === 'dealer' ? 'Dealer' : 'Sales Officer'
+        } Id`}
         setIcon={icons.idCard}
-        error={data?.error_dealerId}
-        value={data?.dealerId}
+        error={data?.error_id}
+        value={data?.id}
         keyboardType="number-pad"
-        onChangeText={text => setterForApiData('dealerId', text)}
+        onChangeText={text => setterForApiData('id', text)}
       />
       <InputField
         inputLabel="Password"
@@ -80,6 +86,8 @@ const SignupView = ({
           urduText={urduText}
           handlePress={handleSubmit}
           onPressBack={onPressBack}
+          onPressRole={onPressRole}
+          selectedRole={selectedRole}
         />
         <View style={styles.divider} />
         <View style={styles.deviceIdContainer}>

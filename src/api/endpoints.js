@@ -25,8 +25,11 @@ const endpoints = {
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
+    login: 'ZIX_APP_AUTHENTICATE_SRV/LoginSet',
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
     issuingStore: 'ZWHCAPN_SRV/ZWhCap',
+    verifyDealer: 'ZSDADEALVERIF_SRV/ZSDADealVerif',
+    generateOtp: 'ZIX_APP_AUTHENTICATE_SRV/OTPSet',
   },
   invoice: {
     getInvoice: 'ZSDAINVOICES_SRV/ZSDAInvoices',

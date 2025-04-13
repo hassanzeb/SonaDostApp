@@ -29,6 +29,8 @@ const RequestForApprovalView = ({
   onChangeText,
   onPressSave,
   data,
+  onPressApproveReject,
+  approveRejectLoading,
 }) => {
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
@@ -80,7 +82,7 @@ const RequestForApprovalView = ({
                   style={styles.button}
                   colors={COLORS.approvedButtonGradient}>
                   <Button
-                    onPress={() => {}}
+                    onPress={() => onPressApproveReject('02')}
                     buttonName={'Approve'}
                     containerStyle={styles.customButton}
                   />
@@ -89,7 +91,7 @@ const RequestForApprovalView = ({
                   colors={COLORS.rejectedButtonGradient}
                   style={styles.button}>
                   <Button
-                    onPress={() => {}}
+                    onPress={() => onPressApproveReject('03')}
                     buttonName={'Reject'}
                     containerStyle={styles.customButton}
                   />
@@ -109,7 +111,7 @@ const RequestForApprovalView = ({
           )}
         </View>
       )}
-      <LoadingModal show={remarksLoading} />
+      <LoadingModal show={remarksLoading || approveRejectLoading} />
     </ScrollView>
   );
 };

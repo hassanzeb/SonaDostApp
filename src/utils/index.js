@@ -1,3 +1,4 @@
+import Toast from 'react-native-toast-message';
 const getInitials = name => {
   if (!name) return '';
 
@@ -24,4 +25,12 @@ const formatNumber = amount => {
     });
 };
 
-export {getInitials, formatCurrency, formatNumber};
+const showToast = ({type, message}) => {
+  Toast.show({
+    type: type,
+    text1: type,
+    text2: message,
+  });
+};
+
+export {getInitials, formatCurrency, formatNumber, showToast};

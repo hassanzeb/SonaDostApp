@@ -1,23 +1,86 @@
 import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
+import {post} from '../api';
+import endpoints from '../api/endpoints';
+import {showToast} from '../utils';
 
 const useOTPVerifcationViewModal = ({route}) => {
-  const {email, type} = route?.params || {};
+  const {type, data} = route?.params || {};
   const [code, setCode] = useState('');
+  const [resendLoading, setResendLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const navigation = useNavigation();
-  const onPressResend = () => {};
-  const onPressVerify = () =>
-    type === 'reset'
-      ? navigation.replace('ResetPassword', {email})
-      : navigation.navigate('Login');
-  const onFillCode = text => setCode(text);
-  // const onPressBack = () =>
-  //   navigation.popTo(type === 'reset' ? 'ForgotPassword' : 'Signup');
+  const onPressResend = async () => {
+    try {
+      let apiData = {
+        ...data,
+      };
+      delete apiData.Password;
+      setResendLoading(true);
+      const res = await post(endpoints.account.generateOtp, apiData);
+      console.log(res);
+      if (res?.d?.Msg !== 'OK') {
+        throw new Error(res?.d?.Msg);
+      }
+      showToast({type: 'success', message: 'Otp resent'});
+    } catch (e) {
+      showToast({type: 'error', message: e?.message});
+    } finally {
+      setResendLoading(false);
+    }
+  };
+  const onPressVerify = async () => {
+    const apiData = {
+      ID: data?.ID,
+      Role: data?.Role,
+      UUID: data?.UUID,
+      Otp: code,
+      Type: data?.Type,
+    };
+    let _apiData = {
+      ID: data?.ID,
+      Role: data?.Role,
+      Password: data?.Password,
+    };
+    if (data?.Role == 'DEALER') {
+      _apiData.UUID = data?.UUID;
+    }
+    try {
+      if (!apiData?.Otp || apiData?.Otp?.length < 4) {
+        throw new Error('Please Enter Otp');
+      }
+      setLoading(true);
+      const res = await post(endpoints.account.generateOtp, apiData);
+      if (res?.d?.Msg == 'OK') {
+        if (type === 'reset') {
+          navigation.replace('ResetPassword', {data});
+          return;
+        }
+        const _res = await post(endpoints.account.signup, _apiData);
+        if (_res?.d?.MSG !== 'User Registered') {
+          throw new Error(_res?.d?.MSG);
+        }
+        showToast({type: 'success', message: 'Signup successful!'});
+        navigation.navigate('Login');
+        return;
+      }
+      throw new Error(res?.d?.Msg);
+    } catch (e) {
+      console.log('EEE', e);
+      showToast({type: 'error', message: e?.message});
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onFillCode = async _code => setCode(_code);
   const onPressBack = () => navigation.goBack();
 
   return {
     states: {
       code,
+      resendLoading,
+      loading,
     },
     functions: {
       onPressResend,

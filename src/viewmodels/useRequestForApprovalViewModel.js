@@ -9,6 +9,7 @@ const useRequestForApprovalViewModel = ({route}) => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState(null);
   const [remarksLoading, setRemarksLoading] = useState(false);
+  const [approveRejectLoading, setApproveRejectLoading] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -37,9 +38,9 @@ const useRequestForApprovalViewModel = ({route}) => {
       if (!data?.Remarks) {
         throw new Error('Please Enter Remarks to Save');
       }
+      setRemarksLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
       if (res) {
-   
       }
     } catch (e) {
       console.log('Error', e);
@@ -69,6 +70,37 @@ const useRequestForApprovalViewModel = ({route}) => {
       console.log('Error', e);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const onPressApproveReject = async Status => {
+    try {
+      let apiData = {
+        ReqId: data?.ReqId,
+        Product: data?.Product,
+        Customer: data?.Customer,
+        Deliverytype: data?.Location == '02' ? (data?.Store ? 'OC' : 'CC') : '',
+        PaymentMode: data?.PaymentMode,
+        SalesOfficer: data?.SalesOfficer,
+        Location: data?.Location,
+        Store: data?.Store,
+        Quantity: data?.Quantity,
+        Status,
+      };
+      if (data?.Remarks) {
+        apiData.Remarks = data?.Remarks;
+      }
+      if (data?.Location == '01') {
+        delete apiData.Store;
+      }
+      setApproveRejectLoading(true);
+      const res = await post(endpoints.sales.createOrderRequest, apiData);
+      console.log('RESS',res);
+      if (res) {
+      }
+    } catch (e) {
+    } finally {
+      setApproveRejectLoading(false);
     }
   };
 
@@ -116,11 +148,13 @@ const useRequestForApprovalViewModel = ({route}) => {
       getOrderDetails,
       loading,
       remarksLoading,
+      approveRejectLoading,
     },
     functions: {
       toggleAccordion,
       onChangeText,
       onPressSave,
+      onPressApproveReject,
     },
   };
 };

@@ -1,5 +1,4 @@
 import {StyleSheet} from 'react-native';
-import {fonts} from '../../assets/fonts';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 
@@ -35,7 +34,11 @@ const styles = StyleSheet.create({
   },
   label: {fontSize: vw * 4, color: COLORS.black + 88},
   timer: {fontSize: vw * 4, color: COLORS.black + 77},
-  resendButton: {justifyContent: 'center', alignItems: 'center'},
+  resendButton: {
+    marginTop: vh * 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   resend: {fontSize: vw * 4, color: COLORS.black},
 });
 export default styles;

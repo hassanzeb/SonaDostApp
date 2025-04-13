@@ -4,14 +4,13 @@ import useForgotPasswordViewModel from '../../viewmodels/useForgotPasswordViewMo
 
 const ForgotPassword = () => {
   const {states, functions} = useForgotPasswordViewModel();
-  const {email, sent, buttonText, heading, subHeading, urduText} = states;
-  const {onPressForgotPassword, onChangeText, onPressLogin, onPressBack} =
+  const {sent, buttonText, heading, subHeading, urduText, data, loading} =
+    states;
+  const {onPressForgotPassword, onPressLogin, onPressBack, setterForApiData} =
     functions;
   return (
     <ForgotPasswordView
-      email={email}
       onPressForgotPassword={onPressForgotPassword}
-      onChangeText={onChangeText}
       onPressLogin={onPressLogin}
       sent={sent}
       buttonText={buttonText}
@@ -19,6 +18,9 @@ const ForgotPassword = () => {
       subHeading={subHeading}
       urduText={urduText}
       onPressBack={onPressBack}
+      data={data}
+      setterForApiData={setterForApiData}
+      loading={loading}
     />
   );
 };

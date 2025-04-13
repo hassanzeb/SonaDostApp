@@ -16,6 +16,8 @@ const AuthView = ({
   urduText,
   onPressBack,
   loading,
+  onPressRole,
+  selectedRole,
 }) => {
   return (
     <View style={styles.container}>
@@ -28,6 +30,54 @@ const AuthView = ({
         </View>
       )}
       <View>
+        {selectedRole && (
+          <View style={styles.row}>
+            <TouchableOpacity
+              onPress={() => onPressRole('dealer')}
+              style={[
+                styles.singleTab,
+                {
+                  backgroundColor:
+                    selectedRole == 'dealer' ? COLORS.orange : COLORS.white,
+                },
+              ]}>
+              <DMSansRegular
+                style={[
+                  styles.tabText,
+                  {
+                    color:
+                      selectedRole == 'dealer' ? COLORS.white : COLORS.black,
+                  },
+                ]}
+                name={'Dealer'}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => onPressRole('salesOfficer')}
+              style={[
+                styles.singleTab,
+                {
+                  backgroundColor:
+                    selectedRole === 'salesOfficer'
+                      ? COLORS.orange
+                      : COLORS.white,
+                },
+              ]}>
+              <DMSansRegular
+                style={[
+                  styles.tabText,
+                  {
+                    color:
+                      selectedRole === 'salesOfficer'
+                        ? COLORS.white
+                        : COLORS.black,
+                  },
+                ]}
+                name={'Sales Officer'}
+              />
+            </TouchableOpacity>
+          </View>
+        )}
         <Image style={styles.image} source={icon} />
         <DMSansRegular name={heading} style={styles.title} />
         <DMSansRegular style={styles.text} name={subheading} />
@@ -101,5 +151,22 @@ const styles = StyleSheet.create({
     fontSize: vw * 4,
     marginBottom: vh * 0.5,
     color: COLORS.white,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    borderRadius: vw * 7,
+    marginTop: vh * 2,
+  },
+  singleTab: {
+    width: '48%',
+    marginRight: '2%',
+    borderRadius: vw * 7,
+    backgroundColor: COLORS.white,
+    paddingVertical: vh * 1.4,
+  },
+  tabText: {
+    fontSize: vh * 1.6,
   },
 });

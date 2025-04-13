@@ -14,6 +14,7 @@ const Signup = () => {
     data,
     deviceId,
     loading,
+    selectedRole,
   } = states;
   const {
     setpayload,
@@ -21,6 +22,7 @@ const Signup = () => {
     onPressBack,
     checkForError,
     setterForApiData,
+    onPressRole,
   } = functions;
   return (
     <SignupView
@@ -38,6 +40,8 @@ const Signup = () => {
       data={data}
       deviceId={deviceId}
       loading={loading}
+      onPressRole={onPressRole}
+      selectedRole={selectedRole}
     />
   );
 };

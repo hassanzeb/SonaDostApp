@@ -13,24 +13,27 @@ import {KeyboardAvoidingView, TouchableOpacity, View} from 'react-native';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const ForgotPasswordView = ({
-  email,
   onPressForgotPassword,
-  onChangeText,
   onPressLogin,
   onPressBack,
   buttonText,
   heading,
   subHeading,
+  data,
   urduText,
+  loading,
+  setterForApiData,
 }) => {
   const renderView = (
     <>
       <InputField
-        inputLabel="Email Address"
-        placeholder="Enter your email address"
-        setIcon={icons.mail}
-        onChangeText={onChangeText}
-        value={email}
+        inputLabel="Dealer/Sale Officer Id"
+        placeholder="Enter your Dealer/Sale Officer Id"
+        setIcon={icons.idCard}
+        keyboardType="number-pad"
+        error={data?.error_Id}
+        value={data?.Id}
+        onChangeText={text => setterForApiData('Id', text)}
       />
     </>
   );
@@ -51,6 +54,7 @@ const ForgotPasswordView = ({
             subheading={subHeading}
             buttonText={buttonText}
             icon={image}
+            loading={loading}
             urduText={urduText}
             onPressBack={onPressBack}
           />

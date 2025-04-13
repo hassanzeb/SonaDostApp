@@ -1,14 +1,10 @@
-import React from 'react';
+import React, {Fragment} from 'react';
 import {icons} from '../../assets/index.js';
 import {OtpInput} from 'react-native-otp-entry';
 import styles from './styles.js';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
-import {
-  AuthView,
-  DMSansRegular,
-  DMSansSemiBold,
-} from '../../components/index.js';
+import {AuthView, DMSansSemiBold, Loading} from '../../components/index.js';
 import {TouchableOpacity, View} from 'react-native';
 
 const OTPVerificationView = ({
@@ -16,26 +12,28 @@ const OTPVerificationView = ({
   onPressVerify,
   onFillCode,
   onPressBack,
+  loading = false,
+  resendLoading = false,
 }) => {
   const heading = 'OTP Verification';
   const subHeading = 'We’ve sent a code on your email address.';
   const urduText = 'ہم نے آپ کے ای میل پتے پر ایک کوڈ بھیج دیا ہے۔';
   const buttonText = 'Next';
   const renderView = (
-    <>
-      <OtpInput
-        numberOfDigits={4}
-        focusColor="green"
-        onFilled={onFillCode}
-        focusStickBlinkingDuration={500}
-        theme={{
-          containerStyle: styles.otpContainer,
-          pinCodeContainerStyle: styles.pinCodeContainer,
-          pinCodeTextStyle: styles.pinCodeText,
-          focusedPinCodeContainerStyle: styles.focusedInputStyle,
-        }}
-      />
-    </>
+    <OtpInput
+      numberOfDigits={4}
+      focusColor="green"
+      autoFocus
+      disabled={resendLoading}
+      onFilled={onFillCode}
+      focusStickBlinkingDuration={500}
+      theme={{
+        containerStyle: styles.otpContainer,
+        pinCodeContainerStyle: styles.pinCodeContainer,
+        pinCodeTextStyle: styles.pinCodeText,
+        focusedPinCodeContainerStyle: styles.focusedInputStyle,
+      }}
+    />
   );
   const image = icons.otpVerification;
   return (
@@ -48,19 +46,22 @@ const OTPVerificationView = ({
         subheading={subHeading}
         buttonText={buttonText}
         icon={image}
+        loading={loading}
         urduText={urduText}
         handlePress={onPressVerify}
         onPressBack={onPressBack}
       />
-      <View style={styles.counter}>
+      {/* <View style={styles.counter}>
         <DMSansSemiBold name={'Send code again:'} style={styles.label} />
         <DMSansRegular name={'00:20'} style={styles.timer} />
-      </View>
-      <View style={styles.resendButton}>
-        <TouchableOpacity onPress={onPressResend}>
+      </View> */}
+      {resendLoading ? (
+        <Loading size="small" />
+      ) : (
+        <TouchableOpacity onPress={onPressResend} style={styles.resendButton}>
           <DMSansSemiBold name={'Resend'} style={styles.resend} />
         </TouchableOpacity>
-      </View>
+      )}
     </LinearGradient>
   );
 };

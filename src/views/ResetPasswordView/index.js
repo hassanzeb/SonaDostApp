@@ -10,8 +10,6 @@ import SuccessModal from './component/SuccessModal.js';
 
 const ResetPasswordView = ({
   onPressReset,
-  setNewPassword,
-  setConfirmPassword,
   showModal,
   closeModal,
   onPressBack,
@@ -20,6 +18,9 @@ const ResetPasswordView = ({
   passwordValidationText,
   subHeading,
   urduText,
+  data,
+  loading,
+  setterForApiData
 }) => {
   const renderView = (
     <>
@@ -27,13 +28,17 @@ const ResetPasswordView = ({
         inputLabel="New Password"
         placeholder="Enter your new password"
         secureTextEntry
-        onChangeText={setNewPassword}
+        value={data?.password}
+        error={data?.error_password}
+        onChangeText={text => setterForApiData('password', text)}
       />
       <InputField
+        value={data?.confirmPassword}
+        error={data?.error_confirmPassword}
         inputLabel="Confirm Password"
         placeholder="Enter your new password"
         secureTextEntry
-        onChangeText={setConfirmPassword}
+        onChangeText={text => setterForApiData('confirmPassword', text)}
       />
       <View style={styles.requirements}>
         {passwordValidationText.map((text, index) => (
@@ -59,6 +64,7 @@ const ResetPasswordView = ({
           subheading={subHeading}
           buttonText={buttonText}
           icon={image}
+          loading={loading}
           urduText={urduText}
           handlePress={onPressReset}
           onPressBack={onPressBack}

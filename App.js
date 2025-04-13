@@ -5,6 +5,7 @@ import {Provider} from 'react-redux';
 import {persistor, store} from './src/redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import MainStack from './src/navigation/MainStack';
+import Toast from 'react-native-toast-message';
 
 const App = () => {
   return (
@@ -18,6 +19,7 @@ const App = () => {
           />
           <NavigationContainer>
             <MainStack />
+            <Toast />
           </NavigationContainer>
         </SafeAreaView>
       </PersistGate>

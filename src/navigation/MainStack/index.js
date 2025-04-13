@@ -28,17 +28,13 @@ const MainStack = () => {
   }, []);
 
   return (
-    <>
-      <Stack.Navigator screenOptions={{headerShown: false}}>
-        {!user ? (
-          <Stack.Screen name={'AuthStack'} component={AuthStack} />
-        ) : (
-          <Stack.Screen name={'DrawerStack'} component={DrawerStack} />
-        )}
-      </Stack.Navigator>
-
-      <ErrorModal />
-    </>
+    <Stack.Navigator screenOptions={{headerShown: false}}>
+      {!user ? (
+        <Stack.Screen name={'AuthStack'} component={AuthStack} />
+      ) : (
+        <Stack.Screen name={'DrawerStack'} component={DrawerStack} />
+      )}
+    </Stack.Navigator>
   );
 };
 export default MainStack;

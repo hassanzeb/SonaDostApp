@@ -10,38 +10,62 @@ const useSignupViewModel = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
   const {deviceId} = useSelector(state => state.auth);
+  const [selectedRole, setSelectedRole] = useState('dealer');
   const {
     checkForError,
     apiData: data,
+    resetStates,
     setterForApiData,
   } = useErrorHandlingHook({
-    dealerId: '',
+    id: '',
     password: '',
     confirmPassword: '',
   });
   const [loading, setLoading] = useState(false);
+
+  const onPressRole = role => {
+    setSelectedRole(role);
+    resetStates();
+  };
   const handleSubmit = async () => {
     try {
       const allowedToProceed = checkForError();
       if (allowedToProceed) {
         let apiData = {
-          ID: data?.dealerId,
-          Password: data?.password,
+          ID: data?.id,
+          Role: selectedRole === 'dealer' ? 'DEALER' : 'SALES_OFFICER',
           UUID: deviceId,
+          Type: '01',
         };
+        if (selectedRole !== 'dealer') {
+          delete apiData.UUID;
+        }
         if (data?.password !== data?.confirmPassword) {
           throw new Error('Password & Confirm Password must be same');
         }
         setLoading(true);
-        const res = await post(endpoints.account.signup, apiData);
-        if (res?.d?.MSG !== 'FAILED') {
-          navigation.replace('OtpVerification', {type: 'signup'});
-          return;
+        const res = await post(endpoints.account.generateOtp, apiData);
+        if (res?.d?.Msg === 'OK') {
+          let _valuesToSend = {
+            ID: data?.id,
+            Role: selectedRole === 'dealer' ? 'DEALER' : 'SALES_OFFICER',
+            UUID: deviceId,
+            Type: '01',
+            Password: data?.password,
+          };
+          if (selectedRole !== 'dealer') {
+            delete _valuesToSend.UUID;
+          }
+          navigation.replace('OtpVerification', {
+            type: 'signup',
+            data: _valuesToSend,
+          });
+        } else {
+          dispatch(setErrorModal({show: true, message: res?.d?.Msg}));
         }
-        throw new Error('Something went wrong, please try again');
       }
     } catch (e) {
-      dispatch(setErrorModal({show: true, message: e?.message}));
+      console.log('E,e', e);
     } finally {
       setLoading(false);
     }
@@ -69,12 +93,14 @@ const useSignupViewModel = () => {
       deviceId,
       data,
       loading,
+      selectedRole,
     },
     functions: {
       handleSubmit,
       onPressBack,
       checkForError,
       setterForApiData,
+      onPressRole,
     },
   };
 };

@@ -1,12 +1,50 @@
-import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
+import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
+import {post} from '../api';
+import endpoints from '../api/endpoints';
+import {useSelector} from 'react-redux';
+import {showToast} from '../utils';
 
-const useResetPasswordViewModal = () => {
+const useResetPasswordViewModal = ({navigation, route}) => {
+  const {deviceId} = useSelector(state => state.auth);
+  const {data: _data} = route?.params || {};
   const [showModal, setShowModal] = useState(false);
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const navigation = useNavigation();
-  const onPressReset = () => setShowModal(true);
+  const [loading, setLoading] = useState(false);
+  const {
+    checkForError,
+    apiData: data,
+    setterForApiData,
+  } = useErrorHandlingHook({
+    password: '',
+    confirmPassword: '',
+  });
+  const onPressReset = async () => {
+    try {
+      let apiData = {
+        ID: _data?.ID,
+        UUID: deviceId,
+        Password: data?.password,
+        Key: 'FP',
+      };
+      const isAllowedToProceed = checkForError();
+      if (isAllowedToProceed) {
+        if (data?.password !== data?.confirmPassword) {
+          throw new Error('Password & Confirm Password shoudl be same');
+        }
+        setLoading(true);
+        const res = await post(endpoints.account.signup, apiData);
+        if (res?.d?.MSG !== 'Password Updated') {
+          throw new Error(res?.d?.MSG);
+        }
+        navigation.replace('Login');
+        showToast({type: 'success', message: e?.message});
+      }
+    } catch (e) {
+      showToast({type: 'error', message: e?.message});
+    } finally {
+      setLoading(false);
+    }
+  };
   const closeModal = () => {
     setShowModal(false);
     navigation.navigate('Login');
@@ -32,14 +70,15 @@ const useResetPasswordViewModal = () => {
       subHeading,
       urduText,
       buttonText,
+      data,
+      loading,
       passwordValidationText,
     },
     functions: {
-      setNewPassword,
-      setConfirmPassword,
       onPressReset,
       closeModal,
       onPressBack,
+      setterForApiData,
     },
   };
 };

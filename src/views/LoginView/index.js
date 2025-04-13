@@ -23,16 +23,17 @@ const LoginView = ({
   urduText,
   subHeading,
   setterForApiData,
+  loading,
 }) => {
   const renderView = (
     <>
       <InputField
-        inputLabel="Dealer ID"
-        placeholder="Enter Dealer ID"
+        inputLabel="ID"
+        placeholder="Enter ID"
         setIcon={icons.idCard}
-        value={data?.dealerId}
-        error={data?.error_dealerId}
-        onChangeText={text => setterForApiData('dealerId', text)}
+        value={data?.Id}
+        error={data?.error_Id}
+        onChangeText={text => setterForApiData('Id', text)}
       />
       <InputField
         inputLabel="Password"
@@ -65,6 +66,7 @@ const LoginView = ({
             subheading={subHeading}
             buttonText={buttonText}
             urduText={urduText}
+            loading={loading}
             handlePress={onPressLogin}
           />
           <View style={styles.biometricContainer}>

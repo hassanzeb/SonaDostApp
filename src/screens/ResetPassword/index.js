@@ -2,8 +2,8 @@ import React from 'react';
 import ResetPasswordView from '../../views/ResetPasswordView';
 import useResetPasswordViewModal from '../../viewmodels/useResetPasswordViewModal';
 
-const ResetPassword = () => {
-  const {states, functions} = useResetPasswordViewModal();
+const ResetPassword = ({navigation, route}) => {
+  const {states, functions} = useResetPasswordViewModal({navigation, route});
   const {
     showModal,
     buttonText,
@@ -11,6 +11,8 @@ const ResetPassword = () => {
     passwordValidationText,
     subHeading,
     urduText,
+    data,
+    loading,
   } = states;
   const {
     setNewPassword,
@@ -18,6 +20,7 @@ const ResetPassword = () => {
     onPressReset,
     closeModal,
     onPressBack,
+    setterForApiData,
   } = functions;
   return (
     <ResetPasswordView
@@ -32,6 +35,9 @@ const ResetPassword = () => {
       passwordValidationText={passwordValidationText}
       subHeading={subHeading}
       urduText={urduText}
+      setterForApiData={setterForApiData}
+      data={data}
+      loading={loading}
     />
   );
 };

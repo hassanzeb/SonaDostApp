@@ -6,7 +6,8 @@ const Login = () => {
   const {functions, states} = useLoginViewModel();
   const {onPressLogin, onPressSignUp, onPressForgotPassword, setterForApiData} =
     functions;
-  const {deviceId, buttonText, heading, subHeading, urduText, data} = states;
+  const {deviceId, buttonText, heading, subHeading, urduText, data, loading} =
+    states;
   return (
     <LoginView
       deviceId={deviceId}
@@ -18,6 +19,7 @@ const Login = () => {
       onPressSignUp={onPressSignUp}
       setterForApiData={setterForApiData}
       data={data}
+      loading={loading}
       onPressForgotPassword={onPressForgotPassword}
     />
   );
