@@ -1,5 +1,4 @@
 import axios from 'axios';
-import {store} from '../redux';
 import {EventRegister} from 'react-native-event-listeners';
 import {BASE_URL, PASSWORD, USER_NAME} from '../../config';
 const api = axios.create({
