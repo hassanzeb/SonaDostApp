@@ -22,6 +22,7 @@ const endpoints = {
       `ZSDASALEPREVYRNEW_SRV/ZSDASalePrevYrNew('${custCode}')`,
     createOrderRequest: `ZIX_SO_REQ_SRV/SalesOrderRequestLogSet`,
     createOrder: 'ZIX_SO_SRV/SALESORDERSet',
+    getPaymentTerms: 'ZIX_PAYMENT_TERMS_SRV/GetPaytermSet',
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',

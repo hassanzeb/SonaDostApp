@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
   header: {
     textAlign: 'left',
     fontSize: vw * 4.5,
-    marginBottom: vh * 1.5,
+    marginVertical: vh * 1.5,
   },
   accordion: {
     backgroundColor: COLORS.white,
@@ -99,6 +99,12 @@ const styles = StyleSheet.create({
     height: '50%',
     width: '50%',
     resizeMode: 'contain',
+  },
+  multineLineRow: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
   },
 });
 

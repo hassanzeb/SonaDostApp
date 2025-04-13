@@ -14,7 +14,6 @@ const TopUpRequest = () => {
     billId,
   } = states;
   const {handleTopUpRequest, handleCloseModal, setterForApiData} = functions;
-
   return (
     <TopUpRequestView
       data={data}

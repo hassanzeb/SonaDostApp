@@ -11,7 +11,7 @@ import styles from './style';
 import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
-import {SuccessModal} from './component';
+import {SingleTermView, SuccessModal} from './component';
 
 const OrderSummaryView = ({
   toggleAccordion,
@@ -28,6 +28,9 @@ const OrderSummaryView = ({
   onSelectFi,
   data,
   createOrderLoading = false,
+  paymentTerms,
+  selectedTerm,
+  onPressTerm,
 }) => {
   const flatListHeader = () => (
     <>
@@ -52,6 +55,23 @@ const OrderSummaryView = ({
           />
         )}
       </View>
+      {data?.PaymentMode === '02' && (
+        <Fragment>
+          <DMSansSemiBold style={styles.header} name="Payment Terms" />
+          <View style={styles.multineLineRow}>
+            {paymentTerms?.map((term, index) => (
+              <SingleTermView
+                term={term?.Pay_Term}
+                selectedTerm={selectedTerm}
+                onPressTerm={() => onPressTerm(term)}
+                name={term?.Description}
+                key={index}
+              />
+            ))}
+          </View>
+        </Fragment>
+      )}
+
       <DMSansSemiBold style={styles.header} name="Attached FI" />
     </>
   );

@@ -32,6 +32,7 @@ const SingleRequestView = ({
   topButtonIconTintColor,
   topButtonTextColor,
   topButtonColor,
+  topSideButtonStyle,
 }) => {
   return (
     <LinearGradient
@@ -54,7 +55,7 @@ const SingleRequestView = ({
           </View>
         </View>
         <LinearGradient
-          style={styles.topSideButton}
+          style={[styles.topSideButton, topSideButtonStyle]}
           colors={
             topButtonColor
               ? topButtonColor
@@ -84,7 +85,7 @@ const SingleRequestView = ({
                       ? topButtonTextColor
                       : disableTopRightButton
                       ? COLORS.black + '88'
-                      : COLORS.black,
+                      : COLORS.white,
                   },
                 ]}
                 name={topSideButtonName}
@@ -99,7 +100,6 @@ const SingleRequestView = ({
           <Image style={styles.leftIcon} source={leftIcon} />
           <View>
             <DMSansMedium style={styles.title} name={leftTitle ?? '--'} />
-
             <View style={styles.simpleRow}>
               {smallCirlceIcon && (
                 <View
@@ -257,8 +257,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.borderColor,
   },
   smallCirlceIcon: {
-    height: '60%',
-    width: '60%',
+    height: '50%',
+    width: '50%',
     resizeMode: 'contain',
   },
   lastRowLeftTitle: {

@@ -33,6 +33,7 @@ const useResetPasswordViewModal = ({navigation, route}) => {
         }
         setLoading(true);
         const res = await post(endpoints.account.signup, apiData);
+        console.log('RESs');
         if (res?.d?.MSG !== 'Password Updated') {
           throw new Error(res?.d?.MSG);
         }
@@ -40,6 +41,7 @@ const useResetPasswordViewModal = ({navigation, route}) => {
         showToast({type: 'success', message: e?.message});
       }
     } catch (e) {
+      console.log('E', e);
       showToast({type: 'error', message: e?.message});
     } finally {
       setLoading(false);

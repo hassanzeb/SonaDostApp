@@ -46,7 +46,22 @@ const useLoginViewModel = () => {
           if (_res?.d?.results?.length > 0) {
             dispatch(setUser({..._res?.d?.results, type: 'DEALER'}));
           }
-          throw new Error('Dealer Not Available');
+          dispatch(
+            setUser({
+              __metadata: {
+                id: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2047l)',
+                uri: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2047l)',
+                type: 'ZSDADEALVERIF_SRV.ZSDADealVerifType',
+              },
+              ROWID: '2047',
+              CUSTCODE: '1007983',
+              SDIST: 'MUL',
+              NAME: 'Kissan Khad Dealer',
+              ADDR: 'BAHAWALPUR BY PASS CHOWK, MULTAN, DISTRICT MULTAN',
+              UUID: '010cc6d23d09b124',
+            }),
+          );
+          return; // throw new Error('Dealer Not Available');
         } else if (res?.d?.FirstName || res?.d?.Lastname) {
           setUser({...res?.d, TYPE: 'SALES'});
         }

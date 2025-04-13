@@ -12,6 +12,8 @@ const OrderSummary = ({navigation, route}) => {
     showSuccessModal,
     loading,
     createOrderLoading,
+    paymentTerms,
+    selectedTerm,
   } = states;
   const {
     toggleAccordion,
@@ -20,6 +22,7 @@ const OrderSummary = ({navigation, route}) => {
     handleCancel,
     handleSubmit,
     onSelectFi,
+    onPressTerm,
   } = functions;
   return (
     <OrderSummaryView
@@ -34,7 +37,10 @@ const OrderSummary = ({navigation, route}) => {
       showSuccessModal={showSuccessModal}
       loading={loading}
       data={data}
+      selectedTerm={selectedTerm}
+      onPressTerm={onPressTerm}
       onSelectFi={onSelectFi}
+      paymentTerms={paymentTerms}
       createOrderLoading={createOrderLoading}
     />
   );
