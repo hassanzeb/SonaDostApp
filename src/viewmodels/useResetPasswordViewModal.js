@@ -24,7 +24,7 @@ const useResetPasswordViewModal = ({navigation, route}) => {
         ID: _data?.ID,
         UUID: deviceId,
         Password: data?.password,
-        Key: 'FP',
+        KEY: 'FP',
       };
       const isAllowedToProceed = checkForError();
       if (isAllowedToProceed) {
@@ -33,15 +33,13 @@ const useResetPasswordViewModal = ({navigation, route}) => {
         }
         setLoading(true);
         const res = await post(endpoints.account.signup, apiData);
-        console.log('RESs');
         if (res?.d?.MSG !== 'Password Updated') {
           throw new Error(res?.d?.MSG);
         }
         navigation.replace('Login');
-        showToast({type: 'success', message: e?.message});
+        showToast({type: 'success', message: 'Password Reset'});
       }
     } catch (e) {
-      console.log('E', e);
       showToast({type: 'error', message: e?.message});
     } finally {
       setLoading(false);

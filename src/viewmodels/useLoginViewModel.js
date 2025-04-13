@@ -63,7 +63,7 @@ const useLoginViewModel = () => {
           );
           return; // throw new Error('Dealer Not Available');
         } else if (res?.d?.FirstName || res?.d?.Lastname) {
-          setUser({...res?.d, TYPE: 'SALES'});
+          dispatch(setUser({...res?.d, TYPE: 'SALES'}));
         }
       }
     } catch (e) {
