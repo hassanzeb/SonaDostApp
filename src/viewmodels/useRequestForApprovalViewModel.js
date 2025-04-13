@@ -1,0 +1,127 @@
+import {useCallback, useState} from 'react';
+import {get, post} from '../api';
+import endpoints from '../api/endpoints';
+import {useFocusEffect} from '@react-navigation/native';
+
+const useRequestForApprovalViewModel = ({route}) => {
+  const item = route?.params || {};
+  const [isOrderExpanded, setIsOrderExpanded] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState(null);
+  const [remarksLoading, setRemarksLoading] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      getSoRequestDetails();
+    }, []),
+  );
+
+  const onPressSave = async () => {
+    let apiData = {
+      ReqId: data?.ReqId,
+      Product: data?.Product,
+      Customer: data?.Customer,
+      Deliverytype: data?.Location == '02' ? (data?.Store ? 'OC' : 'CC') : '',
+      PaymentMode: data?.PaymentMode,
+      SalesOfficer: data?.SalesOfficer,
+      Location: data?.Location,
+      Store: data?.Store,
+      Quantity: data?.Quantity,
+      Status: data?.Status,
+      Remarks: data?.Remarks,
+    };
+    if (data?.Location == '01') {
+      delete apiData.Store;
+    }
+    try {
+      if (!data?.Remarks) {
+        throw new Error('Please Enter Remarks to Save');
+      }
+      const res = await post(endpoints.sales.createOrderRequest, apiData);
+      if (res) {
+   
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setRemarksLoading(false);
+    }
+  };
+
+  const onChangeText = text => {
+    let temp = {...data};
+    temp.Remarks = text?.trim();
+    setData(temp);
+  };
+
+  const getSoRequestDetails = async () => {
+    try {
+      let apiData = {
+        $filter: `ReqId eq '${item?.ReqId}' `,
+        $format: 'json',
+      };
+      setLoading(true);
+      const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
+      if (res?.d?.results?.length > 0) {
+        setData(res?.d?.results[0]);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getDealerDetails = [
+    {label: 'Request ID:', value: data?.ReqId ?? '--'},
+    {label: 'Dealer Name:', value: data?.CustomerDesc ?? '--'},
+    {label: 'Dealer Code:', value: data?.Customer ?? '--'},
+    {label: 'Requested Date:', value: data?.Createon ?? '--'},
+    {label: 'Time:', value: data?.Createtime ?? '--'},
+    {label: 'Dealer Quota:', value: 'View Quota', isLink: true},
+  ];
+
+  const getOrderDetails = [
+    {
+      label: 'Order Type:',
+      value:
+        data?.PaymentMode === '01'
+          ? 'Cash'
+          : data?.PaymentMode === '02'
+          ? 'Credit'
+          : 'DCF',
+    },
+    {label: 'Product:', value: data?.ProductDesc ?? '--'},
+    {label: 'Quantity (Bag):', value: data?.Quantity ?? '--'},
+    {label: 'Price (Bag):', value: data?.Price},
+    {label: 'Location:', value: data?.Location == '02' ? 'Warehouse' : 'Plant'},
+    {
+      label: 'Delivery Type:',
+      value: data?.Store ? 'Company Carriage' : 'Own Carriage',
+    },
+    {
+      label: 'Grand Total:',
+      value: data?.Price,
+      isBold: true,
+    },
+  ];
+  const toggleAccordion = () => {
+    setIsOrderExpanded(prev => !prev);
+  };
+  return {
+    states: {
+      data,
+      isOrderExpanded,
+      getDealerDetails,
+      getOrderDetails,
+      loading,
+      remarksLoading,
+    },
+    functions: {
+      toggleAccordion,
+      onChangeText,
+      onPressSave,
+    },
+  };
+};
+export default useRequestForApprovalViewModel;

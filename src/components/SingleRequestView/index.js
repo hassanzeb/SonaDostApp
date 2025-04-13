@@ -1,0 +1,278 @@
+import React from 'react';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import {COLORS} from '../../theme/colors';
+import {vh, vw} from '../../theme/dimenstion';
+import DMSansMedium from '../DMSansMedium';
+import DMSansBold from '../DMSansBold';
+
+const SingleRequestView = ({
+  iconInCircleView,
+  title,
+  titleValue,
+  topSideButtonName,
+  leftIcon,
+  leftTitle,
+  leftTitleValue,
+  rightTitle,
+  rightTitleValue,
+  circleColor,
+  rightIcon,
+  smallCirlceIcon,
+  onPressButton,
+  lastRowLeftTitle,
+  lastRowLeftTitleValue,
+  lastRowRightTitleValue,
+  lastRowRightIcon,
+  onPressLastRowRightButton,
+  showLastRightButton,
+  disableTopRightButton,
+  titleStyle = {},
+  topButtonIcon,
+  topButtonIconTintColor,
+  topButtonTextColor,
+  topButtonColor,
+}) => {
+  return (
+    <LinearGradient
+      style={styles.container}
+      colors={[COLORS.summaryTopGradient, COLORS.white]}>
+      <View style={styles.row}>
+        <View style={styles.simpleRow}>
+          <View style={styles.circleView}>
+            <Image style={styles.iconInCircle} source={iconInCircleView} />
+          </View>
+          <View>
+            <DMSansMedium
+              style={[styles.title, titleStyle]}
+              name={title ?? '--'}
+            />
+            <DMSansBold
+              style={[styles.title, titleStyle]}
+              name={titleValue ?? '--'}
+            />
+          </View>
+        </View>
+        <LinearGradient
+          style={styles.topSideButton}
+          colors={
+            topButtonColor
+              ? topButtonColor
+              : disableTopRightButton
+              ? COLORS.disabledButton
+              : COLORS.buttonGradient
+          }>
+          <TouchableOpacity
+            disabled={disableTopRightButton}
+            onPress={onPressButton}
+            activeOpacity={0.8}>
+            <View style={styles.simpleRow}>
+              {topButtonIcon && (
+                <Image
+                  style={[
+                    styles.topButtonIconStyle,
+                    {tintColor: topButtonIconTintColor},
+                  ]}
+                  source={topButtonIcon}
+                />
+              )}
+              <DMSansBold
+                style={[
+                  styles.topSideButtonName,
+                  {
+                    color: topButtonTextColor
+                      ? topButtonTextColor
+                      : disableTopRightButton
+                      ? COLORS.black + '88'
+                      : COLORS.black,
+                  },
+                ]}
+                name={topSideButtonName}
+              />
+            </View>
+          </TouchableOpacity>
+        </LinearGradient>
+      </View>
+      <View style={styles.singleLineView} />
+      <View style={styles.row}>
+        <View style={styles.simpleRow}>
+          <Image style={styles.leftIcon} source={leftIcon} />
+          <View>
+            <DMSansMedium style={styles.title} name={leftTitle ?? '--'} />
+
+            <View style={styles.simpleRow}>
+              {smallCirlceIcon && (
+                <View
+                  style={[
+                    styles.smallCirlceView,
+                    {backgroundColor: circleColor},
+                  ]}>
+                  <Image
+                    style={styles.smallCirlceIcon}
+                    source={smallCirlceIcon}
+                  />
+                </View>
+              )}
+              <DMSansBold
+                style={[
+                  styles.leftTtileValue,
+                  !smallCirlceIcon && {marginLeft: vw * 2},
+                ]}
+                name={leftTitleValue}
+              />
+            </View>
+          </View>
+        </View>
+        <View style={styles.verticalLine} />
+        <View style={styles.simpleRow}>
+          <Image style={styles.leftIcon} source={rightIcon} />
+          <View>
+            <DMSansMedium style={styles.title} name={rightTitle ?? '--'} />
+            <View style={styles.simpleRow}>
+              <DMSansBold
+                style={styles.leftTtileValue}
+                name={rightTitleValue}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+      <View style={styles.singleLineView} />
+      <View style={styles.row}>
+        <View style={styles.simpleRow}>
+          <DMSansMedium
+            style={styles.lastRowLeftTitle}
+            name={lastRowLeftTitle}
+          />
+          <DMSansBold
+            style={[styles.lastRowLeftTitle, {marginLeft: vw, width: '50%'}]}
+            name={lastRowLeftTitleValue}
+          />
+        </View>
+        {showLastRightButton && (
+          <TouchableOpacity
+            onPress={onPressLastRowRightButton}
+            activeOpacity={0.8}
+            style={styles.simpleRow}>
+            <Image style={styles.lastRowRightIcon} source={lastRowRightIcon} />
+            <DMSansBold
+              style={[styles.lastRowLeftTitle, {marginLeft: vw}]}
+              name={lastRowRightTitleValue}
+            />
+          </TouchableOpacity>
+        )}
+      </View>
+    </LinearGradient>
+  );
+};
+export default SingleRequestView;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: vw * 3,
+    paddingVertical: vh * 2,
+    borderRadius: vw * 3,
+    shadowColor: COLORS.black,
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+    elevation: 3,
+    marginVertical: vh,
+  },
+  row: {
+    flexDirection: 'row',
+    width: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  simpleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  circleView: {
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+    elevation: 3,
+    height: vw * 9,
+    width: vw * 9,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: COLORS.white,
+    borderRadius: (vw * 9) / 2,
+  },
+  iconInCircle: {
+    height: '60%',
+    width: '60%',
+    resizeMode: 'contain',
+  },
+  title: {
+    textAlign: 'left',
+    marginVertical: vh * 0.2,
+    fontSize: vh * 1.5,
+    marginLeft: vw * 2,
+  },
+  topSideButton: {
+    borderRadius: vw * 4,
+    paddingVertical: vh * 0.4,
+    paddingHorizontal: vw * 3,
+  },
+  topSideButtonName: {
+    fontSize: vh * 1.4,
+    color: COLORS.white,
+  },
+  singleLineView: {
+    width: '100%',
+    height: vh * 0.2,
+    marginVertical: vh,
+    backgroundColor: COLORS.borderColor,
+  },
+  leftIcon: {
+    height: vh * 3,
+    width: vw * 6,
+    resizeMode: 'contain',
+  },
+  smallCirlceView: {
+    marginLeft: vw * 2,
+    height: vw * 3.2,
+    width: vw * 3.2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: COLORS.darkGreen,
+    borderRadius: (vw * 3.2) / 2,
+  },
+  leftTtileValue: {
+    marginLeft: vw,
+    fontSize: vh * 1.5,
+  },
+  verticalLine: {
+    height: vh * 2,
+    width: vw * 0.4,
+    backgroundColor: COLORS.borderColor,
+  },
+  smallCirlceIcon: {
+    height: '60%',
+    width: '60%',
+    resizeMode: 'contain',
+  },
+  lastRowLeftTitle: {
+    fontSize: vh * 1.45,
+    textAlign: 'left',
+  },
+  lastRowRightIcon: {
+    height: vh * 2,
+    width: vw * 5,
+    resizeMode: 'contain',
+  },
+  topButtonIconStyle: {
+    height: vh,
+    width: vw * 5,
+    resizeMode: 'contain',
+  },
+});

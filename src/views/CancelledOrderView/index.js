@@ -1,0 +1,44 @@
+import React from 'react';
+import {View, FlatList} from 'react-native';
+import styles from './styles';
+import {
+  DetailsContainer,
+  IconButton,
+  NoNotificationFound,
+} from '../../components';
+import {icons} from '../../assets';
+
+const CancelledOrderView = ({data, getDetails, toggleAccordion}) => {
+  const renderItem = ({item, index}) => {
+    return (
+      <DetailsContainer
+        totalPendingIcon={icons.tickCircle}
+        expandable
+        showSerialNumber
+        title={'Sales Order'}
+        details={getDetails(item)}
+        index={index}
+        description={item?.description}
+        read={item?.read}
+        onToggle={() => toggleAccordion(index)}
+        issuedDate={item?.issuedDate}
+        isExpanded={item?.isOpen}
+      />
+    );
+  };
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={data}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={item => item.id.toString()}
+        renderItem={renderItem}
+        ListEmptyComponent={
+          <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+        }
+      />
+    </View>
+  );
+};
+
+export default CancelledOrderView;
