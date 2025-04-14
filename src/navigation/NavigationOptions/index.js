@@ -74,6 +74,7 @@ const englishTitles = {
   RequestForApproval: 'Request For Approval',
   QuotaSummary: 'Quota Summary',
   AvailableQuota: 'Available Quota',
+  ProductWiseQouta: 'Dealer/Product Wise Quota',
 };
 
 const urduTitles = {
@@ -127,15 +128,18 @@ const urduTitles = {
 };
 
 const returnTitle = props => {
-  if (props?.route?.name == 'OrderRequests') {
-    if (props?.route?.params?.status == '01') {
+  if (props?.route?.name === 'OrderRequests') {
+    if (props?.route?.params?.status === '01') {
       return 'New Request Summary';
     }
-    if (props?.route?.params?.status == '02') {
+    if (props?.route?.params?.status === '02') {
       return 'Approve Request Summary';
     }
-    return 'Rejected Request Summry';
+    if (props?.route?.params?.status === '03') {
+      return 'Rejected Request Summry';
+    }
   }
+
   return englishTitles[props?.route?.name];
 };
 const CustomHeader = props => {

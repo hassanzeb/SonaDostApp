@@ -2,12 +2,7 @@ import {TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
-import {
-  DMSansBold,
-  DMSansRegular,
-  InputField,
-  TableView,
-} from '../../components';
+import {DMSansBold, InputField, TableView} from '../../components';
 import styles from './styles';
 import {icons} from '../../assets';
 
@@ -24,17 +19,17 @@ const ProductWiseQoutaView = ({
         <LinearGradient
           style={styles.buttonLayout}
           colors={
-            qoutaType === 'ByProduct'
+            qoutaType === 'Product'
               ? COLORS.orangeGradient
               : [COLORS.white, COLORS.white]
           }>
           <TouchableOpacity
             style={styles.button}
-            onPress={() => handlePress('ByProduct')}>
+            onPress={() => handlePress('Product')}>
             <DMSansBold
               style={[
                 styles.buttonText,
-                qoutaType === 'ByProduct' ? {color: COLORS.white} : null,
+                qoutaType === 'Product' ? {color: COLORS.white} : null,
               ]}
               name="By Product"
             />
@@ -43,17 +38,17 @@ const ProductWiseQoutaView = ({
         <LinearGradient
           style={styles.buttonLayout}
           colors={
-            qoutaType === 'ByDealer'
+            qoutaType === 'Dealer'
               ? COLORS.orangeGradient
               : [COLORS.white, COLORS.white]
           }>
           <TouchableOpacity
             style={styles.button}
-            onPress={() => handlePress('ByDealer')}>
+            onPress={() => handlePress('Dealer')}>
             <DMSansBold
               style={[
                 styles.buttonText,
-                qoutaType === 'ByDealer' ? {color: COLORS.white} : null,
+                qoutaType === 'Dealer' ? {color: COLORS.white} : null,
               ]}
               name="By Dealer"
             />

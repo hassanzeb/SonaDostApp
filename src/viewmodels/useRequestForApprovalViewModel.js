@@ -127,7 +127,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     {label: 'Dealer Code:', value: data?.Customer ?? '--'},
     {label: 'Requested Date:', value: data?.Createon ?? '--'},
     {label: 'Time:', value: data?.Createtime ?? '--'},
-    {label: 'Dealer Quota:', value: 'View Quota', isLink: true},
+    // {label: 'Dealer Quota:', value: 'View Quota', isLink: true},
   ];
 
   const getOrderDetails = [

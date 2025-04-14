@@ -1,7 +1,14 @@
-import {useState} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
+import {useCallback, useState} from 'react';
 
-const useProductWiseQoutaViewModel = () => {
-  const [qoutaType, setQoutaType] = useState('ByProduct');
+const useProductWiseQoutaViewModel = ({route, navigation}) => {
+  const {type} = route?.params || {};
+  const [qoutaType, setQoutaType] = useState(type);
+  useFocusEffect(
+    useCallback(() => {
+      setQoutaType(type);
+    }, [type]),
+  );
   const dealerHeaders = [
     {name: 'Dealer Name', key: 'dealer'},
     {name: 'Allocated', key: 'allocated'},
@@ -82,7 +89,7 @@ const useProductWiseQoutaViewModel = () => {
   };
   return {
     states: {
-      headers: qoutaType === 'ByDealer' ? dealerHeaders : productHeaders,
+      headers: qoutaType === 'Dealer' ? dealerHeaders : productHeaders,
       data,
       qoutaType,
     },

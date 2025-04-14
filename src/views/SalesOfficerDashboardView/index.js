@@ -4,19 +4,15 @@ import styles from './styles';
 import {DMSansBold, DMSansMedium, LoadingModal} from '../../components';
 import {
   ProductWiseChart,
-  QuotaOverviewChart,
   SaleOrdersChart,
   SalesPieChart,
   SingleOverview,
 } from './components';
 import {icons} from '../../assets';
-
 const SalesOfficerDashboardView = ({
   data,
   newOrderData,
   approvedData,
-  allocatedQuotaData,
-  usedQuotaData,
   productWiseData,
   salesPieData,
   onPressTile,
@@ -25,7 +21,7 @@ const SalesOfficerDashboardView = ({
   loading,
 }) => {
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
       <View style={[styles.row, styles.alignOnRight]}>
         <DMSansBold
           style={styles.nameHeading}

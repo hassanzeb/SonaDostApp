@@ -12,19 +12,13 @@ import Tabs from '../TabNavigator';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
-import {
-  DMSansBold,
-  DMSansMedium,
-  DMSansRegular,
-  DMSansSemiBold,
-} from '../../components';
+import {DMSansMedium, DMSansRegular, DMSansSemiBold} from '../../components';
 import NavigationOptions from '../NavigationOptions';
 import AccountBalance from '../../screens/AccountBalance';
 import AboutApp from '../../screens/AboutApp';
 import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
 import {useDispatch, useSelector} from 'react-redux';
-import {getInitials} from '../../utils';
 import SalesOfficerStack from '../SalesOfficerStack';
 import {setUser} from '../../redux/authSlice';
 const DrawerStack = () => {
@@ -121,6 +115,72 @@ const DrawerStack = () => {
     },
   ];
 
+  const salesRoute = [
+    {
+      id: 1,
+      route: 'Home',
+      name: 'Home',
+      icon: drawerIcons.drawerHome,
+      mainParent: 'SalesOfficerStack',
+      stChild: 'SalesOfficerStack',
+    },
+    {
+      id: 2,
+      route: 'Home',
+      name: 'New Request',
+      icon: icons.newRequest,
+      mainParent: 'SalesOfficerStack',
+      stChild: 'OrderRequests',
+      params: {status: '01'},
+    },
+    {
+      id: 3,
+      route: 'Home',
+      name: 'Approve Request',
+      icon: icons.approvedRequest,
+      mainParent: 'SalesOfficerStack',
+      stChild: 'OrderRequests',
+      params: {status: '02'},
+    },
+    {
+      id: 4,
+      route: 'Home',
+      name: 'Rejected Request',
+      icon: icons.rejectedRequest,
+      mainParent: 'SalesOfficerStack',
+      stChild: 'OrderRequests',
+      params: {status: '03'},
+    },
+    {
+      id: 5,
+      route: 'Home',
+      name: 'Quota Summary By Dealer',
+      icon: icons.idCard,
+      mainParent: 'SalesOfficerStack',
+      stChild: 'ProductWiseQouta',
+      params: {type: 'Dealer'},
+    },
+    {
+      id: 5,
+      route: 'Home',
+      name: 'Quota Summary By Product',
+      icon: icons.idCard,
+      mainParent: 'SalesOfficerStack',
+      stChild: 'ProductWiseQouta',
+      params: {type: 'Product'},
+    },
+  ];
+
+  const handleRoutes = () => {
+    if (user?.TYPE === 'SALES') {
+      return salesRoute;
+    }
+    if (user?.TYPE === 'DEALER') {
+      return routes;
+    }
+    return routes;
+  };
+
   const DrawerContent = ({navigation}) => {
     return (
       <LinearGradient style={styles.container} colors={COLORS.drawerColor}>
@@ -135,8 +195,8 @@ const DrawerStack = () => {
         <ScrollView
           contentContainerStyle={styles.contentContainerStyle}
           showsVerticalScrollIndicator={false}>
-          {routes?.length > 0 &&
-            routes?.map((route, index) => (
+          {handleRoutes()?.length > 0 &&
+            handleRoutes()?.map((route, index) => (
               <TouchableOpacity
                 onPress={() => {
                   if (route?.url) {
@@ -156,6 +216,13 @@ const DrawerStack = () => {
                     });
                     return;
                   }
+                  if (route?.mainParent && route?.stChild && route?.params) {
+                    navigation.navigate(route?.mainParent, {
+                      screen: route?.stChild,
+                      params: route?.params,
+                    });
+                    return;
+                  }
                   navigation.navigate(route?.mainParent, {
                     screen: route?.stChild,
                   });
@@ -168,27 +235,28 @@ const DrawerStack = () => {
                 <DMSansSemiBold style={styles.title} name={route?.name} />
               </TouchableOpacity>
             ))}
+        </ScrollView>
+        <View style={styles.marginLeft}>
+          <DMSansSemiBold
+            style={[styles.dealerName, {fontSize: vh * 1.7}]}
+            name={
+              user?.TYPE !== 'DEALER'
+                ? `${user?.FirstName} ${user?.Lastname}`
+                : user?.NAME ?? '--'
+            }
+          />
+          <DMSansMedium
+            style={[styles.dealerName, {fontSize: vh * 1.7, marginTop: vh}]}
+            name={'Sale Officer'}
+          />
 
-          <View style={styles.row}>
-            <View style={styles.nameBreaker}>
-              <View style={styles.innerCircle}>
-                <DMSansBold
-                  style={styles.brokenName}
-                  name={user?.NAME ? getInitials(user?.NAME) : '--'}
-                />
-              </View>
-            </View>
-            <View style={styles.marginLeft}>
-              <DMSansMedium
-                style={[styles.dealerName, {fontSize: vh * 1.7}]}
-                name={user?.NAME ?? '--'}
-              />
-              <DMSansRegular
-                style={styles.dealerName}
-                name={`Dealer Code:${user?.CUSTCODE ?? '--'}`}
-              />
-            </View>
-          </View>
+          {user?.TYPE === 'DEALER' && (
+            <DMSansRegular
+              style={styles.dealerName}
+              name={`Dealer Code:${user?.CUSTCODE ?? '--'}`}
+            />
+          )}
+
           <TouchableOpacity
             onPress={() => {
               dispatch(setUser(null));
@@ -198,7 +266,7 @@ const DrawerStack = () => {
             <Image style={styles.icon} source={drawerIcons.drawerLogout} />
             <DMSansSemiBold style={styles.title} name={'Logout'} />
           </TouchableOpacity>
-        </ScrollView>
+        </View>
       </LinearGradient>
     );
   };
@@ -244,10 +312,10 @@ const DrawerStack = () => {
 
   const returnStackBasedOnRole = () => {
     if (user?.TYPE === 'SALES') {
-      return stackToRender?.filter(stack => stack?.type == 'SALES');
+      return stackToRender?.filter(stack => stack?.type === 'SALES');
     }
     if (user?.TYPE === 'DEALER') {
-      return stackToRender?.filter(stack => stack?.type == 'DEALER');
+      return stackToRender?.filter(stack => stack?.type === 'DEALER');
     }
     return stackToRender;
   };
@@ -292,6 +360,7 @@ const styles = StyleSheet.create({
   container: {
     height: vh * 100,
     width: vw * 100,
+    paddingBottom: vh * 5,
   },
   row: {
     flexDirection: 'row',
@@ -350,6 +419,7 @@ const styles = StyleSheet.create({
     marginLeft: vw * 4,
   },
   dealerName: {
+    marginTop: vh * 3,
     textAlign: 'left',
     fontSize: vh * 1.6,
     color: COLORS.drawerItemsColor,

@@ -2,8 +2,8 @@ import React from 'react';
 import ProductWiseQoutaView from '../../views/ProductWiseQoutaView';
 import useProductWiseQoutaViewModel from '../../viewmodels/useProductWiseQoutaViewModal';
 
-const ProductWiseQouta = () => {
-  const {states, functions} = useProductWiseQoutaViewModel();
+const ProductWiseQouta = ({route, navigation}) => {
+  const {states, functions} = useProductWiseQoutaViewModel({route, navigation});
   const {data, headers, qoutaType} = states;
   const {handlePress} = functions;
   return (

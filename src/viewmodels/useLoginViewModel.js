@@ -45,6 +45,7 @@ const useLoginViewModel = () => {
           const _res = await get(endpoints.account.verifyDealer, _apiData);
           if (_res?.d?.results?.length > 0) {
             dispatch(setUser({..._res?.d?.results, type: 'DEALER'}));
+            return;
           }
           dispatch(
             setUser({
