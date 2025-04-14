@@ -79,6 +79,9 @@ const styles = StyleSheet.create({
     paddingBottom: '5%',
     height: 'auto',
   },
+  paddingBottom: {
+    paddingBottom: vh * 10,
+  },
 });
 
 export default styles;

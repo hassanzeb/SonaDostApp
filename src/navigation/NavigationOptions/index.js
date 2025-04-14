@@ -72,6 +72,8 @@ const englishTitles = {
   OFTRegMCB: 'OFT Registration',
   SalesPreviousYear: `Sales ${moment().year() - 1}`,
   RequestForApproval: 'Request For Approval',
+  QuotaSummary: 'Quota Summary',
+  AvailableQuota: 'Available Quota',
 };
 
 const urduTitles = {
@@ -121,6 +123,7 @@ const urduTitles = {
   OFTRegHBL: 'او ایف ٹی رجسٹریشن',
   OFTRegMCB: 'او ایف ٹی رجسٹریشن',
   SalesPreviousYear: `سیلز  ${moment().year() - 1}`,
+  AvailableQuota: 'دستیاب کوٹہ',
 };
 
 const returnTitle = props => {

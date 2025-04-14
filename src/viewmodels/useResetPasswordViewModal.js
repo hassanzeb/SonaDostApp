@@ -24,7 +24,7 @@ const useResetPasswordViewModal = ({navigation, route}) => {
         ID: _data?.ID,
         UUID: deviceId,
         Password: data?.password,
-        KEY: 'FP',
+        Key: 'FP',
       };
       const isAllowedToProceed = checkForError();
       if (isAllowedToProceed) {

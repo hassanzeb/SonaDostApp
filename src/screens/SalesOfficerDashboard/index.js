@@ -12,6 +12,8 @@ const SalesOfficerDashboard = () => {
     usedQuotaData,
     productWiseData,
     salesPieData,
+    user,
+    loading,
   } = states;
   const {onPressTile, onPressDrawer} = functions;
   return (
@@ -25,6 +27,8 @@ const SalesOfficerDashboard = () => {
       salesPieData={salesPieData}
       onPressTile={onPressTile}
       onPressDrawer={onPressDrawer}
+      user={user}
+      loading={loading}
     />
   );
 };

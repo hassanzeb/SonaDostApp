@@ -2,8 +2,11 @@ import React from 'react';
 import useRequestForApprovalViewModel from '../../viewmodels/useRequestForApprovalViewModel';
 import RequestForApprovalView from '../../views/RequestForApprovalView';
 
-const RequestForApproval = ({route}) => {
-  const {states, functions} = useRequestForApprovalViewModel({route});
+const RequestForApproval = ({route, navigation}) => {
+  const {states, functions} = useRequestForApprovalViewModel({
+    route,
+    navigation,
+  });
   const {
     data,
     isOrderExpanded,
@@ -12,9 +15,16 @@ const RequestForApproval = ({route}) => {
     loading,
     remarksLoading,
     approveRejectLoading,
+    showModal,
+    type,
   } = states;
-  const {toggleAccordion, onChangeText, onPressSave, onPressApproveReject} =
-    functions;
+  const {
+    toggleAccordion,
+    onChangeText,
+    onPressSave,
+    onPressApproveReject,
+    onCloseModal,
+  } = functions;
   return (
     <RequestForApprovalView
       data={data}
@@ -28,6 +38,9 @@ const RequestForApproval = ({route}) => {
       remarksLoading={remarksLoading}
       approveRejectLoading={approveRejectLoading}
       onPressApproveReject={onPressApproveReject}
+      onCloseModal={onCloseModal}
+      showModal={showModal}
+      type={type}
     />
   );
 };

@@ -6,7 +6,6 @@ import DeviceInfo from 'react-native-device-info';
 import {useEffect} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {setDevieId} from '../../redux/authSlice';
-import {ErrorModal} from '../../components';
 import RNBootSplash from 'react-native-bootsplash';
 const MainStack = () => {
   const {user} = useSelector(state => state.auth);
@@ -28,13 +27,15 @@ const MainStack = () => {
   }, []);
 
   return (
-    <Stack.Navigator screenOptions={{headerShown: false}}>
-      {!user ? (
-        <Stack.Screen name={'AuthStack'} component={AuthStack} />
-      ) : (
-        <Stack.Screen name={'DrawerStack'} component={DrawerStack} />
-      )}
-    </Stack.Navigator>
+    <>
+      <Stack.Navigator screenOptions={{headerShown: false}}>
+        {!user ? (
+          <Stack.Screen name={'AuthStack'} component={AuthStack} />
+        ) : (
+          <Stack.Screen name={'DrawerStack'} component={DrawerStack} />
+        )}
+      </Stack.Navigator>
+    </>
   );
 };
 export default MainStack;

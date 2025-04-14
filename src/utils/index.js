@@ -28,7 +28,7 @@ const formatNumber = amount => {
 const showToast = ({type, message}) => {
   Toast.show({
     type: type,
-    text1: type,
+    text1: type === 'success' ? 'Success' : 'Error',
     text2: message,
   });
 };

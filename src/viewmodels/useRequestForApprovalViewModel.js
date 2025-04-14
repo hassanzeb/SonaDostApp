@@ -2,13 +2,16 @@ import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
+import {showToast} from '../utils';
 
-const useRequestForApprovalViewModel = ({route}) => {
+const useRequestForApprovalViewModel = ({route, navigation}) => {
   const item = route?.params || {};
   const [isOrderExpanded, setIsOrderExpanded] = useState(true);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState(null);
   const [remarksLoading, setRemarksLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [type, setType] = useState('');
   const [approveRejectLoading, setApproveRejectLoading] = useState(false);
 
   useFocusEffect(
@@ -40,13 +43,22 @@ const useRequestForApprovalViewModel = ({route}) => {
       }
       setRemarksLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
-      if (res) {
+      if (res?.d?.Msg === 'Sales Order Request Log Created Successfully') {
+        setType('Remarks');
+        setShowModal(true);
+        return;
       }
+      throw new Error(res?.d?.Msg);
     } catch (e) {
-      console.log('Error', e);
+      showToast({type: 'error', message: e?.message});
     } finally {
       setRemarksLoading(false);
     }
+  };
+
+  const onCloseModal = () => {
+    setShowModal(false);
+    navigation.goBack();
   };
 
   const onChangeText = text => {
@@ -79,7 +91,8 @@ const useRequestForApprovalViewModel = ({route}) => {
         ReqId: data?.ReqId,
         Product: data?.Product,
         Customer: data?.Customer,
-        Deliverytype: data?.Location == '02' ? (data?.Store ? 'OC' : 'CC') : '',
+        Deliverytype:
+          data?.Location === '02' ? (data?.Store ? 'OC' : 'CC') : '',
         PaymentMode: data?.PaymentMode,
         SalesOfficer: data?.SalesOfficer,
         Location: data?.Location,
@@ -90,15 +103,19 @@ const useRequestForApprovalViewModel = ({route}) => {
       if (data?.Remarks) {
         apiData.Remarks = data?.Remarks;
       }
-      if (data?.Location == '01') {
+      if (data?.Location === '01') {
         delete apiData.Store;
       }
       setApproveRejectLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
-      console.log('RESS',res);
-      if (res) {
+      if (res?.d?.Msg === 'Sales Order Request Log Created Successfully') {
+        setType('Status');
+        setShowModal(true);
+        return;
       }
+      throw new Error(res?.d?.Msg);
     } catch (e) {
+      showToast({type: 'error', message: e?.message});
     } finally {
       setApproveRejectLoading(false);
     }
@@ -149,12 +166,15 @@ const useRequestForApprovalViewModel = ({route}) => {
       loading,
       remarksLoading,
       approveRejectLoading,
+      showModal,
+      type,
     },
     functions: {
       toggleAccordion,
       onChangeText,
       onPressSave,
       onPressApproveReject,
+      onCloseModal,
     },
   };
 };

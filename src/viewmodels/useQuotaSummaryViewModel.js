@@ -1,6 +1,8 @@
-import { useState } from "react";
+import {useNavigation} from '@react-navigation/native';
+import {useState} from 'react';
 
 const useQuotaSummaryViewModel = () => {
+  const navigation = useNavigation();
   const data = [
     {
       id: 1,
@@ -58,13 +60,17 @@ const useQuotaSummaryViewModel = () => {
     }
   };
 
+  const onPressView = () => navigation.navigate('AvailableQuota');
+
   return {
     states: {
-      data, apiData
+      data,
+      apiData,
     },
-    functions:{
-      onSelectDate
-    }
+    functions: {
+      onSelectDate,
+      onPressView,
+    },
   };
 };
 

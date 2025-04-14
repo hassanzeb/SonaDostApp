@@ -1,11 +1,5 @@
 import React, {Fragment} from 'react';
-import {
-  Image,
-  ScrollView,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Image, TextInput, TouchableOpacity, View} from 'react-native';
 import {
   Button,
   DetailsContainer,
@@ -13,11 +7,13 @@ import {
   DMSansSemiBold,
   Loading,
   LoadingModal,
+  SuccessModal,
 } from '../../components';
 import styles from './styles';
 import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const RequestForApprovalView = ({
   isOrderExpanded,
@@ -31,9 +27,15 @@ const RequestForApprovalView = ({
   data,
   onPressApproveReject,
   approveRejectLoading,
+  showModal,
+  type,
+  onCloseModal,
 }) => {
   return (
-    <ScrollView showsVerticalScrollIndicator={false}>
+    <KeyboardAwareScrollView
+      enableOnAndroid
+      contentContainerStyle={styles.paddingBottom}
+      showsVerticalScrollIndicator={false}>
       {loading ? (
         <Loading />
       ) : (
@@ -75,7 +77,7 @@ const RequestForApprovalView = ({
               style={styles.remarksInput}
             />
           </View>
-          {data?.Status == '01' && (
+          {data?.Status === '01' && (
             <Fragment>
               <View style={styles.buttonRowContainer}>
                 <LinearGradient
@@ -112,7 +114,16 @@ const RequestForApprovalView = ({
         </View>
       )}
       <LoadingModal show={remarksLoading || approveRejectLoading} />
-    </ScrollView>
+      <SuccessModal
+        handleClose={onCloseModal}
+        message={
+          type === 'Remarks'
+            ? 'Remarks added successfully'
+            : 'Order status changed successfully'
+        }
+        show={showModal}
+      />
+    </KeyboardAwareScrollView>
   );
 };
 

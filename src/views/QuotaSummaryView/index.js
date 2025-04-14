@@ -1,32 +1,26 @@
 import React from 'react';
 import {FlatList, View} from 'react-native';
-import SummaryContainer from '../../components/SummaryContainer';
-import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
 import DatePicker from '../../components/DatePicker';
+import {SingleRequestView} from '../../components';
 
-const QuotaSummaryView = ({data, apiData, onSelectDate}) => {
+const QuotaSummaryView = ({data, apiData, onSelectDate, onPressView}) => {
   const renderItem = ({item, index}) => {
     return (
-      <SummaryContainer
+      <SingleRequestView
         key={index}
+        onPressButton={onPressView}
+        iconInCircleView={icons.dealer}
+        titleValue={'Fahad Enterprises (1024872)'}
         title={'Dealer Name'}
-        subtitle={item?.dealerId}
-        status={'View'}
-        statusColor={COLORS.view}
-        details={[
-          {
-            label: 'Allocated Quota',
-            value: item?.allocatedQuota,
-            icon: icons.quota,
-          },
-          {
-            label: 'Available Quota',
-            value: item?.availableQuota,
-            icon: icons.coins,
-          },
-        ]}
+        leftIcon={icons.productQty}
+        leftTitle={'Allocated Quota'}
+        leftTitleValue={'1,950.00 MT'}
+        rightIcon={icons.coins}
+        rightTitle={'Available Quota'}
+        rightTitleValue={'1,150.00 MT'}
+        topSideButtonName={'View'}
       />
     );
   };
@@ -48,12 +42,13 @@ const QuotaSummaryView = ({data, apiData, onSelectDate}) => {
           label={'End Date'}
         />
       </View>
-       <FlatList
-      data={data}
-      keyExtractor={(item) => item?.id}
-      renderItem={renderItem}
-    />
-    </View>   
+      <FlatList
+        data={data}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={item => item?.id}
+        renderItem={renderItem}
+      />
+    </View>
   );
 };
 

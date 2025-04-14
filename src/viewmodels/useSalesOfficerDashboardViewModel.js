@@ -1,16 +1,61 @@
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {icons} from '../assets';
 import {COLORS} from '../theme/colors';
+import {useSelector} from 'react-redux';
+import {useCallback, useState} from 'react';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
 
 const useSalesOfficerDashboardViewModel = () => {
   const navigation = useNavigation();
 
+  const {user} = useSelector(state => state?.auth);
+  const [countObject, setCountObject] = useState({});
+  const [loading, setLoading] = useState(false);
+
   const onPressDrawer = () => navigation.openDrawer();
+
+  const getSalesOrderRequest = async status => {
+    try {
+      let apiData = {
+        $filter: `SalesGroup eq 'GUJ' and Status eq '${status}'`,
+        $format: 'json',
+      };
+      const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
+      return res?.d?.results?.length;
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      setLoading(true);
+      Promise.all([
+        getSalesOrderRequest('01'),
+        getSalesOrderRequest('02'),
+        getSalesOrderRequest('03'),
+      ])
+        .then(data => {
+          setCountObject({
+            '01': data[0] ?? '0',
+            '02': data[1] ?? '0',
+            '03': data[2] ?? '0',
+          });
+          setLoading(false);
+        })
+        .catch(e => {
+          console.log('E', e);
+          setLoading(false);
+        });
+    }, []),
+  );
+
   const data = {
     orderOverview: [
       {
         title: 'New Request',
-        value: 160,
+        value: countObject ? countObject['01'] : '0',
         to: 'OrderRequests',
         params: '01',
         percentage: 2.84,
@@ -19,7 +64,7 @@ const useSalesOfficerDashboardViewModel = () => {
       },
       {
         title: 'Approved Request',
-        value: 348,
+        value: countObject ? countObject['02'] : '0',
         to: 'OrderRequests',
         percentage: 48.12,
         params: '02',
@@ -28,7 +73,7 @@ const useSalesOfficerDashboardViewModel = () => {
       },
       {
         title: 'Rejected Request',
-        value: 37,
+        value: countObject ? countObject['03'] : '0',
         to: 'OrderRequests',
         percentage: 6.23,
         params: '03',
@@ -160,8 +205,13 @@ const useSalesOfficerDashboardViewModel = () => {
     {value: 1200, color: COLORS.PieAllocate, label: 'Allocated'},
   ];
 
-  const onPressTile = item =>
-    navigation.navigate(item?.to, {status: item?.params});
+  const onPressTile = item => {
+    if (item?.params) {
+      navigation.navigate(item?.to, {status: item?.params});
+    } else {
+      navigation.navigate(item?.to);
+    }
+  };
 
   return {
     states: {
@@ -172,6 +222,8 @@ const useSalesOfficerDashboardViewModel = () => {
       usedQuotaData,
       productWiseData,
       salesPieData,
+      user,
+      loading,
     },
     functions: {
       onPressTile,

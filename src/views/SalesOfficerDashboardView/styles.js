@@ -126,6 +126,10 @@ const styles = StyleSheet.create({
     width: '100%',
     resizeMode: 'contain',
   },
+  alignOnRight: {
+    width: '100%',
+    justifyContent: 'space-between',
+  },
 });
 
 export default styles;
