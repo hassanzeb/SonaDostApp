@@ -7,6 +7,7 @@ import OrderRequests from '../../screens/OrderRequests';
 import RequestForApproval from '../../screens/RequestForApproval';
 import AvailableQuota from '../../screens/AvailableQuota';
 import ProductWiseQouta from '../../screens/ProductWiseQuota';
+import QuotaSummaryList from '../../screens/QuotaSummaryList';
 
 const SalesOfficerStack = () => {
   const Stack = createStackNavigator();
@@ -25,6 +26,7 @@ const SalesOfficerStack = () => {
       <Stack.Screen name="RequestForApproval" component={RequestForApproval} />
       <Stack.Screen name="AvailableQuota" component={AvailableQuota} />
       <Stack.Screen name="ProductWiseQouta" component={ProductWiseQouta} />
+      <Stack.Screen name="QuotaSummaryList" component={QuotaSummaryList} />
     </Stack.Navigator>
   );
 };

@@ -11,9 +11,7 @@ const useProductWiseQoutaViewModel = ({route}) => {
   useFocusEffect(
     useCallback(() => {
       setQoutaType(type);
-      if (type === 'Product') {
-        getQuotaSummary();
-      }
+      getQuotaSummary();
     }, [type]),
   );
 
@@ -25,7 +23,6 @@ const useProductWiseQoutaViewModel = ({route}) => {
         $format: 'json',
       };
       const res = await get(endpoints.quota.get, apiData);
-      console.log(res?.d?.results);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
       } else {

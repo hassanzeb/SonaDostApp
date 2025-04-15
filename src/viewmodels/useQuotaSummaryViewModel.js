@@ -11,7 +11,7 @@ const useQuotaSummaryViewModel = () => {
     try {
       setLoading(true);
       let apiData = {
-        $filter: `SalesDistrict eq'GUJ'`,
+        $filter: `SalesDistrict eq 'GUJ'`,
         $format: 'json',
       };
       const res = await get(endpoints.quota.get, apiData);
