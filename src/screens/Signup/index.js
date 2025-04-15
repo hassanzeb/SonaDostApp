@@ -15,6 +15,7 @@ const Signup = () => {
     deviceId,
     loading,
     selectedRole,
+    deviceName,
   } = states;
   const {
     setpayload,
@@ -44,6 +45,7 @@ const Signup = () => {
       onPressRole={onPressRole}
       selectedRole={selectedRole}
       validatePassword={validatePassword}
+      deviceName={deviceName}
     />
   );
 };

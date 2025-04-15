@@ -11,7 +11,7 @@ const useSignupViewModel = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
   const [validPassword, setValidPassword] = useState(false);
-  const {deviceId} = useSelector(state => state.auth);
+  const {deviceId, deviceName} = useSelector(state => state.auth);
   const [selectedRole, setSelectedRole] = useState('dealer');
   const {
     checkForError,
@@ -106,6 +106,7 @@ const useSignupViewModel = () => {
       data,
       loading,
       selectedRole,
+      deviceName,
     },
     functions: {
       handleSubmit,

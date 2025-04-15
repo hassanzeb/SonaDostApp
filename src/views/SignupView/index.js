@@ -27,6 +27,7 @@ const SignupView = ({
   onPressRole,
   selectedRole,
   validatePassword,
+  deviceName,
 }) => {
   const renderView = (
     <>
@@ -105,7 +106,10 @@ const SignupView = ({
               </TouchableOpacity>
             </LinearGradient>
           </View>
-          <DMSansBold style={styles.label} name={`Device Name: ${'Samsung'}`} />
+          <DMSansBold
+            style={styles.label}
+            name={`Device Name: ${deviceName ?? '--'}`}
+          />
         </View>
       </KeyboardAwareScrollView>
     </LinearGradient>
