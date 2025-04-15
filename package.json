@@ -7,7 +7,8 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.1.1",
@@ -25,6 +26,7 @@
     "react-native": "0.78.0",
     "react-native-asset": "^2.1.1",
     "react-native-bootsplash": "^6.3.4",
+    "react-native-countdown-component": "^2.7.1",
     "react-native-device-info": "^14.0.4",
     "react-native-event-listeners": "^1.0.7",
     "react-native-gesture-handler": "^2.23.1",

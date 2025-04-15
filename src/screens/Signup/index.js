@@ -23,6 +23,7 @@ const Signup = () => {
     checkForError,
     setterForApiData,
     onPressRole,
+    validatePassword,
   } = functions;
   return (
     <SignupView
@@ -42,6 +43,7 @@ const Signup = () => {
       loading={loading}
       onPressRole={onPressRole}
       selectedRole={selectedRole}
+      validatePassword={validatePassword}
     />
   );
 };

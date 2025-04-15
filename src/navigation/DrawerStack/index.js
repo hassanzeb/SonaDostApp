@@ -245,10 +245,12 @@ const DrawerStack = () => {
                 : user?.NAME ?? '--'
             }
           />
-          <DMSansMedium
-            style={[styles.dealerName, {fontSize: vh * 1.7, marginTop: vh}]}
-            name={'Sale Officer'}
-          />
+          {user?.TYPE !== 'DEALER' && (
+            <DMSansMedium
+              style={[styles.dealerName, {fontSize: vh * 1.7, marginTop: vh}]}
+              name={'Sale Officer'}
+            />
+          )}
 
           {user?.TYPE === 'DEALER' && (
             <DMSansRegular

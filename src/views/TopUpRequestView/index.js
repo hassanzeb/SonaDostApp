@@ -1,11 +1,11 @@
 import React from 'react';
 import {FlatList, View} from 'react-native';
-import SummaryContainer from '../../components/SummaryContainer';
-import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
 import {DMSansBold, Loading, NoData, SingleRequestView} from '../../components';
 import {SuccessModal, TopUpRequestModal} from './component';
+import {formatCurrency} from '../../utils';
+import {COLORS} from '../../theme/colors';
 
 const TopUpRequestView = ({
   data,
@@ -18,6 +18,7 @@ const TopUpRequestView = ({
   loading,
   topupLoading,
   billId,
+  balances,
 }) => {
   const renderItem = ({item}) => {
     return (
@@ -26,37 +27,22 @@ const TopUpRequestView = ({
         iconInCircleView={icons.dealer}
         topSideButtonStyle={styles.topSideButton}
         topSideButtonName={'Pay Here'}
+        smallCirlceIcon={
+          item?.Status === '02' ? icons.pending : icons.stepperTick
+        }
+        circleColor={item?.Status === '02' ? COLORS.yellow : COLORS.approved}
         titleValue={item?.Reqid}
         title={'Request Id'}
         leftIcon={icons.productQty}
         leftTitle={'Payment Status'}
-        leftTitleValue={item?.Status == '02' ? 'Unpaid' : 'Paid'}
+        leftTitleValue={item?.Status === '02' ? 'Unpaid' : 'Paid'}
         rightIcon={icons.coins}
         rightTitle={'Amount'}
-        rightTitleValue={item?.Amount}
+        removeLastRow={true}
+        rightTitleValue={
+          item?.Amount ? formatCurrency(item?.Amount) : item?.Amount
+        }
       />
-      // <SummaryContainer
-      //   key={item?.Reqid}
-      //   title={'Request ID'}
-      //   subtitle={item?.Reqid}
-      //   status={'Pay Here'}
-      //   copyIcon={icons.documentCopy}
-      //   statusColor={item?.status === 'Paid' ? COLORS.darkGrey : COLORS.view}
-      //   details={[
-      //     {
-      //       label: 'Payment Status',
-      //       value: item?.Status == '02' ? 'Unpaid' : 'Paid',
-      //       icon: icons.quota,
-      //       paymentIcon:
-      //         item?.status === 'Paid' ? icons.tickCircle : icons?.pending,
-      //     },
-      //     {
-      //       label: 'Amount',
-      //       value: item?.Amount,
-      //       icon: icons.coins,
-      //     },
-      //   ]}
-      // />
     );
   };
 
@@ -79,6 +65,7 @@ const TopUpRequestView = ({
         handlePress={handleTopUpRequest}
         apiData={apiData}
         loading={loading}
+        balances={balances}
         handleClose={() => handleCloseModal('topup')}
       />
       <SuccessModal

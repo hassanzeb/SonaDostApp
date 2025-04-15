@@ -5,10 +5,12 @@ import {setErrorModal} from '../redux/generalSlice';
 import {post} from '../api';
 import endpoints from '../api/endpoints';
 import {useState} from 'react';
+import {showToast} from '../utils';
 
 const useSignupViewModel = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
+  const [validPassword, setValidPassword] = useState(false);
   const {deviceId} = useSelector(state => state.auth);
   const [selectedRole, setSelectedRole] = useState('dealer');
   const {
@@ -43,6 +45,9 @@ const useSignupViewModel = () => {
         if (data?.password !== data?.confirmPassword) {
           throw new Error('Password & Confirm Password must be same');
         }
+        if (validPassword) {
+          throw new Error('Password does not meet requirement!!');
+        }
         setLoading(true);
         const res = await post(endpoints.account.generateOtp, apiData);
         if (res?.d?.Msg === 'OK') {
@@ -61,16 +66,22 @@ const useSignupViewModel = () => {
             data: _valuesToSend,
           });
         } else {
-          dispatch(setErrorModal({show: true, message: res?.d?.Msg}));
+          showToast({type: 'error', message: res?.d?.Msg});
         }
       }
     } catch (e) {
-      console.log('E,e', e);
+      showToast({type: 'error', message: e?.message});
     } finally {
       setLoading(false);
     }
   };
   const onPressBack = () => navigation.goBack();
+
+  const validatePassword = input => {
+    const regex =
+      /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+    setValidPassword(!regex.test(input));
+  };
 
   const heading = 'Signup';
   const subHeading =
@@ -83,6 +94,7 @@ const useSignupViewModel = () => {
     'Digits, and punctuation (e.g., !@#$%^&*()_+|~-=`{}[]:";\'<>?,./).',
     'Case sensitivity is mandatory.',
   ];
+
   return {
     states: {
       heading,
@@ -101,6 +113,7 @@ const useSignupViewModel = () => {
       checkForError,
       setterForApiData,
       onPressRole,
+      validatePassword,
     },
   };
 };

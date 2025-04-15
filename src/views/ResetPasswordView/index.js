@@ -20,7 +20,8 @@ const ResetPasswordView = ({
   urduText,
   data,
   loading,
-  setterForApiData
+  setterForApiData,
+  validatePassword,
 }) => {
   const renderView = (
     <>
@@ -31,6 +32,7 @@ const ResetPasswordView = ({
         value={data?.password}
         error={data?.error_password}
         onChangeText={text => setterForApiData('password', text)}
+        onEndEditing={e => validatePassword(e.nativeEvent.text)}
       />
       <InputField
         value={data?.confirmPassword}

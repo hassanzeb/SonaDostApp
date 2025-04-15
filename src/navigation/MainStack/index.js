@@ -15,14 +15,17 @@ const MainStack = () => {
   const fetchAndStoreDevieInfo = async () => {
     try {
       const uniqueId = await DeviceInfo.getUniqueId();
-      dispatch(setDevieId(uniqueId));
+      dispatch(setDevieId('042260e951b7ba0d'));
     } catch (error) {
       console.log('Error while generating device id', error);
     }
   };
 
   useEffect(() => {
-    RNBootSplash.hide({fade: true});
+    setTimeout(() => {
+      RNBootSplash.hide({fade: true});
+    }, 3000);
+
     fetchAndStoreDevieInfo();
   }, []);
 

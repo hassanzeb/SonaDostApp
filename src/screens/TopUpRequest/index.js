@@ -12,6 +12,7 @@ const TopUpRequest = () => {
     loading,
     topupLoading,
     billId,
+    balances,
   } = states;
   const {handleTopUpRequest, handleCloseModal, setterForApiData} = functions;
   return (
@@ -26,6 +27,7 @@ const TopUpRequest = () => {
       loading={loading}
       billId={billId}
       topupLoading={topupLoading}
+      balances={balances}
     />
   );
 };

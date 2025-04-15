@@ -9,6 +9,7 @@ import {icons} from '../../../assets';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
 import LinearGradient from 'react-native-linear-gradient';
+import {formatCurrency} from '../../../utils';
 
 const OrderDetailView = ({
   orderDetails,
@@ -27,7 +28,7 @@ const OrderDetailView = ({
     {
       label: 'Price (BAG):',
       value: orderDetails[2.1]?.product?.price
-        ? `MPR: Rs ${orderDetails[2.1]?.product?.price}`
+        ? formatCurrency(orderDetails[2.1]?.product?.price)
         : '--',
     },
     {label: 'Location:', value: orderDetails[3.1]?.location?.value ?? '--'},
@@ -48,7 +49,6 @@ const OrderDetailView = ({
   const Wrapper = boxColor ? LinearGradient : View;
   return (
     <View>
-      <DMSansSemiBold style={styles.header} name="Order Details" />
       <Wrapper
         colors={boxColor}
         style={[styles.accordion, borderColor ?? COLORS.white]}>
@@ -77,7 +77,7 @@ const OrderDetailView = ({
             style={styles.grandTotalValue}
             name={
               orderDetails[2.1]?.product?.price
-                ? `MPR:Rs.${orderDetails[2.1]?.product?.price}`
+                ? formatCurrency(orderDetails[2.1]?.product?.price)
                 : '--'
             }
           />

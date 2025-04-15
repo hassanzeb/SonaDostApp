@@ -1,11 +1,12 @@
-import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {Image, StyleSheet, TextInput, View} from 'react-native';
 import React, {useState} from 'react';
 import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
-import {icons, images} from '../../../assets';
+import {images} from '../../../assets';
 import OrderDetailView from './OrderDetailView';
 import StepNavigationButtonView from './StepNavigationButtonView';
+import {showToast} from '../../../utils';
 
 const ProductQuantityView = ({
   orderDetails,
@@ -17,22 +18,21 @@ const ProductQuantityView = ({
   handleCancelOrder,
   scrollToTop,
 }) => {
-  const [quantity, setQuantity] = useState(100);
+  const [quantity, setQuantity] = useState('');
   const handleQuantity = () => {
-    handleOrderDetail({
-      property: 'quantity',
-      value: quantity,
-      step: step,
-      id: id,
-    });
-  };
-
-  const increment = () => {
-    setQuantity(prevState => prevState + 100);
-  };
-  const decrement = () => {
-    if (quantity > 0) {
-      setQuantity(prevState => prevState - 100);
+    let _qunantity = parseFloat(quantity);
+    if (_qunantity > 0) {
+      handleOrderDetail({
+        property: 'quantity',
+        value: quantity,
+        step: step,
+        id: id,
+      });
+    } else {
+      showToast({
+        type: 'error',
+        message: 'Quantity should be greater than 0',
+      });
     }
   };
 
@@ -42,7 +42,6 @@ const ProductQuantityView = ({
         <View style={styles.headerRow}>
           <DMSansBold style={styles.title} name="Product Quantity" />
         </View>
-
         <View style={styles.quantityContainer}>
           <View style={styles.productImage}>
             <Image source={images.mopBag} style={styles.image} />
@@ -52,7 +51,23 @@ const ProductQuantityView = ({
               style={styles.productName}
               name={orderDetails?.product?.productName}
             />
-            <View style={styles.quantitySelector}>
+            <View style={styles.bagContainer}>
+              <DMSansSemiBold
+                style={styles.bagsPlaceholder}
+                name={'Enter Bags'}
+              />
+              <TextInput
+                value={quantity}
+                placeholderTextColor={COLORS.black + '88'}
+                onChangeText={setQuantity}
+                keyboardType="number-pad"
+                placeholder="Enter Bags"
+                maxLength={5}
+                style={styles.inputContainer}
+              />
+            </View>
+
+            {/* <View style={styles.quantitySelector}>
               <TouchableOpacity style={styles.box} onPress={decrement}>
                 <DMSansSemiBold style={styles.productName} name="-" />
               </TouchableOpacity>
@@ -61,7 +76,7 @@ const ProductQuantityView = ({
                 <DMSansSemiBold style={styles.productName} name="+" />
               </TouchableOpacity>
               <DMSansSemiBold style={styles.productName} name="Bags" />
-            </View>
+            </View> */}
           </View>
         </View>
         {/* )} */}
@@ -70,7 +85,6 @@ const ProductQuantityView = ({
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
-        boxColor={COLORS.requestOrderproductDetailsBox}
         borderColor={{borderColor: COLORS.orange + 22}}
       />
       <StepNavigationButtonView
@@ -162,5 +176,24 @@ const styles = StyleSheet.create({
     width: vw * 7,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  inputContainer: {
+    padding: 0,
+    paddingLeft: vw * 2,
+    height: vh * 5.5,
+    color: COLORS.black,
+    width: '100%',
+    borderWidth: 1,
+    borderRadius: vw * 2,
+    borderColor: COLORS.black + 22,
+  },
+  bagContainer: {
+    width: '100%',
+  },
+  bagsPlaceholder: {
+    color: COLORS.black,
+    fontSize: vh * 1.6,
+    textAlign: 'left',
+    bottom: vh,
   },
 });

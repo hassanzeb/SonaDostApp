@@ -5,6 +5,7 @@ import OrderDetailView from './OrderDetailView';
 import {DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import StepNavigationButtonView from './StepNavigationButtonView';
+import {showToast} from '../../../utils';
 
 const TransportView = ({
   id,
@@ -27,12 +28,22 @@ const TransportView = ({
   });
 
   const handlePress = () => {
-    handleOrderDetail({
-      value: transport,
-      property: 'transport',
-      step: step,
-      id,
-    });
+    if (orderDetails[2.1]?.product?.price) {
+      let _price = orderDetails[2.1]?.product?.price;
+      if (_price > 0) {
+        handleOrderDetail({
+          value: transport,
+          property: 'transport',
+          step: step,
+          id,
+        });
+      } else {
+        showToast({
+          type: 'error',
+          message: 'Price should be greater than 0',
+        });
+      }
+    }
   };
 
   return (
@@ -43,7 +54,10 @@ const TransportView = ({
         state={transport.deliveryType}
         handleSelection={e => {
           resetIssuingStores();
-          if (e?.value == 'ownCarriage') {
+          if (
+            e?.value === 'ownCarriage' &&
+            orderDetails['3.1']?.location?.value === 'Warehouse'
+          ) {
             fetchIssingStores();
           } else {
             fetchOrderPrice();
@@ -51,7 +65,8 @@ const TransportView = ({
           setTransport({...transport, issuingStore: '', deliveryType: e});
         }}
       />
-      {transport?.deliveryType?.value === 'ownCarriage' ? (
+      {orderDetails['3.1']?.location?.value === 'Warehouse' &&
+      transport?.deliveryType?.value === 'ownCarriage' ? (
         <>
           <DMSansSemiBold style={styles.header} name="Issuing Store" />
           <ButtonMapping

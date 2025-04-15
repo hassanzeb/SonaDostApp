@@ -10,6 +10,7 @@ import {
 import {vh, vw} from '../../../theme/dimenstion';
 import LinearGradient from 'react-native-linear-gradient';
 import {icons} from '../../../assets';
+import {formatCurrency} from '../../../utils';
 
 const TopUpRequestModal = ({
   handlePress,
@@ -18,6 +19,7 @@ const TopUpRequestModal = ({
   setterForApiData,
   apiData,
   loading,
+  balances,
 }) => {
   return (
     <Modal
@@ -34,7 +36,7 @@ const TopUpRequestModal = ({
           </View>
           <DMSansSemiBold
             style={styles.subheading}
-            name={`Current Balance: Rs ${'6,998.05'}`}
+            name={`Current Balance: Rs ${formatCurrency(balances?.CASH)}`}
           />
           <View>
             <InputField inputLabel="Payment Option" placeholder="For order" />

@@ -37,7 +37,6 @@ const LocationsView = ({
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
-        boxColor={COLORS.requestOrderTransportDetailsBox}
       />
       <StepNavigationButtonView
         isDisabled={site !== '' ? false : true}

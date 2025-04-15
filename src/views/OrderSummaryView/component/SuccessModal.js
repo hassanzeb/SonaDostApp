@@ -23,10 +23,10 @@ const SuccessModal = ({show, handleClose, orderNumber}) => {
             style={styles.text}
             name="Your Sales Order has been submitted successfully."
           />
-          <View style={styles.orderNumberText}>
+          {/* <View style={styles.orderNumberText}>
             <DMSansBold style={styles.text} name="Your Sale Order No: " />
             <DMSansBold style={styles.text} name={orderNumber} />
-          </View>
+          </View> */}
           <LinearGradient colors={COLORS.orangeGradient} style={styles.button}>
             <TouchableOpacity style={styles.button} onPress={handleClose}>
               <DMSansSemiBold style={styles.saveText} name="Continue" />

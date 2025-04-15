@@ -1,4 +1,4 @@
-import React, {Fragment} from 'react';
+import React from 'react';
 import {icons} from '../../assets/index.js';
 import {OtpInput} from 'react-native-otp-entry';
 import styles from './styles.js';
@@ -6,14 +6,18 @@ import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
 import {AuthView, DMSansSemiBold, Loading} from '../../components/index.js';
 import {TouchableOpacity, View} from 'react-native';
+import CountDown from 'react-native-countdown-component';
 
 const OTPVerificationView = ({
   onPressResend,
   onPressVerify,
   onFillCode,
   onPressBack,
+  countdownId,
   loading = false,
+  onCompleteTime,
   resendLoading = false,
+  disableReset,
 }) => {
   const heading = 'OTP Verification';
   const subHeading = 'We’ve sent a code on your email address.';
@@ -51,15 +55,36 @@ const OTPVerificationView = ({
         handlePress={onPressVerify}
         onPressBack={onPressBack}
       />
-      {/* <View style={styles.counter}>
+
+      <View style={styles.counter}>
         <DMSansSemiBold name={'Send code again:'} style={styles.label} />
-        <DMSansRegular name={'00:20'} style={styles.timer} />
-      </View> */}
+        <CountDown
+          id={String(countdownId)}
+          until={120}
+          style={styles.space}
+          digitTxtStyle={styles.digitTextStyle}
+          digitStyle={styles.digitStyle}
+          onFinish={onCompleteTime}
+          timeToShow={['M', 'S']}
+          timeLabels={{m: null, s: null}}
+          showSeparator
+        />
+      </View>
+
       {resendLoading ? (
         <Loading size="small" />
       ) : (
-        <TouchableOpacity onPress={onPressResend} style={styles.resendButton}>
-          <DMSansSemiBold name={'Resend'} style={styles.resend} />
+        <TouchableOpacity
+          disabled={disableReset}
+          onPress={onPressResend}
+          style={styles.resendButton}>
+          <DMSansSemiBold
+            name={'Resend'}
+            style={[
+              styles.resend,
+              {color: disableReset ? COLORS.borderColor : COLORS.black},
+            ]}
+          />
         </TouchableOpacity>
       )}
     </LinearGradient>

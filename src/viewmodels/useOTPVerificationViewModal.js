@@ -7,10 +7,14 @@ import {showToast} from '../utils';
 const useOTPVerifcationViewModal = ({route}) => {
   const {type, data} = route?.params || {};
   const [code, setCode] = useState('');
+  const [countdownId, setCountdownId] = useState(0);
   const [resendLoading, setResendLoading] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [disableReset, setDisableReset] = useState(true);
   const navigation = useNavigation();
   const onPressResend = async () => {
+    setCountdownId(prev => prev + 1);
+    setDisableReset(true);
     try {
       let apiData = {
         ...data,
@@ -75,18 +79,22 @@ const useOTPVerifcationViewModal = ({route}) => {
 
   const onFillCode = async _code => setCode(_code);
   const onPressBack = () => navigation.goBack();
+  const onComppleteTime = () => setDisableReset(false);
 
   return {
     states: {
       code,
       resendLoading,
       loading,
+      countdownId,
+      disableReset,
     },
     functions: {
       onPressResend,
       onPressVerify,
       onFillCode,
       onPressBack,
+      onComppleteTime,
     },
   };
 };

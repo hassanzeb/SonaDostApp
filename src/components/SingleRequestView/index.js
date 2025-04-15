@@ -33,6 +33,7 @@ const SingleRequestView = ({
   topButtonTextColor,
   topButtonColor,
   topSideButtonStyle,
+  removeLastRow,
 }) => {
   return (
     <LinearGradient
@@ -137,7 +138,7 @@ const SingleRequestView = ({
           </View>
         </View>
       </View>
-      <View style={styles.singleLineView} />
+      {!removeLastRow && <View style={styles.singleLineView} />}
       <View style={styles.row}>
         <View style={styles.simpleRow}>
           <DMSansMedium

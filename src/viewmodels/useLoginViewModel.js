@@ -55,6 +55,7 @@ const useLoginViewModel = () => {
                 type: 'ZSDADEALVERIF_SRV.ZSDADealVerifType',
               },
               ROWID: '2047',
+              TYPE: 'DEALER',
               CUSTCODE: '1007983',
               SDIST: 'MUL',
               NAME: 'Kissan Khad Dealer',

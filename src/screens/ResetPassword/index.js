@@ -21,6 +21,7 @@ const ResetPassword = ({navigation, route}) => {
     closeModal,
     onPressBack,
     setterForApiData,
+    validatePassword,
   } = functions;
   return (
     <ResetPasswordView
@@ -38,6 +39,7 @@ const ResetPassword = ({navigation, route}) => {
       setterForApiData={setterForApiData}
       data={data}
       loading={loading}
+      validatePassword={validatePassword}
     />
   );
 };

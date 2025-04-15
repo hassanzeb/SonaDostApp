@@ -7,6 +7,7 @@ import {showToast} from '../utils';
 
 const useResetPasswordViewModal = ({navigation, route}) => {
   const {deviceId} = useSelector(state => state.auth);
+  const [validPassword, setValidPassword] = useState(false);
   const {data: _data} = route?.params || {};
   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -30,6 +31,9 @@ const useResetPasswordViewModal = ({navigation, route}) => {
       if (isAllowedToProceed) {
         if (data?.password !== data?.confirmPassword) {
           throw new Error('Password & Confirm Password shoudl be same');
+        }
+        if (validPassword) {
+          throw new Error('Password does not meet requirement!!');
         }
         setLoading(true);
         const res = await post(endpoints.account.signup, apiData);
@@ -63,6 +67,12 @@ const useResetPasswordViewModal = ({navigation, route}) => {
     'Case sensitivity is mandatory.',
   ];
 
+  const validatePassword = input => {
+    const regex =
+      /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+    setValidPassword(!regex.test(input));
+  };
+
   return {
     states: {
       showModal,
@@ -79,6 +89,7 @@ const useResetPasswordViewModal = ({navigation, route}) => {
       closeModal,
       onPressBack,
       setterForApiData,
+      validatePassword,
     },
   };
 };

@@ -3,6 +3,7 @@ import React, {Fragment} from 'react';
 import {
   DetailsContainer,
   DMSansBold,
+  DMSansRegular,
   DMSansSemiBold,
   Loading,
   LoadingModal,
@@ -23,7 +24,6 @@ const OrderSummaryView = ({
   handleSubmit,
   showSuccessModal,
   handleCloseModal,
-  orderNumber,
   loading,
   onSelectFi,
   data,
@@ -31,6 +31,8 @@ const OrderSummaryView = ({
   paymentTerms,
   selectedTerm,
   onPressTerm,
+  onPressPaymentTermDropdDown,
+  showDropDown,
 }) => {
   const flatListHeader = () => (
     <>
@@ -58,21 +60,38 @@ const OrderSummaryView = ({
       {data?.PaymentMode === '02' && (
         <Fragment>
           <DMSansSemiBold style={styles.header} name="Payment Terms" />
-          <View style={styles.multineLineRow}>
-            {paymentTerms?.map((term, index) => (
+          <TouchableOpacity
+            onPress={() => onPressPaymentTermDropdDown(!showDropDown)}
+            activeOpacity={0.8}
+            style={styles.pickerContaienr}>
+            <DMSansRegular
+              style={styles.paymentTerms}
+              name={
+                selectedTerm ? selectedTerm?.Description : 'Select Payment Term'
+              }
+            />
+            <Image style={styles.dropDownArrow} source={icons.dropDownArrow} />
+          </TouchableOpacity>
+          {showDropDown &&
+            paymentTerms?.length > 0 &&
+            paymentTerms?.map((term, index) => (
               <SingleTermView
                 term={term?.Pay_Term}
                 selectedTerm={selectedTerm}
-                onPressTerm={() => onPressTerm(term)}
+                onPressTerm={() => {
+                  onPressTerm(term);
+                  onPressPaymentTermDropdDown(false);
+                }}
                 name={term?.Description}
                 key={index}
               />
             ))}
-          </View>
         </Fragment>
       )}
-
-      <DMSansSemiBold style={styles.header} name="Attached FI" />
+      <DMSansSemiBold
+        style={styles.header}
+        name={`Attach${data?.PaymentMode !== '01' ? '' : 'ed'} FI`}
+      />
     </>
   );
 
@@ -144,11 +163,7 @@ const OrderSummaryView = ({
           </TouchableOpacity>
         </View>
       )}
-      <SuccessModal
-        show={showSuccessModal}
-        orderNumber={orderNumber}
-        handleClose={handleCloseModal}
-      />
+      <SuccessModal show={showSuccessModal} handleClose={handleCloseModal} />
       <LoadingModal show={createOrderLoading} />
     </Fragment>
   );

@@ -106,6 +106,29 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexWrap: 'wrap',
   },
+  pickerContaienr: {
+    width: '100%',
+    justifyContent: 'space-between',
+    backgroundColor: COLORS.white,
+    alignItems: 'center',
+    borderWidth: 1,
+    paddingHorizontal: vw * 2,
+    paddingVertical: vh * 2,
+    flexDirection: 'row',
+    borderRadius: vw * 2,
+    borderColor: COLORS.borderColor,
+  },
+  dropDownArrow: {
+    top: vh * 0.2,
+    height: vh,
+    width: vw * 10,
+    resizeMode: 'contain',
+    tintColor: COLORS.black + '88',
+  },
+  paymentTerms: {
+    color: COLORS.black,
+    fontSize: vh * 1.6,
+  },
 });
 
 export default styles;

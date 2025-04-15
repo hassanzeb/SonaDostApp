@@ -5,6 +5,7 @@ const initalState = {
   topupsuccessModal: false,
   showErrorModal: false,
   errorMessage: null,
+  balances: null,
 };
 export const generalSlice = createSlice({
   name: 'generalSlice',
@@ -23,7 +24,10 @@ export const generalSlice = createSlice({
         state.errorMessage = payload.message;
       }
     },
+    setBalances: (state, {payload}) => {
+      state.balances = payload;
+    },
   },
 });
-export const {setModalState, setErrorModal} = generalSlice.actions;
+export const {setModalState, setErrorModal, setBalances} = generalSlice.actions;
 export const generalReducer = generalSlice.reducer;

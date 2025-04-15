@@ -41,7 +41,10 @@ const HomeView = ({
             <Image style={styles.cardIcon} source={cardItem?.icon} />
             <DMSansBold style={styles.cardName} name={cardItem?.name} />
             <DMSansRegular style={styles.cardLabel} name="Available Balance" />
-            <DMSansBold style={styles.balanceAmount} name={cardItem?.value} />
+            <DMSansBold
+              style={styles.balanceAmount}
+              name={cardItem?.value ?? '0'}
+            />
           </LinearGradient>
         ))}
       </View>

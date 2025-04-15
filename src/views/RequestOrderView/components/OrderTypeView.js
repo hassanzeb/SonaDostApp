@@ -1,10 +1,9 @@
-import {Image, StyleSheet, TextInput, View} from 'react-native';
+import {Image, StyleSheet, View} from 'react-native';
 import React from 'react';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
 import OrderDetailView from './OrderDetailView';
 import StepNavigationButtonView from './StepNavigationButtonView';
-import {DMSansSemiBold} from '../../../components';
 import {images} from '../../../assets';
 
 const OrderTypeView = ({
@@ -16,6 +15,7 @@ const OrderTypeView = ({
   handleOrderDetail,
   id,
   step,
+  closeModal,
   scrollToTop,
 }) => {
   // const onChangeText = value => {

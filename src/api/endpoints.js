@@ -28,6 +28,7 @@ const endpoints = {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
     login: 'ZIX_APP_AUTHENTICATE_SRV/LoginSet',
     balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
+    balances: 'ZIX_FI_BALANCE_SRV/GETBALANCESet',
     issuingStore: 'ZWHCAPN_SRV/ZWhCap',
     verifyDealer: 'ZSDADEALVERIF_SRV/ZSDADealVerif',
     generateOtp: 'ZIX_APP_AUTHENTICATE_SRV/OTPSet',

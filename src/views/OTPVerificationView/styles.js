@@ -1,6 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
+import {fonts} from '../../assets/fonts';
 
 const styles = StyleSheet.create({
   container: {
@@ -27,10 +28,9 @@ const styles = StyleSheet.create({
   },
   counter: {
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
     marginTop: vh * 2,
-    gap: vw * 2,
-    marginBottom: vh,
   },
   label: {fontSize: vw * 4, color: COLORS.black + 88},
   timer: {fontSize: vw * 4, color: COLORS.black + 77},
@@ -40,5 +40,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   resend: {fontSize: vw * 4, color: COLORS.black},
+  digitTextStyle: {
+    fontFamily: fonts.DMSans.regular,
+    color: COLORS.black,
+  },
+  space: {},
+
+  digitStyle: {
+    backgroundColor: 'transparent',
+    marginHorizontal: 0,
+    padding: 0,
+  },
 });
 export default styles;

@@ -2,8 +2,7 @@ import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
-import {useDispatch} from 'react-redux';
-import {showToast} from '../utils';
+import {formatCurrency, showToast} from '../utils';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
   const item = route?.params || {};
@@ -13,6 +12,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const [fiData, setfiData] = useState([]);
   const [selectedTerm, setSelectedTerm] = useState(null);
   const [paymentTerms, setPaymentTerms] = useState([]);
+  const [showDropDown, setShowDropDown] = useState(false);
 
   const getFis = async () => {
     let apiData = {
@@ -33,6 +33,8 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     }
   };
   const onPressTerm = item => setSelectedTerm(item);
+
+  const onPressPaymentTermDropdDown = value => setShowDropDown(value);
 
   const fetchPaymentTerms = async () => {
     try {
@@ -57,6 +59,10 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   );
   let orderDetails = [
     {
+      label: 'Request Id:',
+      value: item?.ReqId,
+    },
+    {
       label: 'Order Type:',
       value:
         item?.PaymentMode === '01'
@@ -70,23 +76,35 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       value: item?.ProductDesc ?? '--',
     },
     {label: 'Quantity(BAG):', value: item?.Quantity ?? '--'},
-    {label: 'Price', value: item?.Price ?? '--'},
+    {
+      label: 'Price',
+      value: item?.Price ? formatCurrency(item?.Price) : item?.Price ?? '--',
+    },
     {
       label: 'Location:',
       value: item?.Location === '01' ? 'Plant' : 'Warehouse',
     },
     {
       label: 'Grand Total',
-      value: item.Price ? 'MRP' + item?.Price : '--',
+      value: item?.Price ? formatCurrency(item?.Price) : item?.Price ?? '--',
+
       isBold: true,
     },
   ];
 
-  const fiDetails = item => [
-    {label: 'FI Type:', value: item?.PaymentMode ?? '--'},
-    {label: 'Instrument Number:', value: item?.FI_No ?? '--'},
-    {label: 'Doc Date:', value: item?.EnteredOn},
-    {label: 'Amount:', value: item?.Amount},
+  const fiDetails = _item => [
+    {
+      label: 'FI Type:',
+      value: item?.PaymentMode === '03' ? 'DCF' : _item?.PaymentMode ?? '--',
+    },
+    {label: 'Instrument Number:', value: _item?.FI_No ?? '--'},
+    {label: 'Doc Date:', value: _item?.EnteredOn},
+    {
+      label: 'Amount:',
+      value: _item?.Amount
+        ? formatCurrency(_item?.Amount)
+        : _item?.Amount ?? '--',
+    },
   ];
   const toggleAccordion = (index, isClose) => {
     let temp = [...fiData];
@@ -95,7 +113,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     } else {
       temp[index].isOpen = !temp[index].isOpen;
     }
-    setOrderData(temp);
+    setfiData(temp);
   };
   const onSelectFi = index => {
     let temp = [...fiData];
@@ -103,7 +121,10 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     setfiData(temp);
   };
 
-  const handleCloseModal = () => setShowSuccessModal(false);
+  const handleCloseModal = () => {
+    setShowSuccessModal(false);
+    navigation.goBack();
+  };
 
   const handleCancel = () => navigation.pop();
 
@@ -141,14 +162,13 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       const res = await post(endpoints.sales.createOrder, apiData);
       if (res?.d?.RETURNSet?.results?.length > 0) {
         let hasError = res?.d?.RETURNSet?.results?.some(
-          record => record?.Type == 'E',
+          record => record?.Type === 'E',
         );
         if (hasError) {
           showToast({type: 'error', message: 'Issue while creating order'});
           return;
         }
-        showToast({type: 'success', message: 'Order Created!'});
-        navigation.goBack();
+        setShowSuccessModal(true);
         return;
       }
       throw new Error('Something went wrong!');
@@ -171,6 +191,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       createOrderLoading,
       paymentTerms,
       selectedTerm,
+      showDropDown,
     },
     functions: {
       toggleAccordion,
@@ -180,6 +201,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       handleSubmit,
       onSelectFi,
       onPressTerm,
+      onPressPaymentTermDropdDown,
     },
   };
 };

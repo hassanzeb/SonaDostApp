@@ -180,7 +180,7 @@ const CustomHeader = props => {
               const currentRouteIndex = stackRoutes?.findIndex(
                 route => route.name === props.route.name,
               );
-              if (currentRouteIndex == 0) {
+              if (currentRouteIndex === 0) {
                 props?.navigation?.dispatch(
                   CommonActions.reset({
                     index: 0,
@@ -200,14 +200,14 @@ const CustomHeader = props => {
             name={returnTitle(props)}
           />
         </View>
-        {props?.route?.name == 'TopUpRequest' ||
-        props?.route?.name == 'SalesOrderRequest' ? (
+        {props?.route?.name === 'TopUpRequest' ||
+        props?.route?.name === 'SalesOrderRequest' ? (
           <LinearGradient
             style={styles.gradientButton}
             colors={COLORS.gradientButton}>
             <TouchableOpacity
               onPress={() => {
-                if (props?.route?.name == 'SalesOrderRequest') {
+                if (props?.route?.name === 'SalesOrderRequest') {
                   props?.navigation.navigate('CreateSaleOrder');
                 } else {
                   dispatch(setModalState({type: 'topup', show: true}));

@@ -26,6 +26,7 @@ const SignupView = ({
   loading,
   onPressRole,
   selectedRole,
+  validatePassword,
 }) => {
   const renderView = (
     <>
@@ -49,6 +50,7 @@ const SignupView = ({
         error={data?.error_password}
         value={data?.password}
         onChangeText={text => setterForApiData('password', text)}
+        onEndEditing={e => validatePassword(e.nativeEvent.text)}
       />
       <InputField
         inputLabel="Confirm Password"

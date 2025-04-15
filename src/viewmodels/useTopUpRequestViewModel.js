@@ -13,7 +13,7 @@ const useTopUpRequestViewModel = () => {
   const [data, setData] = useState([]);
   const [billId, setBillId] = useState(null);
   const {user} = useSelector(state => state.auth);
-  const {topupreqModal, topupsuccessModal} = useSelector(
+  const {topupreqModal, topupsuccessModal, balances} = useSelector(
     state => state.general,
   );
   const {apiData, setterForApiData, checkForError, resetStates} =
@@ -86,6 +86,7 @@ const useTopUpRequestViewModel = () => {
       loading,
       topupLoading,
       billId,
+      balances,
     },
     functions: {
       handleTopUpRequest,

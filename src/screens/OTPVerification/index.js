@@ -4,8 +4,14 @@ import useOTPVerifcationViewModal from '../../viewmodels/useOTPVerificationViewM
 
 const OTPVerification = ({route}) => {
   const {states, functions} = useOTPVerifcationViewModal({route});
-  const {code, resendLoading, loading} = states;
-  const {onPressResend, onPressVerify, onFillCode, onPressBack} = functions;
+  const {code, resendLoading, loading, countdownId, disableReset} = states;
+  const {
+    onPressResend,
+    onPressVerify,
+    onFillCode,
+    onPressBack,
+    onComppleteTime,
+  } = functions;
   return (
     <OTPVerificationView
       onPressResend={onPressResend}
@@ -14,7 +20,10 @@ const OTPVerification = ({route}) => {
       code={code}
       loading={loading}
       resendLoading={resendLoading}
+      countdownId={countdownId}
       onPressBack={onPressBack}
+      onCompleteTime={onComppleteTime}
+      disableReset={disableReset}
     />
   );
 };

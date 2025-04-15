@@ -1,14 +1,8 @@
-import {
-  Image,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
-import {icons, images} from '../../../assets';
+import {images} from '../../../assets';
 import {
   DMSansSemiBold,
   Loading,
@@ -27,10 +21,14 @@ const ProductSelectionView = ({
   };
   return (
     <View style={styles.container}>
-      <View style={styles.searchSection}>
-        <TextInput style={styles.input} placeholder="Search Product" />
+      {/* <View style={styles.searchSection}>
+        <TextInput
+          placeholderTextColor={COLORS.black + 88}
+          style={styles.input}
+          placeholder="Search Product"
+        />
         <Image source={icons.search} />
-      </View>
+      </View> */}
       <DMSansSemiBold style={styles.header} name="Related Products" />
       {productsLoading && <Loading />}
       <View style={styles.productsContainer}>
@@ -76,7 +74,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     paddingRight: vw * 2,
-    color: '#424242',
+    color: COLORS.black,
   },
   header: {
     textAlign: 'left',

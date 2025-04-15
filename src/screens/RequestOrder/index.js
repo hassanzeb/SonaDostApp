@@ -29,6 +29,7 @@ const RequestOrder = ({navigation}) => {
     fetchIssingStores,
     resetIssuingStores,
     scrollToTop,
+    closeModal,
   } = functions;
   return (
     <RequestOrderView
@@ -54,6 +55,7 @@ const RequestOrder = ({navigation}) => {
       scrollViewRef={scrollViewRef}
       scrollToTop={scrollToTop}
       orderResponce={orderResponce}
+      closeModal={closeModal}
     />
   );
 };

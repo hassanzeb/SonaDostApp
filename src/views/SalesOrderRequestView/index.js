@@ -13,6 +13,7 @@ import {
 } from '../../components';
 import {RemarksModal} from './component';
 import LinearGradient from 'react-native-linear-gradient';
+import {formatCurrency} from '../../utils';
 
 const SalesOrderRequestView = ({
   onSelectTab,
@@ -57,7 +58,7 @@ const SalesOrderRequestView = ({
         disableTopRightButton={item?.Status === '02' ? false : true}
         showLastRightButton={item?.Remarks ? true : false}
         rightTitle={'Amount'}
-        rightTitleValue={item?.Price ?? '--'}
+        rightTitleValue={item?.Price ? formatCurrency(item?.Price) : '0.00'}
         topSideButtonName={'Order Now'}
         title={'Request ID'}
         leftTitle={'Order Status'}

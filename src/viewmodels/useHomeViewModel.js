@@ -1,4 +1,4 @@
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {icons} from '../assets';
 import {Linking} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
@@ -7,10 +7,18 @@ import endpoints from '../api/endpoints';
 import {get} from '../api';
 import {CLIENT} from '../../config';
 import {COLORS} from '../theme/colors';
+import {formatToCompactCurrency} from '../utils';
+import {setBalances} from '../redux/generalSlice';
 
 const useHomeViewModel = ({navigation}) => {
+  const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
+  const [balance, setBalance] = useState({
+    CASH: 0,
+    CREDIT: 0,
+    DCF: 0,
+  });
   const [notificationCount, setNotificationCount] = useState(0);
   const getNotificationDetails = async () => {
     let apiData = {
@@ -38,28 +46,58 @@ const useHomeViewModel = ({navigation}) => {
   useFocusEffect(
     useCallback(() => {
       getNotificationDetails();
+      getBalances();
     }, []),
   );
+
+  const getBalances = async () => {
+    let apiData = {
+      $filter: `Dealer eq '1000096'`,
+      $format: 'json',
+    };
+    try {
+      const res = await get(endpoints.account.balances, apiData);
+      if (res?.d?.results?.length > 0) {
+        let amount = res?.d?.results[0];
+        dispatch(
+          setBalances({
+            CASH: amount?.CASH ?? '0',
+            CREDIT: amount?.CREDIT ?? '0',
+            DCF: amount?.DCF ?? '0',
+          }),
+        );
+        setBalance({
+          CASH: amount?.CASH ? formatToCompactCurrency(amount?.CASH) : '--',
+          CREDIT: amount?.CREDIT
+            ? formatToCompactCurrency(amount?.CREDIT)
+            : '--',
+          DCF: amount?.DCF ? formatToCompactCurrency(amount?.DCF) : '--',
+        });
+      }
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
 
   const onPressIconButton = route => navigation.navigate(route);
 
   const ccdMenu = [
     {
       name: 'Cash',
-      value: '500,000',
+      value: balance?.CASH ?? '0',
       icon: icons.cashCard,
       colors: COLORS.cashCardColorGradient,
     },
     {
       name: 'Credit',
       icon: icons.creditCard,
-      value: '253,000',
+      value: balance?.CREDIT ?? '0',
       colors: COLORS.creditCardColorGradient,
     },
     {
       name: 'DCF',
       icon: icons.dcfCard,
-      value: '800,000',
+      value: balance?.DCF ?? '0',
       colors: COLORS.dcfCardColorGradient,
     },
   ];

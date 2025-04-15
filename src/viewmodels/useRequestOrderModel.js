@@ -5,6 +5,7 @@ import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {useSelector} from 'react-redux';
 import {CLIENT} from '../../config';
+import {showToast} from '../utils';
 
 const useRequestOrderModel = ({navigation}) => {
   const scrollViewRef = useRef(null);
@@ -34,7 +35,6 @@ const useRequestOrderModel = ({navigation}) => {
       setProductsLoading(true);
       const res = await get(endpoints.products.getList);
       if (res?.d?.results?.length > 0) {
-        console.log(res?.d?.results);
         setProducts(res?.d?.results);
       } else {
         setProducts([]);
@@ -56,7 +56,7 @@ const useRequestOrderModel = ({navigation}) => {
       if (res?.d?.results?.length > 0) {
         setIssuingStores(
           res?.d?.results
-            ?.filter(store => store?.DIST == user?.SDIST)
+            ?.filter(store => store?.DIST === user?.SDIST)
             ?.map(store => ({label: store?.NAME, value: store?.WH})),
         );
       }
@@ -83,6 +83,7 @@ const useRequestOrderModel = ({navigation}) => {
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
+      console.log('RESS', res);
       setOrderDetails({
         ...orderDetails,
         [2.1]: {
@@ -153,6 +154,11 @@ const useRequestOrderModel = ({navigation}) => {
     },
   ];
 
+  const closeModal = () => {
+    navigation.goBack();
+    setShowSuccessModal(false);
+  };
+
   const handleCancelOrder = () => navigation.pop();
   const handleSubmit = async () => {
     let apiData = {
@@ -179,16 +185,17 @@ const useRequestOrderModel = ({navigation}) => {
     if (orderDetails['4.1']?.remarks) {
       apiData.Remarks = orderDetails['4.1'].remarks;
     }
-
     try {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
-      if (res) {
-        setOrderResponce(res?.d);
+      if (res?.d?.Msg === 'Sales Order Request Log Created Successfully') {
         setShowSuccessModal(true);
+        setOrderResponce(res?.d);
+        return;
       }
+      throw new Error(res?.d?.Msg);
     } catch (e) {
-      console.log('Error', e);
+      showToast({type: 'error', message: e?.message});
     } finally {
       setSaleOrderLoading(false);
     }
@@ -225,6 +232,7 @@ const useRequestOrderModel = ({navigation}) => {
       fetchIssingStores,
       resetIssuingStores,
       scrollToTop,
+      closeModal,
     },
   };
 };

@@ -2,7 +2,7 @@ import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
-import {showToast} from '../utils';
+import {formatCurrency, showToast} from '../utils';
 
 const useRequestForApprovalViewModel = ({route, navigation}) => {
   const item = route?.params || {};
@@ -142,15 +142,21 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     },
     {label: 'Product:', value: data?.ProductDesc ?? '--'},
     {label: 'Quantity (Bag):', value: data?.Quantity ?? '--'},
-    {label: 'Price (Bag):', value: data?.Price},
-    {label: 'Location:', value: data?.Location == '02' ? 'Warehouse' : 'Plant'},
+    {
+      label: 'Price (Bag):',
+      value: data?.Price ? formatCurrency(data?.Price) : '--',
+    },
+    {
+      label: 'Location:',
+      value: data?.Location === '02' ? 'Warehouse' : 'Plant',
+    },
     {
       label: 'Delivery Type:',
       value: data?.Store ? 'Company Carriage' : 'Own Carriage',
     },
     {
       label: 'Grand Total:',
-      value: data?.Price,
+      value: data?.Price ? formatCurrency(data?.Price) : '--',
       isBold: true,
     },
   ];

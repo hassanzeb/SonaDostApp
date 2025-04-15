@@ -10,9 +10,8 @@ import {
   StepperView,
   LocationsView,
   TransportView,
-  SuccessModal,
 } from './components';
-import {LoadingModal} from '../../components';
+import {LoadingModal, SuccessModal} from '../../components';
 
 const RequestOrderView = ({
   orderDetails,
@@ -37,6 +36,7 @@ const RequestOrderView = ({
   scrollViewRef,
   scrollToTop,
   orderResponce,
+  closeModal,
 }) => {
   const steps = [
     {
@@ -133,28 +133,29 @@ const RequestOrderView = ({
   };
 
   return (
-    <ScrollView
-      ref={scrollViewRef}
-      style={styles.mainContainer}
-      contentContainerStyle={styles.textScrollView}
-      showsVerticalScrollIndicator={false}>
-      <View style={styles.container}>
-        <StepperView
-          steps={steps}
-          currentStep={currentStep}
-          handleOrderDetail={handleOrderDetail}
-        />
+    <View style={styles.container}>
+      <StepperView
+        steps={steps}
+        currentStep={currentStep}
+        handleOrderDetail={handleOrderDetail}
+      />
+      <ScrollView
+        ref={scrollViewRef}
+        style={styles.mainContainer}
+        contentContainerStyle={styles.textScrollView}
+        showsVerticalScrollIndicator={false}>
         {renderComponent()}
-      </View>
-      <SuccessModal
-        data={orderResponce}
-        show={showSuccessModal}
-        handleClose={handleCancelOrder}
-      />
-      <LoadingModal
-        show={priceLoading || issuingStoreLoading || saleOrderLoading}
-      />
-    </ScrollView>
+        <SuccessModal
+          handleClose={closeModal}
+          requestId={orderResponce?.ReqId ?? '--'}
+          message={orderResponce?.Msg ?? '--'}
+          show={showSuccessModal}
+        />
+        <LoadingModal
+          show={priceLoading || issuingStoreLoading || saleOrderLoading}
+        />
+      </ScrollView>
+    </View>
   );
 };
 

@@ -4,6 +4,7 @@ import {icons} from '../../assets';
 import styles from './styles';
 import {Loading, NoData, SingleRequestView} from '../../components';
 import {COLORS} from '../../theme/colors';
+import {formatCurrency} from '../../utils';
 
 const OrderRequestsView = ({data, loading, status, onPressView}) => {
   const renderItem = ({item, index}) => (
@@ -16,10 +17,14 @@ const OrderRequestsView = ({data, loading, status, onPressView}) => {
       titleValue={`Dealer:${item?.CustomerDesc} (${item?.Customer})`}
       leftIcon={icons.productQty}
       topSideButtonName={
-        status == '02' ? 'Approved' : status == '03' ? 'Rejected' : 'View'
+        status === '02' ? 'Approved' : status === '03' ? 'Rejected' : 'View'
       }
       topButtonIcon={
-        status == '02' ? icons.stepperTick : status == '03' ? icons.close : null
+        status === '02'
+          ? icons.stepperTick
+          : status === '03'
+          ? icons.close
+          : null
       }
       onPressButton={() => onPressView(item)}
       topButtonIconTintColor={COLORS.white}
@@ -27,12 +32,12 @@ const OrderRequestsView = ({data, loading, status, onPressView}) => {
       leftTitleValue={`${item?.Quantity} Bags`}
       rightIcon={icons.coins}
       rightTitle={'Amount'}
-      rightTitleValue={`Rs ${item?.Price}`}
+      rightTitleValue={item?.Price ? formatCurrency(item?.Price) : '--'}
       lastRowLeftTitle={`Product: ${item?.ProductDesc}`}
       topButtonColor={
-        status == '02'
+        status === '02'
           ? COLORS.approvedButtonGradient
-          : status == '03'
+          : status === '03'
           ? COLORS.rejectedButtonGradient
           : null
       }
