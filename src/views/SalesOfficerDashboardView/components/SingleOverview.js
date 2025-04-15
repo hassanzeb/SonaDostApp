@@ -15,9 +15,10 @@ const SingleOverview = ({
   return (
     <TouchableOpacity onPress={onPress} style={styles.card}>
       <View>
-        {value && (
-          <DMSansSemiBold style={styles.value} name={value.toString()} />
-        )}
+        <DMSansSemiBold
+          style={styles.value}
+          name={value ? value?.toString() : '0'}
+        />
         <DMSansMedium style={styles.title} name={title} />
         {percentage && (
           <View style={styles.row}>

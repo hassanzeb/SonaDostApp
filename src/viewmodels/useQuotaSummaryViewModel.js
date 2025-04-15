@@ -1,8 +1,33 @@
-import {useNavigation} from '@react-navigation/native';
-import {useState} from 'react';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useCallback, useState} from 'react';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
 
 const useQuotaSummaryViewModel = () => {
+  const [loading, setLoading] = useState(false);
   const navigation = useNavigation();
+
+  const getQuotaSummary = async () => {
+    try {
+      setLoading(true);
+      let apiData = {
+        $filter: `SalesDistrict eq'GUJ'`,
+        $format: 'json',
+      };
+      const res = await get(endpoints.quota.get, apiData);
+      console.log('RESs', res);
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getQuotaSummary();
+    }, []),
+  );
   const data = [
     {
       id: 1,

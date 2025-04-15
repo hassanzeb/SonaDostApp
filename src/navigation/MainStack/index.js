@@ -16,11 +16,7 @@ const MainStack = () => {
     try {
       const uniqueId = await DeviceInfo.getUniqueId();
       const deviceName = await DeviceInfo.getDeviceName();
-      const id2 = await DeviceInfo.getAndroidId();
-      console.log(uniqueId, id2);
-
-      // dispatch(setDevieId('042260e951b7ba0d'));
-      dispatch(setDevieId(id2));
+      dispatch(setDevieId('042260e951b7ba0d'));
       dispatch(setDeviceName(deviceName));
     } catch (error) {
       console.log('Error while generating device id', error);

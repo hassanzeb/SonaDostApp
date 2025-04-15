@@ -59,7 +59,9 @@ const SalesOfficerDashboardView = ({
       />
 
       <ProductWiseChart productWiseData={productWiseData} />
-      <SalesPieChart salesPieData={salesPieData} />
+      {salesPieData?.length > 0 && (
+        <SalesPieChart salesPieData={salesPieData} />
+      )}
       <LoadingModal show={loading} />
     </ScrollView>
   );

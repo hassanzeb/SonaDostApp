@@ -1,14 +1,61 @@
 import {useFocusEffect} from '@react-navigation/native';
 import {useCallback, useState} from 'react';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
 
-const useProductWiseQoutaViewModel = ({route, navigation}) => {
+const useProductWiseQoutaViewModel = ({route}) => {
   const {type} = route?.params || {};
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [qoutaType, setQoutaType] = useState(type);
   useFocusEffect(
     useCallback(() => {
       setQoutaType(type);
+      if (type === 'Product') {
+        getQuotaSummary();
+      }
     }, [type]),
   );
+
+  const getQuotaSummary = async () => {
+    try {
+      setLoading(true);
+      let apiData = {
+        $filter: `SalesDistrict eq'GUJ'`,
+        $format: 'json',
+      };
+      const res = await get(endpoints.quota.get, apiData);
+      console.log(res?.d?.results);
+      if (res?.d?.results?.length > 0) {
+        setData(res?.d?.results);
+      } else {
+        setData([]);
+      }
+    } catch (e) {
+      setData([]);
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const calculateSum = () => {
+    let totalAllocated = 0;
+    let totalAvaiable = 0;
+    let totalConsumed = 0;
+    if (type === 'Product' || qoutaType === 'Product') {
+      data?.forEach(quota => {
+        totalAllocated += parseFloat(quota?.Allocated);
+        totalAvaiable += parseFloat(quota?.Available);
+        totalConsumed += parseFloat(quota?.Consumed);
+      });
+    }
+    return {
+      totalAllocated: totalAllocated?.toFixed('2'),
+      totalAvaiable: totalAvaiable?.toFixed('2'),
+      totalConsumed: totalConsumed?.toFixed('2'),
+    };
+  };
   const dealerHeaders = [
     {name: 'Dealer Name', key: 'dealer'},
     {name: 'Allocated', key: 'allocated'},
@@ -17,84 +64,29 @@ const useProductWiseQoutaViewModel = ({route, navigation}) => {
   ];
 
   const productHeaders = [
-    {name: 'Product', key: 'product'},
-    {name: 'Consumed', key: 'consumed'},
-    {name: 'Balance', key: 'balance'},
-    {name: 'Allocated', key: 'allocated'},
+    {name: 'Product', key: 'MatDesc'},
+    {name: 'Consumed', key: 'Consumed'},
+    {name: 'Balance', key: 'Available'},
+    {name: 'Allocated', key: 'Allocated'},
   ];
-  const data = [
-    {
-      id: 1,
-      dealer: 'Tariq Enterprises',
-      product: 'Sona Urea',
-      balance: 70,
-      consumed: 100,
-      action: 'icon',
-      allocated: 100,
-      available: 1470,
-    },
-    {
-      id: 2,
-      dealer: 'Tariq Enterprises',
-      product: 'Sona Urea',
-      balance: 70,
-      action: 'icon',
-      consumed: 143,
-      allocated: 15464,
-      available: 1542,
-    },
-    {
-      id: 3,
-      dealer: 'Tariq Enterprises',
-      product: 'Sona Urea',
-      balance: 70,
-      action: 'icon',
-      consumed: 187,
-      allocated: 1243,
-      available: 5254,
-    },
-    {
-      id: 4,
-      dealer: 'Tariq Enterprises',
-      product: 'Sona Urea',
-      balance: 70,
-      action: 'icon',
-      consumed: 176,
-      allocated: 4535,
-      available: 1234,
-    },
-    {
-      id: 5,
-      dealer: 'Tariq Enterprises',
-      product: 'Sona Urea',
-      balance: 70,
-      action: 'icon',
-      consumed: 120,
-      allocated: 1650,
-      available: 1034,
-    },
-    {
-      id: 6,
-      dealer: 'Tariq Enterprises',
-      product: 'Sona Urea',
-      balance: 70,
-      action: 'icon',
-      consumed: 1020,
-      allocated: 3000,
-      available: 1450,
-    },
-  ];
+
   const handlePress = type => {
+    setData([]);
     setQoutaType(type);
+    if (type === 'Product') {
+      getQuotaSummary();
+    }
   };
   return {
     states: {
       headers: qoutaType === 'Dealer' ? dealerHeaders : productHeaders,
       data,
       qoutaType,
+      loading,
     },
     functions: {
       handlePress,
+      calculateSum,
     },
   };
 };

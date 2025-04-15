@@ -8,10 +8,10 @@ import endpoints from '../api/endpoints';
 
 const useSalesOfficerDashboardViewModel = () => {
   const navigation = useNavigation();
-
   const {user} = useSelector(state => state?.auth);
   const [countObject, setCountObject] = useState({});
   const [loading, setLoading] = useState(false);
+  const [salesPieData, setSalesPieData] = useState([]);
 
   const onPressDrawer = () => navigation.openDrawer();
 
@@ -28,8 +28,43 @@ const useSalesOfficerDashboardViewModel = () => {
     }
   };
 
+  const getSaleOfficerTarget = async () => {
+    try {
+      let totalAllocated = 0;
+      let totalAvaiable = 0;
+      let totalConsumed = 0;
+      let apiData = {
+        $filter: `SalesDistrict eq'GUJ'`,
+        $format: 'json',
+      };
+      const res = await get(endpoints.quota.get, apiData);
+      if (res?.d?.results?.length > 0) {
+        let data = res?.d?.results;
+        data?.forEach(quota => {
+          totalAllocated += parseFloat(quota?.Allocated);
+          totalAvaiable += parseFloat(quota?.Available);
+          totalConsumed += parseFloat(quota?.Consumed);
+        });
+        setSalesPieData([
+          {value: totalConsumed, color: COLORS.PieConsumed, label: 'Consumed'},
+          {value: totalAvaiable, color: COLORS.PieBalance, label: 'Balance'},
+          {
+            value: totalAllocated,
+            color: COLORS.PieAllocate,
+            label: 'Allocated',
+          },
+        ]);
+      } else {
+        setSalesPieData([]);
+      }
+    } catch (e) {
+      setSalesPieData([]);
+    }
+  };
+
   useFocusEffect(
     useCallback(() => {
+      getSaleOfficerTarget();
       setLoading(true);
       Promise.all([
         getSalesOrderRequest('01'),
@@ -198,11 +233,6 @@ const useSalesOfficerDashboardViewModel = () => {
       ],
       label: 'FFC MOP',
     },
-  ];
-  const salesPieData = [
-    {value: 1000, color: COLORS.PieConsumed, label: 'Consumed'},
-    {value: 800, color: COLORS.PieBalance, label: 'Balance'},
-    {value: 1200, color: COLORS.PieAllocate, label: 'Allocated'},
   ];
 
   const onPressTile = item => {

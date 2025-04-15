@@ -59,5 +59,8 @@ const endpoints = {
   fi: {
     getFi: 'ZIX_FI_SRV/GETFISet',
   },
+  quota: {
+    get: 'ZIX_QUOTA_SRV/GETQUOTASet',
+  },
 };
 export default endpoints;
