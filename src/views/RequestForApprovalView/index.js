@@ -30,6 +30,7 @@ const RequestForApprovalView = ({
   showModal,
   type,
   onCloseModal,
+  handleNavigate,
 }) => {
   return (
     <KeyboardAwareScrollView
@@ -46,7 +47,9 @@ const RequestForApprovalView = ({
               <View key={index} style={styles.detailRow}>
                 <DMSansMedium style={styles.label} name={item.label} />
                 {item?.isLink ? (
-                  <TouchableOpacity style={styles.linkContainer}>
+                  <TouchableOpacity
+                    onPress={handleNavigate}
+                    style={styles.linkContainer}>
                     <Image source={icons.eyeIcon} style={styles.pendingIcon} />
                     <DMSansMedium style={styles.label} name={item.value} />
                   </TouchableOpacity>

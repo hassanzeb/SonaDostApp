@@ -4,6 +4,7 @@ import {BarChart} from 'react-native-gifted-charts';
 import styles from '../styles';
 import {COLORS} from '../../../theme/colors';
 import {DMSansBold, DMSansMedium} from '../../../components';
+import {vw} from '../../../theme/dimenstion';
 
 const ProductWiseChart = ({productWiseData}) => {
   return (
@@ -14,6 +15,7 @@ const ProductWiseChart = ({productWiseData}) => {
         stackData={productWiseData}
         barWidth={28}
         spacing={20}
+        width={70 * vw}
         yAxisTextStyle={styles.yAxisStyle}
         noOfSections={5}
         xAxisLabelTextStyle={{

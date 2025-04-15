@@ -1,20 +1,20 @@
-import React from 'react'
+import React from 'react';
 import {View} from 'react-native';
 import styles from './styles';
-import {
-  TableView,
-} from '../../components';
+import {TableView} from '../../components';
 
-const QuotaSummaryListView = ({quotaData, headers}) => {
+const QuotaSummaryListView = ({quotaData, headers, isLoading}) => {
   return (
-    <View style={styles.container}>      
+    <View style={styles.container}>
       <TableView
         headers={headers}
         data={quotaData}
+        loading={isLoading}
         edit
+        eye={false}
       />
-    </View>  
-  )
-}
+    </View>
+  );
+};
 
-export default QuotaSummaryListView
+export default QuotaSummaryListView;

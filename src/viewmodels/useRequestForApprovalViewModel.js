@@ -1,10 +1,11 @@
 import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
-import {useFocusEffect} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {formatCurrency, showToast} from '../utils';
 
 const useRequestForApprovalViewModel = ({route, navigation}) => {
+  const navigate = useNavigation();
   const item = route?.params || {};
   const [isOrderExpanded, setIsOrderExpanded] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -163,6 +164,11 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
   const toggleAccordion = () => {
     setIsOrderExpanded(prev => !prev);
   };
+  console.log(data);
+
+  const handleNavigate = () => {
+    navigate.navigate('QuotaSummaryList', {productType: data?.Product});
+  };
   return {
     states: {
       data,
@@ -181,6 +187,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       onPressSave,
       onPressApproveReject,
       onCloseModal,
+      handleNavigate,
     },
   };
 };

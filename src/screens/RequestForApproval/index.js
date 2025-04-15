@@ -24,6 +24,7 @@ const RequestForApproval = ({route, navigation}) => {
     onPressSave,
     onPressApproveReject,
     onCloseModal,
+    handleNavigate,
   } = functions;
   return (
     <RequestForApprovalView
@@ -41,6 +42,7 @@ const RequestForApproval = ({route, navigation}) => {
       onCloseModal={onCloseModal}
       showModal={showModal}
       type={type}
+      handleNavigate={handleNavigate}
     />
   );
 };

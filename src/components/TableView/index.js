@@ -22,6 +22,7 @@ const TableView = ({
   loading,
   edit = false,
   headerComponent,
+  eye = true,
 }) => {
   const flatListHeader = () => (
     <>
@@ -42,13 +43,14 @@ const TableView = ({
           return header?.key === 'detail' ? (
             <React.Fragment key={headerIndex}>
               <TouchableOpacity
+                disabled={eye}
                 onPress={() => {
                   if (onPressDetails) {
                     onPressDetails(index);
                   }
                 }}
                 style={styles.iconContainer}>
-                <Image source={icons.eyeIcon} style={styles.icon} />
+                {eye && <Image source={icons.eyeIcon} style={styles.icon} />}
               </TouchableOpacity>
               {edit && (
                 <TouchableOpacity>

@@ -13,6 +13,8 @@ const useSalesOfficerDashboardViewModel = () => {
   const [loading, setLoading] = useState(false);
   const [salesPieData, setSalesPieData] = useState([]);
   const [productWiseData, setProductWiseData] = useState([]);
+  const [newOrderData, setNewOrderData] = useState([]);
+  const [approvedData, setApprovedData] = useState([]);
 
   const onPressDrawer = () => navigation.openDrawer();
 
@@ -23,7 +25,8 @@ const useSalesOfficerDashboardViewModel = () => {
         $format: 'json',
       };
       const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
-      return res?.d?.results?.length;
+      console.log(res, 'hello');
+      return res?.d?.results;
     } catch (e) {
       console.log('Error', e);
     }
@@ -79,6 +82,22 @@ const useSalesOfficerDashboardViewModel = () => {
     }));
     setProductWiseData(pwd);
   };
+  const mergeDuplicateLabels = data => {
+    const labelMap = {};
+
+    data?.forEach(item => {
+      if (labelMap[item?.label]) {
+        labelMap[item?.label] += item?.value;
+      } else {
+        labelMap[item?.label] = item?.value;
+      }
+    });
+
+    return Object.entries(labelMap)?.map(([label, value]) => ({
+      label,
+      value,
+    }));
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -90,11 +109,28 @@ const useSalesOfficerDashboardViewModel = () => {
         getSalesOrderRequest('03'),
       ])
         .then(data => {
+          console.log(data[0]);
           setCountObject({
-            '01': data[0] ?? '0',
-            '02': data[1] ?? '0',
-            '03': data[2] ?? '0',
+            '01': data[0]?.length ?? '0',
+            '02': data[1]?.length ?? '0',
+            '03': data[2]?.length ?? '0',
           });
+          setNewOrderData(
+            mergeDuplicateLabels(
+              data[0]?.map(item => ({
+                label: item?.ProductDesc,
+                value: parseFloat(item?.Quantity),
+              })),
+            ),
+          );
+          setApprovedData(
+            mergeDuplicateLabels(
+              data[1]?.map(item => ({
+                label: item?.ProductDesc,
+                value: parseFloat(item?.Quantity),
+              })),
+            ),
+          );
           setLoading(false);
         })
         .catch(e => {
@@ -103,6 +139,8 @@ const useSalesOfficerDashboardViewModel = () => {
         });
     }, []),
   );
+
+  console.log(newOrderData, 'new');
 
   const data = {
     orderOverview: [
@@ -161,23 +199,23 @@ const useSalesOfficerDashboardViewModel = () => {
     {value: 900},
     {value: 700},
   ];
-  const newOrderData = [
-    {value: 16, label: 'Sona Urea'},
-    {value: 24, label: 'Sona Zinc'},
-    {value: 85, label: 'Sona Boron'},
-    {value: 73, label: 'FFC DAP'},
-    {value: 65, label: 'FFC SOP'},
-    {value: 55, label: 'FFC MOP'},
-  ];
+  // const newOrderData = [
+  //   {value: 16, label: 'Sona Urea'},
+  //   {value: 24, label: 'Sona Zinc'},
+  //   {value: 85, label: 'Sona Boron'},
+  //   {value: 73, label: 'FFC DAP'},
+  //   {value: 65, label: 'FFC SOP'},
+  //   {value: 55, label: 'FFC MOP'},
+  // ];
 
-  const approvedData = [
-    {value: 6},
-    {value: 18},
-    {value: 73},
-    {value: 65},
-    {value: 55},
-    {value: 9},
-  ];
+  // const approvedData = [
+  //   {value: 6},
+  //   {value: 18},
+  //   {value: 73},
+  //   {value: 65},
+  //   {value: 55},
+  //   {value: 9},
+  // ];
 
   const onPressTile = item => {
     if (item?.params) {

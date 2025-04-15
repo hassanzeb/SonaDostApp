@@ -75,6 +75,7 @@ const englishTitles = {
   QuotaSummary: 'Quota Summary',
   AvailableQuota: 'Available Quota',
   ProductWiseQouta: 'Dealer/Product Wise Quota',
+  QuotaSummaryList: 'Quota Summary',
 };
 
 const urduTitles = {
