@@ -5,6 +5,7 @@ import endpoints from '../api/endpoints';
 
 const useQuotaSummaryViewModel = () => {
   const [loading, setLoading] = useState(false);
+  const [data, setData] = useState([]);
   const navigation = useNavigation();
 
   const getQuotaSummary = async () => {
@@ -15,8 +16,13 @@ const useQuotaSummaryViewModel = () => {
         $format: 'json',
       };
       const res = await get(endpoints.quota.get, apiData);
-      console.log('RESs', res);
+      if (res?.d?.results?.length > 0) {
+        setData(res?.d?.results);
+      } else {
+        setData([]);
+      }
     } catch (e) {
+      setData([]);
       console.log('Error', e);
     } finally {
       setLoading(false);
@@ -28,50 +34,6 @@ const useQuotaSummaryViewModel = () => {
       getQuotaSummary();
     }, []),
   );
-  const data = [
-    {
-      id: 1,
-      dealerId: 'Tariq Enterprises (1006635)',
-      allocatedQuota: '1000 MT',
-      availableQuota: '580 MT',
-    },
-    {
-      id: 2,
-      dealerId: 'Tariq Enterprises (1006635)',
-      allocatedQuota: '1000 MT',
-      availableQuota: '580 MT',
-    },
-    {
-      id: 3,
-      dealerId: 'Tariq Enterprises (1006635)',
-      allocatedQuota: '1000 MT',
-      availableQuota: '580 MT',
-    },
-    {
-      id: 4,
-      dealerId: 'Tariq Enterprises (1006635)',
-      allocatedQuota: '1000 MT',
-      availableQuota: '580 MT',
-    },
-    {
-      id: 5,
-      dealerId: 'Tariq Enterprises (1006635)',
-      allocatedQuota: '1000 MT',
-      availableQuota: '580 MT',
-    },
-    {
-      id: 6,
-      dealerId: 'Tariq Enterprises (1006635)',
-      allocatedQuota: '1000 MT',
-      availableQuota: '580 MT',
-    },
-    {
-      id: 7,
-      dealerId: 'Tariq Enterprises (1006635)',
-      allocatedQuota: '1000 MT',
-      availableQuota: '580 MT',
-    },
-  ];
   const [apiData, setApiData] = useState({
     type: null,
     from: null,
@@ -90,6 +52,7 @@ const useQuotaSummaryViewModel = () => {
   return {
     states: {
       data,
+      loading,
       apiData,
     },
     functions: {

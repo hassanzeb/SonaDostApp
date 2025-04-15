@@ -47,6 +47,7 @@ const SalesOfficerDashboardView = ({
         ))}
       <DMSansBold style={styles.nameHeading} name={'Quota Overview'} />
       <SingleOverview
+        showCount={false}
         onPress={() => onPressTile({to: 'QuotaSummary'})}
         title={data?.quotaSummary?.title}
         icon={data?.quotaSummary?.icon}

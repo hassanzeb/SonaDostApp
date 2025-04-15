@@ -9,9 +9,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   const [loading, setLoading] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState('Pending');
   const [data, setData] = useState([]);
-
   const tabs = ['Pending', 'Approved', 'Rejected'];
-
   const getSalesOrderRequests = async tab => {
     try {
       let apiData = {

@@ -2,6 +2,9 @@ import { fonts } from "../assets/fonts";
 import { COLORS } from "../theme/colors";
 
 const useAvailableQuotaViewModel = () => {
+
+
+  
     const data = {
       dealer: {
         name: "Tariq Enterprises",

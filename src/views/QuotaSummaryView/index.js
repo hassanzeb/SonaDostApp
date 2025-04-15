@@ -3,23 +3,29 @@ import {FlatList, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
 import DatePicker from '../../components/DatePicker';
-import {SingleRequestView} from '../../components';
+import {Loading, NoData, SingleRequestView} from '../../components';
 
-const QuotaSummaryView = ({data, apiData, onSelectDate, onPressView}) => {
+const QuotaSummaryView = ({
+  data,
+  apiData,
+  onSelectDate,
+  onPressView,
+  loading,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <SingleRequestView
         key={index}
         onPressButton={onPressView}
         iconInCircleView={icons.dealer}
-        titleValue={'Fahad Enterprises (1024872)'}
+        titleValue={`${item?.CustomerName}-(${item?.Customer})`}
         title={'Dealer Name'}
         leftIcon={icons.productQty}
         leftTitle={'Allocated Quota'}
-        leftTitleValue={'1,950.00 MT'}
+        leftTitleValue={item?.Allocated + ' MT'}
         rightIcon={icons.coins}
         rightTitle={'Available Quota'}
-        rightTitleValue={'1,150.00 MT'}
+        rightTitleValue={item?.Available + ' MT'}
         topSideButtonName={'View'}
       />
     );
@@ -45,7 +51,9 @@ const QuotaSummaryView = ({data, apiData, onSelectDate, onPressView}) => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item?.id}
+        ListEmptyComponent={!loading && NoData}
+        ListFooterComponent={loading && Loading}
+        keyExtractor={(_, index) => index?.toString()}
         renderItem={renderItem}
       />
     </View>

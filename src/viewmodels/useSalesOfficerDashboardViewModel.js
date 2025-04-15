@@ -12,6 +12,7 @@ const useSalesOfficerDashboardViewModel = () => {
   const [countObject, setCountObject] = useState({});
   const [loading, setLoading] = useState(false);
   const [salesPieData, setSalesPieData] = useState([]);
+  const [productWiseData, setProductWiseData] = useState([]);
 
   const onPressDrawer = () => navigation.openDrawer();
 
@@ -39,6 +40,7 @@ const useSalesOfficerDashboardViewModel = () => {
       };
       const res = await get(endpoints.quota.get, apiData);
       if (res?.d?.results?.length > 0) {
+        getProductWiseQupota(res?.d?.results);
         let data = res?.d?.results;
         data?.forEach(quota => {
           totalAllocated += parseFloat(quota?.Allocated);
@@ -60,6 +62,22 @@ const useSalesOfficerDashboardViewModel = () => {
     } catch (e) {
       setSalesPieData([]);
     }
+  };
+
+  const getProductWiseQupota = data => {
+    let pwd = data?.map(record => ({
+      stacks: [
+        {value: record?.Consumed, color: COLORS.barConsumed},
+        {
+          value: record?.Available,
+          color: COLORS.barBalanced,
+          borderTopLeftRadius: 7,
+          borderTopRightRadius: 7,
+        },
+      ],
+      label: record?.MatDesc,
+    }));
+    setProductWiseData(pwd);
   };
 
   useFocusEffect(
@@ -159,80 +177,6 @@ const useSalesOfficerDashboardViewModel = () => {
     {value: 65},
     {value: 55},
     {value: 9},
-  ];
-  const productWiseData = [
-    {
-      stacks: [
-        {value: 1400, color: COLORS.barConsumed},
-        {
-          value: 600,
-          color: COLORS.barBalanced,
-          borderTopLeftRadius: 7,
-          borderTopRightRadius: 7,
-        },
-      ],
-      label: 'Sona Urea',
-    },
-    {
-      stacks: [
-        {value: 500, color: COLORS.barConsumed},
-        {
-          value: 1000,
-          color: COLORS.barBalanced,
-          borderTopLeftRadius: 7,
-          borderTopRightRadius: 7,
-        },
-      ],
-      label: 'Sona Zinc',
-    },
-    {
-      stacks: [
-        {value: 1200, color: COLORS.barConsumed},
-        {
-          value: 1300,
-          color: COLORS.barBalanced,
-          borderTopLeftRadius: 7,
-          borderTopRightRadius: 7,
-        },
-      ],
-      label: 'Sona Boron',
-    },
-    {
-      stacks: [
-        {value: 1300, color: COLORS.barConsumed},
-        {
-          value: 1000,
-          color: COLORS.barBalanced,
-          borderTopLeftRadius: 7,
-          borderTopRightRadius: 7,
-        },
-      ],
-      label: 'FFC DAP',
-    },
-    {
-      stacks: [
-        {value: 900, color: COLORS.barConsumed},
-        {
-          value: 1200,
-          color: COLORS.barBalanced,
-          borderTopLeftRadius: 7,
-          borderTopRightRadius: 7,
-        },
-      ],
-      label: 'FFC SOP',
-    },
-    {
-      stacks: [
-        {value: 700, color: COLORS.barConsumed},
-        {
-          value: 1100,
-          color: COLORS.barBalanced,
-          borderTopLeftRadius: 7,
-          borderTopRightRadius: 7,
-        },
-      ],
-      label: 'FFC MOP',
-    },
   ];
 
   const onPressTile = item => {

@@ -30,10 +30,12 @@ const useRequestOrderModel = ({navigation}) => {
     transport: '---',
   });
 
+
   const fetchProducts = async () => {
     try {
       setProductsLoading(true);
       const res = await get(endpoints.products.getList);
+
       if (res?.d?.results?.length > 0) {
         setProducts(res?.d?.results);
       } else {
@@ -161,6 +163,7 @@ const useRequestOrderModel = ({navigation}) => {
 
   const handleCancelOrder = () => navigation.pop();
   const handleSubmit = async () => {
+    console.log('ASDASDASDASD');
     let apiData = {
       Product: orderDetails['2.1']?.product?.Material,
       Customer: '1000096',
@@ -185,6 +188,8 @@ const useRequestOrderModel = ({navigation}) => {
     if (orderDetails['4.1']?.remarks) {
       apiData.Remarks = orderDetails['4.1'].remarks;
     }
+
+    console.log('apiData', apiData);
     try {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);

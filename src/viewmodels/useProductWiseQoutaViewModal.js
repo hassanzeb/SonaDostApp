@@ -40,13 +40,11 @@ const useProductWiseQoutaViewModel = ({route}) => {
     let totalAllocated = 0;
     let totalAvaiable = 0;
     let totalConsumed = 0;
-    if (type === 'Product' || qoutaType === 'Product') {
-      data?.forEach(quota => {
-        totalAllocated += parseFloat(quota?.Allocated);
-        totalAvaiable += parseFloat(quota?.Available);
-        totalConsumed += parseFloat(quota?.Consumed);
-      });
-    }
+    data?.forEach(quota => {
+      totalAllocated += parseFloat(quota?.Allocated);
+      totalAvaiable += parseFloat(quota?.Available);
+      totalConsumed += parseFloat(quota?.Consumed);
+    });
     return {
       totalAllocated: totalAllocated?.toFixed('2'),
       totalAvaiable: totalAvaiable?.toFixed('2'),
@@ -54,10 +52,10 @@ const useProductWiseQoutaViewModel = ({route}) => {
     };
   };
   const dealerHeaders = [
-    {name: 'Dealer Name', key: 'dealer'},
-    {name: 'Allocated', key: 'allocated'},
-    {name: 'Available', key: 'available'},
-    {name: 'Action', key: 'detail'},
+    {name: 'Dealer Name', key: 'CustomerName'},
+    {name: 'Consumed', key: 'Consumed'},
+    {name: 'Available', key: 'Available'},
+    {name: 'Allocated', key: 'Allocated'},
   ];
 
   const productHeaders = [
@@ -70,9 +68,7 @@ const useProductWiseQoutaViewModel = ({route}) => {
   const handlePress = type => {
     setData([]);
     setQoutaType(type);
-    if (type === 'Product') {
-      getQuotaSummary();
-    }
+    getQuotaSummary();
   };
   return {
     states: {
