@@ -16,7 +16,7 @@ const QuotaSummaryView = ({
     return (
       <SingleRequestView
         key={index}
-        onPressButton={onPressView}
+        onPressButton={()=>onPressView(item)}
         iconInCircleView={icons.dealer}
         titleValue={`${item?.CustomerName}-(${item?.Customer})`}
         title={'Dealer Name'}

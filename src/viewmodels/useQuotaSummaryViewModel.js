@@ -47,7 +47,7 @@ const useQuotaSummaryViewModel = () => {
     }
   };
 
-  const onPressView = () => navigation.navigate('AvailableQuota');
+  const onPressView = (e) => navigation.navigate('AvailableQuota',{dealerInfo:e});
 
   return {
     states: {

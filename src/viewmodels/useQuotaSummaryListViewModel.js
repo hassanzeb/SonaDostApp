@@ -30,7 +30,6 @@ const useQuotaSummaryListViewModel = ({route}) => {
       const res = await get(endpoints.quota.get, apiData);
 
       if (res?.d?.results?.length > 0) {
-        console.log(res.d.results);
         let data = res.d.results
           ?.filter(item => item?.Material === productType)
           .map((qouta, index) => ({
