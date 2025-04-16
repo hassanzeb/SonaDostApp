@@ -164,7 +164,6 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
   const toggleAccordion = () => {
     setIsOrderExpanded(prev => !prev);
   };
-  console.log(data);
 
   const handleNavigate = () => {
     navigate.navigate('QuotaSummaryList', {productType: data?.Product});

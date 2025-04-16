@@ -25,7 +25,6 @@ const useSalesOfficerDashboardViewModel = () => {
         $format: 'json',
       };
       const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
-      console.log(res, 'hello');
       return res?.d?.results;
     } catch (e) {
       console.log('Error', e);
@@ -109,7 +108,6 @@ const useSalesOfficerDashboardViewModel = () => {
         getSalesOrderRequest('03'),
       ])
         .then(data => {
-          console.log(data[0]);
           setCountObject({
             '01': data[0]?.length ?? '0',
             '02': data[1]?.length ?? '0',
