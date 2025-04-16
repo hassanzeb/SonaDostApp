@@ -6,6 +6,7 @@ import {post} from '../api';
 import endpoints from '../api/endpoints';
 import {useState} from 'react';
 import {showToast} from '../utils';
+import Clipboard from '@react-native-clipboard/clipboard';
 
 const useSignupViewModel = () => {
   const dispatch = useDispatch();
@@ -95,6 +96,11 @@ const useSignupViewModel = () => {
     'Case sensitivity is mandatory.',
   ];
 
+  const copyToClipboard = () => {
+    Clipboard.setString(deviceId);
+    showToast({type: 'success', message: 'Device ID copied to clipboard'});
+  };
+
   return {
     states: {
       heading,
@@ -115,6 +121,7 @@ const useSignupViewModel = () => {
       setterForApiData,
       onPressRole,
       validatePassword,
+      copyToClipboard
     },
   };
 };
