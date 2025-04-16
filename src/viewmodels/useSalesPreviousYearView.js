@@ -51,7 +51,6 @@ const useSalesPreviousYearView = () => {
         apiData,
       );
       if (res?.d) {
-        console.log(res?.d);
         setData(transformData(res?.d));
       }
     } catch (e) {

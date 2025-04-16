@@ -112,7 +112,6 @@ const useSalesOfficerDashboardViewModel = () => {
         getSalesOrderRequest('03'),
       ])
         .then(data => {
-          console.log(data[0]);
           setCountObject({
             '01': data[0]?.length ?? '0',
             '02': data[1]?.length ?? '0',

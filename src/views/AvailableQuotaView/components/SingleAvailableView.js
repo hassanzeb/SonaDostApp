@@ -30,7 +30,7 @@ const SingleAvailableView = ({name, allocated, remaining}) => {
       <View style={styles.percentageRow}>
         <DMSansSemiBold
           style={styles.chartText}
-          name={`Remaining ${(remaining / allocated) * 100}%`}
+          name={`Remaining ${((remaining / allocated) * 100).toFixed(2)}%`}
         />
       </View>
     </View>
