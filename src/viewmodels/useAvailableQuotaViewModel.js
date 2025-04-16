@@ -21,7 +21,7 @@ const useAvailableQuotaViewModel = ({route}) => {
         $filter: `SalesDistrict eq 'GUJ'`,
         $format: 'json',
       };
-      const res = await get(endpoints.quota.get, apiData);
+      const res = await get(endpoints.quota.getProductWise, apiData);
 
       if (res?.d?.results?.length > 0) {
         let filteredData = res?.d?.results.filter(

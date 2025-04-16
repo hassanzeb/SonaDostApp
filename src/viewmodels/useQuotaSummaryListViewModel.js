@@ -27,7 +27,7 @@ const useQuotaSummaryListViewModel = ({route}) => {
         $format: 'json',
       };
       setLoading(true);
-      const res = await get(endpoints.quota.get, apiData);
+      const res = await get(endpoints.quota.getBothDealerAndProdut, apiData);
 
       if (res?.d?.results?.length > 0) {
         let data = res.d.results

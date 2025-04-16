@@ -15,7 +15,7 @@ const useQuotaSummaryViewModel = () => {
         $filter: `SalesDistrict eq 'GUJ'`,
         $format: 'json',
       };
-      const res = await get(endpoints.quota.get, apiData);
+      const res = await get(endpoints.quota.getDealerWise, apiData);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
       } else {
@@ -34,29 +34,16 @@ const useQuotaSummaryViewModel = () => {
       getQuotaSummary();
     }, []),
   );
-  const [apiData, setApiData] = useState({
-    type: null,
-    from: null,
-    to: null,
-  });
-  const onSelectDate = (date, type) => {
-    if (type === 'from') {
-      setApiData({...apiData, from: date});
-    } else {
-      setApiData({...apiData, to: date});
-    }
-  };
 
-  const onPressView = (e) => navigation.navigate('AvailableQuota',{dealerInfo:e});
+  const onPressView = e =>
+    navigation.navigate('AvailableQuota', {dealerInfo: e});
 
   return {
     states: {
       data,
       loading,
-      apiData,
     },
     functions: {
-      onSelectDate,
       onPressView,
     },
   };

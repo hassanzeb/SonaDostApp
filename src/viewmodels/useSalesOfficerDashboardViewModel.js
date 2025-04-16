@@ -41,7 +41,7 @@ const useSalesOfficerDashboardViewModel = () => {
         $filter: `SalesDistrict eq'GUJ'`,
         $format: 'json',
       };
-      const res = await get(endpoints.quota.get, apiData);
+      const res = await get(endpoints.quota.getProductWise, apiData);
       if (res?.d?.results?.length > 0) {
         getProductWiseQupota(res?.d?.results);
         let data = res?.d?.results;

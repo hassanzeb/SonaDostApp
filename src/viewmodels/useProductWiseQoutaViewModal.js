@@ -11,18 +11,19 @@ const useProductWiseQoutaViewModel = ({route}) => {
   useFocusEffect(
     useCallback(() => {
       setQoutaType(type);
-      getQuotaSummary();
+      getQuotaSummary(type);
     }, [type]),
   );
 
-  const getQuotaSummary = async () => {
+  const getQuotaSummary = async type => {
     try {
       setLoading(true);
       let apiData = {
         $filter: `SalesDistrict eq'GUJ'`,
         $format: 'json',
       };
-      const res = await get(endpoints.quota.get, apiData);
+      const _type = type === 'Product' ? 'getProductWise' : 'getDealerWise';
+      const res = await get(endpoints.quota[_type], apiData);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
       } else {
@@ -52,7 +53,7 @@ const useProductWiseQoutaViewModel = ({route}) => {
     };
   };
   const dealerHeaders = [
-    {name: 'Dealer Name', key: 'CustomerName'},
+    {name: 'Dealer Name', key: 'Name'},
     {name: 'Consumed', key: 'Consumed'},
     {name: 'Available', key: 'Available'},
     {name: 'Allocated', key: 'Allocated'},
@@ -68,7 +69,7 @@ const useProductWiseQoutaViewModel = ({route}) => {
   const handlePress = type => {
     setData([]);
     setQoutaType(type);
-    getQuotaSummary();
+    getQuotaSummary(type);
   };
   return {
     states: {

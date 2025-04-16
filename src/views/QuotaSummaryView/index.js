@@ -2,23 +2,16 @@ import React from 'react';
 import {FlatList, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
-import DatePicker from '../../components/DatePicker';
 import {Loading, NoData, SingleRequestView} from '../../components';
 
-const QuotaSummaryView = ({
-  data,
-  apiData,
-  onSelectDate,
-  onPressView,
-  loading,
-}) => {
+const QuotaSummaryView = ({data, onPressView, loading}) => {
   const renderItem = ({item, index}) => {
     return (
       <SingleRequestView
         key={index}
-        onPressButton={()=>onPressView(item)}
+        onPressButton={() => onPressView(item)}
         iconInCircleView={icons.dealer}
-        titleValue={`${item?.CustomerName}-(${item?.Customer})`}
+        titleValue={`${item?.Name}-(${item?.Customer})`}
         title={'Dealer Name'}
         leftIcon={icons.productQty}
         leftTitle={'Allocated Quota'}
@@ -32,22 +25,6 @@ const QuotaSummaryView = ({
   };
   return (
     <View style={styles.container}>
-      <View style={styles.row}>
-        <DatePicker
-          value={apiData?.from}
-          onSelectValue={date => onSelectDate(date, 'from')}
-          containerStyle={styles.valuePicker}
-          placeholder={'Start Date'}
-          label={'Start Date'}
-        />
-        <DatePicker
-          value={apiData?.to}
-          onSelectValue={date => onSelectDate(date, 'to')}
-          containerStyle={styles.valuePicker}
-          placeholder={'End Date'}
-          label={'End Date'}
-        />
-      </View>
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}

@@ -60,7 +60,9 @@ const endpoints = {
     getFi: 'ZIX_FI_SRV/GETFISet',
   },
   quota: {
-    get: 'ZIX_QUOTA_SRV/GETQUOTASet',
+    getProductWise: 'ZIX_QUOTA_SRV/GETPRODUCTSSet',
+    getDealerWise: 'ZIX_QUOTA_SRV/GETDEALERSet',
+    getBothDealerAndProdut: 'ZIX_QUOTA_SRV/GETQUOTASet',
   },
 };
 export default endpoints;
