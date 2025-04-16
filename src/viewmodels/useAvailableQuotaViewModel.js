@@ -9,8 +9,6 @@ const useAvailableQuotaViewModel = ({route}) => {
   const [loading, setLoading] = useState(false);
   const {dealerInfo} = route.params;
 
-  console.log('dealerInfo', dealerInfo);
-
   const getQuotaSummary = async () => {
     try {
       setLoading(true);
@@ -20,7 +18,7 @@ const useAvailableQuotaViewModel = ({route}) => {
         $filter: `SalesDistrict eq 'GUJ'`,
         $format: 'json',
       };
-      const res = await get(endpoints.quota.getDealerWise, apiData);
+      const res = await get(endpoints.quota.getBothDealerAndProdut, apiData);
 
       if (res?.d?.results?.length > 0) {
         let filteredData = res?.d?.results.filter(
@@ -81,7 +79,7 @@ const useAvailableQuotaViewModel = ({route}) => {
     {value: data?.quota?.available ?? 0, color: COLORS.view},
   ];
   return {
-    states: {data, series, seriesAvailable},
+    states: {data, series, seriesAvailable,loading},
   };
 };
 
