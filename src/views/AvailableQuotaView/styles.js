@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
   },
   quotaContainer: {
     flexDirection: 'row',
-    marginBottom: vh,
+    marginVertical: vh,
     justifyContent: 'space-around'
   },
   chartBox: {

@@ -28,10 +28,10 @@ const HeaderQuota = ({
         />
       </View>
 
-      <View style={styles.row}>
+      {/* <View style={styles.row}>
         <DMSansSemiBold style={styles.dealerName} name={'Location: '} />
         <DMSansRegular style={styles.location} name={location} />
-      </View>
+      </View> */}
 
       <View style={styles.quotaContainer}>
         <View style={styles.chartBox}>
