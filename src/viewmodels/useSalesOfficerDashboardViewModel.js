@@ -69,9 +69,12 @@ const useSalesOfficerDashboardViewModel = () => {
   const getProductWiseQupota = data => {
     let pwd = data?.map(record => ({
       stacks: [
-        {value: record?.Consumed, color: COLORS.barConsumed},
         {
-          value: record?.Available,
+          value: record?.Consumed ? parseFloat(record?.Consumed) : 0,
+          color: COLORS.barConsumed,
+        },
+        {
+          value: record?.Available ? parseFloat(record?.Available) : 0,
           color: COLORS.barBalanced,
           borderTopLeftRadius: 7,
           borderTopRightRadius: 7,
@@ -139,8 +142,6 @@ const useSalesOfficerDashboardViewModel = () => {
         });
     }, []),
   );
-
-  console.log(newOrderData, 'new');
 
   const data = {
     orderOverview: [

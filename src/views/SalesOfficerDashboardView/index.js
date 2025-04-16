@@ -21,7 +21,7 @@ const SalesOfficerDashboardView = ({
   loading,
 }) => {
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+    <View showsVerticalScrollIndicator={false} style={styles.container}>
       <View style={[styles.row, styles.alignOnRight]}>
         <DMSansBold
           style={styles.nameHeading}
@@ -32,39 +32,44 @@ const SalesOfficerDashboardView = ({
         </TouchableOpacity>
       </View>
       <DMSansMedium style={styles.subHeading} name={'Sales Officer'} />
-      <DMSansBold style={styles.nameHeading} name={'Order Overview'} />
-      {!loading &&
-        data?.orderOverview?.map((item, index) => (
-          <SingleOverview
-            onPress={() => onPressTile(item)}
-            key={index}
-            title={item?.title}
-            value={item?.value}
-            percentage={item?.percentage}
-            duration={item?.duration}
-            icon={item?.icon}
-          />
-        ))}
-      <DMSansBold style={styles.nameHeading} name={'Quota Overview'} />
-      <SingleOverview
-        showCount={false}
-        onPress={() => onPressTile({to: 'QuotaSummary'})}
-        title={data?.quotaSummary?.title}
-        icon={data?.quotaSummary?.icon}
-      />
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <DMSansBold style={styles.nameHeading} name={'Order Overview'} />
+        {!loading &&
+          data?.orderOverview?.map((item, index) => (
+            <SingleOverview
+              onPress={() => onPressTile(item)}
+              key={index}
+              title={item?.title}
+              value={item?.value}
+              percentage={item?.percentage}
+              duration={item?.duration}
+              icon={item?.icon}
+            />
+          ))}
+        <DMSansBold style={styles.nameHeading} name={'Quota Overview'} />
+        <SingleOverview
+          showCount={false}
+          onPress={() => onPressTile({to: 'QuotaSummary'})}
+          title={data?.quotaSummary?.title}
+          icon={data?.quotaSummary?.icon}
+        />
 
-      <DMSansBold style={styles.heading} name={'Activity Summary'} />
-      <SaleOrdersChart
+        <DMSansBold style={styles.heading} name={'Activity Summary'} />
+        {/* <SaleOrdersChart
         newOrderData={newOrderData}
         approvedData={approvedData}
-      />
+      /> */}
 
-      <ProductWiseChart productWiseData={productWiseData} />
-      {salesPieData?.length > 0 && (
-        <SalesPieChart salesPieData={salesPieData} />
-      )}
+        {productWiseData?.length > 0 && (
+          <ProductWiseChart productWiseData={productWiseData} />
+        )}
+        {salesPieData?.length > 0 && (
+          <SalesPieChart salesPieData={salesPieData} />
+        )}
+      </ScrollView>
+
       <LoadingModal show={loading} />
-    </ScrollView>
+    </View>
   );
 };
 

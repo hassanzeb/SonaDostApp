@@ -9,7 +9,7 @@ import {vw} from '../../../theme/dimenstion';
 const ProductWiseChart = ({productWiseData}) => {
   return (
     <View style={styles.chartContainer}>
-      <DMSansBold style={styles.chartTitle} name="Product Wise Quota" />
+      <DMSansBold style={styles.chartTitle} name="Product Wise Quota (MT)" />
 
       <BarChart
         stackData={productWiseData}
