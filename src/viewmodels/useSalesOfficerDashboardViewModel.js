@@ -25,7 +25,6 @@ const useSalesOfficerDashboardViewModel = () => {
         $format: 'json',
       };
       const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
-      console.log(res, 'hello');
       return res?.d?.results;
     } catch (e) {
       console.log('Error', e);
@@ -68,20 +67,20 @@ const useSalesOfficerDashboardViewModel = () => {
   };
 
   const getProductWiseQupota = data => {
-    console.log('data', data);
-    // let pwd = data?.map(record => ({
-    //   stacks: [
-    //     {value: record?.Consumed, color: COLORS.barConsumed},
-    //     {
-    //       value: record?.Available,
-    //       color: COLORS.barBalanced,
-    //       borderTopLeftRadius: 7,
-    //       borderTopRightRadius: 7,
-    //     },
-    //   ],
-    //   label: record?.MatDesc,
-    // }));
-    // setProductWiseData(pwd);
+    let pwd = data?.map(record => ({
+      stacks: [
+        {value: record?.Consumed, color: COLORS.barConsumed},
+        {
+          value: record?.Available,
+          color: COLORS.barBalanced,
+          borderTopLeftRadius: 7,
+          borderTopRightRadius: 7,
+        },
+      ],
+      label: record?.MatDesc,
+    }));
+
+    setProductWiseData(pwd);
   };
   const mergeDuplicateLabels = data => {
     const labelMap = {};

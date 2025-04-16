@@ -11,7 +11,6 @@ const useQuotaSummaryListViewModel = ({route}) => {
     {name: 'Dealer Name', key: 'dealer'},
     {name: 'Products', key: 'product'},
     {name: 'Total Balance', key: 'balance'},
-    {name: 'Action', key: 'detail'},
   ];
 
   useFocusEffect(
@@ -28,7 +27,6 @@ const useQuotaSummaryListViewModel = ({route}) => {
       };
       setLoading(true);
       const res = await get(endpoints.quota.getBothDealerAndProdut, apiData);
-
       if (res?.d?.results?.length > 0) {
         let data = res.d.results
           ?.filter(item => item?.Material === productType)

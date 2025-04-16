@@ -6,13 +6,7 @@ import {TableView} from '../../components';
 const QuotaSummaryListView = ({quotaData, headers, isLoading}) => {
   return (
     <View style={styles.container}>
-      <TableView
-        headers={headers}
-        data={quotaData}
-        loading={isLoading}
-        edit
-        eye={false}
-      />
+      <TableView headers={headers} data={quotaData} loading={isLoading} edit />
     </View>
   );
 };
