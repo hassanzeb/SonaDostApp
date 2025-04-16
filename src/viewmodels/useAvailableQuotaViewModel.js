@@ -75,7 +75,7 @@ const useAvailableQuotaViewModel = ({route}) => {
   const series = [{value: data?.quota?.total, color: COLORS.view}];
   const seriesAvailable = [
     {
-      value: (data?.quota?.total ?? 0) - (data?.quota?.available ?? 0),
+      value: ((data?.quota?.total) - (data?.quota?.available)) ?? 0,
       color: COLORS.appBackground,
     },
     {value: data?.quota?.available ?? 0, color: COLORS.view},
