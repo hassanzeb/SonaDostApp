@@ -3,8 +3,10 @@ import {COLORS} from '../theme/colors';
 import {useFocusEffect} from '@react-navigation/native';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
+import {useSelector} from 'react-redux';
 
 const useAvailableQuotaViewModel = ({route}) => {
+  const {user} = useSelector(state => state.auth);
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const {dealerInfo} = route.params;
@@ -15,7 +17,7 @@ const useAvailableQuotaViewModel = ({route}) => {
       let totalAllocated = 0;
       let totalAvaiable = 0;
       let apiData = {
-        $filter: `SalesDistrict eq 'GUJ'`,
+        $filter: `SalesDistrict eq '${user?.SalesGroup}'`,
         $format: 'json',
       };
       const res = await get(endpoints.quota.getBothDealerAndProdut, apiData);
@@ -69,17 +71,16 @@ const useAvailableQuotaViewModel = ({route}) => {
     }, []),
   );
 
-
   const series = [{value: data?.quota?.total, color: COLORS.view}];
   const seriesAvailable = [
     {
-      value: ((data?.quota?.total) - (data?.quota?.available)) ?? 0,
+      value: data?.quota?.total - data?.quota?.available ?? 0,
       color: COLORS.appBackground,
     },
     {value: data?.quota?.available ?? 0, color: COLORS.view},
   ];
   return {
-    states: {data, series, seriesAvailable,loading},
+    states: {data, series, seriesAvailable, loading},
   };
 };
 

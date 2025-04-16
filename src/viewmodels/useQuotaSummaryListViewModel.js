@@ -2,8 +2,10 @@ import {useCallback, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
+import {useSelector} from 'react-redux';
 
 const useQuotaSummaryListViewModel = ({route}) => {
+  const {user} = useSelector(state => state.auth);
   const {productType} = route.params;
   const [isLoading, setLoading] = useState(false);
   const [quotaData, setQuotaData] = useState([]);
@@ -22,7 +24,7 @@ const useQuotaSummaryListViewModel = ({route}) => {
   const getQoutaData = async () => {
     try {
       let apiData = {
-        $filter: `SalesDistrict eq'GUJ'`,
+        $filter: `SalesDistrict eq '${user?.SalesGroup}'`,
         $format: 'json',
       };
       setLoading(true);

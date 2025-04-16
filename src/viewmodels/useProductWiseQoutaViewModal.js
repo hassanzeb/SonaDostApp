@@ -2,8 +2,10 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useCallback, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
+import {useSelector} from 'react-redux';
 
 const useProductWiseQoutaViewModel = ({route}) => {
+  const {user} = useSelector(state => state.auth);
   const {type} = route?.params || {};
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -19,7 +21,7 @@ const useProductWiseQoutaViewModel = ({route}) => {
     try {
       setLoading(true);
       let apiData = {
-        $filter: `SalesDistrict eq'GUJ'`,
+        $filter: `SalesDistrict eq '${user?.SalesGroup}'`,
         $format: 'json',
       };
       const _type = type === 'Product' ? 'getProductWise' : 'getDealerWise';

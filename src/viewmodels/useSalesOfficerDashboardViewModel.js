@@ -21,7 +21,7 @@ const useSalesOfficerDashboardViewModel = () => {
   const getSalesOrderRequest = async status => {
     try {
       let apiData = {
-        $filter: `SalesGroup eq 'GUJ' and Status eq '${status}'`,
+        $filter: `SalesGroup eq '${user?.SalesGroup}' and Status eq '${status}'`,
         $format: 'json',
       };
       const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
@@ -37,7 +37,7 @@ const useSalesOfficerDashboardViewModel = () => {
       let totalAvaiable = 0;
       let totalConsumed = 0;
       let apiData = {
-        $filter: `SalesDistrict eq'GUJ'`,
+        $filter: `SalesDistrict eq'${user?.SalesGroup}'`,
         $format: 'json',
       };
       const res = await get(endpoints.quota.getProductWise, apiData);

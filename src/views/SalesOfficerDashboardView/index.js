@@ -54,7 +54,9 @@ const SalesOfficerDashboardView = ({
           icon={data?.quotaSummary?.icon}
         />
 
-        <DMSansBold style={styles.heading} name={'Activity Summary'} />
+        {(productWiseData?.length > 0 || salesPieData?.length > 0) && (
+          <DMSansBold style={styles.heading} name={'Activity Summary'} />
+        )}
         {/* <SaleOrdersChart
         newOrderData={newOrderData}
         approvedData={approvedData}
