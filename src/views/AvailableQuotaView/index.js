@@ -1,18 +1,18 @@
 import React from 'react';
-import { View, FlatList } from 'react-native';
+import {View, FlatList} from 'react-native';
 import styles from './styles';
-import { HeaderQuota, SingleAvailableView } from './components';
+import {HeaderQuota, SingleAvailableView} from './components';
 
 const AvailableQuotaView = ({data, series, seriesAvailable}) => {
-    const renderItem= ({ item }) => (
-      <SingleAvailableView
+  const renderItem = ({item}) => (
+    <SingleAvailableView
       name={item?.name}
       allocated={item?.allocated}
       remaining={item?.remaining}
-      />
-    )
-    const renderListHeader = () => (
-      <HeaderQuota         
+    />
+  );
+  const renderListHeader = () => (
+    <HeaderQuota
       dealerName={data?.dealer?.name}
       dealerId={data?.dealer?.id}
       location={data?.dealer?.location}
@@ -20,20 +20,20 @@ const AvailableQuotaView = ({data, series, seriesAvailable}) => {
       available={data?.quota?.available}
       series={series}
       seriesAvailable={seriesAvailable}
-      />
-    )
-  return (
-    <View style={styles.container}>  
+    />
+  );
 
+  return (
+    <View style={styles.container}>
       <FlatList
         ListHeaderComponent={renderListHeader}
         data={data?.products}
         keyExtractor={data?.products?.id}
         renderItem={renderItem}
-        showsVerticalScrollIndicator={false} 
+        showsVerticalScrollIndicator={false}
       />
     </View>
   );
-}
+};
 
-export default AvailableQuotaView
+export default AvailableQuotaView;
