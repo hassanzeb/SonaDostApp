@@ -65,6 +65,7 @@ const LoginView = ({
             heading={heading}
             subheading={subHeading}
             buttonText={buttonText}
+            showOnlyLogo={true}
             urduText={urduText}
             loading={loading}
             handlePress={onPressLogin}

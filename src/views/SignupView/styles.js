@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: COLORS.grey + 50,
+    backgroundColor: COLORS.white,
   },
   deviceIdValue: {fontSize: vw * 4},
   copyButtonGradient: {

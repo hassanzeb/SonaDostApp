@@ -1,7 +1,6 @@
 import {useNavigation} from '@react-navigation/native';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
-import {useDispatch, useSelector} from 'react-redux';
-import {setErrorModal} from '../redux/generalSlice';
+import {useSelector} from 'react-redux';
 import {post} from '../api';
 import endpoints from '../api/endpoints';
 import {useState} from 'react';
@@ -9,7 +8,6 @@ import {showToast} from '../utils';
 import Clipboard from '@react-native-clipboard/clipboard';
 
 const useSignupViewModel = () => {
-  const dispatch = useDispatch();
   const navigation = useNavigation();
   const [validPassword, setValidPassword] = useState(false);
   const {deviceId, deviceName} = useSelector(state => state.auth);
@@ -30,6 +28,7 @@ const useSignupViewModel = () => {
     setSelectedRole(role);
     resetStates();
   };
+
   const handleSubmit = async () => {
     try {
       const allowedToProceed = checkForError();
@@ -67,6 +66,7 @@ const useSignupViewModel = () => {
             data: _valuesToSend,
           });
         } else {
+          console.log(res?.d?.Msg);
           showToast({type: 'error', message: res?.d?.Msg});
         }
       }
@@ -77,6 +77,11 @@ const useSignupViewModel = () => {
     }
   };
   const onPressBack = () => navigation.goBack();
+
+  const copyToClipboard = () => {
+    Clipboard.setString(deviceId);
+    showToast({type: 'success', message: 'Device ID copied to clipboard'});
+  };
 
   const validatePassword = input => {
     const regex =
@@ -95,11 +100,6 @@ const useSignupViewModel = () => {
     'Digits, and punctuation (e.g., !@#$%^&*()_+|~-=`{}[]:";\'<>?,./).',
     'Case sensitivity is mandatory.',
   ];
-
-  const copyToClipboard = () => {
-    Clipboard.setString(deviceId);
-    showToast({type: 'success', message: 'Device ID copied to clipboard'});
-  };
 
   return {
     states: {
@@ -121,7 +121,7 @@ const useSignupViewModel = () => {
       setterForApiData,
       onPressRole,
       validatePassword,
-      copyToClipboard
+      copyToClipboard,
     },
   };
 };

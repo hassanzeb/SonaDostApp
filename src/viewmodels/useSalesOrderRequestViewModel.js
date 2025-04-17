@@ -2,8 +2,10 @@ import {useCallback, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
+import {useSelector} from 'react-redux';
 
 const useSalesOrderRequestViewModel = ({navigation}) => {
+  const {user} = useSelector(state => state.auth);
   const [remarksDetails, setRemarksDetails] = useState('');
   const [showRemarksModal, setShowRemarksModal] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -13,7 +15,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   const getSalesOrderRequests = async tab => {
     try {
       let apiData = {
-        $filter: `Customer eq '1000096' and Status eq '${
+        $filter: `Customer eq '${user?.CUSTCODE}' and Status eq '${
           tab === 'Pending' ? '01' : tab === 'Approved' ? '02' : '03'
         }'`,
         $format: 'json',

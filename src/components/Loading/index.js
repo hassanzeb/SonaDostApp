@@ -16,6 +16,6 @@ export default Loading;
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: vh * 2,
+    marginTop: vh * 1.5,
   },
 });

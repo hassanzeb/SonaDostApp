@@ -18,14 +18,17 @@ const AuthView = ({
   loading,
   onPressRole,
   selectedRole,
+  showOnlyLogo = false,
 }) => {
   return (
     <View style={styles.container}>
-      {typeof onPressBack === 'function' && (
+      {(typeof onPressBack === 'function' || showOnlyLogo) && (
         <View style={styles.navigation}>
-          <TouchableOpacity style={styles.navButton} onPress={onPressBack}>
-            <Image source={icons.authArrowBack} style={styles.arrow} />
-          </TouchableOpacity>
+          {!showOnlyLogo && (
+            <TouchableOpacity style={styles.navButton} onPress={onPressBack}>
+              <Image source={icons.authArrowBack} style={styles.arrow} />
+            </TouchableOpacity>
+          )}
           <Image source={images.sonaDost} style={styles.logo} />
         </View>
       )}

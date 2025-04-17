@@ -6,6 +6,7 @@ import {images} from '../../../assets';
 import {
   DMSansSemiBold,
   Loading,
+  NoData,
   NotoNastaliqRegular,
 } from '../../../components';
 
@@ -32,23 +33,24 @@ const ProductSelectionView = ({
       <DMSansSemiBold style={styles.header} name="Related Products" />
       {productsLoading && <Loading />}
       <View style={styles.productsContainer}>
-        {products?.length > 0 &&
-          products?.map(product => (
-            <TouchableOpacity
-              onPress={() => handlePress(product)}
-              style={styles.product}
-              key={product?.Material}>
-              <Image source={images.mopBag} style={styles.productImage} />
-              <DMSansSemiBold
-                style={styles.productLabel}
-                name={product?.Description}
-              />
-              <NotoNastaliqRegular
-                style={styles.productLabel}
-                name={product?.UrduDesc}
-              />
-            </TouchableOpacity>
-          ))}
+        {products?.length > 0
+          ? products?.map(product => (
+              <TouchableOpacity
+                onPress={() => handlePress(product)}
+                style={styles.product}
+                key={product?.Material}>
+                <Image source={images.mopBag} style={styles.productImage} />
+                <DMSansSemiBold
+                  style={styles.productLabel}
+                  name={product?.Description}
+                />
+                <NotoNastaliqRegular
+                  style={styles.productLabel}
+                  name={product?.UrduDesc}
+                />
+              </TouchableOpacity>
+            ))
+          : !productsLoading && <NoData />}
       </View>
     </View>
   );

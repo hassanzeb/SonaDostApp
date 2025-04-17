@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unstable-nested-components */
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {
   StyleSheet,
@@ -240,19 +241,19 @@ const DrawerStack = () => {
           <DMSansSemiBold
             style={[styles.dealerName, {fontSize: vh * 1.7}]}
             name={
-              user?.TYPE !== 'DEALER'
+              user?.type !== 'DEALER'
                 ? `${user?.FirstName} ${user?.Lastname}`
                 : user?.NAME ?? '--'
             }
           />
-          {user?.TYPE !== 'DEALER' && (
+          {user?.type !== 'DEALER' && (
             <DMSansMedium
               style={[styles.dealerName, {fontSize: vh * 1.7, marginTop: vh}]}
               name={'Sale Officer'}
             />
           )}
 
-          {user?.TYPE === 'DEALER' && (
+          {user?.type === 'DEALER' && (
             <DMSansRegular
               style={styles.dealerName}
               name={`Dealer Code:${user?.CUSTCODE ?? '--'}`}
@@ -367,7 +368,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: vh * 2.5,
+    marginTop: vh * 2,
   },
   logo: {
     width: vw * 25,
@@ -421,7 +422,7 @@ const styles = StyleSheet.create({
     marginLeft: vw * 4,
   },
   dealerName: {
-    marginTop: vh * 3,
+    marginTop: vh * 2,
     textAlign: 'left',
     fontSize: vh * 1.6,
     color: COLORS.drawerItemsColor,

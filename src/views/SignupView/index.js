@@ -32,6 +32,26 @@ const SignupView = ({
 }) => {
   const renderView = (
     <>
+      <View style={styles.deviceIdContainer}>
+        <DMSansBold style={styles.label} name="Device ID" />
+        <View style={styles.deviceId}>
+          <DMSansBold style={styles.deviceIdValue} name={deviceId ?? '--'} />
+          <LinearGradient
+            style={styles.copyButtonGradient}
+            colors={COLORS.orangeGradient}>
+            <TouchableOpacity
+              onPress={copyToClipboard}
+              style={styles.copyButton}>
+              <Image source={icons.copy} style={styles.copyImage} />
+              <DMSansBold name="Copy" style={styles.copyText} />
+            </TouchableOpacity>
+          </LinearGradient>
+        </View>
+        <DMSansBold
+          style={styles.label}
+          name={`Device Name: ${deviceName ?? '--'}`}
+        />
+      </View>
       <InputField
         inputLabel={`${
           selectedRole === 'dealer' ? 'Dealer' : 'Sales Officer'
@@ -94,24 +114,6 @@ const SignupView = ({
           selectedRole={selectedRole}
         />
         <View style={styles.divider} />
-        <View style={styles.deviceIdContainer}>
-          <DMSansBold style={styles.label} name="Device ID" />
-          <View style={styles.deviceId}>
-            <DMSansBold style={styles.deviceIdValue} name={deviceId ?? '--'} />
-            <LinearGradient
-              style={styles.copyButtonGradient}
-              colors={COLORS.orangeGradient}>
-              <TouchableOpacity onPress={copyToClipboard} style={styles.copyButton}>
-                <Image source={icons.copy} style={styles.copyImage} />
-                <DMSansBold name="Copy" style={styles.copyText} />
-              </TouchableOpacity>
-            </LinearGradient>
-          </View>
-          <DMSansBold
-            style={styles.label}
-            name={`Device Name: ${deviceName ?? '--'}`}
-          />
-        </View>
       </KeyboardAwareScrollView>
     </LinearGradient>
   );

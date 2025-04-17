@@ -2,15 +2,18 @@ import {useCallback, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
+import {useSelector} from 'react-redux';
 
 const useOrderRequestViewModel = ({navigation, route}) => {
+  const {user} = useSelector(state => state.auth);
   const {status} = route?.params || {};
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
+
   const getSalesOrderRequest = async () => {
     try {
       let apiData = {
-        $filter: `SalesGroup eq 'GUJ' and Status eq '${status}'`,
+        $filter: `SalesGroup eq '${user?.SalesGroup}' and Status eq '${status}'`,
         $format: 'json',
       };
       setLoading(true);

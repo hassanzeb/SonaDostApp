@@ -57,7 +57,7 @@ const showToast = ({type, message}) => {
   Toast.show({
     type: type,
     text1: type === 'success' ? 'Success' : 'Error',
-    text2: message,
+    text2: message ?? 'Something went wrong',
   });
 };
 
