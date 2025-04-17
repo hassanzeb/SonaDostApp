@@ -30,7 +30,6 @@ const useRequestOrderModel = ({navigation}) => {
     transport: '---',
   });
 
-
   const fetchProducts = async () => {
     try {
       setProductsLoading(true);
@@ -72,7 +71,7 @@ const useRequestOrderModel = ({navigation}) => {
   const fetchOrderPrice = async () => {
     let apiData = {
       Product: orderDetails['2.1']?.product?.Material,
-      Customer: '1000096',
+      Customer: user?.CUSTCODE,
       PaymentMode:
         orderDetails['1.1']?.orderType?.value === 'Cash'
           ? '01'
@@ -82,6 +81,7 @@ const useRequestOrderModel = ({navigation}) => {
       Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
     };
+    console.log(apiData);
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
@@ -163,10 +163,9 @@ const useRequestOrderModel = ({navigation}) => {
 
   const handleCancelOrder = () => navigation.pop();
   const handleSubmit = async () => {
-    console.log('ASDASDASDASD');
     let apiData = {
       Product: orderDetails['2.1']?.product?.Material,
-      Customer: '1000096',
+      Customer: user?.CUSTCODE,
       Deliverytype:
         orderDetails['3.2']?.transport?.deliveryType?.value ===
         'companyCarriage'

@@ -25,6 +25,7 @@ const Signup = () => {
     setterForApiData,
     onPressRole,
     validatePassword,
+    copyToClipboard,
   } = functions;
   return (
     <SignupView
@@ -39,6 +40,7 @@ const Signup = () => {
       onPressBack={onPressBack}
       checkForError={checkForError}
       setterForApiData={setterForApiData}
+      copyToClipboard={copyToClipboard}
       data={data}
       deviceId={deviceId}
       loading={loading}

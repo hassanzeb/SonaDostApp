@@ -240,19 +240,19 @@ const DrawerStack = () => {
           <DMSansSemiBold
             style={[styles.dealerName, {fontSize: vh * 1.7}]}
             name={
-              user?.TYPE !== 'DEALER'
+              user?.type !== 'DEALER'
                 ? `${user?.FirstName} ${user?.Lastname}`
                 : user?.NAME ?? '--'
             }
           />
-          {user?.TYPE !== 'DEALER' && (
+          {user?.type !== 'DEALER' && (
             <DMSansMedium
               style={[styles.dealerName, {fontSize: vh * 1.7, marginTop: vh}]}
               name={'Sale Officer'}
             />
           )}
 
-          {user?.TYPE === 'DEALER' && (
+          {user?.type === 'DEALER' && (
             <DMSansRegular
               style={styles.dealerName}
               name={`Dealer Code:${user?.CUSTCODE ?? '--'}`}

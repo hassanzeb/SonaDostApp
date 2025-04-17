@@ -28,6 +28,7 @@ const SignupView = ({
   selectedRole,
   validatePassword,
   deviceName,
+  copyToClipboard,
 }) => {
   const renderView = (
     <>
@@ -100,7 +101,9 @@ const SignupView = ({
             <LinearGradient
               style={styles.copyButtonGradient}
               colors={COLORS.orangeGradient}>
-              <TouchableOpacity style={styles.copyButton}>
+              <TouchableOpacity
+                onPress={copyToClipboard}
+                style={styles.copyButton}>
                 <Image source={icons.copy} style={styles.copyImage} />
                 <DMSansBold name="Copy" style={styles.copyText} />
               </TouchableOpacity>

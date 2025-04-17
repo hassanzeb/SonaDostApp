@@ -52,7 +52,7 @@ const useHomeViewModel = ({navigation}) => {
 
   const getBalances = async () => {
     let apiData = {
-      $filter: `Dealer eq '1000096'`,
+      $filter: `Dealer eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
     try {

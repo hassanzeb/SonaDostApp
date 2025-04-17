@@ -65,10 +65,11 @@ const useLoginViewModel = () => {
           // );
           throw new Error('Dealer Not Available');
         } else if (res?.d?.FirstName || res?.d?.Lastname) {
-          dispatch(setUser({...res?.d, TYPE: 'SALES'}));
+          dispatch(setUser({...res?.d, type: 'SALES'}));
         }
       }
     } catch (e) {
+      console.log('E', e);
       showToast({type: 'error', message: e?.message});
     } finally {
       setLoading(false);
