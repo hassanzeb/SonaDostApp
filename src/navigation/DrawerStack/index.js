@@ -7,6 +7,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Linking,
+  Switch,
 } from 'react-native';
 import {drawerIcons, icons, images} from '../../assets';
 import Tabs from '../TabNavigator';
@@ -21,11 +22,54 @@ import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
 import {useDispatch, useSelector} from 'react-redux';
 import SalesOfficerStack from '../SalesOfficerStack';
-import {setUser} from '../../redux/authSlice';
+import {setBiometrics, setUser} from '../../redux/authSlice';
+import {useMemo} from 'react';
+import {showToast} from '../../utils';
+import ReactNativeBiometrics from 'react-native-biometrics';
 const DrawerStack = () => {
   const dispatch = useDispatch();
-  const {user} = useSelector(state => state.auth);
+  const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
+
+  console.log(biometrics);
+
+  const onChangeValue = async value => {
+    try {
+      if (biometrics?.type !== user?.type) {
+        showToast({
+          type: 'error',
+          message: 'Biometric already registered with Dealer',
+        });
+      } else {
+        const rnBiometrics = new ReactNativeBiometrics();
+        if (value === true) {
+          const {available} = await rnBiometrics.isSensorAvailable();
+          if (!available) {
+            throw new Error('No Sensor Available!');
+          }
+          await rnBiometrics.createKeys();
+          if (biometrics?.id && biometrics?.password) {
+            dispatch(setBiometrics({...biometrics, isBiometric: true}));
+          } else {
+            throw new Error('Please Logout and Login Again for biometric');
+          }
+        } else {
+          let {keysExist} = await rnBiometrics.biometricKeysExist();
+          if (keysExist) {
+            const {keysDeleted} = await rnBiometrics.deleteKeys();
+            if (!keysDeleted) {
+              throw new Error('Can not remove biometrics');
+            }
+            dispatch(setBiometrics({...biometrics, isBiometric: false}));
+          }
+        }
+      }
+    } catch (e) {
+      console.log('E', e);
+      showToast({type: 'error', message: e?.message});
+    }
+  };
+
   const routes = [
     {
       id: 1,
@@ -114,6 +158,12 @@ const DrawerStack = () => {
       to: 'PrivacyPolicy',
       icon: drawerIcons.drawerPrivacyPolicy,
     },
+    {
+      id: 12,
+      name: 'Biometric Login',
+      to: 'PrivacyPolicy',
+      icon: drawerIcons.drawerPrivacyPolicy,
+    },
   ];
 
   const salesRoute = [
@@ -172,15 +222,15 @@ const DrawerStack = () => {
     },
   ];
 
-  const handleRoutes = () => {
-    if (user?.TYPE === 'SALES') {
+  const handleRoutes = useMemo(() => {
+    if (user?.type === 'SALES') {
       return salesRoute;
     }
-    if (user?.TYPE === 'DEALER') {
+    if (user?.type === 'DEALER') {
       return routes;
     }
     return routes;
-  };
+  }, [user]);
 
   const DrawerContent = ({navigation}) => {
     return (
@@ -196,8 +246,8 @@ const DrawerStack = () => {
         <ScrollView
           contentContainerStyle={styles.contentContainerStyle}
           showsVerticalScrollIndicator={false}>
-          {handleRoutes()?.length > 0 &&
-            handleRoutes()?.map((route, index) => (
+          {handleRoutes?.length > 0 &&
+            handleRoutes?.map((route, index) => (
               <TouchableOpacity
                 onPress={() => {
                   if (route?.url) {
@@ -234,6 +284,18 @@ const DrawerStack = () => {
                 style={styles.row}>
                 <Image style={styles.icon} source={route?.icon} />
                 <DMSansSemiBold style={styles.title} name={route?.name} />
+                {route?.id === 12 && (
+                  <Switch
+                    value={
+                      biometrics?.type === user?.type
+                        ? biometrics?.isBiometric
+                        : false
+                    }
+                    onValueChange={onChangeValue}
+                    trackColor={{false: '#767577', true: '#81b0ff'}}
+                    ios_backgroundColor="#3e3e3e"
+                  />
+                )}
               </TouchableOpacity>
             ))}
         </ScrollView>
@@ -332,7 +394,7 @@ const DrawerStack = () => {
         drawerPosition: 'right',
         drawerStyle: styles.container,
       }}
-      initialRouteName={user?.TYPE == 'SALES' ? 'SalesOfficerStack' : 'Tabs'}>
+      initialRouteName={user?.TYPE === 'SALES' ? 'SalesOfficerStack' : 'Tabs'}>
       {returnStackBasedOnRole()?.map((stack, index) => (
         <Drawer.Screen
           key={index}

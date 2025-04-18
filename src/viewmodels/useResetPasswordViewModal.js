@@ -30,7 +30,7 @@ const useResetPasswordViewModal = ({navigation, route}) => {
       const isAllowedToProceed = checkForError();
       if (isAllowedToProceed) {
         if (data?.password !== data?.confirmPassword) {
-          throw new Error('Password & Confirm Password shoudl be same');
+          throw new Error('Password & Confirm Password should be same');
         }
         if (validPassword) {
           throw new Error('Password does not meet requirement!!');

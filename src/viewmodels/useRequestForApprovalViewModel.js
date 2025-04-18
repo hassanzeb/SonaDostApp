@@ -26,7 +26,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       ReqId: data?.ReqId,
       Product: data?.Product,
       Customer: data?.Customer,
-      Deliverytype: data?.Location == '02' ? (data?.Store ? 'OC' : 'CC') : '',
+      Deliverytype: data?.Deliverytype ?? '--',
       PaymentMode: data?.PaymentMode,
       SalesOfficer: data?.SalesOfficer,
       Location: data?.Location,
@@ -35,7 +35,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       Status: data?.Status,
       Remarks: data?.Remarks,
     };
-    if (data?.Location == '01') {
+    if (data?.Location === '01') {
       delete apiData.Store;
     }
     try {
@@ -153,7 +153,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     },
     {
       label: 'Delivery Type:',
-      value: data?.Store ? 'Company Carriage' : 'Own Carriage',
+      value: data?.Deliverytype ?? '--',
     },
     {
       label: 'Grand Total:',

@@ -4,10 +4,25 @@ import useLoginViewModel from '../../viewmodels/useLoginViewModel';
 
 const Login = () => {
   const {functions, states} = useLoginViewModel();
-  const {onPressLogin, onPressSignUp, onPressForgotPassword, setterForApiData} =
-    functions;
-  const {deviceId, buttonText, heading, subHeading, urduText, data, loading} =
-    states;
+  const {
+    onPressLogin,
+    onPressSignUp,
+    onPressForgotPassword,
+    setterForApiData,
+    onPressToucdId,
+    onPressNo,
+    onPressYes,
+  } = functions;
+  const {
+    deviceId,
+    buttonText,
+    heading,
+    subHeading,
+    urduText,
+    data,
+    loading,
+    showBiometriModal,
+  } = states;
   return (
     <LoginView
       deviceId={deviceId}
@@ -15,12 +30,16 @@ const Login = () => {
       heading={heading}
       urduText={urduText}
       subHeading={subHeading}
+      data={data}
+      loading={loading}
+      showBiometricModal={showBiometriModal}
       onPressLogin={onPressLogin}
       onPressSignUp={onPressSignUp}
       setterForApiData={setterForApiData}
-      data={data}
-      loading={loading}
       onPressForgotPassword={onPressForgotPassword}
+      onPressToucdId={onPressToucdId}
+      onPressYes={onPressYes}
+      onPressNo={onPressNo}
     />
   );
 };

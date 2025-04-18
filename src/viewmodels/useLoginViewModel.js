@@ -6,35 +6,101 @@ import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {showToast} from '../utils';
 import {CLIENT} from '../../config';
-import {setUser} from '../redux/authSlice';
+import {setBiometrics, setUser} from '../redux/authSlice';
+import ReactNativeBiometrics from 'react-native-biometrics';
 
 const useLoginViewModel = () => {
   const dispatch = useDispatch();
-  const {deviceId} = useSelector(state => state.auth);
+  const {deviceId, biometrics} = useSelector(state => state.auth);
+  const [showBiometriModal, setShowBiometricIssueModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigation = useNavigation();
   const {
     checkForError,
-    apiData: data,
     setterForApiData,
+    apiData: data,
   } = useErrorHandlingHook({
     Id: '',
     password: '',
   });
+  console.log('biometrics', biometrics);
 
-  const onPressLogin = async () => {
+  const onPressToucdId = async () => {
     try {
-      const allowedToProceed = checkForError();
+      const rnBiometrics = new ReactNativeBiometrics({
+        allowDeviceCredentials: true,
+      });
+      const {available} = await rnBiometrics.isSensorAvailable();
+      if (available) {
+        let {keysExist} = await rnBiometrics.biometricKeysExist();
+        if (!keysExist) {
+          throw new Error('Please login and enable biometric login first!');
+        }
+        const {success} = await rnBiometrics.createSignature({
+          promptMessage: 'Biometric Login',
+          payload: biometrics ? String(biometrics) : null,
+        });
+        if (success) {
+          let apiData = {
+            Id: biometrics?.id,
+            UUID: deviceId,
+            Pass: biometrics?.password,
+          };
+          await onPressLogin(apiData);
+        }
+      } else {
+        throw new Error('Biometric not available!');
+      }
+    } catch (e) {
+      console.log('E', e);
+      showToast({type: 'error', message: e?.message});
+      // dispatch(setErrorModal({show: true, message: getMessage(e)}));
+    }
+  };
+
+  const onPressLogin = async (dataFromBiometric, saveCredentials = true) => {
+    try {
+      const allowedToProceed = dataFromBiometric ? true : checkForError();
       if (allowedToProceed) {
         let apiData = {
-          Id: data?.Id?.trim(),
+          Id: data?.Id && data?.Id?.trim(),
           UUID: deviceId,
-          Pass: data?.password?.trim(),
+          Pass: data?.password && data?.password?.trim(),
         };
         setLoading(true);
-        const res = await post(endpoints.account.login, apiData);
+        const res = await post(
+          endpoints.account.login,
+          dataFromBiometric ? dataFromBiometric : apiData,
+        );
+
         if (res?.d?.Msg !== 'OK') {
           throw new Error(res?.d?.Msg);
+        }
+        if (
+          biometrics?.password &&
+          biometrics?.username &&
+          biometrics?.isBiometric &&
+          saveCredentials
+        ) {
+          if (
+            apiData?.Pass !== biometrics?.password ||
+            apiData?.Id !== biometrics?.id
+          ) {
+            setShowBiometricIssueModal(true);
+            return;
+          }
+        }
+        if (saveCredentials) {
+          dispatch(
+            setBiometrics({
+              id: apiData?.Id,
+              password: apiData?.Pass,
+              type:
+                res?.d?.FirstName === '' && res?.d?.Lastname === ''
+                  ? 'DEALER'
+                  : 'SALES',
+            }),
+          );
         }
         if (res?.d?.FirstName === '' && res?.d?.Lastname === '') {
           let _apiData = {
@@ -75,6 +141,29 @@ const useLoginViewModel = () => {
       setLoading(false);
     }
   };
+
+  const onPressYes = () => {
+    onPressLogin(
+      {
+        Id: biometrics?.id,
+        UUID: deviceId,
+        Pass: biometrics?.password,
+      },
+      false,
+    );
+    setShowBiometricIssueModal(false);
+    dispatch(
+      setBiometrics({
+        id: null,
+        password: null,
+        type: null,
+        isBiometric: false,
+      }),
+    );
+  };
+
+  const onPressNo = () => setShowBiometricIssueModal(false);
+
   const onPressSignUp = () => navigation.navigate('Signup');
   const onPressForgotPassword = () => navigation.navigate('ForgotPassword');
 
@@ -94,12 +183,16 @@ const useLoginViewModel = () => {
       buttonText,
       data,
       loading,
+      showBiometriModal,
     },
     functions: {
       onPressLogin,
       onPressSignUp,
       onPressForgotPassword,
       setterForApiData,
+      onPressToucdId,
+      onPressYes,
+      onPressNo,
     },
   };
 };

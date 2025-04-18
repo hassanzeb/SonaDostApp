@@ -7,11 +7,12 @@ import {
   InputField,
   NotoNastaliqSemiBold,
 } from '../../components/index.js';
-import {Image, TouchableOpacity, View} from 'react-native';
+import {Image, Platform, TouchableOpacity, View} from 'react-native';
 import styles from './styles.js';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors.js';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import BiometricModal from './components/BiometricModal.js';
 
 const LoginView = ({
   data,
@@ -24,6 +25,10 @@ const LoginView = ({
   subHeading,
   setterForApiData,
   loading,
+  onPressYes,
+  onPressNo,
+  showBiometricModal,
+  onPressToucdId,
 }) => {
   const renderView = (
     <>
@@ -71,13 +76,20 @@ const LoginView = ({
             handlePress={onPressLogin}
           />
           <View style={styles.biometricContainer}>
-            <TouchableOpacity style={styles.biometricButton}>
-              <Image source={icons.faceID} style={styles.biometricIcon} />
-            </TouchableOpacity>
-            <View style={styles.divider} />
-            <TouchableOpacity style={styles.biometricButton}>
-              <Image source={icons.touchID} style={styles.biometricIcon} />
-            </TouchableOpacity>
+            {Platform.OS === 'ios' && (
+              <TouchableOpacity
+                onPress={onPressToucdId}
+                style={styles.biometricButton}>
+                <Image source={icons.faceID} style={styles.biometricIcon} />
+              </TouchableOpacity>
+            )}
+            {Platform.OS === 'android' && (
+              <TouchableOpacity
+                onPress={onPressToucdId}
+                style={styles.biometricButton}>
+                <Image source={icons.touchID} style={styles.biometricIcon} />
+              </TouchableOpacity>
+            )}
             <DMSansSemiBold style={styles.biometricText} name="Use Biometric" />
           </View>
         </View>
@@ -99,6 +111,11 @@ const LoginView = ({
           </View>
         </View>
       </KeyboardAwareScrollView>
+      <BiometricModal
+        visible={showBiometricModal}
+        onPressNo={onPressNo}
+        onPressYes={onPressYes}
+      />
     </LinearGradient>
   );
 };

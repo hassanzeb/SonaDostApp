@@ -92,7 +92,9 @@ const AuthView = ({
           {loading ? (
             <Loading color={COLORS.white} />
           ) : (
-            <TouchableOpacity onPress={handlePress} style={styles.button}>
+            <TouchableOpacity
+              onPress={() => handlePress()}
+              style={styles.button}>
               <DMSansRegular name={buttonText} style={styles.buttonText} />
             </TouchableOpacity>
           )}

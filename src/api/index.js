@@ -3,7 +3,7 @@ import {EventRegister} from 'react-native-event-listeners';
 import {BASE_URL, PASSWORD, USER_NAME} from '../../config';
 const api = axios.create({
   baseURL: BASE_URL,
-  timeout: 60000,
+  timeout: 120000,
 });
 
 api.interceptors.request.use(
