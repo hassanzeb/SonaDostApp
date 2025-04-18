@@ -47,11 +47,11 @@ const useForgotPasswordViewModel = () => {
   const heading = 'Forgot Password?';
   const subHeading = sent
     ? 'We’ve sent a code to your email'
-    : 'Enter your email, and follow the reset link to create a new password.';
+    : 'Enter your Id, and follow the reset link to create a new password.';
   const buttonText = 'Reset';
   const urduText = sent
     ? `ہم نے کوڈ ${'ta******ses@gmail.com'} پر بھیج دیا ہے۔`
-    : 'اپنا ای میل درج کریں، اور نیا پاسورڈ بنانے کے لیے ریسٹ لنک پر کلک کریں۔';
+    : 'اپنا آئی ڈی درج کریں، اور نیا پاسورڈ بنانے کے لیے ریسٹ لنک پر کلک کریں۔';
   return {
     functions: {
       onPressForgotPassword,

@@ -22,13 +22,12 @@ const AuthView = ({
 }) => {
   return (
     <View style={styles.container}>
-      {(typeof onPressBack === 'function' || showOnlyLogo) && (
+      {showOnlyLogo && <Image source={images.sonaDost} style={styles.logo} />}
+      {typeof onPressBack === 'function' && (
         <View style={styles.navigation}>
-          {!showOnlyLogo && (
-            <TouchableOpacity style={styles.navButton} onPress={onPressBack}>
-              <Image source={icons.authArrowBack} style={styles.arrow} />
-            </TouchableOpacity>
-          )}
+          <TouchableOpacity style={styles.navButton} onPress={onPressBack}>
+            <Image source={icons.authArrowBack} style={styles.arrow} />
+          </TouchableOpacity>
           <Image source={images.sonaDost} style={styles.logo} />
         </View>
       )}
@@ -122,10 +121,27 @@ const styles = StyleSheet.create({
     width: vw * 11,
     height: vw * 11,
   },
-  logo: {resizeMode: 'contain', height: vw * 11, width: vw * 11},
-  arrow: {resizeMode: 'contain', height: vw * 5, width: vw * 5},
-  title: {fontSize: vw * 10, marginBottom: vh * 2, color: COLORS.white},
-  text: {fontSize: vw * 4, marginBottom: vh * 1, color: COLORS.white},
+  logo: {
+    resizeMode: 'contain',
+    height: vw * 11,
+    width: vw * 11,
+    flexDirection: 'row',
+  },
+  arrow: {
+    resizeMode: 'contain',
+    height: vw * 5,
+    width: vw * 5,
+  },
+  title: {
+    fontSize: vw * 10,
+    marginBottom: vh * 2,
+    color: COLORS.white,
+  },
+  text: {
+    fontSize: vw * 4,
+    marginBottom: vh * 1,
+    color: COLORS.white,
+  },
   image: {
     height: vw * 25,
     width: vw * 25,

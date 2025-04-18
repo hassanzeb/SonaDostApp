@@ -91,9 +91,9 @@ const useSignupViewModel = () => {
 
   const heading = 'Signup';
   const subHeading =
-    'Please enter the email associated with your account to get started.';
+    'Please enter the Id associated with your account to get started.';
   const urduText =
-    'براہ کرم اپنا ڈیلر آئی ڈی درج کریں اور اپنے اکاؤنٹ تک رسائی کے لیے ایک محفوظ پاس ورڈ بنائیں۔';
+    'براہ کرم اپنا  آئی ڈی درج کریں اور اپنے اکاؤنٹ تک رسائی کے لیے ایک محفوظ پاس ورڈ بنائیں۔';
   const buttonText = 'Next';
   const passwordValidationText = [
     'Minimum length of 8 characters, including upper and lower-case letters digits, and punctuation.',

@@ -169,9 +169,9 @@ const useLoginViewModel = () => {
 
   const heading = 'Login';
   const subHeading =
-    'Please enter the dealer ID associated with your account to log in.';
+    'Please enter the ID associated with your account to log in.';
   const urduText =
-    'براہ کرم اپنے اکاؤنٹ سے وابستہ ڈیلر آئی ڈی درج کریں تاکہ آپ لاگ ان کر سکیں۔';
+    'براہ کرم اپنے اکاؤنٹ سے وابستہ آئی ڈی درج کریں تاکہ آپ لاگ ان کر سکیں۔';
   const buttonText = 'Login';
 
   return {

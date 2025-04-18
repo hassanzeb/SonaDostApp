@@ -49,7 +49,7 @@ const ProductQuantityView = ({
           <View style={styles.selectionContainer}>
             <DMSansSemiBold
               style={styles.productName}
-              name={orderDetails?.product?.productName}
+              name={orderDetails[2.1]?.product?.Description}
             />
             <View style={styles.bagContainer}>
               <DMSansSemiBold
@@ -141,7 +141,8 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   productName: {
-    fontSize: vw * 5,
+    textAlign: 'left',
+    fontSize: vw * 2.7,
     color: COLORS.black,
   },
   selectionContainer: {

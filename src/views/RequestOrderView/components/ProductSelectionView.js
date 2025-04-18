@@ -31,7 +31,6 @@ const ProductSelectionView = ({
         <Image source={icons.search} />
       </View> */}
       <DMSansSemiBold style={styles.header} name="Related Products" />
-      {productsLoading && <Loading />}
       <View style={styles.productsContainer}>
         {products?.length > 0
           ? products?.map(product => (
@@ -52,6 +51,7 @@ const ProductSelectionView = ({
             ))
           : !productsLoading && <NoData />}
       </View>
+      {productsLoading && <Loading />}
     </View>
   );
 };
@@ -89,9 +89,9 @@ const styles = StyleSheet.create({
     paddingVertical: vh * 2,
   },
   product: {
-    width: '46%',
+    width: '32%',
     justifyContent: 'center',
-    marginHorizontal: '2%',
+    marginLeft: '1%',
     alignItems: 'center',
     borderRadius: vw * 2,
     paddingHorizontal: vw,
@@ -99,10 +99,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     paddingVertical: vh * 2,
   },
-  productLabel: {fontSize: vw * 3, marginTop: vh},
+  productLabel: {fontSize: vw * 3, marginTop: vh * 0.5},
   productImage: {
-    height: vh * 15,
-    width: vw * 29,
+    height: vh * 8,
+    width: '100%',
     resizeMode: 'contain',
   },
 });
