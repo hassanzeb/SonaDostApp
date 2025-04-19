@@ -126,6 +126,7 @@ const styles = StyleSheet.create({
     height: vw * 11,
     width: vw * 11,
     flexDirection: 'row',
+    alignSelf: 'flex-end',
   },
   arrow: {
     resizeMode: 'contain',

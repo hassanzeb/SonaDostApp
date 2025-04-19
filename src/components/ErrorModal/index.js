@@ -17,11 +17,7 @@ const ErrorModal = () => {
     dispatch(setErrorModal({show: false}));
   };
   return (
-    <Modal
-      onRequestClose={onCloseModal}
-      statusBarTranslucent
-      visible={showErrorModal}
-      transparent>
+    <Modal visible={showErrorModal} transparent>
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <View style={styles.row}>

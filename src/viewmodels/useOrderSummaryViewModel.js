@@ -60,6 +60,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     useCallback(() => {
       fetchPaymentTerms();
       getFis();
+      fetchPaymentTerms();
     }, []),
   );
   let orderDetails = [

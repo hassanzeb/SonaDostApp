@@ -23,7 +23,6 @@ const useLoginViewModel = () => {
     Id: '',
     password: '',
   });
-  console.log('biometrics', biometrics);
 
   const onPressToucdId = async () => {
     try {
@@ -93,8 +92,10 @@ const useLoginViewModel = () => {
         if (saveCredentials) {
           dispatch(
             setBiometrics({
-              id: apiData?.Id,
-              password: apiData?.Pass,
+              id: dataFromBiometric ? dataFromBiometric?.Id : apiData?.Id,
+              password: dataFromBiometric
+                ? dataFromBiometric?.Pass
+                : apiData?.Pass,
               type:
                 res?.d?.FirstName === '' && res?.d?.Lastname === ''
                   ? 'DEALER'
