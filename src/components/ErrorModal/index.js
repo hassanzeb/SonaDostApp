@@ -1,5 +1,5 @@
 import React from 'react';
-import {Image, Modal, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, View, Modal} from 'react-native';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import {icons} from '../../assets';
@@ -12,8 +12,16 @@ import {setErrorModal} from '../../redux/generalSlice';
 const ErrorModal = () => {
   const {showErrorModal, errorMessage} = useSelector(state => state.general);
   const dispatch = useDispatch();
+
+  const onCloseModal = () => {
+    dispatch(setErrorModal({show: false}));
+  };
   return (
-    <Modal animationType="slide" visible={showErrorModal} transparent>
+    <Modal
+      onRequestClose={onCloseModal}
+      statusBarTranslucent
+      visible={showErrorModal}
+      transparent>
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <View style={styles.row}>
@@ -24,16 +32,13 @@ const ErrorModal = () => {
             style={styles.errorMessage}
             name={errorMessage ?? '--'}
           />
-          <LinearGradient
-            style={styles.button}
-            colors={COLORS.errorButtonGradient}>
-            <TouchableOpacity
-              onPress={() => {
-                dispatch(setErrorModal({show: false}));
-              }}>
+          <TouchableOpacity style={styles.button} onPress={onCloseModal}>
+            <LinearGradient
+              style={styles.button}
+              colors={COLORS.errorButtonGradient}>
               <DMSansBold style={styles.continueText} name="Continue" />
-            </TouchableOpacity>
-          </LinearGradient>
+            </LinearGradient>
+          </TouchableOpacity>
         </View>
       </View>
     </Modal>
@@ -43,7 +48,8 @@ export default ErrorModal;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    height: vh * 100,
+    width: vw * 100,
     backgroundColor: COLORS.black + '88',
     justifyContent: 'center',
     alignItems: 'center',

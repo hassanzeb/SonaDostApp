@@ -3,8 +3,11 @@ import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {formatCurrency, showToast} from '../utils';
+import {useDispatch} from 'react-redux';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
+  const dispatch = useDispatch();
   const item = route?.params || {};
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [createOrderLoading, setCreateOrderLoading] = useState(false);
@@ -13,6 +16,8 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const [selectedTerm, setSelectedTerm] = useState(null);
   const [paymentTerms, setPaymentTerms] = useState([]);
   const [showDropDown, setShowDropDown] = useState(false);
+  const [saleOrderResponce, setSaleOrderResponce] = useState(null);
+  const [showMessagesModal, setShowMessagesModal] = useState(false);
 
   const getFis = async () => {
     let apiData = {
@@ -25,7 +30,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       if (res?.d?.results?.length > 0) {
         setfiData(res?.d?.results);
       }
-      fetchPaymentTerms();
     } catch (e) {
       console.log('Error fetching data:', e);
     } finally {
@@ -54,6 +58,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
 
   useFocusEffect(
     useCallback(() => {
+      fetchPaymentTerms();
       getFis();
     }, []),
   );
@@ -83,6 +88,10 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     {
       label: 'Location:',
       value: item?.Location === '01' ? 'Plant' : 'Warehouse',
+    },
+    {
+      label: 'Delivery Type:',
+      value: item?.Deliverytype ?? '--',
     },
     {
       label: 'Grand Total',
@@ -161,11 +170,12 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       setCreateOrderLoading(true);
       const res = await post(endpoints.sales.createOrder, apiData);
       if (res?.d?.RETURNSet?.results?.length > 0) {
+        setSaleOrderResponce(res?.d?.RETURNSet?.results);
         let hasError = res?.d?.RETURNSet?.results?.some(
           record => record?.Type === 'E',
         );
         if (hasError) {
-          showToast({type: 'error', message: 'Issue while creating order'});
+          setShowMessagesModal(true);
           return;
         }
         setShowSuccessModal(true);
@@ -173,11 +183,13 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       }
       throw new Error('Something went wrong!');
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setCreateOrderLoading(false);
     }
   };
+
+  const onCloseMessageModal = () => setShowMessagesModal(false);
 
   const orderNumber = '129324549';
 
@@ -192,6 +204,8 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       paymentTerms,
       selectedTerm,
       showDropDown,
+      saleOrderResponce,
+      showMessagesModal,
     },
     functions: {
       toggleAccordion,
@@ -202,6 +216,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       onSelectFi,
       onPressTerm,
       onPressPaymentTermDropdDown,
+      onCloseMessageModal,
     },
   };
 };

@@ -136,6 +136,8 @@ export const icons = {
   cross: require('./icons/cross.png'),
   alert: require('./icons/alert.png'),
   productQty: require('./icons/productQty.png'),
+  warning: require('./icons/warning.png'),
+  error: require('./icons/error.png'),
 };
 
 export const tabIcons = {

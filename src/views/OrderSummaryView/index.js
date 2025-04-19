@@ -12,7 +12,7 @@ import styles from './style';
 import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
-import {SingleTermView, SuccessModal} from './component';
+import {MessagesModal, SingleTermView, SuccessModal} from './component';
 
 const OrderSummaryView = ({
   toggleAccordion,
@@ -33,6 +33,9 @@ const OrderSummaryView = ({
   onPressTerm,
   onPressPaymentTermDropdDown,
   showDropDown,
+  showMessagesModal,
+  saleOrderResponce,
+  onCloseMessageModal,
 }) => {
   const flatListHeader = () => (
     <>
@@ -165,6 +168,11 @@ const OrderSummaryView = ({
       )}
       <SuccessModal show={showSuccessModal} handleClose={handleCloseModal} />
       <LoadingModal show={createOrderLoading} />
+      <MessagesModal
+        onClose={onCloseMessageModal}
+        list={saleOrderResponce}
+        show={showMessagesModal}
+      />
     </Fragment>
   );
 };
