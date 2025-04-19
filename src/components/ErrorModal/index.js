@@ -17,7 +17,11 @@ const ErrorModal = () => {
     dispatch(setErrorModal({show: false}));
   };
   return (
-    <Modal visible={showErrorModal} transparent>
+    <Modal
+      animationType="fade"
+      statusBarTranslucent
+      visible={showErrorModal}
+      transparent>
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <View style={styles.row}>
@@ -44,8 +48,7 @@ export default ErrorModal;
 
 const styles = StyleSheet.create({
   container: {
-    height: vh * 100,
-    width: vw * 100,
+    flex: 1,
     backgroundColor: COLORS.black + '88',
     justifyContent: 'center',
     alignItems: 'center',
