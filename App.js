@@ -6,6 +6,7 @@ import {persistor, store} from './src/redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import MainStack from './src/navigation/MainStack';
 import Toast from 'react-native-toast-message';
+import {ErrorModal} from './src/components';
 
 const App = () => {
   return (
@@ -20,6 +21,7 @@ const App = () => {
           <NavigationContainer>
             <MainStack />
             <Toast />
+            <ErrorModal />
           </NavigationContainer>
         </SafeAreaView>
       </PersistGate>

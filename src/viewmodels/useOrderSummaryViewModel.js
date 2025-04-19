@@ -25,7 +25,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       if (res?.d?.results?.length > 0) {
         setfiData(res?.d?.results);
       }
-      fetchPaymentTerms();
     } catch (e) {
       console.log('Error fetching data:', e);
     } finally {
@@ -55,6 +54,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   useFocusEffect(
     useCallback(() => {
       getFis();
+      fetchPaymentTerms();
     }, []),
   );
   let orderDetails = [

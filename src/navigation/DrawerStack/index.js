@@ -31,8 +31,6 @@ const DrawerStack = () => {
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
 
-  console.log(biometrics);
-
   const onChangeValue = async value => {
     try {
       if (biometrics?.type !== user?.type) {
@@ -47,7 +45,7 @@ const DrawerStack = () => {
           if (!available) {
             throw new Error('No Sensor Available!');
           }
-          await rnBiometrics.createKeys();
+          await rnBiometrics.createKeys({allowDeviceCredentials: true});
           if (biometrics?.id && biometrics?.password) {
             dispatch(setBiometrics({...biometrics, isBiometric: true}));
           } else {
@@ -65,7 +63,6 @@ const DrawerStack = () => {
         }
       }
     } catch (e) {
-      console.log('E', e);
       showToast({type: 'error', message: e?.message});
     }
   };

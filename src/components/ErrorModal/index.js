@@ -13,7 +13,7 @@ const ErrorModal = () => {
   const {showErrorModal, errorMessage} = useSelector(state => state.general);
   const dispatch = useDispatch();
   return (
-    <Modal animationType="slide" visible={showErrorModal} transparent>
+    <Modal visible={showErrorModal} transparent>
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <View style={styles.row}>
