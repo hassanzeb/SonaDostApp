@@ -52,15 +52,16 @@ const useSignupViewModel = () => {
         if (selectedRole !== 'dealer') {
           delete apiData.UUID;
           const _res = await get(
-            endpoints.account.getSaleOfficerBasedOnId(apiData?.ID, {
+            endpoints.account.getSaleOfficerBasedOnId(apiData?.ID),
+            {
               client: CLIENT,
               $format: 'json',
-            }),
-          ).catch(() => {
-            throw new Error('Salesofficer not found');
-          });
+            },
+          );
           if (_res?.d) {
             apiData.Email = _res?.d?.EMAIL;
+          } else {
+            throw new Error('No Saleofficer Found');
           }
         }
         console.log(apiData);

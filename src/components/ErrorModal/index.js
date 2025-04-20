@@ -26,7 +26,7 @@ const ErrorModal = () => {
         <View style={styles.subContainer}>
           <View style={styles.row}>
             <Image style={styles.errorIcon} source={icons.alert} />
-            <DMSansBold style={styles.oops} name="Oops!" />
+            <DMSansBold style={styles.oops} name="Error!" />
           </View>
           <DMSansMedium
             style={styles.errorMessage}

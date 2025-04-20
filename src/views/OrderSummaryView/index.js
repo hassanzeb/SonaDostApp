@@ -154,7 +154,7 @@ const OrderSummaryView = ({
         <DetailsContainer
           onToggle={() => toggleAccordion(index)}
           isExpanded={item?.isOpen === undefined ? true : item?.isOpen}
-          details={fiDetails(item)}
+          details={fiDetails(item, index)}
           customStyleContainer={styles.accordionBody}
         />
       </View>

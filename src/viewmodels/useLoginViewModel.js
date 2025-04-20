@@ -93,14 +93,11 @@ const useLoginViewModel = () => {
               password: dataFromBiometric
                 ? dataFromBiometric?.Pass
                 : apiData?.Pass,
-              type:
-                res?.d?.FirstName === '' && res?.d?.Lastname === ''
-                  ? 'DEALER'
-                  : 'SALES',
+              type: res?.d?.Key === '01' ? 'DEALER' : 'SALES',
             }),
           );
         }
-        if (res?.d?.FirstName === '' && res?.d?.Lastname === '') {
+        if (res?.d?.Key == '01') {
           let _apiData = {
             'sap-client': CLIENT,
             $filter: `UUID eq '${deviceId}'`,
@@ -129,8 +126,28 @@ const useLoginViewModel = () => {
             return;
           }
           throw new Error('Dealer Not Available');
-        } else if (res?.d?.FirstName || res?.d?.Lastname) {
-          dispatch(setUser({...res?.d, type: 'SALES', SalesGroup: 'GUJ'}));
+        } else if (res?.d?.Key == '02') {
+          // const res = await get(
+          //   endpoints.account.getSaleOfficerBasedOnId(
+          //     dataFromBiometric ? dataFromBiometric?.Id : apiData?.Id,
+          //   ),
+          //   {client: CLIENT, $format: 'json'},
+          // );
+          // if (res?.d) {
+          //   dispatch(
+          //     setUser({...res?.d, type: 'SALES', SalesGroup: res?.d?.DIST}),
+          //   );
+          // } else {
+          //   throw new Error('Salesofficer Not found');
+          // }
+          dispatch(
+            setUser({
+              ...res?.d,
+              type: 'SALES',
+              SalesGroup: 'GUJ',
+              NAME: res?.d?.FirstName,
+            }),
+          );
         }
       }
     } catch (e) {

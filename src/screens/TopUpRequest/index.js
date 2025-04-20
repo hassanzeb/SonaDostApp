@@ -14,7 +14,12 @@ const TopUpRequest = () => {
     billId,
     balances,
   } = states;
-  const {handleTopUpRequest, handleCloseModal, setterForApiData} = functions;
+  const {
+    handleTopUpRequest,
+    handleCloseModal,
+    setterForApiData,
+    copyToClipboard,
+  } = functions;
   return (
     <TopUpRequestView
       data={data}
@@ -27,6 +32,7 @@ const TopUpRequest = () => {
       loading={loading}
       billId={billId}
       topupLoading={topupLoading}
+      copyToClipboard={copyToClipboard}
       balances={balances}
     />
   );

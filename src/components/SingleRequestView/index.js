@@ -55,45 +55,47 @@ const SingleRequestView = ({
             />
           </View>
         </View>
-        <LinearGradient
-          style={[styles.topSideButton, topSideButtonStyle]}
-          colors={
-            topButtonColor
-              ? topButtonColor
-              : disableTopRightButton
-              ? COLORS.disabledButton
-              : COLORS.buttonGradient
-          }>
-          <TouchableOpacity
-            disabled={disableTopRightButton}
-            onPress={onPressButton}
-            activeOpacity={0.8}>
-            <View style={styles.simpleRow}>
-              {topButtonIcon && (
-                <Image
+        {topSideButtonName && (
+          <LinearGradient
+            style={[styles.topSideButton, topSideButtonStyle]}
+            colors={
+              topButtonColor
+                ? topButtonColor
+                : disableTopRightButton
+                ? COLORS.disabledButton
+                : COLORS.buttonGradient
+            }>
+            <TouchableOpacity
+              disabled={disableTopRightButton}
+              onPress={onPressButton}
+              activeOpacity={0.8}>
+              <View style={styles.simpleRow}>
+                {topButtonIcon && (
+                  <Image
+                    style={[
+                      styles.topButtonIconStyle,
+                      {tintColor: topButtonIconTintColor},
+                    ]}
+                    source={topButtonIcon}
+                  />
+                )}
+                <DMSansBold
                   style={[
-                    styles.topButtonIconStyle,
-                    {tintColor: topButtonIconTintColor},
+                    styles.topSideButtonName,
+                    {
+                      color: topButtonTextColor
+                        ? topButtonTextColor
+                        : disableTopRightButton
+                        ? COLORS.black + '88'
+                        : COLORS.white,
+                    },
                   ]}
-                  source={topButtonIcon}
+                  name={topSideButtonName}
                 />
-              )}
-              <DMSansBold
-                style={[
-                  styles.topSideButtonName,
-                  {
-                    color: topButtonTextColor
-                      ? topButtonTextColor
-                      : disableTopRightButton
-                      ? COLORS.black + '88'
-                      : COLORS.white,
-                  },
-                ]}
-                name={topSideButtonName}
-              />
-            </View>
-          </TouchableOpacity>
-        </LinearGradient>
+              </View>
+            </TouchableOpacity>
+          </LinearGradient>
+        )}
       </View>
       <View style={styles.singleLineView} />
       <View style={styles.row}>
