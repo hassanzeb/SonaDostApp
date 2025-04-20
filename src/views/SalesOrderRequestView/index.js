@@ -1,0 +1,126 @@
+import React from 'react';
+import {FlatList, TouchableOpacity, View} from 'react-native';
+import SummaryContainer from '../../components/SummaryContainer';
+import {COLORS} from '../../theme/colors';
+import {icons} from '../../assets';
+import styles from './styles';
+import {
+  DMSansSemiBold,
+  InputField,
+  Loading,
+  NoData,
+  SingleRequestView,
+} from '../../components';
+import {RemarksModal} from './component';
+import LinearGradient from 'react-native-linear-gradient';
+import {formatCurrency} from '../../utils';
+
+const SalesOrderRequestView = ({
+  onSelectTab,
+  selectedStatus,
+  onPressOrderNow,
+  onPressRemarks,
+  remarksDetails,
+  handleCloseModal,
+  showRemarksModal,
+  data,
+  loading,
+  tabs,
+}) => {
+  const renderItem = ({item, index}) => {
+    return (
+      <SingleRequestView
+        key={index}
+        leftTitleValue={
+          item?.Status === '01'
+            ? 'Pending'
+            : item?.Status === '02'
+            ? 'Approved'
+            : 'Rejected'
+        }
+        onPressButton={() => onPressOrderNow(item)}
+        smallCirlceIcon={
+          item?.Status === '01'
+            ? icons.pending
+            : item?.Status === '02'
+            ? icons.stepperTick
+            : icons.cross
+        }
+        onPressLastRowRightButton={() => onPressRemarks(item)}
+        rightIcon={icons.amount}
+        circleColor={
+          item?.Status === '01'
+            ? COLORS.yellow
+            : item?.Status === '02'
+            ? COLORS.approved
+            : COLORS.rejected
+        }
+        disableTopRightButton={item?.Status === '02' ? false : true}
+        showLastRightButton={item?.Remarks ? true : false}
+        rightTitle={'Amount'}
+        rightTitleValue={item?.Price ? formatCurrency(item?.Price) : '0.00'}
+        topSideButtonName={'Order Now'}
+        title={'Request ID'}
+        leftTitle={'Request Status'}
+        leftIcon={icons.orderStatus}
+        titleValue={item?.ReqId}
+        lastRowLeftTitle={'Product:'}
+        lastRowRightTitleValue={'View Remarks'}
+        lastRowLeftTitleValue={item?.ProductDesc}
+        lastRowRightIcon={icons.remarks}
+        iconInCircleView={
+          item?.PaymentMode === '01'
+            ? icons.cashCircleIcon
+            : item?.PaymentMode === '02'
+            ? icons.creditCircleIcon
+            : icons.dcfCircleIcon
+        }
+      />
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.searchContainer}>
+        <InputField
+          setIcon={icons.searchIcon}
+          placeholder="Search"
+          containerStyle={styles.search}
+        />
+      </View>
+      <View style={styles.buttonContainer}>
+        {tabs?.map(status => (
+          <TouchableOpacity key={status} onPress={() => onSelectTab(status)}>
+            {selectedStatus === status ? (
+              <LinearGradient
+                style={styles.gradientButton}
+                colors={COLORS.gradientButton}>
+                <DMSansSemiBold style={styles.activeText} name={status} />
+              </LinearGradient>
+            ) : (
+              <View style={styles.button}>
+                <DMSansSemiBold style={styles.buttonText} name={status} />
+              </View>
+            )}
+          </TouchableOpacity>
+        ))}
+      </View>
+      <FlatList
+        key="saleOrderRequestList"
+        data={data}
+        showsVerticalScrollIndicator={false}
+        ListFooterComponent={loading && Loading}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={renderItem}
+        ListEmptyComponent={!loading && NoData}
+      />
+      <RemarksModal
+        show={showRemarksModal}
+        data={remarksDetails}
+        handleClose={handleCloseModal}
+      />
+    </View>
+  );
+};
+
+export default SalesOrderRequestView;

@@ -1,0 +1,70 @@
+import Toast from 'react-native-toast-message';
+const getInitials = name => {
+  if (!name) return '';
+
+  const words = name.trim().split(/\s+/);
+  const initials = words.map(word => word[0].toUpperCase()).join('');
+
+  return initials;
+};
+const formatCurrency = amount => {
+  // Convert string to number if needed
+  const num =
+    typeof amount === 'string' ? Number(amount.replace(/,/g, '')) : amount;
+
+  // Check if it's a valid number
+  if (typeof num === 'number' && !isNaN(num)) {
+    return (
+      'PKR ' +
+      num.toLocaleString('en-US', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      })
+    );
+  }
+
+  return 'PKR 0'; // fallback for invalid or empty input
+};
+
+const formatToCompactCurrency = value => {
+  try {
+    if (typeof value !== 'number') value = Number(value);
+    if (isNaN(value) || value === null || value === undefined) return '0';
+    const absValue = Math.abs(value);
+    if (absValue >= 1_000_000_000) {
+      return `${(value / 1_000_000_000).toFixed(2)}B`;
+    } else if (absValue >= 1_000_000) {
+      return `${(value / 1_000_000).toFixed(2)}M`;
+    } else if (absValue >= 1_000) {
+      return `${(value / 1_000).toFixed(2)}K`;
+    } else {
+      return value.toFixed(2);
+    }
+  } catch (err) {
+    return '0';
+  }
+};
+
+const formatNumber = amount => {
+  if (amount !== ('' || undefined || null))
+    return amount?.toLocaleString('en-US', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+};
+
+const showToast = ({type, message}) => {
+  Toast.show({
+    type: type,
+    text1: type === 'success' ? 'Success' : 'Error',
+    text2: message ?? 'Something went wrong',
+  });
+};
+
+export {
+  getInitials,
+  formatCurrency,
+  formatNumber,
+  showToast,
+  formatToCompactCurrency,
+};
