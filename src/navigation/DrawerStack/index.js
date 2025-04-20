@@ -24,8 +24,8 @@ import {useDispatch, useSelector} from 'react-redux';
 import SalesOfficerStack from '../SalesOfficerStack';
 import {setBiometrics, setUser} from '../../redux/authSlice';
 import {useMemo} from 'react';
-import {showToast} from '../../utils';
 import ReactNativeBiometrics from 'react-native-biometrics';
+import {setErrorModal} from '../../redux/generalSlice';
 const DrawerStack = () => {
   const dispatch = useDispatch();
   const {user, biometrics} = useSelector(state => state.auth);
@@ -34,10 +34,12 @@ const DrawerStack = () => {
   const onChangeValue = async value => {
     try {
       if (biometrics?.type !== user?.type) {
-        showToast({
-          type: 'error',
-          message: 'Biometric already registered with Dealer',
-        });
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: 'Biometric already registered with Dealer',
+          }),
+        );
       } else {
         const rnBiometrics = new ReactNativeBiometrics();
         if (value === true) {
@@ -63,7 +65,12 @@ const DrawerStack = () => {
         }
       }
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(
+        setErrorModal({
+          show: true,
+          message: e?.message,
+        }),
+      );
     }
   };
 
@@ -373,10 +380,10 @@ const DrawerStack = () => {
   ];
 
   const returnStackBasedOnRole = () => {
-    if (user?.TYPE === 'SALES') {
+    if (user?.type === 'SALES') {
       return stackToRender?.filter(stack => stack?.type === 'SALES');
     }
-    if (user?.TYPE === 'DEALER') {
+    if (user?.type === 'DEALER') {
       return stackToRender?.filter(stack => stack?.type === 'DEALER');
     }
     return stackToRender;
@@ -391,7 +398,7 @@ const DrawerStack = () => {
         drawerPosition: 'right',
         drawerStyle: styles.container,
       }}
-      initialRouteName={user?.TYPE === 'SALES' ? 'SalesOfficerStack' : 'Tabs'}>
+      initialRouteName={user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'}>
       {returnStackBasedOnRole()?.map((stack, index) => (
         <Drawer.Screen
           key={index}

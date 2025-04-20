@@ -3,14 +3,15 @@ import {icons} from '../assets';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {CLIENT} from '../../config';
-import {showToast} from '../utils';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useRequestOrderModel = ({navigation}) => {
+  const dispatch = useDispatch();
   const scrollViewRef = useRef(null);
   const {user} = useSelector(state => state.auth);
-  const [expandedOrder, setExpandedOrder] = useState([]);
+  const [expandedOrder, setExpandedOrder] = useState(false);
   const [currentStep, setCurrentStep] = useState(1.1);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [productsLoading, setProductsLoading] = useState(false);
@@ -116,6 +117,11 @@ const useRequestOrderModel = ({navigation}) => {
   const resetIssuingStores = () => setIssuingStores([]);
 
   const handleOrderDetail = async item => {
+    if (item?.step == 4.1) {
+      setExpandedOrder(true);
+    } else {
+      setExpandedOrder(false);
+    }
     setCurrentStep(item?.step);
     if (orderDetails[item.step]) {
       let bac = allSteps?.filter(step => item?.step < step);
@@ -191,14 +197,14 @@ const useRequestOrderModel = ({navigation}) => {
     try {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
-      if (res?.d?.Msg === 'Sales Order Request Log Created Successfully') {
+      if (res?.d?.Msg === 'Sales Order Request Created Successfully') {
         setShowSuccessModal(true);
         setOrderResponce(res?.d);
         return;
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setSaleOrderLoading(false);
     }

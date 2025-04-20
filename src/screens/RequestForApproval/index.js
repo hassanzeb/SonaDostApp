@@ -16,7 +16,7 @@ const RequestForApproval = ({route, navigation}) => {
     remarksLoading,
     approveRejectLoading,
     showModal,
-    type,
+    message,
   } = states;
   const {
     toggleAccordion,
@@ -41,7 +41,7 @@ const RequestForApproval = ({route, navigation}) => {
       onPressApproveReject={onPressApproveReject}
       onCloseModal={onCloseModal}
       showModal={showModal}
-      type={type}
+      message={message}
       handleNavigate={handleNavigate}
     />
   );

@@ -28,9 +28,9 @@ const RequestForApprovalView = ({
   onPressApproveReject,
   approveRejectLoading,
   showModal,
-  type,
   onCloseModal,
   handleNavigate,
+  message,
 }) => {
   return (
     <KeyboardAwareScrollView
@@ -119,11 +119,7 @@ const RequestForApprovalView = ({
       <LoadingModal show={remarksLoading || approveRejectLoading} />
       <SuccessModal
         handleClose={onCloseModal}
-        message={
-          type === 'Remarks'
-            ? 'Remarks added successfully'
-            : 'Order status changed successfully'
-        }
+        message={message}
         show={showModal}
       />
     </KeyboardAwareScrollView>

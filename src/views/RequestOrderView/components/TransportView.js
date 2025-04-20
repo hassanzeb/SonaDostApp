@@ -5,7 +5,8 @@ import OrderDetailView from './OrderDetailView';
 import {DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import StepNavigationButtonView from './StepNavigationButtonView';
-import {showToast} from '../../../utils';
+import {useDispatch} from 'react-redux';
+import {setErrorModal} from '../../../redux/generalSlice';
 
 const TransportView = ({
   id,
@@ -22,6 +23,7 @@ const TransportView = ({
   resetIssuingStores,
   scrollToTop,
 }) => {
+  const dispatch = useDispatch();
   const [transport, setTransport] = useState({
     issuingStore: '',
     deliveryType: '',
@@ -38,10 +40,12 @@ const TransportView = ({
           id,
         });
       } else {
-        showToast({
-          type: 'error',
-          message: 'Price should be greater than 0',
-        });
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: 'Price should be greater than 0',
+          }),
+        );
       }
     }
   };

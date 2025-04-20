@@ -129,6 +129,24 @@ const styles = StyleSheet.create({
     color: COLORS.black,
     fontSize: vh * 1.6,
   },
+  progressBar: {
+    width: '100%',
+    height: vh * 1.5,
+    marginBottom: vh * 2,
+    borderRadius: vw * 2,
+    backgroundColor: COLORS.grey,
+  },
+  filledBar: {
+    width: '0%',
+    height: '80%',
+    borderRadius: vw * 2,
+    backgroundColor: COLORS.green,
+  },
+  completionText: {
+    textAlign: 'left',
+    fontSize: vw * 3.5,
+    marginVertical: vh,
+  },
 });
 
 export default styles;

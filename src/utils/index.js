@@ -60,6 +60,11 @@ const showToast = ({type, message}) => {
     text2: message ?? 'Something went wrong',
   });
 };
+const cleanNumber = value => {
+  const num = parseFloat(value);
+  if (isNaN(num)) return value;
+  return Number.isInteger(num) ? parseInt(num) : num;
+};
 
 export {
   getInitials,
@@ -67,4 +72,5 @@ export {
   formatNumber,
   showToast,
   formatToCompactCurrency,
+  cleanNumber,
 };

@@ -2,9 +2,11 @@ import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 import {post} from '../api';
 import endpoints from '../api/endpoints';
-import {showToast} from '../utils';
+import {setErrorModal} from '../redux/generalSlice';
+import {useDispatch} from 'react-redux';
 
 const useOTPVerifcationViewModal = ({route}) => {
+  const dispatch = useDispatch();
   const {type, data} = route?.params || {};
   const [code, setCode] = useState('');
   const [countdownId, setCountdownId] = useState(0);
@@ -28,7 +30,7 @@ const useOTPVerifcationViewModal = ({route}) => {
       }
       showToast({type: 'success', message: 'Otp resent'});
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setResendLoading(false);
     }
@@ -71,7 +73,7 @@ const useOTPVerifcationViewModal = ({route}) => {
       throw new Error(res?.d?.Msg);
     } catch (e) {
       console.log('EEE', e);
-      showToast({type: 'error', message: e?.message});
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setLoading(false);
     }

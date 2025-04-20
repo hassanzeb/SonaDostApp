@@ -2,10 +2,12 @@ import {useState} from 'react';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
 import {post} from '../api';
 import endpoints from '../api/endpoints';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {showToast} from '../utils';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useResetPasswordViewModal = ({navigation, route}) => {
+  const dispatch = useDispatch();
   const {deviceId} = useSelector(state => state.auth);
   const [validPassword, setValidPassword] = useState(false);
   const {data: _data} = route?.params || {};
@@ -44,7 +46,7 @@ const useResetPasswordViewModal = ({navigation, route}) => {
         showToast({type: 'success', message: 'Password Reset'});
       }
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setLoading(false);
     }

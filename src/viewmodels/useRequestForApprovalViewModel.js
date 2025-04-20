@@ -2,9 +2,12 @@ import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {formatCurrency, showToast} from '../utils';
+import {cleanNumber, formatCurrency} from '../utils';
+import {setErrorModal} from '../redux/generalSlice';
+import {useDispatch} from 'react-redux';
 
 const useRequestForApprovalViewModel = ({route, navigation}) => {
+  const dispatch = useDispatch();
   const navigate = useNavigation();
   const item = route?.params || {};
   const [isOrderExpanded, setIsOrderExpanded] = useState(true);
@@ -12,7 +15,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
   const [data, setData] = useState(null);
   const [remarksLoading, setRemarksLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const [type, setType] = useState('');
+  const [message, setMessage] = useState('');
   const [approveRejectLoading, setApproveRejectLoading] = useState(false);
 
   useFocusEffect(
@@ -44,14 +47,14 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       }
       setRemarksLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
-      if (res?.d?.Msg === 'Sales Order Request Log Created Successfully') {
-        setType('Remarks');
+      if (res?.d?.Msg === 'Sales Order Request Updated Successfully') {
+        setMessage(res?.d?.Msg);
         setShowModal(true);
         return;
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setRemarksLoading(false);
     }
@@ -92,8 +95,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
         ReqId: data?.ReqId,
         Product: data?.Product,
         Customer: data?.Customer,
-        Deliverytype:
-          data?.Location === '02' ? (data?.Store ? 'OC' : 'CC') : '',
+        Deliverytype: data?.Deliverytype,
         PaymentMode: data?.PaymentMode,
         SalesOfficer: data?.SalesOfficer,
         Location: data?.Location,
@@ -109,14 +111,17 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       }
       setApproveRejectLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
-      if (res?.d?.Msg === 'Sales Order Request Log Created Successfully') {
-        setType('Status');
+      if (
+        res?.d?.Msg === 'Sales Order Request Approved Successfully' ||
+        res?.d?.Msg == 'Sales Order Request Rejected Successfully'
+      ) {
+        setMessage(res?.d?.Msg);
         setShowModal(true);
         return;
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setApproveRejectLoading(false);
     }
@@ -142,7 +147,10 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
           : 'DCF',
     },
     {label: 'Product:', value: data?.ProductDesc ?? '--'},
-    {label: 'Quantity (Bag):', value: data?.Quantity ?? '--'},
+    {
+      label: 'Quantity (Bag):',
+      value: data?.Quantity ? cleanNumber(data?.Quantity) : '--',
+    },
     {
       label: 'Price (Bag):',
       value: data?.Price ? formatCurrency(data?.Price) : '--',
@@ -178,7 +186,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       remarksLoading,
       approveRejectLoading,
       showModal,
-      type,
+      message,
     },
     functions: {
       toggleAccordion,

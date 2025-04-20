@@ -118,7 +118,9 @@ const DetailsContainer = ({
                     <DMSansMedium
                       style={[
                         styles.detail,
+
                         isDelivered && {color: COLORS.darkBlue},
+                        item?.isHighlighted && {color: item?.color},
                       ]}
                       name={item?.label}
                     />
@@ -137,6 +139,7 @@ const DetailsContainer = ({
                     style={[
                       styles.detail,
                       isDelivered && {color: COLORS.darkBlue},
+                      item?.isHighlighted && {color: item?.color},
                     ]}
                     name={item?.value}
                   />

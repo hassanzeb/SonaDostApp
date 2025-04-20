@@ -7,6 +7,7 @@ import {
   DMSansSemiBold,
   Loading,
   LoadingModal,
+  NoData,
 } from '../../components';
 import styles from './style';
 import {icons} from '../../assets';
@@ -36,6 +37,7 @@ const OrderSummaryView = ({
   showMessagesModal,
   saleOrderResponce,
   onCloseMessageModal,
+  selectedPercentage,
 }) => {
   const flatListHeader = () => (
     <>
@@ -62,19 +64,28 @@ const OrderSummaryView = ({
       </View>
       {data?.PaymentMode === '02' && (
         <Fragment>
-          <DMSansSemiBold style={styles.header} name="Payment Terms" />
-          <TouchableOpacity
-            onPress={() => onPressPaymentTermDropdDown(!showDropDown)}
-            activeOpacity={0.8}
-            style={styles.pickerContaienr}>
-            <DMSansRegular
-              style={styles.paymentTerms}
-              name={
-                selectedTerm ? selectedTerm?.Description : 'Select Payment Term'
-              }
-            />
-            <Image style={styles.dropDownArrow} source={icons.dropDownArrow} />
-          </TouchableOpacity>
+          {paymentTerms?.length > 0 && (
+            <Fragment>
+              <DMSansSemiBold style={styles.header} name="Payment Terms" />
+              <TouchableOpacity
+                onPress={() => onPressPaymentTermDropdDown(!showDropDown)}
+                activeOpacity={0.8}
+                style={styles.pickerContaienr}>
+                <DMSansRegular
+                  style={styles.paymentTerms}
+                  name={
+                    selectedTerm
+                      ? selectedTerm?.Description
+                      : 'Select Payment Term'
+                  }
+                />
+                <Image
+                  style={styles.dropDownArrow}
+                  source={icons.dropDownArrow}
+                />
+              </TouchableOpacity>
+            </Fragment>
+          )}
           {showDropDown &&
             paymentTerms?.length > 0 &&
             paymentTerms?.map((term, index) => (
@@ -95,6 +106,19 @@ const OrderSummaryView = ({
         style={styles.header}
         name={`Attach${data?.PaymentMode !== '01' ? '' : 'ed'} FI`}
       />
+      {data?.PaymentMode !== '01' && fiData?.length > 0 && (
+        <Fragment>
+          <DMSansBold
+            style={styles.completionText}
+            name={`${selectedPercentage}% Completed`}
+          />
+          <View style={styles.progressBar}>
+            <View
+              style={[styles.filledBar, {width: `${selectedPercentage}%`}]}
+            />
+          </View>
+        </Fragment>
+      )}
     </>
   );
 
@@ -145,6 +169,7 @@ const OrderSummaryView = ({
         <View style={styles.container}>
           <FlatList
             ListHeaderComponent={flatListHeader}
+            ListEmptyComponent={!loading && NoData}
             data={fiData}
             renderItem={renderItem}
             ListFooterComponent={loading && Loading}
@@ -156,8 +181,25 @@ const OrderSummaryView = ({
       )}
       {!loading && (
         <View style={styles.buttonContainer}>
-          <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
-            <TouchableOpacity onPress={handleSubmit} style={styles.nextButton}>
+          <LinearGradient
+            colors={
+              data?.PaymentMode !== '01'
+                ? selectedPercentage !== 100
+                  ? [COLORS.grey, COLORS.grey]
+                  : COLORS.orangeGradient
+                : COLORS?.orangeGradient
+            }
+            style={styles.next}>
+            <TouchableOpacity
+              disabled={
+                data?.PaymentMode !== '01'
+                  ? selectedPercentage !== 100
+                    ? true
+                    : false
+                  : false
+              }
+              onPress={handleSubmit}
+              style={styles.nextButton}>
               <DMSansBold name="Generate Sales Order" style={styles.nextText} />
             </TouchableOpacity>
           </LinearGradient>

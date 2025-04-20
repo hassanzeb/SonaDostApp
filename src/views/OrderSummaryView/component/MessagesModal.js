@@ -8,7 +8,7 @@ import {icons} from '../../../assets';
 const MessagesModal = ({onClose, show, list = []}) => {
   return (
     <Modal
-      animationType="slide"
+      animationType="fade"
       onRequestClose={onClose}
       visible={show}
       transparent

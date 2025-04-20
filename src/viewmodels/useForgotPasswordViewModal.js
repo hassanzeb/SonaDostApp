@@ -1,12 +1,13 @@
 import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {post} from '../api';
 import endpoints from '../api/endpoints';
-import {showToast} from '../utils';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useForgotPasswordViewModel = () => {
+  const dispatch = useDispatch();
   const {deviceId} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -35,7 +36,12 @@ const useForgotPasswordViewModel = () => {
         navigation.replace('OtpVerification', {data: apiData, type: 'reset'});
       }
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(
+        setErrorModal({
+          show: true,
+          message: e?.message,
+        }),
+      );
     } finally {
       setLoading(false);
     }

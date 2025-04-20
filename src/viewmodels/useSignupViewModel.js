@@ -1,13 +1,15 @@
 import {useNavigation} from '@react-navigation/native';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {post} from '../api';
 import endpoints from '../api/endpoints';
 import {useState} from 'react';
 import {showToast} from '../utils';
 import Clipboard from '@react-native-clipboard/clipboard';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useSignupViewModel = () => {
+  const dispatch = useDispatch();
   const navigation = useNavigation();
   const [validPassword, setValidPassword] = useState(false);
   const {deviceId, deviceName} = useSelector(state => state.auth);
@@ -67,11 +69,11 @@ const useSignupViewModel = () => {
           });
         } else {
           console.log(res?.d?.Msg);
-          showToast({type: 'error', message: res?.d?.Msg});
+          dispatch(setErrorModal({show: true, message: res?.d?.Msg}));
         }
       }
     } catch (e) {
-      showToast({type: 'error', message: e?.message});
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setLoading(false);
     }

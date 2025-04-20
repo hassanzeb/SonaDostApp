@@ -6,7 +6,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.salesDashboardBg,
-    paddingVertical: vh * 2,
+    paddingBottom: vh * 2,
+    paddingTop: vh * 6,
     paddingHorizontal: vw * 3,
   },
   nameHeading: {

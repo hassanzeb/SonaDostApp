@@ -6,7 +6,8 @@ import {vh, vw} from '../../../theme/dimenstion';
 import {images} from '../../../assets';
 import OrderDetailView from './OrderDetailView';
 import StepNavigationButtonView from './StepNavigationButtonView';
-import {showToast} from '../../../utils';
+import {useDispatch} from 'react-redux';
+import {setErrorModal} from '../../../redux/generalSlice';
 
 const ProductQuantityView = ({
   orderDetails,
@@ -18,6 +19,7 @@ const ProductQuantityView = ({
   handleCancelOrder,
   scrollToTop,
 }) => {
+  const dispatch = useDispatch();
   const [quantity, setQuantity] = useState('');
   const handleQuantity = () => {
     let _qunantity = parseFloat(quantity);
@@ -29,11 +31,19 @@ const ProductQuantityView = ({
         id: id,
       });
     } else {
-      showToast({
-        type: 'error',
-        message: 'Quantity should be greater than 0',
-      });
+      dispatch(
+        setErrorModal({
+          show: true,
+          message: 'Quantity should be greater than 0',
+        }),
+      );
     }
+  };
+
+  const handleChange = text => {
+    const digitsOnly = text.replace(/[^0-9]/g, '');
+    const cleaned = digitsOnly.replace(/^0+(?=\d)/, '');
+    setQuantity(cleaned);
   };
 
   return (
@@ -59,7 +69,7 @@ const ProductQuantityView = ({
               <TextInput
                 value={quantity}
                 placeholderTextColor={COLORS.black + '88'}
-                onChangeText={setQuantity}
+                onChangeText={handleChange}
                 keyboardType="number-pad"
                 placeholder="Enter Bags"
                 maxLength={5}

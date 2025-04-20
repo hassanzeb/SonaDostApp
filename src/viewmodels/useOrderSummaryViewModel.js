@@ -2,13 +2,14 @@ import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
-import {formatCurrency, showToast} from '../utils';
+import {cleanNumber, formatCurrency} from '../utils';
 import {useDispatch} from 'react-redux';
 import {setErrorModal} from '../redux/generalSlice';
+import {COLORS} from '../theme/colors';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
-  const dispatch = useDispatch();
   const item = route?.params || {};
+  const dispatch = useDispatch();
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [createOrderLoading, setCreateOrderLoading] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -18,6 +19,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const [showDropDown, setShowDropDown] = useState(false);
   const [saleOrderResponce, setSaleOrderResponce] = useState(null);
   const [showMessagesModal, setShowMessagesModal] = useState(false);
+  const [selectedPercentage, setSelectedPercentage] = useState(0);
 
   const getFis = async () => {
     let apiData = {
@@ -60,13 +62,12 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     useCallback(() => {
       fetchPaymentTerms();
       getFis();
-      fetchPaymentTerms();
     }, []),
   );
   let orderDetails = [
     {
       label: 'Request Id:',
-      value: item?.ReqId,
+      value: item?.ReqId ?? '--',
     },
     {
       label: 'Order Type:',
@@ -81,10 +82,25 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       label: 'Product:',
       value: item?.ProductDesc ?? '--',
     },
-    {label: 'Quantity(BAG):', value: item?.Quantity ?? '--'},
+    {
+      label: 'Quantity(BAG):',
+      value: item?.Quantity ? cleanNumber(item?.Quantity) : '--',
+    },
     {
       label: 'Price',
       value: item?.Price ? formatCurrency(item?.Price) : item?.Price ?? '--',
+    },
+    item?.NewPrice && {
+      label: 'New Price:',
+      value: item?.NewPrice ? formatCurrency(item?.NewPrice) : '--',
+      isHighlighted: true,
+      color: item?.NewPrice > item?.Price ? COLORS.rejected : COLORS.green,
+    },
+    item?.NewPrice && {
+      label: 'Price Difference:',
+      value: formatCurrency(item?.NewPrice - item?.Price),
+      isHighlighted: true,
+      color: item?.NewPrice > item?.Price ? COLORS.rejected : COLORS.green,
     },
     {
       label: 'Location:',
@@ -94,40 +110,88 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       label: 'Delivery Type:',
       value: item?.Deliverytype ?? '--',
     },
+
     {
       label: 'Grand Total',
-      value: item?.Price ? formatCurrency(item?.Price) : item?.Price ?? '--',
-
+      value: item?.NewPrice
+        ? formatCurrency(item?.NewPrice)
+        : formatCurrency(item?.Price),
       isBold: true,
     },
   ];
 
-  const fiDetails = _item => [
-    {
-      label: 'FI Type:',
-      value: item?.PaymentMode === '03' ? 'DCF' : _item?.PaymentMode ?? '--',
-    },
-    {label: 'Instrument Number:', value: _item?.FI_No ?? '--'},
-    {label: 'Doc Date:', value: _item?.EnteredOn},
-    {
-      label: 'Amount:',
-      value: _item?.Amount
-        ? formatCurrency(_item?.Amount)
-        : _item?.Amount ?? '--',
-    },
-  ];
-  const toggleAccordion = (index, isClose) => {
-    let temp = [...fiData];
-    if (isClose) {
-      temp[index].isOpen = false;
-    } else {
-      temp[index].isOpen = !temp[index].isOpen;
+  const fiDetails = _item => {
+    const details = [
+      {
+        label: 'FI Type:',
+        value: item?.PaymentMode === '03' ? 'DCF' : _item?.PaymentMode ?? '--',
+      },
+      {label: 'Instrument Number:', value: _item?.FI_No ?? '--'},
+      {label: 'Doc Date:', value: _item?.EnteredOn},
+      {
+        label: 'Amount:',
+        value: _item?.Amount
+          ? formatCurrency(_item?.Amount)
+          : _item?.Amount ?? '--',
+      },
+    ];
+
+    if (item?.PaymentMode !== '01') {
+      details.push({
+        label: 'Consumed:',
+        value: _item?.consumedAmount
+          ? formatCurrency(_item?.consumedAmount)
+          : 0,
+      });
     }
-    setfiData(temp);
+
+    return details;
   };
+
+  const toggleAccordion = index => {
+    // let temp = [...fiData];
+    // temp[index].isOpen = !temp[index]?.isOpen;
+    // setfiData(temp);
+  };
+
   const onSelectFi = index => {
     let temp = [...fiData];
-    temp[index].Checked = !temp[index]?.Checked;
+    const totalOrderAmount = parseFloat(
+      item?.NewPrice ? item?.NewPrice : item?.Price,
+    );
+    let totalConsumedAmount = 0;
+    temp.forEach(fi => {
+      if (fi?.consumedAmount) {
+        totalConsumedAmount += fi.consumedAmount;
+      }
+    });
+    const fi = temp[index];
+    const fiAmount = parseFloat(fi?.Amount ?? 0);
+    const remainingAmount = totalOrderAmount - totalConsumedAmount;
+    if (!fi?.Checked && totalConsumedAmount >= totalOrderAmount) {
+      dispatch(
+        setErrorModal({
+          show: true,
+          message:
+            'You have already selected the required amount for your order',
+        }),
+      );
+      return;
+    }
+    fi.Checked = !fi?.Checked;
+    if (fi.Checked) {
+      fi.consumedAmount = Math.min(fiAmount, remainingAmount);
+    } else {
+      fi.consumedAmount = 0;
+    }
+    totalConsumedAmount = temp.reduce(
+      (sum, fi) => sum + (fi?.consumedAmount || 0),
+      0,
+    );
+    const percentage = Number(
+      ((totalConsumedAmount / totalOrderAmount) * 100).toFixed(2),
+    );
+    setSelectedPercentage(percentage);
     setfiData(temp);
   };
 
@@ -144,29 +208,30 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       RETURNSet: [],
     };
     try {
-      if (item?.PaymentMode !== '01') {
-        const totalPrice = item?.Price ? parseFloat(item?.Price) : 0;
-        let totalAmounForFi = 0;
-        const selectedFis = [];
-        fiData.forEach(_item => {
-          if (_item?.Checked) {
-            totalAmounForFi += parseFloat(_item?.Amount);
+      const totalPrice = parseFloat(
+        item?.NewPrice ? item?.NewPrice : item?.Price,
+      );
+      let totalAmounForFi = 0;
+      const selectedFis = item?.PaymentMode == '01' ? fiData : [];
+      fiData.forEach(_item => {
+        if (_item?.Checked || item?.PaymentMode == '01') {
+          totalAmounForFi += parseFloat(_item?.Amount);
+          if (item?.PaymentMode !== '01') {
             selectedFis.push({FidNo: _item?.FI_No});
           }
-        });
-        if (item?.PaymentMode == '02' && !selectedTerm) {
-          throw new Error('Please Select Payment Term');
         }
-        if (selectedFis.length === 0) {
-          throw new Error('Please select at least one FI');
-        }
-        if (totalAmounForFi < totalPrice) {
-          throw new Error('Total amount for FI is less than the total price');
-        }
+      });
+      if (item?.PaymentMode == '02' && !selectedTerm) {
+        throw new Error('Please Select Payment Term');
+      }
+      if (totalAmounForFi < totalPrice) {
+        throw new Error('Insufficient Balance');
+      }
+      if (item?.PaymentMode !== '01') {
         apiData.FIDSet = selectedFis;
-        if (item?.PaymentMode === '02') {
-          apiData.PayTerm = selectedTerm?.Pay_Term;
-        }
+      }
+      if (item?.PaymentMode === '02') {
+        apiData.PayTerm = selectedTerm?.Pay_Term;
       }
       setCreateOrderLoading(true);
       const res = await post(endpoints.sales.createOrder, apiData);
@@ -207,6 +272,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       showDropDown,
       saleOrderResponce,
       showMessagesModal,
+      selectedPercentage,
     },
     functions: {
       toggleAccordion,
