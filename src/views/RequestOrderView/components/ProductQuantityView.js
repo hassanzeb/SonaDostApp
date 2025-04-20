@@ -1,49 +1,22 @@
 import {Image, StyleSheet, TextInput, View} from 'react-native';
-import React, {useState} from 'react';
+import React from 'react';
 import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
 import {images} from '../../../assets';
 import OrderDetailView from './OrderDetailView';
-import StepNavigationButtonView from './StepNavigationButtonView';
-import {useDispatch} from 'react-redux';
-import {setErrorModal} from '../../../redux/generalSlice';
 
 const ProductQuantityView = ({
   orderDetails,
-  handleOrderDetail,
   toggleAccordion,
   expandedOrder,
-  step,
-  id,
-  handleCancelOrder,
-  scrollToTop,
+  setTempData,
+  tempData,
 }) => {
-  const dispatch = useDispatch();
-  const [quantity, setQuantity] = useState('');
-  const handleQuantity = () => {
-    let _qunantity = parseFloat(quantity);
-    if (_qunantity > 0) {
-      handleOrderDetail({
-        property: 'quantity',
-        value: quantity,
-        step: step,
-        id: id,
-      });
-    } else {
-      dispatch(
-        setErrorModal({
-          show: true,
-          message: 'Quantity should be greater than 0',
-        }),
-      );
-    }
-  };
-
   const handleChange = text => {
     const digitsOnly = text.replace(/[^0-9]/g, '');
     const cleaned = digitsOnly.replace(/^0+(?=\d)/, '');
-    setQuantity(cleaned);
+    setTempData(cleaned);
   };
 
   return (
@@ -67,7 +40,7 @@ const ProductQuantityView = ({
                 name={'Enter Bags'}
               />
               <TextInput
-                value={quantity}
+                value={tempData}
                 placeholderTextColor={COLORS.black + '88'}
                 onChangeText={handleChange}
                 keyboardType="number-pad"
@@ -96,11 +69,6 @@ const ProductQuantityView = ({
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
         borderColor={{borderColor: COLORS.orange + 22}}
-      />
-      <StepNavigationButtonView
-        scrollToTop={scrollToTop}
-        handleNext={handleQuantity}
-        handleCancelOrder={handleCancelOrder}
       />
     </>
   );

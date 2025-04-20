@@ -19,31 +19,26 @@ const LocationsView = ({
   locations,
   scrollToTop,
 }) => {
-  const [site, setSite] = useState('');
-
-  const handlePress = () => {
-    handleOrderDetail({value: site, property: 'location', step: step, id});
+  const handlePress = e => {
+    scrollToTop();
+    handleOrderDetail({value: e, property: 'location', step: step, id});
   };
   return (
     <View>
       <DMSansSemiBold style={styles.header} name="Location" />
-      <ButtonMapping
-        optionDetails={locations}
-        state={site}
-        handleSelection={e => setSite(e)}
-      />
+      <ButtonMapping optionDetails={locations} handleSelection={handlePress} />
 
       <OrderDetailView
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
       />
-      <StepNavigationButtonView
+      {/* <StepNavigationButtonView
         isDisabled={site !== '' ? false : true}
         handleNext={handlePress}
         scrollToTop={scrollToTop}
         handleCancelOrder={handleCancelOrder}
-      />
+      /> */}
     </View>
   );
 };

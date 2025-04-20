@@ -66,6 +66,12 @@ const cleanNumber = value => {
   return Number.isInteger(num) ? parseInt(num) : num;
 };
 
+const truncate = str => {
+  if (str) {
+    return str.length > 10 ? str.substring(0, 10) + '...' : str;
+  }
+};
+
 export {
   getInitials,
   formatCurrency,
@@ -73,4 +79,5 @@ export {
   showToast,
   formatToCompactCurrency,
   cleanNumber,
+  truncate,
 };

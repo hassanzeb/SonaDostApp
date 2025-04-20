@@ -61,9 +61,10 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    justifyContent: 'space-between',
     alignItems: 'flex-start',
     marginBottom: vh * 2,
-    gap: '5%',
+    rowGap: vh * 2,
   },
   subcontainer: {
     display: 'flex',

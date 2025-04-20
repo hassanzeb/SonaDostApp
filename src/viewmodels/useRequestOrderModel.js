@@ -9,6 +9,7 @@ import {setErrorModal} from '../redux/generalSlice';
 
 const useRequestOrderModel = ({navigation}) => {
   const dispatch = useDispatch();
+  const [tempData, setTempData] = useState(null);
   const scrollViewRef = useRef(null);
   const {user} = useSelector(state => state.auth);
   const [expandedOrder, setExpandedOrder] = useState(false);
@@ -130,6 +131,7 @@ const useRequestOrderModel = ({navigation}) => {
       bac.forEach(step => {
         delete temp[step];
       });
+      setTempData(null);
       setOrderDetails(temp);
       return;
     }
@@ -137,6 +139,7 @@ const useRequestOrderModel = ({navigation}) => {
       ...orderDetails,
       [item?.id]: {[item?.property]: item?.value},
     });
+    setTempData(null);
   };
 
   const locations = [
@@ -210,11 +213,98 @@ const useRequestOrderModel = ({navigation}) => {
     }
   };
 
+  const handleNext = () => {
+    currentStep === 2.2
+      ? handleQuantySelection()
+      : currentStep === 4.1
+      ? handleTransport()
+      : handleSubmit();
+  };
+
+  const handleTransport = () => {
+    if (
+      orderDetails[2.1]?.product?.price &&
+      tempData !== null &&
+      ((orderDetails['3.1']?.location?.value === 'Plant' &&
+      tempData?.issuingStore === ''
+        ? true
+        : false) ||
+        (orderDetails['3.1']?.location?.value === 'Warehouse' &&
+        tempData.issuingStore !== ''
+          ? true
+          : false))
+    ) {
+      let _price = orderDetails[2.1]?.product?.price;
+      if (_price > 0) {
+        handleOrderDetail({
+          value: tempData,
+          property: 'transport',
+          step: 4.2,
+          id: 4.1,
+        });
+      } else {
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: 'Price should be greater than 0',
+          }),
+        );
+      }
+    }
+  };
+
+  const handleQuantySelection = () => {
+    let _qunantity = parseFloat(tempData);
+    if (_qunantity > 0) {
+      handleOrderDetail({
+        property: 'quantity',
+        value: tempData,
+        step: 3.1,
+        id: 2.2,
+      });
+    } else {
+      dispatch(
+        setErrorModal({
+          show: true,
+          message: 'Quantity should be greater than 0',
+        }),
+      );
+    }
+  };
+
   const scrollToTop = () => {
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({y: 0, animated: true});
     }
   };
+
+  console.log(
+    (orderDetails[2.1]?.product?.price &&
+      tempData?.deliveryType?.value !== '' &&
+      (orderDetails['3.1']?.location?.value === 'Plant' ||
+      tempData?.issuingStore
+        ? true
+        : false)) ||
+      (orderDetails['3.1']?.location?.value === 'Warehouse' &&
+      tempData?.issuingStore
+        ? true
+        : false),
+    'huihiug',
+  );
+
+  console.log(
+    orderDetails['3.1']?.location?.value === 'Warehouse' &&
+      tempData?.issuingStore &&
+      tempData.issuingStore !== ''
+      ? true
+      : false,
+    tempData,
+  );
+
+  let showNavButton =
+    currentStep == 2.2 || currentStep == 4.1 || currentStep == 4.2
+      ? true
+      : false;
   return {
     states: {
       orderDetails,
@@ -231,6 +321,8 @@ const useRequestOrderModel = ({navigation}) => {
       saleOrderLoading,
       scrollViewRef,
       orderResponce,
+      tempData,
+      showNavButton,
     },
     functions: {
       toggleAccordion,
@@ -242,6 +334,8 @@ const useRequestOrderModel = ({navigation}) => {
       resetIssuingStores,
       scrollToTop,
       closeModal,
+      handleNext,
+      setTempData,
     },
   };
 };

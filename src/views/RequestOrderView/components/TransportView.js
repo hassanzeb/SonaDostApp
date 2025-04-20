@@ -1,61 +1,28 @@
 import {StyleSheet, View} from 'react-native';
-import React, {useState} from 'react';
+import React from 'react';
 import ButtonMapping from './ButtonMapping';
 import OrderDetailView from './OrderDetailView';
 import {DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
-import StepNavigationButtonView from './StepNavigationButtonView';
-import {useDispatch} from 'react-redux';
-import {setErrorModal} from '../../../redux/generalSlice';
 
 const TransportView = ({
-  id,
-  handleOrderDetail,
-  step,
   expandedOrder,
   toggleAccordion,
   orderDetails,
   transportModes,
   issuingStore,
-  handleCancelOrder,
   fetchOrderPrice,
   fetchIssingStores,
   resetIssuingStores,
-  scrollToTop,
+  setTempData,
+  tempData,
 }) => {
-  const dispatch = useDispatch();
-  const [transport, setTransport] = useState({
-    issuingStore: '',
-    deliveryType: '',
-  });
-
-  const handlePress = () => {
-    if (orderDetails[2.1]?.product?.price) {
-      let _price = orderDetails[2.1]?.product?.price;
-      if (_price > 0) {
-        handleOrderDetail({
-          value: transport,
-          property: 'transport',
-          step: step,
-          id,
-        });
-      } else {
-        dispatch(
-          setErrorModal({
-            show: true,
-            message: 'Price should be greater than 0',
-          }),
-        );
-      }
-    }
-  };
-
   return (
     <View>
       <DMSansSemiBold style={styles.header} name="Transport" />
       <ButtonMapping
         optionDetails={transportModes}
-        state={transport.deliveryType}
+        state={tempData?.deliveryType}
         handleSelection={e => {
           resetIssuingStores();
           if (
@@ -66,41 +33,32 @@ const TransportView = ({
           } else {
             fetchOrderPrice();
           }
-          setTransport({...transport, issuingStore: '', deliveryType: e});
+          setTempData(prevTempData => ({
+            ...prevTempData,
+            issuingStore: '',
+            deliveryType: e,
+          }));
         }}
       />
       {orderDetails['3.1']?.location?.value === 'Warehouse' &&
-      transport?.deliveryType?.value === 'ownCarriage' ? (
+      tempData?.deliveryType?.value === 'ownCarriage' ? (
         <>
           <DMSansSemiBold style={styles.header} name="Issuing Store" />
           <ButtonMapping
             showIcon={false}
             optionDetails={issuingStore}
-            state={transport.issuingStore}
+            state={tempData.issuingStore}
             handleSelection={e => {
-              setTransport({...transport, issuingStore: e});
+              setTempData(prevTempData => ({...prevTempData, issuingStore: e}));
               fetchOrderPrice(e);
             }}
           />
         </>
       ) : null}
-
       <OrderDetailView
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
-      />
-      <StepNavigationButtonView
-        handleNext={handlePress}
-        scrollToTop={scrollToTop}
-        isDisabled={
-          transport?.deliveryType === '' ||
-          (transport?.deliveryType === 'ownCarriage' &&
-            transport?.issuingStore === '')
-            ? true
-            : false
-        }
-        handleCancelOrder={handleCancelOrder}
       />
     </View>
   );

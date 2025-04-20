@@ -34,13 +34,13 @@ const OrderDetailView = ({
     {label: 'Location:', value: orderDetails[3.1]?.location?.value ?? '--'},
     {
       label: 'Delivery Type:',
-      value: orderDetails[3.2]?.transport?.deliveryType?.label ?? '--',
+      value: orderDetails[4.1]?.transport?.deliveryType?.label ?? '--',
     },
-    ...(orderDetails[3.2]?.transport?.deliveryType?.value === 'ownCarriage'
+    ...(orderDetails[4.1]?.transport?.deliveryType?.value === 'ownCarriage'
       ? [
           {
             label: 'Issuing Store:',
-            value: orderDetails[3.2]?.transport?.issuingStore?.label,
+            value: orderDetails[4.1]?.transport?.issuingStore?.label,
           },
         ]
       : []),

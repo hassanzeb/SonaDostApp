@@ -10,8 +10,10 @@ import {
   StepperView,
   LocationsView,
   TransportView,
+  StepNavigationButtonView,
 } from './components';
 import {LoadingModal, SuccessModal} from '../../components';
+import {truncate} from '../../utils';
 
 const RequestOrderView = ({
   orderDetails,
@@ -37,10 +39,14 @@ const RequestOrderView = ({
   scrollToTop,
   orderResponce,
   closeModal,
+  handleNext,
+  setTempData,
+  tempData,
+  showNavButton,
 }) => {
   const steps = [
     {
-      label: 'Order\nType',
+      label: orderDetails[1.1]?.orderType?.value ?? 'Order\nType',
       components: [
         <OrderPaymentView
           id={1.1}
@@ -51,7 +57,8 @@ const RequestOrderView = ({
       ],
     },
     {
-      label: 'Choose\nProduct',
+      label:
+        truncate(orderDetails[2.1]?.product?.Description) ?? 'Choose\nProduct',
       components: [
         <ProductSelectionView
           id={2.1}
@@ -72,11 +79,13 @@ const RequestOrderView = ({
           toggleAccordion={toggleAccordion}
           handleCancelOrder={handleCancelOrder}
           step={3.1}
+          setTempData={setTempData}
+          tempData={tempData}
         />,
       ],
     },
     {
-      label: 'Choose\nTransport\nMode',
+      label: orderDetails[3.1]?.location?.value ?? 'Choose\nTransport\nMode',
       components: [
         <LocationsView
           id={3.1}
@@ -86,34 +95,37 @@ const RequestOrderView = ({
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
           handleCancelOrder={handleCancelOrder}
-          step={3.2}
+          step={4.1}
           locations={locations}
         />,
+      ],
+    },
+
+    {
+      label:
+        orderDetails[4.1]?.transport?.deliveryType?.label ?? 'Order\nSummary',
+      components: [
         <TransportView
-          id={3.2}
+          id={4.1}
           scrollToTop={scrollToTop}
           handleOrderDetail={handleOrderDetail}
           orderDetails={orderDetails}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
           handleCancelOrder={handleCancelOrder}
-          step={4.1}
+          step={4.2}
           transportModes={transportModes}
           resetIssuingStores={resetIssuingStores}
           fetchOrderPrice={fetchOrderPrice}
           fetchIssingStores={fetchIssingStores}
           issuingStoreLoading={issuingStoreLoading}
           issuingStore={issuingStore}
+          setTempData={setTempData}
+          tempData={tempData}
         />,
-      ],
-    },
-
-    {
-      label: 'Order\nSummary',
-      components: [
         <OrderTypeView
-          id={4.1}
-          step={4.1}
+          id={4.2}
+          step={4.2}
           scrollToTop={scrollToTop}
           orderDetails={orderDetails}
           handleOrderDetail={handleOrderDetail}
@@ -155,6 +167,20 @@ const RequestOrderView = ({
           show={priceLoading || issuingStoreLoading || saleOrderLoading}
         />
       </ScrollView>
+      {showNavButton && (
+        <StepNavigationButtonView
+          handleNext={handleNext}
+          scrollToTop={scrollToTop}
+          // isDisabled={
+          //   transport?.deliveryType === '' ||
+          //   (transport?.deliveryType === 'ownCarriage' &&
+          //     transport?.issuingStore === '')
+          //     ? true
+          //     : false
+          // }
+          handleCancelOrder={handleCancelOrder}
+        />
+      )}
     </View>
   );
 };

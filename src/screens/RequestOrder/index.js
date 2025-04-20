@@ -19,6 +19,8 @@ const RequestOrder = ({navigation}) => {
     saleOrderLoading,
     scrollViewRef,
     orderResponce,
+    tempData,
+    showNavButton,
   } = states;
   const {
     toggleAccordion,
@@ -30,6 +32,8 @@ const RequestOrder = ({navigation}) => {
     resetIssuingStores,
     scrollToTop,
     closeModal,
+    handleNext,
+    setTempData,
   } = functions;
   return (
     <RequestOrderView
@@ -56,6 +60,10 @@ const RequestOrder = ({navigation}) => {
       scrollToTop={scrollToTop}
       orderResponce={orderResponce}
       closeModal={closeModal}
+      handleNext={handleNext}
+      setTempData={setTempData}
+      tempData={tempData}
+      showNavButton={showNavButton}
     />
   );
 };

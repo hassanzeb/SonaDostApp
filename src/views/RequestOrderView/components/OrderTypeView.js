@@ -3,25 +3,9 @@ import React from 'react';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
 import OrderDetailView from './OrderDetailView';
-import StepNavigationButtonView from './StepNavigationButtonView';
 import {images} from '../../../assets';
 
-const OrderTypeView = ({
-  orderDetails,
-  toggleAccordion,
-  expandedOrder,
-  handleCancelOrder,
-  handleSubmit,
-  handleOrderDetail,
-  id,
-  step,
-  closeModal,
-  scrollToTop,
-}) => {
-  // const onChangeText = value => {
-  //   handleOrderDetail({value, property: 'remarks', step, id});
-  // };
-
+const OrderTypeView = ({orderDetails, toggleAccordion, expandedOrder}) => {
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
@@ -31,12 +15,6 @@ const OrderTypeView = ({
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
         orderDetails={orderDetails}
-      />
-      <StepNavigationButtonView
-        handleNext={handleSubmit}
-        scrollToTop={scrollToTop}
-        handleCancelOrder={handleCancelOrder}
-        label="Submit"
       />
     </View>
   );

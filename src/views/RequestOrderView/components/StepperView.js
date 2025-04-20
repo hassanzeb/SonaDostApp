@@ -14,7 +14,7 @@ const StepperView = ({steps, currentStep, handleOrderDetail}) => {
       {steps?.map((step, index) => {
         const stepStr = currentStep?.toString();
         const [mainStep, subStep] = stepStr?.split('.')?.map(Number);
-        const isActive = index < mainStep - 1 || stepStr == 4.1;
+        const isActive = index < mainStep - 1 || stepStr == 4.2;
         return (
           <View key={index}>
             <View style={styles.singleContainer}>
