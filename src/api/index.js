@@ -35,9 +35,9 @@ api.interceptors.response.use(
     if (status == 401) {
       EventRegister.emit('logout');
     }
-    return Promise.reject(
-      status == 500 ? 'Something Went Wrong' : data ?? error,
-    );
+    // return Promise.reject(
+    //   status == 500 ? 'Something Went Wrong' : data ?? error,
+    // );
   },
 );
 

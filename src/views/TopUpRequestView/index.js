@@ -19,14 +19,13 @@ const TopUpRequestView = ({
   topupLoading,
   billId,
   balances,
+  copyToClipboard,
 }) => {
   const renderItem = ({item}) => {
     return (
       <SingleRequestView
         titleStyle={styles.titleStyle}
         iconInCircleView={icons.dealer}
-        topSideButtonStyle={styles.topSideButton}
-        topSideButtonName={'Pay Here'}
         smallCirlceIcon={
           item?.Status === '02' ? icons.pending : icons.stepperTick
         }
@@ -71,6 +70,7 @@ const TopUpRequestView = ({
       <SuccessModal
         show={showTopUpSuccessModal}
         billId={billId}
+        copyToClipboard={copyToClipboard}
         handleClose={() => handleCloseModal('success')}
       />
     </View>

@@ -5,6 +5,8 @@ import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useCallback, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
+import Clipboard from '@react-native-clipboard/clipboard';
+import {showToast} from '../utils';
 
 const useTopUpRequestViewModel = () => {
   const dispatch = useDispatch();
@@ -45,6 +47,11 @@ const useTopUpRequestViewModel = () => {
       fetchTopUpRequests();
     }, [topupsuccessModal]),
   );
+
+  const copyToClipboard = () => {
+    Clipboard.setString(billId);
+    showToast({type: 'success', message: 'Device ID copied to clipboard'});
+  };
 
   const handleTopUpRequest = async () => {
     try {
@@ -92,6 +99,7 @@ const useTopUpRequestViewModel = () => {
       handleTopUpRequest,
       handleCloseModal,
       setterForApiData,
+      copyToClipboard,
     },
   };
 };

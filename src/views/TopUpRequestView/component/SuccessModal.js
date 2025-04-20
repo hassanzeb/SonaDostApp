@@ -4,7 +4,8 @@ import {COLORS} from '../../../theme/colors';
 import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import {icons} from '../../../assets';
-const SuccessModal = ({show, handleClose, billId}) => {
+import Toast from 'react-native-toast-message';
+const SuccessModal = ({show, handleClose, billId, copyToClipboard}) => {
   return (
     <Modal
       animationType="slide"
@@ -26,7 +27,10 @@ const SuccessModal = ({show, handleClose, billId}) => {
           <DMSansBold style={styles.text} name="1BILL Top-up No" />
           <View style={styles.copyInput}>
             <DMSansBold style={styles.inputText} name={billId} />
-            <TouchableOpacity activeOpacity={0.8} style={styles.copyButton}>
+            <TouchableOpacity
+              onPress={copyToClipboard}
+              activeOpacity={0.8}
+              style={styles.copyButton}>
               <Image source={icons.copy} style={styles.buttonImage} />
               <DMSansBold style={styles.buttonText} name="Copy" />
             </TouchableOpacity>
@@ -37,6 +41,7 @@ const SuccessModal = ({show, handleClose, billId}) => {
           </TouchableOpacity>
         </View>
       </View>
+      <Toast />
     </Modal>
   );
 };

@@ -2,9 +2,10 @@ import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
 import {useDispatch, useSelector} from 'react-redux';
-import {post} from '../api';
+import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {setErrorModal} from '../redux/generalSlice';
+import {CLIENT} from '../../config';
 
 const useForgotPasswordViewModel = () => {
   const dispatch = useDispatch();
@@ -29,6 +30,14 @@ const useForgotPasswordViewModel = () => {
           Type: '02',
         };
         setLoading(true);
+        const _res = await get(
+          endpoints.account.getSaleOfficerBasedOnId(apiData?.ID),
+          {client: CLIENT, $format: 'json'},
+        );
+        if (_res?.d) {
+          apiData.Email = _res?.d?.EMAIL;
+        }
+        console.log(apiData);
         const res = await post(endpoints.account.generateOtp, apiData);
         if (res?.d?.Msg !== 'OK') {
           throw new Error(res?.d?.Msg);

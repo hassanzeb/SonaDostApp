@@ -120,7 +120,23 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     },
   ];
 
-  const fiDetails = _item => {
+  // const calculateConsumedInCashCase = (item, index) => {
+  //   let totalOrderAmount = parseFloat(
+  //     item?.NewPrice ? item?.NewPrice : item?.Price,
+  //   );
+  //   let totalFiAmount = 0;
+  //   fiData?.forEach(fi => {
+  //     let amount = parseFloat(fi?.Amount);
+  //     if (amount) {
+  //       totalFiAmount += amount;
+  //     }
+  //   });
+  //   if (fiData?.length - 1 !== index) {
+  //     return formatCurrency(item?.Amount);
+  //   }
+  // };
+
+  const fiDetails = (_item, index) => {
     const details = [
       {
         label: 'FI Type:',
@@ -134,17 +150,13 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
           ? formatCurrency(_item?.Amount)
           : _item?.Amount ?? '--',
       },
-    ];
-
-    if (item?.PaymentMode !== '01') {
-      details.push({
+      {
         label: 'Consumed:',
         value: _item?.consumedAmount
           ? formatCurrency(_item?.consumedAmount)
           : 0,
-      });
-    }
-
+      },
+    ];
     return details;
   };
 

@@ -1,12 +1,13 @@
 import {useNavigation} from '@react-navigation/native';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
 import {useDispatch, useSelector} from 'react-redux';
-import {post} from '../api';
+import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useState} from 'react';
 import {showToast} from '../utils';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {setErrorModal} from '../redux/generalSlice';
+import {CLIENT} from '../../config';
 
 const useSignupViewModel = () => {
   const dispatch = useDispatch();
@@ -30,7 +31,6 @@ const useSignupViewModel = () => {
     setSelectedRole(role);
     resetStates();
   };
-
   const handleSubmit = async () => {
     try {
       const allowedToProceed = checkForError();
@@ -41,9 +41,7 @@ const useSignupViewModel = () => {
           UUID: deviceId,
           Type: '01',
         };
-        if (selectedRole !== 'dealer') {
-          delete apiData.UUID;
-        }
+
         if (data?.password !== data?.confirmPassword) {
           throw new Error('Password & Confirm Password must be same');
         }
@@ -51,6 +49,22 @@ const useSignupViewModel = () => {
           throw new Error('Password does not meet requirement!!');
         }
         setLoading(true);
+        if (selectedRole !== 'dealer') {
+          delete apiData.UUID;
+          const _res = await get(
+            endpoints.account.getSaleOfficerBasedOnId(apiData?.ID),
+            {
+              client: CLIENT,
+              $format: 'json',
+            },
+          );
+          if (_res?.d) {
+            apiData.Email = _res?.d?.EMAIL;
+          } else {
+            throw new Error('No Saleofficer Found');
+          }
+        }
+        console.log(apiData);
         const res = await post(endpoints.account.generateOtp, apiData);
         if (res?.d?.Msg === 'OK') {
           let _valuesToSend = {
@@ -68,7 +82,6 @@ const useSignupViewModel = () => {
             data: _valuesToSend,
           });
         } else {
-          console.log(res?.d?.Msg);
           dispatch(setErrorModal({show: true, message: res?.d?.Msg}));
         }
       }
