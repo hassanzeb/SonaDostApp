@@ -38,6 +38,7 @@ const OrderSummaryView = ({
   saleOrderResponce,
   onCloseMessageModal,
   selectedPercentage,
+  message,
 }) => {
   const flatListHeader = () => (
     <>
@@ -208,7 +209,11 @@ const OrderSummaryView = ({
           </TouchableOpacity>
         </View>
       )}
-      <SuccessModal show={showSuccessModal} handleClose={handleCloseModal} />
+      <SuccessModal
+        message={message}
+        show={showSuccessModal}
+        handleClose={handleCloseModal}
+      />
       <LoadingModal show={createOrderLoading} />
       <MessagesModal
         onClose={onCloseMessageModal}

@@ -20,6 +20,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const [saleOrderResponce, setSaleOrderResponce] = useState(null);
   const [showMessagesModal, setShowMessagesModal] = useState(false);
   const [selectedPercentage, setSelectedPercentage] = useState(0);
+  const [message, setMessage] = useState(null);
 
   const getFis = async () => {
     let apiData = {
@@ -38,6 +39,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       setLoading(false);
     }
   };
+
   const onPressTerm = item => setSelectedTerm(item);
 
   const onPressPaymentTermDropdDown = value => setShowDropDown(value);
@@ -94,13 +96,19 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       label: 'New Price:',
       value: item?.NewPrice ? formatCurrency(item?.NewPrice) : '--',
       isHighlighted: true,
-      color: item?.NewPrice > item?.Price ? COLORS.rejected : COLORS.green,
+      color:
+        parseFloat(item?.NewPrice) > parseFloat(item?.Price)
+          ? COLORS.rejected
+          : COLORS.green,
     },
     item?.NewPrice && {
       label: 'Price Difference:',
       value: formatCurrency(item?.NewPrice - item?.Price),
       isHighlighted: true,
-      color: item?.NewPrice > item?.Price ? COLORS.rejected : COLORS.green,
+      color:
+        parseFloat(item?.NewPrice) > parseFloat(item?.Price)
+          ? COLORS.rejected
+          : COLORS.green,
     },
     {
       label: 'Location:',
@@ -120,21 +128,26 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     },
   ];
 
-  // const calculateConsumedInCashCase = (item, index) => {
-  //   let totalOrderAmount = parseFloat(
-  //     item?.NewPrice ? item?.NewPrice : item?.Price,
-  //   );
-  //   let totalFiAmount = 0;
-  //   fiData?.forEach(fi => {
-  //     let amount = parseFloat(fi?.Amount);
-  //     if (amount) {
-  //       totalFiAmount += amount;
-  //     }
-  //   });
-  //   if (fiData?.length - 1 !== index) {
-  //     return formatCurrency(item?.Amount);
-  //   }
-  // };
+  const calculateConsumedInCashCase = (_item, index) => {
+    let totalOrderAmount = parseFloat(
+      item?.NewPrice ? item?.NewPrice : item?.Price,
+    );
+    const totalFiAmount = fiData?.reduce((sum, fi) => {
+      const amount = parseFloat(fi?.Amount);
+      return !isNaN(amount) ? sum + amount : sum;
+    }, 0);
+    const totalFiAmountExceptLast = fiData?.slice(0, -1)?.reduce((sum, fi) => {
+      const amount = parseFloat(fi?.Amount);
+      return !isNaN(amount) ? sum + amount : sum;
+    }, 0);
+    if (fiData?.length - 1 !== index) {
+      return formatCurrency(_item?.Amount);
+    }
+    if (totalFiAmount < totalOrderAmount) {
+      return formatCurrency(0);
+    }
+    return formatCurrency(totalOrderAmount - totalFiAmountExceptLast);
+  };
 
   const fiDetails = (_item, index) => {
     const details = [
@@ -152,9 +165,12 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       },
       {
         label: 'Consumed:',
-        value: _item?.consumedAmount
-          ? formatCurrency(_item?.consumedAmount)
-          : 0,
+        value:
+          item?.PaymentMode === '01'
+            ? calculateConsumedInCashCase(_item, index)
+            : _item?.consumedAmount
+            ? formatCurrency(_item?.consumedAmount)
+            : 0,
       },
     ];
     return details;
@@ -246,17 +262,24 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
         apiData.PayTerm = selectedTerm?.Pay_Term;
       }
       setCreateOrderLoading(true);
+      console.log('apiData', apiData);
       const res = await post(endpoints.sales.createOrder, apiData);
+      // console.log('Res', res?.d?.RETURNSet?.results);
       if (res?.d?.RETURNSet?.results?.length > 0) {
+        let index = null;
         setSaleOrderResponce(res?.d?.RETURNSet?.results);
-        let hasError = res?.d?.RETURNSet?.results?.some(
-          record => record?.Type === 'E',
-        );
-        if (hasError) {
-          setShowMessagesModal(true);
+        let hasCreated = res?.d?.RETURNSet?.results?.some((record, _index) => {
+          if (record?.SO !== '') {
+            index = _index;
+          }
+          return record?.SO !== '';
+        });
+        if (hasCreated) {
+          setMessage(res?.d?.RETURNSet?.results[index]?.Msg);
+          setShowSuccessModal(true);
           return;
         }
-        setShowSuccessModal(true);
+        setShowMessagesModal(true);
         return;
       }
       throw new Error('Something went wrong!');
@@ -285,6 +308,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       saleOrderResponce,
       showMessagesModal,
       selectedPercentage,
+      message,
     },
     functions: {
       toggleAccordion,

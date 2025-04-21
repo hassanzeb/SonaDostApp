@@ -30,6 +30,7 @@ const useOrderRequestViewModel = ({navigation, route}) => {
       setLoading(false);
     }
   };
+
   useFocusEffect(
     useCallback(() => {
       getSalesOrderRequest();

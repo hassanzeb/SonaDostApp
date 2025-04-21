@@ -82,7 +82,6 @@ const useRequestOrderModel = ({navigation}) => {
       Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
     };
-    console.log(apiData);
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
@@ -118,7 +117,7 @@ const useRequestOrderModel = ({navigation}) => {
   const resetIssuingStores = () => setIssuingStores([]);
 
   const handleOrderDetail = async item => {
-    if (item?.step == 4.1) {
+    if (item?.step == 4.2) {
       setExpandedOrder(true);
     } else {
       setExpandedOrder(false);
@@ -147,8 +146,9 @@ const useRequestOrderModel = ({navigation}) => {
     {label: 'Warehouse', value: 'Warehouse', icon: icons.building},
   ];
 
+  const isPlant = orderDetails[3.1]?.location?.value === 'Plant';
   const transportModes = [
-    ...(orderDetails[3.1]?.location?.value === 'Plant'
+    ...(isPlant
       ? [
           {
             label: 'Company Carriage',
@@ -156,12 +156,13 @@ const useRequestOrderModel = ({navigation}) => {
             icon: icons.companyTruck,
           },
         ]
-      : []),
-    {
-      label: 'Own Carriage',
-      value: 'ownCarriage',
-      icon: icons.personalTruck,
-    },
+      : [
+          {
+            label: 'Own Carriage',
+            value: 'ownCarriage',
+            icon: icons.personalTruck,
+          },
+        ]),
   ];
 
   const closeModal = () => {
@@ -175,7 +176,7 @@ const useRequestOrderModel = ({navigation}) => {
       Product: orderDetails['2.1']?.product?.Material,
       Customer: user?.CUSTCODE,
       Deliverytype:
-        orderDetails['3.2']?.transport?.deliveryType?.value ===
+        orderDetails['4.1']?.transport?.deliveryType?.value ===
         'companyCarriage'
           ? 'CC'
           : 'OC',
@@ -196,7 +197,6 @@ const useRequestOrderModel = ({navigation}) => {
       apiData.Remarks = orderDetails['4.1'].remarks;
     }
 
-    console.log('apiData', apiData);
     try {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);

@@ -18,6 +18,7 @@ const OrderSummary = ({navigation, route}) => {
     saleOrderResponce,
     showMessagesModal,
     selectedPercentage,
+    message,
   } = states;
   const {
     toggleAccordion,
@@ -54,6 +55,7 @@ const OrderSummary = ({navigation, route}) => {
       showMessagesModal={showMessagesModal}
       onCloseMessageModal={onCloseMessageModal}
       selectedPercentage={selectedPercentage}
+      message={message}
     />
   );
 };

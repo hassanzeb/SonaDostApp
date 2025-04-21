@@ -1,6 +1,5 @@
 import React from 'react';
 import {FlatList, TouchableOpacity, View} from 'react-native';
-import SummaryContainer from '../../components/SummaryContainer';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
@@ -58,7 +57,9 @@ const SalesOrderRequestView = ({
         disableTopRightButton={item?.Status === '02' ? false : true}
         showLastRightButton={item?.Remarks ? true : false}
         rightTitle={'Amount'}
-        rightTitleValue={item?.Price ? formatCurrency(item?.Price) : '0.00'}
+        rightTitleValue={formatCurrency(
+          item?.NewPrice ? item?.NewPrice : item?.Price,
+        )}
         topSideButtonName={'Order Now'}
         title={'Request ID'}
         leftTitle={'Request Status'}
@@ -84,7 +85,7 @@ const SalesOrderRequestView = ({
       <View style={styles.searchContainer}>
         <InputField
           setIcon={icons.searchIcon}
-          placeholder="Search"
+          placeholder="Search Sales Order Request"
           containerStyle={styles.search}
         />
       </View>

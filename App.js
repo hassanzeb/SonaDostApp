@@ -13,11 +13,6 @@ const App = () => {
     <Provider store={store}>
       <PersistGate persistor={persistor} loading={null}>
         <SafeAreaView style={styles.container}>
-          <StatusBar
-            barStyle="light-content"
-            translucent={true}
-            backgroundColor="transparent"
-          />
           <NavigationContainer>
             <MainStack />
             <Toast />
