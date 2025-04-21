@@ -74,7 +74,7 @@ const useLoginViewModel = () => {
         }
         if (
           biometrics?.password &&
-          biometrics?.username &&
+          biometrics?.id &&
           biometrics?.isBiometric &&
           saveCredentials
         ) {

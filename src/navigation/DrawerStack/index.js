@@ -1,3 +1,4 @@
+/* eslint-disable react/react-in-jsx-scope */
 /* eslint-disable react/no-unstable-nested-components */
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {
@@ -33,11 +34,11 @@ const DrawerStack = () => {
 
   const onChangeValue = async value => {
     try {
-      if (biometrics?.type !== user?.type) {
+      if (biometrics?.isBiometric && biometrics?.type !== user?.type) {
         dispatch(
           setErrorModal({
             show: true,
-            message: 'Biometric already registered with Dealer',
+            message: `Biometric login is not available for ${user?.type}`,
           }),
         );
       } else {
@@ -385,7 +386,9 @@ const DrawerStack = () => {
     return stackToRender;
   };
 
-  if (!user) return null;
+  if (!user) {
+    return null;
+  }
 
   return (
     <Drawer.Navigator
