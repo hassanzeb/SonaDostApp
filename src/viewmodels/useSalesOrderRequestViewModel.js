@@ -1,4 +1,5 @@
-import {useCallback, useState} from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import {useCallback, useEffect, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
@@ -11,8 +12,9 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   const [loading, setLoading] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState('Pending');
   const [data, setData] = useState([]);
+  const [search, setSearch] = useState(null);
   const tabs = ['Pending', 'Approved', 'Rejected'];
-  const getSalesOrderRequests = async tab => {
+  const getSalesOrderRequests = async (tab, searchFilter) => {
     try {
       let apiData = {
         $filter: `Customer eq '${user?.CUSTCODE}' and Status eq '${
@@ -21,9 +23,14 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
         $format: 'json',
       };
       setLoading(true);
-      let res = await get(endpoints.sales.getSalesOrderRequest, apiData);
+      let res = await get(
+        endpoints.sales.getSalesOrderRequest,
+        searchFilter ? searchFilter : apiData,
+      );
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
+      } else {
+        setData([]);
       }
     } catch (e) {
       console.log('Error', e);
@@ -37,14 +44,32 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
       getSalesOrderRequests('Pending');
       return () => {
         setData([]);
+        setSearch(null);
         setSelectedStatus('Pending');
       };
     }, []),
   );
 
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(() => {
+      if (search !== null) {
+        if (search === '') {
+          getSalesOrderRequests(selectedStatus);
+        } else {
+          getSalesOrderRequests(selectedStatus, {
+            $filter: `ReqId eq '${search}' `,
+            $format: 'json',
+          });
+        }
+      }
+    }, 1000);
+    return () => clearTimeout(delayDebounceFn);
+  }, [search]);
+
   const onSelectTab = tab => {
     setData([]);
     setSelectedStatus(tab);
+    setSearch(null);
     getSalesOrderRequests(tab);
   };
   const onPressOrderNow = item => navigation.navigate('OrderSummary', item);
@@ -62,12 +87,14 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
       remarksDetails,
       loading,
       tabs,
+      search,
     },
     functions: {
       onPressOrderNow,
       onSelectTab,
       onPressRemarks,
       handleCloseModal,
+      setSearch,
     },
   };
 };

@@ -118,7 +118,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       label: 'Delivery Type:',
       value: item?.Deliverytype ?? '--',
     },
-
     {
       label: 'Grand Total',
       value: item?.NewPrice
@@ -126,7 +125,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
         : formatCurrency(item?.Price),
       isBold: true,
     },
-  ];
+  ].filter(Boolean);
 
   const calculateConsumedInCashCase = (_item, index) => {
     let totalOrderAmount = parseFloat(
@@ -264,7 +263,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       setCreateOrderLoading(true);
       console.log('apiData', apiData);
       const res = await post(endpoints.sales.createOrder, apiData);
-      // console.log('Res', res?.d?.RETURNSet?.results);
       if (res?.d?.RETURNSet?.results?.length > 0) {
         let index = null;
         setSaleOrderResponce(res?.d?.RETURNSet?.results);

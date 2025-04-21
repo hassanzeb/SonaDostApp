@@ -11,9 +11,15 @@ const SalesOrderRequest = ({navigation}) => {
     remarksDetails,
     loading,
     tabs,
+    search,
   } = states;
-  const {onPressOrderNow, onPressRemarks, handleCloseModal, onSelectTab} =
-    functions;
+  const {
+    onPressOrderNow,
+    onPressRemarks,
+    handleCloseModal,
+    onSelectTab,
+    setSearch,
+  } = functions;
   return (
     <SalesOrderRequestView
       data={data}
@@ -26,6 +32,8 @@ const SalesOrderRequest = ({navigation}) => {
       loading={loading}
       onSelectTab={onSelectTab}
       tabs={tabs}
+      search={search}
+      setSearch={setSearch}
     />
   );
 };

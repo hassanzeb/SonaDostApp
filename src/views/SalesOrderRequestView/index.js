@@ -25,6 +25,8 @@ const SalesOrderRequestView = ({
   data,
   loading,
   tabs,
+  search,
+  setSearch,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -84,27 +86,30 @@ const SalesOrderRequestView = ({
     <View style={styles.container}>
       <View style={styles.searchContainer}>
         <InputField
+          onChangeText={setSearch}
+          value={search}
           setIcon={icons.searchIcon}
           placeholder="Search Sales Order Request"
           containerStyle={styles.search}
         />
       </View>
       <View style={styles.buttonContainer}>
-        {tabs?.map(status => (
-          <TouchableOpacity key={status} onPress={() => onSelectTab(status)}>
-            {selectedStatus === status ? (
-              <LinearGradient
-                style={styles.gradientButton}
-                colors={COLORS.gradientButton}>
-                <DMSansSemiBold style={styles.activeText} name={status} />
-              </LinearGradient>
-            ) : (
-              <View style={styles.button}>
-                <DMSansSemiBold style={styles.buttonText} name={status} />
-              </View>
-            )}
-          </TouchableOpacity>
-        ))}
+        {!search &&
+          tabs?.map(status => (
+            <TouchableOpacity key={status} onPress={() => onSelectTab(status)}>
+              {selectedStatus === status ? (
+                <LinearGradient
+                  style={styles.gradientButton}
+                  colors={COLORS.gradientButton}>
+                  <DMSansSemiBold style={styles.activeText} name={status} />
+                </LinearGradient>
+              ) : (
+                <View style={styles.button}>
+                  <DMSansSemiBold style={styles.buttonText} name={status} />
+                </View>
+              )}
+            </TouchableOpacity>
+          ))}
       </View>
       <FlatList
         key="saleOrderRequestList"
