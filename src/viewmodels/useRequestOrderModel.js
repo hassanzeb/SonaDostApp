@@ -63,7 +63,6 @@ const useRequestOrderModel = ({navigation}) => {
         );
       }
     } catch (e) {
-      console.log('Error', e);
     } finally {
       setIssuingStoresLoading(false);
     }
@@ -85,7 +84,6 @@ const useRequestOrderModel = ({navigation}) => {
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
-      console.log('RESS', res);
       setOrderDetails({
         ...orderDetails,
         [2.1]: {
@@ -223,6 +221,18 @@ const useRequestOrderModel = ({navigation}) => {
 
   const handleTransport = () => {
     if (
+      orderDetails['3.1']?.location?.value === 'Warehouse' &&
+      tempData?.issuingStore == ''
+    ) {
+      dispatch(
+        setErrorModal({
+          show: true,
+          message: 'Please Select Store',
+        }),
+      );
+      return;
+    }
+    if (
       orderDetails[2.1]?.product?.price &&
       tempData !== null &&
       ((orderDetails['3.1']?.location?.value === 'Plant' &&
@@ -234,6 +244,17 @@ const useRequestOrderModel = ({navigation}) => {
           ? true
           : false))
     ) {
+      if (
+        orderDetails[3.1]?.location?.value === 'Warehouse' &&
+        tempData?.issuingStore == ''
+      ) {
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: 'Price should be greater than 0',
+          }),
+        );
+      }
       let _price = orderDetails[2.1]?.product?.price;
       if (_price > 0) {
         handleOrderDetail({
@@ -277,29 +298,6 @@ const useRequestOrderModel = ({navigation}) => {
       scrollViewRef.current.scrollTo({y: 0, animated: true});
     }
   };
-
-  console.log(
-    (orderDetails[2.1]?.product?.price &&
-      tempData?.deliveryType?.value !== '' &&
-      (orderDetails['3.1']?.location?.value === 'Plant' ||
-      tempData?.issuingStore
-        ? true
-        : false)) ||
-      (orderDetails['3.1']?.location?.value === 'Warehouse' &&
-      tempData?.issuingStore
-        ? true
-        : false),
-    'huihiug',
-  );
-
-  console.log(
-    orderDetails['3.1']?.location?.value === 'Warehouse' &&
-      tempData?.issuingStore &&
-      tempData.issuingStore !== ''
-      ? true
-      : false,
-    tempData,
-  );
 
   let showNavButton =
     currentStep == 2.2 || currentStep == 4.1 || currentStep == 4.2

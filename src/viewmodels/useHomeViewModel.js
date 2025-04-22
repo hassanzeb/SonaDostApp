@@ -7,7 +7,7 @@ import endpoints from '../api/endpoints';
 import {get} from '../api';
 import {CLIENT} from '../../config';
 import {COLORS} from '../theme/colors';
-import {formatToCompactCurrency} from '../utils';
+import {removeCurrencyPrefix} from '../utils';
 import {setBalances} from '../redux/generalSlice';
 
 const useHomeViewModel = ({navigation}) => {
@@ -19,6 +19,7 @@ const useHomeViewModel = ({navigation}) => {
     CREDIT: 0,
     DCF: 0,
   });
+
   const [notificationCount, setNotificationCount] = useState(0);
   const getNotificationDetails = async () => {
     let apiData = {
@@ -59,19 +60,11 @@ const useHomeViewModel = ({navigation}) => {
       const res = await get(endpoints.account.balances, apiData);
       if (res?.d?.results?.length > 0) {
         let amount = res?.d?.results[0];
-        dispatch(
-          setBalances({
-            CASH: amount?.CASH ?? '0',
-            CREDIT: amount?.CREDIT ?? '0',
-            DCF: amount?.DCF ?? '0',
-          }),
-        );
+
         setBalance({
-          CASH: amount?.CASH ? formatToCompactCurrency(amount?.CASH) : '--',
-          CREDIT: amount?.CREDIT
-            ? formatToCompactCurrency(amount?.CREDIT)
-            : '--',
-          DCF: amount?.DCF ? formatToCompactCurrency(amount?.DCF) : '--',
+          CASH: amount?.CASH ? removeCurrencyPrefix(amount?.CASH) : '0',
+          CREDIT: amount?.CREDIT ? removeCurrencyPrefix(amount?.CREDIT) : '0',
+          DCF: amount?.DCF ? removeCurrencyPrefix(amount?.DCF) : '0',
         });
       }
     } catch (e) {
@@ -83,19 +76,19 @@ const useHomeViewModel = ({navigation}) => {
 
   const ccdMenu = [
     {
-      name: 'Cash',
+      name: 'Cash (PKR)',
       value: balance?.CASH ?? '0',
       icon: icons.cashCard,
       colors: COLORS.cashCardColorGradient,
     },
     {
-      name: 'Credit',
+      name: 'Credit (PKR) ',
       icon: icons.creditCard,
       value: balance?.CREDIT ?? '0',
       colors: COLORS.creditCardColorGradient,
     },
     {
-      name: 'DCF',
+      name: 'DCF (PKR)',
       icon: icons.dcfCard,
       value: balance?.DCF ?? '0',
       colors: COLORS.dcfCardColorGradient,

@@ -26,6 +26,17 @@ const formatCurrency = amount => {
   return 'PKR 0'; // fallback for invalid or empty input
 };
 
+const removeCurrencyPrefix = amount => {
+  const num =
+    typeof amount === 'string' ? Number(amount.replace(/,/g, '')) : amount;
+  if (typeof num === 'number' && !isNaN(num)) {
+    return num.toLocaleString('en-US', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+  }
+};
+
 const formatToCompactCurrency = value => {
   try {
     if (typeof value !== 'number') value = Number(value);
@@ -80,4 +91,5 @@ export {
   formatToCompactCurrency,
   cleanNumber,
   truncate,
+  removeCurrencyPrefix,
 };

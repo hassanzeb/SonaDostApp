@@ -1,6 +1,6 @@
 import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import {DMSansSemiBold} from '../../../components';
+import {DMSansSemiBold, NoData} from '../../../components';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
@@ -13,44 +13,48 @@ const ButtonMapping = ({
 }) => {
   return (
     <View style={styles.container}>
-      {optionDetails?.map((item, index) => (
-        <LinearGradient
-          key={index}
-          style={styles.subcontainer}
-          colors={
-            state?.value === item?.value
-              ? COLORS.orangeGradient
-              : [COLORS.white, COLORS.white]
-          }>
-          <TouchableOpacity
-            onPress={() => handleSelection(item)}
-            style={styles.button}>
-            {showIcon && (
-              <Image
+      {optionDetails?.length > 0 ? (
+        optionDetails?.map((item, index) => (
+          <LinearGradient
+            key={index}
+            style={styles.subcontainer}
+            colors={
+              state?.value === item?.value
+                ? COLORS.orangeGradient
+                : [COLORS.white, COLORS.white]
+            }>
+            <TouchableOpacity
+              onPress={() => handleSelection(item)}
+              style={styles.button}>
+              {showIcon && (
+                <Image
+                  style={[
+                    styles.image,
+                    {
+                      tintColor:
+                        state?.value !== item?.value
+                          ? COLORS.orange
+                          : COLORS.white,
+                    },
+                  ]}
+                  source={item?.icon}
+                />
+              )}
+              <DMSansSemiBold
                 style={[
-                  styles.image,
-                  {
-                    tintColor:
-                      state?.value !== item?.value
-                        ? COLORS.orange
-                        : COLORS.white,
+                  styles.text,
+                  state?.value === item?.value && {
+                    color: COLORS.white,
                   },
                 ]}
-                source={item?.icon}
+                name={item?.label}
               />
-            )}
-            <DMSansSemiBold
-              style={[
-                styles.text,
-                state?.value === item?.value && {
-                  color: COLORS.white,
-                },
-              ]}
-              name={item?.label}
-            />
-          </TouchableOpacity>
-        </LinearGradient>
-      ))}
+            </TouchableOpacity>
+          </LinearGradient>
+        ))
+      ) : (
+        <NoData />
+      )}
     </View>
   );
 };
