@@ -1,9 +1,11 @@
 import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
-import {post} from '../api';
+import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {setErrorModal} from '../redux/generalSlice';
 import {useDispatch} from 'react-redux';
+import {showToast} from '../utils';
+import {CLIENT} from '../../config';
 
 const useOTPVerifcationViewModal = ({route}) => {
   const dispatch = useDispatch();
@@ -14,6 +16,7 @@ const useOTPVerifcationViewModal = ({route}) => {
   const [loading, setLoading] = useState(false);
   const [disableReset, setDisableReset] = useState(true);
   const navigation = useNavigation();
+
   const onPressResend = async () => {
     setCountdownId(prev => prev + 1);
     setDisableReset(true);
@@ -23,8 +26,17 @@ const useOTPVerifcationViewModal = ({route}) => {
       };
       delete apiData.Password;
       setResendLoading(true);
+      const _res = await get(
+        endpoints.account.getSaleOfficerBasedOnId(data?.ID),
+        {
+          client: CLIENT,
+          $format: 'json',
+        },
+      );
+      if (_res?.d?.EMAIL) {
+        apiData.Email = _res?.d?.EMAIL;
+      }
       const res = await post(endpoints.account.generateOtp, apiData);
-      console.log(res);
       if (res?.d?.Msg !== 'OK') {
         throw new Error(res?.d?.Msg);
       }

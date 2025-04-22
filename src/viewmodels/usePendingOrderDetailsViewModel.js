@@ -4,7 +4,7 @@ import endpoints from '../api/endpoints';
 import {useSelector} from 'react-redux';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
 
 const usePendingOrderDetailsViewModel = ({route}) => {
   const {user} = useSelector(state => state.auth);
@@ -14,7 +14,7 @@ const usePendingOrderDetailsViewModel = ({route}) => {
 
   const getPendingOrderDetailsAndFilterByName = async () => {
     let apiData = {
-  'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $filter: `CUSTOMER eq '000${user?.CUSTCODE}'`,
       $format: 'json',
     };

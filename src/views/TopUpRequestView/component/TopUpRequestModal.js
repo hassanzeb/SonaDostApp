@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
   image: {height: vw * 8, width: vw * 8, resizeMode: 'contain'},
   title: {fontSize: vw * 5},
-  subheading: {fontSize: vw * 4},
+  subheading: {fontSize: vw * 3.5, textAlign: 'left', width: '100%'},
   button: {
     alignContent: 'center',
     justifyContent: 'center',

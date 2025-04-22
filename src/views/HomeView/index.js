@@ -1,5 +1,5 @@
 import React from 'react';
-import {Image, ScrollView, View} from 'react-native';
+import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
 import {Card, DMSansBold, DMSansRegular, IconButton} from '../../components';
 import LinearGradient from 'react-native-linear-gradient';
@@ -13,6 +13,7 @@ const HomeView = ({
   notificationCount,
   ccdMenu,
   onPressIconButton,
+  onPressCardMenu,
 }) => {
   return (
     <View style={styles.container}>
@@ -32,19 +33,27 @@ const HomeView = ({
           containerStyle={styles.buttonContainer}
         />
       </View>
-      <View style={[styles.simpleRow, styles.topSpace]}>
+      <View
+        activeOpacity={0.8}
+        onPress={onPressCardMenu}
+        style={[styles.simpleRow, styles.topSpace]}>
         {ccdMenu?.map((cardItem, index) => (
           <LinearGradient
             key={index}
             style={styles.cardContainer}
             colors={cardItem?.colors}>
-            <Image style={styles.cardIcon} source={cardItem?.icon} />
-            <DMSansBold style={styles.cardName} name={cardItem?.name} />
-            <DMSansRegular style={styles.cardLabel} name="Available Balance" />
-            <DMSansBold
-              style={styles.balanceAmount}
-              name={cardItem?.value ?? '0'}
-            />
+            <TouchableOpacity activeOpacity={0.8} onPress={onPressCardMenu}>
+              <Image style={styles.cardIcon} source={cardItem?.icon} />
+              <DMSansBold style={styles.cardName} name={cardItem?.name} />
+              <DMSansRegular
+                style={styles.cardLabel}
+                name="Available Balance"
+              />
+              <DMSansBold
+                style={styles.balanceAmount}
+                name={cardItem?.value ?? '0'}
+              />
+            </TouchableOpacity>
           </LinearGradient>
         ))}
       </View>

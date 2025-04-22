@@ -51,6 +51,7 @@ const useSignupViewModel = () => {
         setLoading(true);
         if (selectedRole !== 'dealer') {
           delete apiData.UUID;
+          console.log('apiData?.ID', apiData?.ID);
           const _res = await get(
             endpoints.account.getSaleOfficerBasedOnId(apiData?.ID),
             {
@@ -61,10 +62,9 @@ const useSignupViewModel = () => {
           if (_res?.d) {
             apiData.Email = _res?.d?.EMAIL;
           } else {
-            throw new Error('No Saleofficer Found');
+            throw new Error('User not found');
           }
         }
-        console.log(apiData);
         const res = await post(endpoints.account.generateOtp, apiData);
         if (res?.d?.Msg === 'OK') {
           let _valuesToSend = {
@@ -106,9 +106,14 @@ const useSignupViewModel = () => {
 
   const heading = 'Signup';
   const subHeading =
-    'Please enter the Id associated with your account to get started.';
+    selectedRole === 'dealer'
+      ? 'Please enter your Id associated with your account to get started'
+      : 'Please enter your P.No to get started.';
+
   const urduText =
-    'براہ کرم اپنا  آئی ڈی درج کریں اور اپنے اکاؤنٹ تک رسائی کے لیے ایک محفوظ پاس ورڈ بنائیں۔';
+    selectedRole == 'dealer'
+      ? 'براہ کرم اپنا  آئی ڈی درج کریں اور اپنے اکاؤنٹ تک رسائی کے لیے ایک محفوظ پاس ورڈ بنائیں۔'
+      : '';
   const buttonText = 'Next';
   const passwordValidationText = [
     'Minimum length of 8 characters, including upper and lower-case letters digits, and punctuation.',

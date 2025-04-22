@@ -5,13 +5,14 @@ import useHomeViewModel from '../../viewmodels/useHomeViewModel';
 const Home = ({navigation}) => {
   const {states, functions} = useHomeViewModel({navigation});
   const {menus, loading, notificationCount, ccdMenu} = states;
-  const {onPressMenu, onPressIconButton} = functions;
+  const {onPressMenu, onPressIconButton, onPressCardMenu} = functions;
   return (
     <HomeView
       onPressMenu={onPressMenu}
       menus={menus}
       loading={loading}
       notificationCount={notificationCount}
+      onPressCardMenu={onPressCardMenu}
       ccdMenu={ccdMenu}
       onPressIconButton={onPressIconButton}
     />

@@ -31,6 +31,7 @@ api.interceptors.response.use(
     return response?.data;
   },
   error => {
+    console.log("Boilerplate error",error)
     const {data, status} = error?.response || {};
     if (status == 401) {
       EventRegister.emit('logout');

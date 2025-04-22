@@ -60,12 +60,18 @@ const useHomeViewModel = ({navigation}) => {
       const res = await get(endpoints.account.balances, apiData);
       if (res?.d?.results?.length > 0) {
         let amount = res?.d?.results[0];
-
         setBalance({
           CASH: amount?.CASH ? removeCurrencyPrefix(amount?.CASH) : '0',
           CREDIT: amount?.CREDIT ? removeCurrencyPrefix(amount?.CREDIT) : '0',
           DCF: amount?.DCF ? removeCurrencyPrefix(amount?.DCF) : '0',
         });
+        dispatch(
+          setBalances({
+            CASH: amount?.CASH ? removeCurrencyPrefix(amount?.CASH) : '0',
+            CREDIT: amount?.CREDIT ? removeCurrencyPrefix(amount?.CREDIT) : '0',
+            DCF: amount?.DCF ? removeCurrencyPrefix(amount?.DCF) : '0',
+          }),
+        );
       }
     } catch (e) {
       console.log('Error', e);
@@ -141,6 +147,10 @@ const useHomeViewModel = ({navigation}) => {
     }
     navigation.navigate(route, {status: params});
   };
+
+  const onPressCardMenu = () => {
+    navigation.navigate('AccountBalance');
+  };
   return {
     states: {
       menus,
@@ -150,7 +160,7 @@ const useHomeViewModel = ({navigation}) => {
     },
     functions: {
       onPressMenu,
-
+      onPressCardMenu,
       onPressIconButton,
     },
   };

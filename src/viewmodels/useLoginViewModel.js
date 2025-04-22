@@ -125,7 +125,7 @@ const useLoginViewModel = () => {
             dispatch(setUser({..._res?.d?.results[0], type: 'DEALER'}));
             return;
           }
-          throw new Error('Dealer Not Available');
+          throw new Error('User Not Found');
         } else if (res?.d?.Key == '02') {
           const saleOfficerResponce = await get(
             endpoints.account.getSaleOfficerBasedOnId(
@@ -142,7 +142,7 @@ const useLoginViewModel = () => {
               }),
             );
           } else {
-            throw new Error('Salesofficer Not found');
+            throw new Error('User Not found');
           }
           // dispatch(
           //   setUser({

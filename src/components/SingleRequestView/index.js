@@ -39,8 +39,8 @@ const SingleRequestView = ({
     <LinearGradient
       style={styles.container}
       colors={[COLORS.summaryTopGradient, COLORS.white]}>
-      <View style={styles.row}>
-        <View style={styles.simpleRow}>
+      <View style={[styles.row, {alignItems: 'flex-start'}]}>
+        <View style={[styles.simpleRow, {width: '70%'}]}>
           <View style={styles.circleView}>
             <Image style={styles.iconInCircle} source={iconInCircleView} />
           </View>

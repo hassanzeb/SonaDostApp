@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   balanceAmount: {
-    fontSize: vh * 2.2,
+    fontSize: vh * 1.75,
     color: COLORS.white,
     marginTop: vh,
     textAlign: 'left',

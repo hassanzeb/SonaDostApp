@@ -145,24 +145,31 @@ const useSalesOfficerDashboardViewModel = () => {
   const data = {
     orderOverview: [
       {
-        title: 'New Request',
+        title: 'New Requests',
         value: countObject ? countObject['01'] : '0',
         to: 'OrderRequests',
         params: '01',
         icon: icons.newRequest,
       },
       {
-        title: 'Approved Request',
+        title: 'Approved Requests',
         value: countObject ? countObject['02'] : '0',
         to: 'OrderRequests',
         params: '02',
         icon: icons.approvedRequest,
       },
       {
-        title: 'Rejected Request',
+        title: 'Rejected Requests',
         value: countObject ? countObject['03'] : '0',
         to: 'OrderRequests',
         params: '03',
+        icon: icons.rejectedRequest,
+      },
+      {
+        title: 'Expired Requests',
+        value: countObject ? countObject['05'] : '0',
+        to: 'OrderRequests',
+        params: '05',
         icon: icons.rejectedRequest,
       },
     ],

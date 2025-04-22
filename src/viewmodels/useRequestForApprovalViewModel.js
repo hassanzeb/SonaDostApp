@@ -165,7 +165,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     },
     {
       label: 'Grand Total:',
-      value: data?.Price ? formatCurrency(data?.Price) : '--',
+      value: formatCurrency(data?.NewPrice ? data?.NewPrice : data?.Price),
       isBold: true,
     },
   ];

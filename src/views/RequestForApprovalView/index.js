@@ -72,12 +72,17 @@ const RequestForApprovalView = ({
           <View>
             <TextInput
               editable={data?.Status == '01'}
-              placeholderTextColor={COLORS.black + '88'}
+              placeholderTextColor={
+                COLORS.black + `${data?.Status == '02' ? '22' : '88'}`
+              }
               onChangeText={onChangeText}
               multiline
               value={data?.Remarks}
               placeholder="Enter Remarks"
-              style={styles.remarksInput}
+              style={[
+                styles.remarksInput,
+                data?.Status === '02' && {color: COLORS.black + '44'},
+              ]}
             />
           </View>
           {data?.Status === '01' && (

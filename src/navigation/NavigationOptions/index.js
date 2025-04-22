@@ -131,13 +131,16 @@ const urduTitles = {
 const returnTitle = props => {
   if (props?.route?.name === 'OrderRequests') {
     if (props?.route?.params?.status === '01') {
-      return 'New Request Summary';
+      return 'New Requests';
     }
     if (props?.route?.params?.status === '02') {
-      return 'Approve Request Summary';
+      return 'Approve Requests';
     }
     if (props?.route?.params?.status === '03') {
-      return 'Rejected Request Summry';
+      return 'Rejected Requests';
+    }
+    if (props?.route?.params?.status === '05') {
+      return 'Expired Requests';
     }
   }
 

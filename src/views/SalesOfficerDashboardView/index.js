@@ -28,9 +28,15 @@ const SalesOfficerDashboardView = ({
           <Image style={styles.drawerIcon} source={icons.drawerIcon} />
         </TouchableOpacity>
       </View>
-      <DMSansMedium style={styles.subHeading} name={'Sales Officer'} />
+      <DMSansMedium
+        style={styles.subHeading}
+        name={`${user?.DESIG} - ${user?.DIST}`}
+      />
       <ScrollView showsVerticalScrollIndicator={false}>
-        <DMSansBold style={styles.nameHeading} name={'Order Overview'} />
+        <DMSansBold
+          style={styles.nameHeading}
+          name={'Order Request Overview'}
+        />
         {!loading &&
           data?.orderOverview?.map((item, index) => (
             <SingleOverview

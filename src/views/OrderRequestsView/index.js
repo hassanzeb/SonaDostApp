@@ -4,7 +4,7 @@ import {icons} from '../../assets';
 import styles from './styles';
 import {Loading, NoData, SingleRequestView} from '../../components';
 import {COLORS} from '../../theme/colors';
-import {formatCurrency} from '../../utils';
+import {cleanNumber, formatCurrency} from '../../utils';
 
 const OrderRequestsView = ({data, loading, status, onPressView}) => {
   const renderItem = ({item, index}) => (
@@ -14,7 +14,7 @@ const OrderRequestsView = ({data, loading, status, onPressView}) => {
       iconInCircleView={icons.dealer}
       titleStyle={styles.titleStyle}
       title={`Request ID:${item?.ReqId}`}
-      titleValue={`Dealer:${item?.CustomerDesc} (${item?.Customer})`}
+      titleValue={`${item?.CustomerDesc} (${item?.Customer})`}
       leftIcon={icons.productQty}
       topSideButtonName={
         status === '02' ? 'Approved' : status === '03' ? 'Rejected' : 'View'
@@ -29,7 +29,7 @@ const OrderRequestsView = ({data, loading, status, onPressView}) => {
       onPressButton={() => onPressView(item)}
       topButtonIconTintColor={COLORS.white}
       leftTitle={'Product Quantity'}
-      leftTitleValue={`${item?.Quantity} Bags`}
+      leftTitleValue={`${cleanNumber(item?.Quantity)} Bags`}
       rightIcon={icons.coins}
       rightTitle={'Amount'}
       rightTitleValue={item?.Price ? formatCurrency(item?.Price) : '--'}
