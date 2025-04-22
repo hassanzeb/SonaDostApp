@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
   container: {
     height: vh * 100,
     width: vw * 100,
-    paddingBottom: vh * 5,
+    paddingBottom: vh * 10,
   },
   row: {
     flexDirection: 'row',
