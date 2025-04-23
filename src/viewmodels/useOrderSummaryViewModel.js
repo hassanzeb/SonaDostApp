@@ -2,10 +2,11 @@ import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
-import {cleanNumber, formatCurrency} from '../utils';
+import {cleanNumber, formatCurrency, showToast} from '../utils';
 import {useDispatch} from 'react-redux';
 import {setErrorModal} from '../redux/generalSlice';
 import {COLORS} from '../theme/colors';
+import Clipboard from '@react-native-clipboard/clipboard';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
   const item = route?.params || {};
@@ -21,6 +22,8 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const [showMessagesModal, setShowMessagesModal] = useState(false);
   const [selectedPercentage, setSelectedPercentage] = useState(0);
   const [message, setMessage] = useState(null);
+  const [orderNumber, setOrderNumber] = useState(null);
+  const [showAskModal, setShowAskModal] = useState(false);
 
   const getFis = async () => {
     let apiData = {
@@ -89,11 +92,11 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       value: item?.Quantity ? cleanNumber(item?.Quantity) : '--',
     },
     {
-      label: 'Price',
+      label: 'Request Price',
       value: item?.Price ? formatCurrency(item?.Price) : item?.Price ?? '--',
     },
     item?.NewPrice && {
-      label: 'New Price:',
+      label: 'Current Price:',
       value: item?.NewPrice ? formatCurrency(item?.NewPrice) : '--',
       isHighlighted: true,
       color:
@@ -229,7 +232,12 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
 
   const handleCancel = () => navigation.pop();
 
+  const onPressGenerateSalesOrder = () => setShowAskModal(true);
+
+  const onPressNo = () => setShowAskModal(false);
+
   const handleSubmit = async () => {
+    setShowAskModal(false);
     let apiData = {
       ReqId: item?.ReqId,
       RETURNSet: [],
@@ -272,6 +280,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
           }
           return record?.SO !== '';
         });
+        setOrderNumber(res?.d?.RETURNSet?.results[index]?.SO);
         if (hasCreated) {
           setMessage(res?.d?.RETURNSet?.results[index]?.Msg);
           setShowSuccessModal(true);
@@ -290,7 +299,13 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
 
   const onCloseMessageModal = () => setShowMessagesModal(false);
 
-  const orderNumber = '129324549';
+  const copyToClipboard = () => {
+    Clipboard.setString(orderNumber);
+    showToast({
+      type: 'success',
+      message: 'Sale Order Id copied to clipboard',
+    });
+  };
 
   return {
     states: {
@@ -307,6 +322,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       showMessagesModal,
       selectedPercentage,
       message,
+      showAskModal,
     },
     functions: {
       toggleAccordion,
@@ -318,6 +334,9 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       onPressTerm,
       onPressPaymentTermDropdDown,
       onCloseMessageModal,
+      copyToClipboard,
+      onPressGenerateSalesOrder,
+      onPressNo,
     },
   };
 };

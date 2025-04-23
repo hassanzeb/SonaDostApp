@@ -22,14 +22,21 @@ const HomeView = ({
           onPress={() => onPressIconButton('TopUpRequest')}
           icon={icons.topupReqIcon}
           buttonNameStyle={styles.buttonNameStyle}
-          buttonName={'Top-up Request'}
+          buttonName={'Top-up\nRequest'}
+          containerStyle={styles.buttonContainer}
+        />
+        <IconButton
+          onPress={() => onPressIconButton('CreateSaleOrder')}
+          icon={icons.newOrder}
+          buttonNameStyle={styles.buttonNameStyle}
+          buttonName={'New Order\nRequest'}
           containerStyle={styles.buttonContainer}
         />
         <IconButton
           onPress={() => onPressIconButton('SalesOrderRequest')}
-          icon={icons.newOrder}
+          icon={icons.requestManagement}
           buttonNameStyle={styles.buttonNameStyle}
-          buttonName={'New Order'}
+          buttonName={'Request\nManagement'}
           containerStyle={styles.buttonContainer}
         />
       </View>

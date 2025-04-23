@@ -82,6 +82,24 @@ const styles = StyleSheet.create({
   paddingBottom: {
     paddingBottom: vh * 10,
   },
+  spaceBetweenRow: {
+    flexDirection: 'row',
+    width: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  editContainer: {
+    height: vh * 3,
+    width: vw * 10,
+    marginBottom: vh,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  editIcon: {
+    height: '60%',
+    width: '60%',
+    resizeMode: 'contain',
+  },
 });
 
 export default styles;

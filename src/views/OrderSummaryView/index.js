@@ -1,6 +1,7 @@
 import {FlatList, Image, TouchableOpacity, View} from 'react-native';
 import React, {Fragment} from 'react';
 import {
+  ConfimrationModal,
   DetailsContainer,
   DMSansBold,
   DMSansRegular,
@@ -39,6 +40,11 @@ const OrderSummaryView = ({
   onCloseMessageModal,
   selectedPercentage,
   message,
+  copyToClipboard,
+  orderNumber,
+  showAskModal,
+  onPressGenerateSalesOrder,
+  onPressNo,
 }) => {
   const flatListHeader = () => (
     <>
@@ -199,7 +205,7 @@ const OrderSummaryView = ({
                     : false
                   : false
               }
-              onPress={handleSubmit}
+              onPress={onPressGenerateSalesOrder}
               style={styles.nextButton}>
               <DMSansBold name="Generate Sales Order" style={styles.nextText} />
             </TouchableOpacity>
@@ -210,6 +216,8 @@ const OrderSummaryView = ({
         </View>
       )}
       <SuccessModal
+        orderNumber={orderNumber}
+        copyToClipboard={copyToClipboard}
         message={message}
         show={showSuccessModal}
         handleClose={handleCloseModal}
@@ -219,6 +227,12 @@ const OrderSummaryView = ({
         onClose={onCloseMessageModal}
         list={saleOrderResponce}
         show={showMessagesModal}
+      />
+      <ConfimrationModal
+        show={showAskModal}
+        onPressNo={onPressNo}
+        onPressYes={handleSubmit}
+        message={'Are you sure you want to generate sale order?'}
       />
     </Fragment>
   );

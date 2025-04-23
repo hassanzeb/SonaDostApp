@@ -16,8 +16,8 @@ const ConfimrationModal = ({show, message, onPressYes, onPressNo}) => {
       statusBarTranslucent>
       <View style={styles.container}>
         <View style={styles.subContainer}>
+          <Image style={styles.confirmationPopup} source={icons.askIcon} />
           <DMSansBold style={styles.confirmation} name={'Confirmation'} />
-          <Image style={styles.confirmationPopup} source={icons.warning} />
           <DMSansRegular name={message ?? '-'} style={styles.message} />
           <View style={styles.row}>
             <Button

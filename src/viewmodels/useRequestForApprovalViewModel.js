@@ -2,11 +2,12 @@ import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {cleanNumber, formatCurrency} from '../utils';
+import {cleanNumber, formatCurrency, showToast} from '../utils';
 import {setErrorModal} from '../redux/generalSlice';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 
 const useRequestForApprovalViewModel = ({route, navigation}) => {
+  const {user} = useSelector(state => state.auth);
   const dispatch = useDispatch();
   const navigate = useNavigation();
   const item = route?.params || {};
@@ -36,7 +37,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       Customer: data?.Customer,
       Deliverytype: data?.Deliverytype ?? '--',
       PaymentMode: data?.PaymentMode,
-      SalesOfficer: data?.SalesOfficer,
+      SalesOfficer: user?.PNO,
       Location: data?.Location,
       Store: data?.Store,
       Quantity: data?.Quantity,
@@ -98,6 +99,8 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     setData(temp);
   };
 
+  const onPressEdit = () => navigation.navigate('UpdateRequestOrder', {data});
+
   const getSoRequestDetails = async () => {
     try {
       let apiData = {
@@ -124,7 +127,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
         Customer: data?.Customer,
         Deliverytype: data?.Deliverytype,
         PaymentMode: data?.PaymentMode,
-        SalesOfficer: data?.SalesOfficer,
+        SalesOfficer: user?.PNO,
         Location: data?.Location,
         Store: data?.Store,
         Quantity: data?.Quantity,
@@ -203,6 +206,8 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
   const handleNavigate = () => {
     navigate.navigate('QuotaSummaryList', {productType: data?.Product});
   };
+
+
   return {
     states: {
       data,
@@ -223,6 +228,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       handleNavigate,
       handleConfirmation,
       onPressYes,
+      onPressEdit,
     },
   };
 };

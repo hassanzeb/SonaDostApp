@@ -138,6 +138,8 @@ export const icons = {
   productQty: require('./icons/productQty.png'),
   warning: require('./icons/warning.png'),
   error: require('./icons/error.png'),
+  askIcon: require('./icons/askIcon.png'),
+  requestManagement: require('./icons/requestManagement.png'),
 };
 
 export const tabIcons = {

@@ -19,6 +19,7 @@ const OrderSummary = ({navigation, route}) => {
     showMessagesModal,
     selectedPercentage,
     message,
+    showAskModal,
   } = states;
   const {
     toggleAccordion,
@@ -30,6 +31,9 @@ const OrderSummary = ({navigation, route}) => {
     onPressTerm,
     onPressPaymentTermDropdDown,
     onCloseMessageModal,
+    copyToClipboard,
+    onPressGenerateSalesOrder,
+    onPressNo,
   } = functions;
   return (
     <OrderSummaryView
@@ -56,6 +60,10 @@ const OrderSummary = ({navigation, route}) => {
       onCloseMessageModal={onCloseMessageModal}
       selectedPercentage={selectedPercentage}
       message={message}
+      copyToClipboard={copyToClipboard}
+      showAskModal={showAskModal}
+      onPressGenerateSalesOrder={onPressGenerateSalesOrder}
+      onPressNo={onPressNo}
     />
   );
 };

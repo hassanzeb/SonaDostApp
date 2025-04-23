@@ -33,6 +33,7 @@ const RequestForApprovalView = ({
   onPressYes,
   handleConfirmation,
   confirmationModal,
+  onPressEdit,
 }) => {
   return (
     <KeyboardAwareScrollView
@@ -61,7 +62,20 @@ const RequestForApprovalView = ({
               </View>
             ))}
           </View>
-          <DMSansSemiBold style={styles.remarksTitle} name={'Order Details'} />
+          <View style={styles.spaceBetweenRow}>
+            <DMSansSemiBold
+              style={styles.remarksTitle}
+              name={'Order Details'}
+            />
+            {data?.Status == '01' && (
+              <TouchableOpacity
+                onPress={onPressEdit}
+                style={styles.editContainer}
+                activeOpacity={0.8}>
+                <Image style={styles.editIcon} source={icons.edit} />
+              </TouchableOpacity>
+            )}
+          </View>
           <DetailsContainer
             title={'Order List'}
             details={getOrderDetails}
@@ -70,7 +84,13 @@ const RequestForApprovalView = ({
             expandable
             isBold
           />
-          <DMSansSemiBold style={styles.remarksTitle} name={'Remarks'} />
+          <DMSansSemiBold
+            style={[
+              styles.remarksTitle,
+              data?.Status !== '01' && {color: COLORS.black + '22'},
+            ]}
+            name={'Remarks'}
+          />
           <View>
             <TextInput
               editable={data?.Status == '01'}

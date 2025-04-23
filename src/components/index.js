@@ -26,3 +26,4 @@ export {default as SingleRequestView} from './SingleRequestView';
 export {default as ErrorModal} from './ErrorModal';
 export {default as SuccessModal} from './SuccessModal';
 export {default as ConfimrationModal} from './ConfimrationModal';
+export {default as ValuePicker} from './ValuePicker';

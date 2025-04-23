@@ -147,17 +147,20 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   buttonContainer: {
+    paddingLeft: vw * 1.2,
+    justifyContent: 'flex-start',
     backgroundColor: 'transparent',
-    width: '48%',
+    width: '30%',
     height: vh * 4.8,
     borderWidth: 1,
     borderColor: COLORS.black + '22',
   },
   justifyFlexEnd: {
+    width: '100%',
     justifyContent: 'space-between',
   },
   buttonNameStyle: {
-    fontSize: vh * 1.5,
+    fontSize: vw *2.5,
     color: COLORS.black,
   },
 });

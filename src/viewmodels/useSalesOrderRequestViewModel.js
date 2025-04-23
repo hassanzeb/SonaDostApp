@@ -10,10 +10,10 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   const [remarksDetails, setRemarksDetails] = useState('');
   const [showRemarksModal, setShowRemarksModal] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [selectedStatus, setSelectedStatus] = useState('Pending');
+  const [selectedStatus, setSelectedStatus] = useState('Approved');
   const [data, setData] = useState([]);
   const [search, setSearch] = useState(null);
-  const tabs = ['Pending', 'Approved', 'Rejected'];
+  const tabs = ['Approved', 'Pending', 'Rejected'];
   const getSalesOrderRequests = async (tab, searchFilter) => {
     try {
       let apiData = {
@@ -39,13 +39,14 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     }
   };
 
+
   useFocusEffect(
     useCallback(() => {
-      getSalesOrderRequests('Pending');
+      getSalesOrderRequests('Approved');
       return () => {
         setData([]);
         setSearch(null);
-        setSelectedStatus('Pending');
+        setSelectedStatus('Approved');
       };
     }, []),
   );

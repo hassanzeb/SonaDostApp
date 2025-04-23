@@ -26,6 +26,7 @@ const RequestForApproval = ({route, navigation}) => {
     handleNavigate,
     handleConfirmation,
     onPressYes,
+    onPressEdit
   } = functions;
   return (
     <RequestForApprovalView
@@ -45,6 +46,7 @@ const RequestForApproval = ({route, navigation}) => {
       onPressYes={onPressYes}
       handleConfirmation={handleConfirmation}
       confirmationModal={confirmationModal}
+      onPressEdit={onPressEdit}
     />
   );
 };

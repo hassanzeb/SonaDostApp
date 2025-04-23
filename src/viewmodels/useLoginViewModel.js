@@ -54,21 +54,19 @@ const useLoginViewModel = () => {
       dispatch(setErrorModal({show: true, message: e?.message}));
     }
   };
-
   const onPressLogin = async (dataFromBiometric, saveCredentials = true) => {
     try {
       const allowedToProceed = dataFromBiometric ? true : checkForError();
       if (allowedToProceed) {
-        let apiData = {
-          Id: data?.Id && data?.Id?.trim(),
-          UUID: deviceId,
-          Pass: data?.password && data?.password?.trim(),
-        };
+        let apiData = dataFromBiometric
+          ? dataFromBiometric
+          : {
+              Id: data?.Id && data?.Id?.trim(),
+              UUID: deviceId,
+              Pass: data?.password && data?.password?.trim(),
+            };
         setLoading(true);
-        const res = await post(
-          endpoints.account.login,
-          dataFromBiometric ? dataFromBiometric : apiData,
-        );
+        const res = await post(endpoints.account.login, apiData);
         if (res?.d?.Msg !== 'OK') {
           throw new Error(res?.d?.Msg);
         }
@@ -78,6 +76,7 @@ const useLoginViewModel = () => {
           biometrics?.isBiometric &&
           saveCredentials
         ) {
+          console.log('apiData', apiData);
           if (
             apiData?.Pass !== biometrics?.password ||
             apiData?.Id !== biometrics?.id
@@ -89,10 +88,8 @@ const useLoginViewModel = () => {
         if (saveCredentials) {
           dispatch(
             setBiometrics({
-              id: dataFromBiometric ? dataFromBiometric?.Id : apiData?.Id,
-              password: dataFromBiometric
-                ? dataFromBiometric?.Pass
-                : apiData?.Pass,
+              id: apiData?.Id,
+              password: apiData?.Pass,
               type: res?.d?.Key === '01' ? 'DEALER' : 'SALES',
             }),
           );

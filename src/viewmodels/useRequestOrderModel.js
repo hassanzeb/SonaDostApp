@@ -168,6 +168,7 @@ const useRequestOrderModel = ({navigation}) => {
     setShowSuccessModal(false);
   };
 
+
   const handleCancelOrder = () => navigation.pop();
   const handleSubmit = async () => {
     let apiData = {
@@ -188,13 +189,12 @@ const useRequestOrderModel = ({navigation}) => {
       Quantity: orderDetails['2.2']?.quantity?.toString(),
       Status: '01',
     };
-    if (orderDetails['3.2']?.transport?.issuingStore?.value) {
-      apiData.Store = orderDetails['3.2']?.transport?.issuingStore?.value;
+    if (orderDetails['4.1']?.transport?.issuingStore?.value) {
+      apiData.Store = orderDetails['4.1']?.transport?.issuingStore?.value;
     }
     if (orderDetails['4.1']?.remarks) {
       apiData.Remarks = orderDetails['4.1'].remarks;
     }
-
     try {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);

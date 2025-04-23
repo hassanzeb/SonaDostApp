@@ -5,7 +5,14 @@ import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import {icons} from '../../../assets';
 import LinearGradient from 'react-native-linear-gradient';
-const SuccessModal = ({show, handleClose, message}) => {
+import Toast from 'react-native-toast-message';
+const SuccessModal = ({
+  show,
+  handleClose,
+  message,
+  copyToClipboard,
+  orderNumber,
+}) => {
   return (
     <Modal
       animationType="slide"
@@ -20,6 +27,16 @@ const SuccessModal = ({show, handleClose, message}) => {
             <DMSansBold style={styles.title} name="Success" />
           </View>
           <DMSansSemiBold style={styles.text} name={message} />
+          <View style={styles.copyInput}>
+            <DMSansBold style={styles.inputText} name={orderNumber} />
+            <TouchableOpacity
+              onPress={copyToClipboard}
+              activeOpacity={0.8}
+              style={styles.copyButton}>
+              <Image source={icons.copy} style={styles.buttonImage} />
+              <DMSansBold style={styles.buttonText} name="Copy" />
+            </TouchableOpacity>
+          </View>
           <LinearGradient colors={COLORS.orangeGradient} style={styles.button}>
             <TouchableOpacity style={styles.button} onPress={handleClose}>
               <DMSansSemiBold style={styles.saveText} name="Continue" />
@@ -27,6 +44,7 @@ const SuccessModal = ({show, handleClose, message}) => {
           </LinearGradient>
         </View>
       </View>
+      <Toast />
     </Modal>
   );
 };
@@ -76,5 +94,42 @@ const styles = StyleSheet.create({
   saveText: {color: 'white', fontSize: vw * 4},
   orderNumberText: {
     flexDirection: 'row',
+  },
+  copyInput: {
+    marginTop: vw,
+    alignItems: 'center',
+    borderRadius: vw * 2,
+    borderColor: COLORS.black + '88',
+    borderWidth: 1,
+    height: vh * 6,
+    padding: vw * 2,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  copyButton: {
+    paddingVertical: vh,
+    paddingHorizontal: vw * 2,
+    borderWidth: 1,
+    backgroundColor: COLORS.black,
+    borderRadius: vw * 2,
+    flexDirection: 'row',
+    width: '30%',
+    alignItems: 'center',
+  },
+  inputText: {
+    fontSize: vh * 1.4,
+    width: '70%',
+    textAlign: 'left',
+  },
+  buttonText: {
+    fontSize: vw * 3,
+    color: COLORS.white,
+    marginLeft: vw,
+  },
+  buttonImage: {
+    height: vw * 4,
+    width: vw * 4,
+    resizeMode: 'contain',
   },
 });

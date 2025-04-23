@@ -76,6 +76,7 @@ const englishTitles = {
   AvailableQuota: 'Available Quota',
   ProductWiseQouta: 'Dealer/Product Wise Quota',
   QuotaSummaryList: 'Quota Summary',
+  UpdateRequestOrder: 'Update Sale Order Request',
 };
 
 const urduTitles = {
@@ -204,18 +205,13 @@ const CustomHeader = props => {
             name={returnTitle(props)}
           />
         </View>
-        {props?.route?.name === 'TopUpRequest' ||
-        props?.route?.name === 'SalesOrderRequest' ? (
+        {props?.route?.name === 'TopUpRequest' ? (
           <LinearGradient
             style={styles.gradientButton}
             colors={COLORS.gradientButton}>
             <TouchableOpacity
               onPress={() => {
-                if (props?.route?.name === 'SalesOrderRequest') {
-                  props?.navigation.navigate('CreateSaleOrder');
-                } else {
-                  dispatch(setModalState({type: 'topup', show: true}));
-                }
+                dispatch(setModalState({type: 'topup', show: true}));
               }}
               style={styles.inherit}>
               <Image style={styles.addIcon} source={icons.addIcon} />
