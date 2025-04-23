@@ -17,14 +17,15 @@ const RequestForApproval = ({route, navigation}) => {
     approveRejectLoading,
     showModal,
     message,
+    confirmationModal,
   } = states;
   const {
     toggleAccordion,
     onChangeText,
-    onPressSave,
-    onPressApproveReject,
     onCloseModal,
     handleNavigate,
+    handleConfirmation,
+    onPressYes,
   } = functions;
   return (
     <RequestForApprovalView
@@ -35,14 +36,15 @@ const RequestForApproval = ({route, navigation}) => {
       getOrderDetails={getOrderDetails}
       toggleAccordion={toggleAccordion}
       onChangeText={onChangeText}
-      onPressSave={onPressSave}
       remarksLoading={remarksLoading}
       approveRejectLoading={approveRejectLoading}
-      onPressApproveReject={onPressApproveReject}
       onCloseModal={onCloseModal}
       showModal={showModal}
       message={message}
       handleNavigate={handleNavigate}
+      onPressYes={onPressYes}
+      handleConfirmation={handleConfirmation}
+      confirmationModal={confirmationModal}
     />
   );
 };

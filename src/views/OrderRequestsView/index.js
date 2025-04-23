@@ -16,13 +16,11 @@ const OrderRequestsView = ({data, loading, status, onPressView}) => {
       title={`Request ID:${item?.ReqId}`}
       titleValue={`${item?.CustomerDesc} (${item?.Customer})`}
       leftIcon={icons.productQty}
-      topSideButtonName={
-        status === '02' ? 'Approved' : status === '03' ? 'Rejected' : 'View'
-      }
+      topSideButtonName={'View'}
       topButtonIcon={
         status === '02'
           ? icons.stepperTick
-          : status === '03'
+          : status === '03' || status == '05'
           ? icons.close
           : null
       }
@@ -37,7 +35,7 @@ const OrderRequestsView = ({data, loading, status, onPressView}) => {
       topButtonColor={
         status === '02'
           ? COLORS.approvedButtonGradient
-          : status === '03'
+          : status === '03' || status === '05'
           ? COLORS.rejectedButtonGradient
           : null
       }

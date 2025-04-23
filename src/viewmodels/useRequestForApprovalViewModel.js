@@ -17,6 +17,11 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
   const [showModal, setShowModal] = useState(false);
   const [message, setMessage] = useState('');
   const [approveRejectLoading, setApproveRejectLoading] = useState(false);
+  const [confirmationModal, setConfirmationModal] = useState({
+    show: false,
+    type: null,
+    status: null,
+  });
 
   useFocusEffect(
     useCallback(() => {
@@ -65,6 +70,28 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     navigation.goBack();
   };
 
+  const handleConfirmation = ({type, show = false, status = null}) => {
+    if (!show) {
+      setConfirmationModal({show: false, type: null, status: null});
+    } else {
+      setConfirmationModal({show, type, status});
+    }
+  };
+
+  const onPressYes = () => {
+    if (confirmationModal?.type === 'remarks') {
+      onPressSave();
+      return;
+    }
+    if (
+      confirmationModal?.type === 'accept' ||
+      confirmationModal?.type === 'reject'
+    ) {
+      onPressApproveReject();
+      return;
+    }
+  };
+
   const onChangeText = text => {
     let temp = {...data};
     temp.Remarks = text?.trim();
@@ -89,7 +116,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     }
   };
 
-  const onPressApproveReject = async Status => {
+  const onPressApproveReject = async () => {
     try {
       let apiData = {
         ReqId: data?.ReqId,
@@ -101,7 +128,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
         Location: data?.Location,
         Store: data?.Store,
         Quantity: data?.Quantity,
-        Status,
+        Status: confirmationModal?.status,
       };
       if (data?.Remarks) {
         apiData.Remarks = data?.Remarks;
@@ -187,14 +214,15 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       approveRejectLoading,
       showModal,
       message,
+      confirmationModal,
     },
     functions: {
       toggleAccordion,
       onChangeText,
-      onPressSave,
-      onPressApproveReject,
       onCloseModal,
       handleNavigate,
+      handleConfirmation,
+      onPressYes,
     },
   };
 };

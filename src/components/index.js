@@ -25,3 +25,4 @@ export {default as LoadingModal} from './LoadingModal';
 export {default as SingleRequestView} from './SingleRequestView';
 export {default as ErrorModal} from './ErrorModal';
 export {default as SuccessModal} from './SuccessModal';
+export {default as ConfimrationModal} from './ConfimrationModal';

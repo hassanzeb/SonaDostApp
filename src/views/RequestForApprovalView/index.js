@@ -2,6 +2,7 @@ import React, {Fragment} from 'react';
 import {Image, TextInput, TouchableOpacity, View} from 'react-native';
 import {
   Button,
+  ConfimrationModal,
   DetailsContainer,
   DMSansMedium,
   DMSansSemiBold,
@@ -23,14 +24,15 @@ const RequestForApprovalView = ({
   loading,
   remarksLoading,
   onChangeText,
-  onPressSave,
   data,
-  onPressApproveReject,
   approveRejectLoading,
   showModal,
   onCloseModal,
   handleNavigate,
   message,
+  onPressYes,
+  handleConfirmation,
+  confirmationModal,
 }) => {
   return (
     <KeyboardAwareScrollView
@@ -92,7 +94,13 @@ const RequestForApprovalView = ({
                   style={styles.button}
                   colors={COLORS.approvedButtonGradient}>
                   <Button
-                    onPress={() => onPressApproveReject('02')}
+                    onPress={() =>
+                      handleConfirmation({
+                        type: 'accept',
+                        show: true,
+                        status: '02',
+                      })
+                    }
                     buttonName={'Approve'}
                     containerStyle={styles.customButton}
                   />
@@ -101,7 +109,13 @@ const RequestForApprovalView = ({
                   colors={COLORS.rejectedButtonGradient}
                   style={styles.button}>
                   <Button
-                    onPress={() => onPressApproveReject('03')}
+                    onPress={() =>
+                      handleConfirmation({
+                        type: 'reject',
+                        show: true,
+                        status: '03',
+                      })
+                    }
                     buttonName={'Reject'}
                     containerStyle={styles.customButton}
                   />
@@ -112,7 +126,12 @@ const RequestForApprovalView = ({
                 style={[styles.button, {width: '100%', marginTop: 0}]}
                 colors={COLORS.orangeGradient}>
                 <Button
-                  onPress={onPressSave}
+                  onPress={() => {
+                    handleConfirmation({
+                      type: 'remarks',
+                      show: true,
+                    });
+                  }}
                   buttonName={'Save'}
                   containerStyle={styles.customButton}
                 />
@@ -126,6 +145,21 @@ const RequestForApprovalView = ({
         handleClose={onCloseModal}
         message={message}
         show={showModal}
+      />
+      <ConfimrationModal
+        message={
+          confirmationModal?.type === 'accept'
+            ? 'Are you sure you want to approve this request'
+            : confirmationModal?.type === 'reject'
+            ? 'Are you sure you want to reject this request'
+            : 'Are you sure you want  to add remarks'
+        }
+        onPressNo={() => handleConfirmation({show: false})}
+        onPressYes={() => {
+          handleConfirmation({show: false});
+          onPressYes();
+        }}
+        show={confirmationModal?.show}
       />
     </KeyboardAwareScrollView>
   );
