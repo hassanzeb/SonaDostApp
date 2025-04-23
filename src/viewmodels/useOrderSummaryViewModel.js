@@ -121,6 +121,14 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       label: 'Delivery Type:',
       value: item?.Deliverytype ?? '--',
     },
+    item?.PayTerm && {
+      label: 'Payment Term:',
+      value: item?.PayTermDesc ?? '--',
+    },
+    item?.StoreDesc && {
+      label: 'Issuing Store:',
+      value: item?.StoreDesc ?? '--',
+    },
     {
       label: 'Grand Total',
       value: item?.NewPrice

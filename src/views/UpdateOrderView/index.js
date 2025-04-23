@@ -55,7 +55,7 @@ const UpdateOrderView = ({
           />
           {requestData?.Location !== '01' && (
             <ValuePicker
-              value={requestData?.Store}
+              value={requestData?.StoreDesc}
               onSelectValue={e => onSelectValue('store', e)}
               list={issuingStores}
               placeholder={'Select Stores'}

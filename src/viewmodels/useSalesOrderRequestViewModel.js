@@ -39,7 +39,6 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     }
   };
 
-
   useFocusEffect(
     useCallback(() => {
       getSalesOrderRequests('Approved');

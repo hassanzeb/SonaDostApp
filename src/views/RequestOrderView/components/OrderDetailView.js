@@ -1,10 +1,6 @@
 import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import {
-  DetailsContainer,
-  DMSansRegular,
-  DMSansSemiBold,
-} from '../../../components';
+import {DetailsContainer, DMSansSemiBold} from '../../../components';
 import {icons} from '../../../assets';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
@@ -21,7 +17,11 @@ const OrderDetailView = ({
   let details = [
     {
       label: 'Order Type:',
-      value: orderDetails[1.1]?.orderType?.value ?? '--',
+      value: orderDetails[1.1]?.orderType?.orderType?.value ?? '--',
+    },
+    orderDetails[1.1]?.orderType?.paymentTerms?.value && {
+      label: 'Payment Term:',
+      value: orderDetails[1.1]?.orderType?.paymentTerms?.label ?? '--',
     },
     {label: 'Product:', value: orderDetails[2.1]?.product?.Description ?? '--'},
     {label: 'Quantity (BAG):', value: orderDetails[2.2]?.quantity ?? '--'},
@@ -36,7 +36,8 @@ const OrderDetailView = ({
       label: 'Delivery Type:',
       value: orderDetails[4.1]?.transport?.deliveryType?.label ?? '--',
     },
-    ...(orderDetails[4.1]?.transport?.deliveryType?.value === 'ownCarriage'
+    ...(orderDetails[4.1]?.transport?.deliveryType?.value === 'ownCarriage' &&
+    orderDetails[3.1]?.location?.value !== 'Plant'
       ? [
           {
             label: 'Issuing Store:',
@@ -44,7 +45,7 @@ const OrderDetailView = ({
           },
         ]
       : []),
-  ];
+  ]?.filter(Boolean);
 
   const Wrapper = boxColor ? LinearGradient : View;
   return (

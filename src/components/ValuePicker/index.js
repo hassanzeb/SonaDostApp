@@ -10,6 +10,7 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import {icons} from '../../assets';
 import DMSansRegular from '../DMSansRegular';
+import NoData from '../NoData';
 
 const ValuePicker = ({value, placeholder, label, list, onSelectValue}) => {
   const [showDropDown, setShowDropDown] = useState(false);
@@ -31,20 +32,21 @@ const ValuePicker = ({value, placeholder, label, list, onSelectValue}) => {
         />
         <Image style={styles.dropDownArrow} source={icons.dropDownArrow} />
       </TouchableOpacity>
-      {list?.length > 0 &&
-        showDropDown &&
-        list?.map((item, index) => (
-          <TouchableOpacity
-            key={index}
-            onPress={() => {
-              _onPressContainer();
-              onSelectValue(item);
-            }}
-            activeOpacity={0.8}
-            style={styles.itemContainer}>
-            <DMSansSemiBold style={styles.name} name={item?.label ?? '--'} />
-          </TouchableOpacity>
-        ))}
+      {list?.length > 0
+        ? showDropDown &&
+          list?.map((item, index) => (
+            <TouchableOpacity
+              key={index}
+              onPress={() => {
+                _onPressContainer();
+                onSelectValue(item);
+              }}
+              activeOpacity={0.8}
+              style={styles.itemContainer}>
+              <DMSansSemiBold style={styles.name} name={item?.label ?? '--'} />
+            </TouchableOpacity>
+          ))
+        : showDropDown && <NoData />}
     </Fragment>
   );
 };

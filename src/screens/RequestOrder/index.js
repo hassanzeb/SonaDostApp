@@ -9,7 +9,6 @@ const RequestOrder = ({navigation}) => {
     expandedOrder,
     currentStep,
     products,
-    transportModes,
     issuingStore,
     locations,
     showSuccessModal,
@@ -21,6 +20,10 @@ const RequestOrder = ({navigation}) => {
     orderResponce,
     tempData,
     showNavButton,
+    paymentTerms,
+    paymentTermLoading,
+    transportModes,
+    trasnportModeLoading,
   } = states;
   const {
     toggleAccordion,
@@ -34,6 +37,8 @@ const RequestOrder = ({navigation}) => {
     closeModal,
     handleNext,
     setTempData,
+    fetchPaymentTerms,
+    resetTempData,
   } = functions;
   return (
     <RequestOrderView
@@ -44,7 +49,6 @@ const RequestOrder = ({navigation}) => {
       toggleAccordion={toggleAccordion}
       handleOrderDetail={handleOrderDetail}
       handleCancelOrder={handleCancelOrder}
-      transportModes={transportModes}
       issuingStore={issuingStore}
       locations={locations}
       handleSubmit={handleSubmit}
@@ -64,6 +68,12 @@ const RequestOrder = ({navigation}) => {
       setTempData={setTempData}
       tempData={tempData}
       showNavButton={showNavButton}
+      paymentTerms={paymentTerms}
+      fetchPaymentTerms={fetchPaymentTerms}
+      paymentTermLoading={paymentTermLoading}
+      resetTempData={resetTempData}
+      transportModes={transportModes}
+      trasnportModeLoading={trasnportModeLoading}
     />
   );
 };

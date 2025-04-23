@@ -23,6 +23,7 @@ const endpoints = {
     createOrderRequest: `ZIX_SO_REQ_SRV/SalesOrderRequestLogSet`,
     createOrder: 'ZIX_SO_SRV/SALESORDERSet',
     getPaymentTerms: 'ZIX_PAYMENT_TERMS_SRV/GetPaytermSet',
+    checkPlanTransportOption: 'ZIX_PLANT_OC_DEALER_SRV/GETOCSet',
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',

@@ -136,6 +136,9 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       if (data?.Remarks) {
         apiData.Remarks = data?.Remarks;
       }
+      if (data?.PayTerm) {
+        apiData.PayTerm = data?.PayTerm;
+      }
       if (data?.Location === '01') {
         delete apiData.Store;
       }
@@ -193,12 +196,20 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       label: 'Delivery Type:',
       value: data?.Deliverytype ?? '--',
     },
+    data?.Store && {
+      label: 'Store:',
+      value: data?.StoreDesc ?? '--',
+    },
+    data?.PayTerm && {
+      label: 'Payment Term:',
+      value: data?.PayTermDesc ?? '--',
+    },
     {
       label: 'Grand Total:',
       value: formatCurrency(data?.NewPrice ? data?.NewPrice : data?.Price),
       isBold: true,
     },
-  ];
+  ]?.filter(Boolean);
   const toggleAccordion = () => {
     setIsOrderExpanded(prev => !prev);
   };
@@ -206,7 +217,6 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
   const handleNavigate = () => {
     navigate.navigate('QuotaSummaryList', {productType: data?.Product});
   };
-
 
   return {
     states: {

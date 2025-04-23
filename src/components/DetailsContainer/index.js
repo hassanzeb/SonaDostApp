@@ -130,6 +130,7 @@ const DetailsContainer = ({
                   <DMSansBold
                     style={[
                       styles.detail,
+
                       isDelivered && {color: COLORS.darkBlue},
                     ]}
                     name={item?.value}

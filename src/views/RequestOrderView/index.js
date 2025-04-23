@@ -1,7 +1,6 @@
 import React from 'react';
 import {ScrollView, View} from 'react-native';
 import styles from './styles';
-
 import {
   OrderPaymentView,
   OrderTypeView,
@@ -14,7 +13,6 @@ import {
 } from './components';
 import {LoadingModal, SuccessModal} from '../../components';
 import {truncate} from '../../utils';
-
 const RequestOrderView = ({
   orderDetails,
   expandedOrder,
@@ -43,15 +41,23 @@ const RequestOrderView = ({
   setTempData,
   tempData,
   showNavButton,
+  paymentTerms,
+  fetchPaymentTerms,
+  paymentTermLoading,
+  trasnportModeLoading,
 }) => {
   const steps = [
     {
-      label: orderDetails[1.1]?.orderType?.value ?? 'Order\nType',
+      label: orderDetails[1.1]?.orderType?.orderType?.value ?? 'Order\nType',
       components: [
         <OrderPaymentView
           id={1.1}
+          fetchPaymentTerms={fetchPaymentTerms}
+          paymentTerms={paymentTerms}
           handleOrderDetail={handleOrderDetail}
           orderDetails={orderDetails}
+          tempData={tempData}
+          setTempData={setTempData}
           step={2.1}
         />,
       ],
@@ -85,7 +91,7 @@ const RequestOrderView = ({
       ],
     },
     {
-      label: orderDetails[3.1]?.location?.value ?? 'Choose\nTransport\nMode',
+      label: orderDetails[3.1]?.location?.value ?? 'Choose\nLocation',
       components: [
         <LocationsView
           id={3.1}
@@ -103,7 +109,8 @@ const RequestOrderView = ({
 
     {
       label:
-        orderDetails[4.1]?.transport?.deliveryType?.label ?? 'Order\nSummary',
+        orderDetails[4.1]?.transport?.deliveryType?.label ??
+        'Choose\nTransport\nMode',
       components: [
         <TransportView
           id={4.1}
@@ -164,13 +171,20 @@ const RequestOrderView = ({
           show={showSuccessModal}
         />
         <LoadingModal
-          show={priceLoading || issuingStoreLoading || saleOrderLoading}
+          show={
+            priceLoading ||
+            issuingStoreLoading ||
+            saleOrderLoading ||
+            paymentTermLoading ||
+            trasnportModeLoading
+          }
         />
       </ScrollView>
       {showNavButton && (
         <StepNavigationButtonView
           handleNext={handleNext}
           scrollToTop={scrollToTop}
+          label={currentStep == 4.2 ? 'Submit' : 'Next'}
           // isDisabled={
           //   transport?.deliveryType === '' ||
           //   (transport?.deliveryType === 'ownCarriage' &&

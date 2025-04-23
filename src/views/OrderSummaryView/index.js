@@ -30,11 +30,6 @@ const OrderSummaryView = ({
   onSelectFi,
   data,
   createOrderLoading = false,
-  paymentTerms,
-  selectedTerm,
-  onPressTerm,
-  onPressPaymentTermDropdDown,
-  showDropDown,
   showMessagesModal,
   saleOrderResponce,
   onCloseMessageModal,
@@ -69,46 +64,7 @@ const OrderSummaryView = ({
           />
         )}
       </View>
-      {data?.PaymentMode === '02' && (
-        <Fragment>
-          {paymentTerms?.length > 0 && (
-            <Fragment>
-              <DMSansSemiBold style={styles.header} name="Payment Terms" />
-              <TouchableOpacity
-                onPress={() => onPressPaymentTermDropdDown(!showDropDown)}
-                activeOpacity={0.8}
-                style={styles.pickerContaienr}>
-                <DMSansRegular
-                  style={styles.paymentTerms}
-                  name={
-                    selectedTerm
-                      ? selectedTerm?.Description
-                      : 'Select Payment Term'
-                  }
-                />
-                <Image
-                  style={styles.dropDownArrow}
-                  source={icons.dropDownArrow}
-                />
-              </TouchableOpacity>
-            </Fragment>
-          )}
-          {showDropDown &&
-            paymentTerms?.length > 0 &&
-            paymentTerms?.map((term, index) => (
-              <SingleTermView
-                term={term?.Pay_Term}
-                selectedTerm={selectedTerm}
-                onPressTerm={() => {
-                  onPressTerm(term);
-                  onPressPaymentTermDropdDown(false);
-                }}
-                name={term?.Description}
-                key={index}
-              />
-            ))}
-        </Fragment>
-      )}
+
       <DMSansSemiBold
         style={styles.header}
         name={`Attach${data?.PaymentMode !== '01' ? '' : 'ed'} FI`}

@@ -100,7 +100,7 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
         Quantity: requestData?.Quantity?.toString(),
         Status: requestData?.Status,
       };
-      console.log(apiData)
+      console.log(apiData);
       if (requestData?.Location == '02') {
         apiData.Store = requestData?.Store;
       }
@@ -131,6 +131,7 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
     }
     if (label === 'store') {
       temp.Store = selectedObject?.value;
+      temp.StoreDesc = selectedObject?.label;
     }
     setRequestData(temp);
   };

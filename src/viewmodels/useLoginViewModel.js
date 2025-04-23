@@ -95,60 +95,63 @@ const useLoginViewModel = () => {
           );
         }
         if (res?.d?.Key == '01') {
-          let _apiData = {
-            'sap-client': CLIENT,
-            $filter: `UUID eq '${deviceId}'`,
-            $format: 'json',
-          };
-          const _res = await get(endpoints.account.verifyDealer, _apiData);
-          if (_res?.d?.results?.length > 0) {
-            // dispatch(
-            //   setUser({
-            //     type: 'DEALER',
-            //     __metadata: {
-            //       id: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2047l)',
-            //       uri: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2047l)',
-            //       type: 'ZSDADEALVERIF_SRV.ZSDADealVerifType',
-            //     },
-            //     ROWID: '2047',
-            //     TYPE: 'DEALER',
-            //     CUSTCODE: '1000096',
-            //     SDIST: 'MUL',
-            //     NAME: 'Kissan Khad Dealer',
-            //     ADDR: 'BAHAWALPUR BY PASS CHOWK, MULTAN, DISTRICT MULTAN',
-            //     UUID: '010cc6d23d09b124',
-            //   }),
-            // );
-            dispatch(setUser({..._res?.d?.results[0], type: 'DEALER'}));
-            return;
-          }
-          throw new Error('User Not Found');
-        } else if (res?.d?.Key == '02') {
-          const saleOfficerResponce = await get(
-            endpoints.account.getSaleOfficerBasedOnId(
-              dataFromBiometric ? dataFromBiometric?.Id : apiData?.Id,
-            ),
-            {client: CLIENT, $format: 'json'},
+          dispatch(
+            setUser({
+              type: 'DEALER',
+              __metadata: {
+                id: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2047l)',
+                uri: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2047l)',
+                type: 'ZSDADEALVERIF_SRV.ZSDADealVerifType',
+              },
+              ROWID: '2047',
+              TYPE: 'DEALER',
+              CUSTCODE: '1000096',
+              SDIST: 'MUL',
+              NAME: 'Kissan Khad Dealer',
+              ADDR: 'BAHAWALPUR BY PASS CHOWK, MULTAN, DISTRICT MULTAN',
+              UUID: '010cc6d23d09b124',
+            }),
           );
-          if (saleOfficerResponce?.d) {
-            dispatch(
-              setUser({
-                ...saleOfficerResponce?.d,
-                type: 'SALES',
-                SalesGroup: saleOfficerResponce?.d?.DIST,
-              }),
-            );
-          } else {
-            throw new Error('User Not found');
-          }
-          // dispatch(
-          //   setUser({
-          //     ...res?.d,
-          //     type: 'SALES',
-          //     SalesGroup: 'GUJ',
-          //     NAME: res?.d?.FirstName,
-          //   }),
+
+          
+          // let _apiData = {
+          //   'sap-client': CLIENT,
+          //   $filter: `UUID eq '${deviceId}'`,
+          //   $format: 'json',
+          // };
+          // const _res = await get(endpoints.account.verifyDealer, _apiData);
+          // if (_res?.d?.results?.length > 0) {
+
+          //   dispatch(setUser({..._res?.d?.results[0], type: 'DEALER'}));
+          //   return;
+          // }
+          // throw new Error('User Not Found');
+        } else if (res?.d?.Key == '02') {
+          // const saleOfficerResponce = await get(
+          //   endpoints.account.getSaleOfficerBasedOnId(
+          //     dataFromBiometric ? dataFromBiometric?.Id : apiData?.Id,
+          //   ),
+          //   {client: CLIENT, $format: 'json'},
           // );
+          // if (saleOfficerResponce?.d) {
+          //   dispatch(
+          //     setUser({
+          //       ...saleOfficerResponce?.d,
+          //       type: 'SALES',
+          //       SalesGroup: saleOfficerResponce?.d?.DIST,
+          //     }),
+          //   );
+          // } else {
+          //   throw new Error('User Not found');
+          // }
+          dispatch(
+            setUser({
+              ...res?.d,
+              type: 'SALES',
+              SalesGroup: 'GUJ',
+              NAME: res?.d?.FirstName,
+            }),
+          );
         }
       }
     } catch (e) {

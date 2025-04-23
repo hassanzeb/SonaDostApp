@@ -1,30 +1,48 @@
 import {StyleSheet, View} from 'react-native';
-import React from 'react';
+import React, {useState} from 'react';
 import ButtonMapping from './ButtonMapping';
 import OrderDetailView from './OrderDetailView';
-
-import {DMSansSemiBold} from '../../../components';
+import {DMSansSemiBold, ValuePicker} from '../../../components';
 import {icons} from '../../../assets';
 import {vh, vw} from '../../../theme/dimenstion';
 
-const OrderPaymentView = ({id, handleOrderDetail, step}) => {
+const OrderPaymentView = ({
+  paymentTerms,
+  fetchPaymentTerms,
+  tempData,
+  setTempData,
+}) => {
   const orderTypes = [
     {label: 'Cash', value: 'Cash', icon: icons.cashOrder},
     {label: 'Credit', value: 'Credit', icon: icons.credit},
     {label: 'DCF', value: 'DCF', icon: icons.dfc},
   ];
 
-  const handlePress = item => {
-    handleOrderDetail({value: item, property: 'orderType', step: step, id});
-  };
   return (
     <View>
       <DMSansSemiBold style={styles.header} name="Order Type" />
       <ButtonMapping
         optionDetails={orderTypes}
+        state={tempData?.orderType}
         orderDetails={OrderDetailView}
-        handleSelection={e => handlePress(e)}
+        handleSelection={e => {
+          setTempData({...tempData, orderType: e, paymentTerms: null});
+          if (e?.value !== 'Cash') {
+            fetchPaymentTerms();
+          }
+        }}
       />
+      {tempData && tempData?.orderType?.value !== 'Cash' && (
+        <ValuePicker
+          onSelectValue={e => {
+            setTempData({...tempData, paymentTerms: e});
+          }}
+          value={tempData?.paymentTerms?.label}
+          list={paymentTerms}
+          placeholder={'Select Payment Term'}
+          label={'Payment Term'}
+        />
+      )}
     </View>
   );
 };

@@ -24,10 +24,7 @@ const StepNavigationButtonView = ({
           }}
           style={styles.nextButton}
           disabled={isDisabled}>
-          <DMSansBold
-            name={label ? 'Submit' : 'Next'}
-            style={styles.nextText}
-          />
+          <DMSansBold name={label} style={styles.nextText} />
         </TouchableOpacity>
       </LinearGradient>
       <TouchableOpacity style={styles.cancel} onPress={handleCancelOrder}>

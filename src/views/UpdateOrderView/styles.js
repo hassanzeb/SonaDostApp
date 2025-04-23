@@ -14,6 +14,7 @@ const styles = StyleSheet.create({
     height: vh * 6,
     borderRadius: vw * 2,
     paddingHorizontal: vw * 2,
+    color: COLORS.black,
     borderColor: COLORS.borderColor,
     backgroundColor: COLORS.white,
     borderWidth: 1,

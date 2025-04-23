@@ -20,9 +20,13 @@ const useRequestOrderModel = ({navigation}) => {
   const [issuingStore, setIssuingStores] = useState([]);
   const [issuingStoreLoading, setIssuingStoresLoading] = useState(false);
   const [priceLoading, setPriceLoading] = useState(false);
+  const [paymentTerms, setPaymentTerms] = useState([]);
   const [saleOrderLoading, setSaleOrderLoading] = useState(false);
   const allSteps = [1.1, 2.1, 2.2, 3.1, 3.2, 4.1];
   const [orderResponce, setOrderResponce] = useState(null);
+  const [paymentTermLoading, setPaymentTermLoading] = useState(false);
+  const [trasnportModeLoading, setTransportModeLoading] = useState(false);
+  const [transportModes, setTransportModes] = useState([]);
   const [orderDetails, setOrderDetails] = useState({
     orderType: '---',
     product: '---',
@@ -31,6 +35,41 @@ const useRequestOrderModel = ({navigation}) => {
     location: '---',
     transport: '---',
   });
+
+  const fetchPaymentTerms = async () => {
+    try {
+      let apiData = {
+        $format: 'json',
+      };
+      setPaymentTermLoading(true);
+      const res = await get(endpoints.sales.getPaymentTerms, apiData);
+      if (res?.d?.results?.length > 0) {
+        setPaymentTerms(
+          res?.d?.results?.map(res => ({
+            label: res?.Description,
+            value: res?.Pay_Term,
+          })),
+        );
+      } else {
+        setPaymentTerms([]);
+      }
+    } catch (e) {
+      setPaymentTerms([]);
+    } finally {
+      setPaymentTermLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (currentStep == 2.1) {
+        fetchProducts();
+      }
+      if (currentStep == 4.1) {
+        fetchTransportMode();
+      }
+    }, [currentStep]),
+  );
 
   const fetchProducts = async () => {
     try {
@@ -47,6 +86,7 @@ const useRequestOrderModel = ({navigation}) => {
       setProductsLoading(false);
     }
   };
+
   const fetchIssingStores = async () => {
     try {
       let apiData = {
@@ -73,14 +113,17 @@ const useRequestOrderModel = ({navigation}) => {
       Product: orderDetails['2.1']?.product?.Material,
       Customer: user?.CUSTCODE,
       PaymentMode:
-        orderDetails['1.1']?.orderType?.value === 'Cash'
+        orderDetails['1.1']?.orderType?.orderType?.value === 'Cash'
           ? '01'
-          : orderDetails['1.1']?.orderType?.value === 'Credit'
+          : orderDetails['1.1']?.orderType?.orderType?.value === 'Credit'
           ? '02'
           : '03',
       Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
     };
+    if (orderDetails['1.1']?.orderType?.orderType?.value !== 'Cash') {
+      apiData.PayTerm = orderDetails['1.1']?.orderType?.paymentTerms?.value;
+    }
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
@@ -99,14 +142,6 @@ const useRequestOrderModel = ({navigation}) => {
       setPriceLoading(false);
     }
   };
-
-  useFocusEffect(
-    useCallback(() => {
-      if (currentStep == 2.1) {
-        fetchProducts();
-      }
-    }, [currentStep]),
-  );
 
   const toggleAccordion = expand => {
     setExpandedOrder(expand);
@@ -144,30 +179,61 @@ const useRequestOrderModel = ({navigation}) => {
     {label: 'Warehouse', value: 'Warehouse', icon: icons.building},
   ];
 
-  const isPlant = orderDetails[3.1]?.location?.value === 'Plant';
-  const transportModes = [
-    ...(isPlant
-      ? [
-          {
-            label: 'Company Carriage',
-            value: 'companyCarriage',
-            icon: icons.companyTruck,
-          },
-        ]
-      : [
-          {
-            label: 'Own Carriage',
-            value: 'ownCarriage',
-            icon: icons.personalTruck,
-          },
-        ]),
-  ];
+  const fetchTransportMode = async () => {
+    try {
+      let plantOptions = [
+        {
+          label: 'Company Carriage',
+          value: 'companyCarriage',
+          icon: icons.companyTruck,
+        },
+      ];
+      let wareHosueOptions = [
+        {
+          label: 'Own Carriage',
+          value: 'ownCarriage',
+          icon: icons.personalTruck,
+        },
+      ];
+      if (orderDetails[3.1]?.location?.value === 'Plant') {
+        let apiData = {
+          $filter: `Material eq '${orderDetails['2.1']?.product?.Material}' and SalesGroup eq '${user?.SDIST}'`,
+          $format: 'json',
+        };
+        setTransportModeLoading(true);
+        const res = await get(
+          endpoints.sales.checkPlanTransportOption,
+          apiData,
+        );
+        if (res?.d?.results?.length > 0) {
+          if (res?.d?.results[0]?.Key == 'X') {
+            plantOptions.push({
+              label: 'Own Carriage',
+              value: 'ownCarriage',
+              icon: icons.personalTruck,
+            });
+          } else {
+            setTempData({deliveryType: plantOptions[0]});
+            fetchOrderPrice();
+          }
+        }
+        setTransportModes(plantOptions);
+      } else {
+        setTempData({deliveryType: wareHosueOptions[0]});
+        fetchIssingStores();
+        setTransportModes(wareHosueOptions);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setTransportModeLoading(false);
+    }
+  };
 
   const closeModal = () => {
     navigation.goBack();
     setShowSuccessModal(false);
   };
-
 
   const handleCancelOrder = () => navigation.pop();
   const handleSubmit = async () => {
@@ -180,21 +246,25 @@ const useRequestOrderModel = ({navigation}) => {
           ? 'CC'
           : 'OC',
       PaymentMode:
-        orderDetails['1.1']?.orderType?.value === 'Cash'
+        orderDetails['1.1']?.orderType?.orderType?.value === 'Cash'
           ? '01'
-          : orderDetails['1.1']?.orderType?.value === 'Credit'
+          : orderDetails['1.1']?.orderType?.orderType?.value === 'Credit'
           ? '02'
           : '03',
       Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
       Status: '01',
     };
+    if (orderDetails['1.1']?.orderType?.paymentTerms?.value) {
+      apiData.PayTerm = orderDetails['1.1']?.orderType?.paymentTerms?.value;
+    }
     if (orderDetails['4.1']?.transport?.issuingStore?.value) {
       apiData.Store = orderDetails['4.1']?.transport?.issuingStore?.value;
     }
     if (orderDetails['4.1']?.remarks) {
       apiData.Remarks = orderDetails['4.1'].remarks;
     }
+    console.log(apiData);
     try {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
@@ -212,7 +282,9 @@ const useRequestOrderModel = ({navigation}) => {
   };
 
   const handleNext = () => {
-    currentStep === 2.2
+    currentStep === 1.1
+      ? handleOrderTypeSelection()
+      : currentStep === 2.2
       ? handleQuantySelection()
       : currentStep === 4.1
       ? handleTransport()
@@ -220,9 +292,18 @@ const useRequestOrderModel = ({navigation}) => {
   };
 
   const handleTransport = () => {
+    if (currentStep === 4.1 && !tempData?.deliveryType) {
+      dispatch(
+        setErrorModal({
+          show: true,
+          message: 'Please Select Transport',
+        }),
+      );
+      return;
+    }
     if (
       orderDetails['3.1']?.location?.value === 'Warehouse' &&
-      tempData?.issuingStore == ''
+      !tempData?.issuingStore
     ) {
       dispatch(
         setErrorModal({
@@ -232,48 +313,23 @@ const useRequestOrderModel = ({navigation}) => {
       );
       return;
     }
-    if (
-      orderDetails[2.1]?.product?.price &&
-      tempData !== null &&
-      ((orderDetails['3.1']?.location?.value === 'Plant' &&
-      tempData?.issuingStore === ''
-        ? true
-        : false) ||
-        (orderDetails['3.1']?.location?.value === 'Warehouse' &&
-        tempData.issuingStore !== ''
-          ? true
-          : false))
-    ) {
-      if (
-        orderDetails[3.1]?.location?.value === 'Warehouse' &&
-        tempData?.issuingStore == ''
-      ) {
-        dispatch(
-          setErrorModal({
-            show: true,
-            message: 'Price should be greater than 0',
-          }),
-        );
-      }
-      let _price = orderDetails[2.1]?.product?.price;
-      if (_price > 0) {
-        handleOrderDetail({
-          value: tempData,
-          property: 'transport',
-          step: 4.2,
-          id: 4.1,
-        });
-      } else {
-        dispatch(
-          setErrorModal({
-            show: true,
-            message: 'Price should be greater than 0',
-          }),
-        );
-      }
+    let _price = orderDetails[2.1]?.product?.price;
+    if (_price > 0) {
+      handleOrderDetail({
+        value: tempData,
+        property: 'transport',
+        step: 4.2,
+        id: 4.1,
+      });
+    } else {
+      dispatch(
+        setErrorModal({
+          show: true,
+          message: 'Price should be greater than 0',
+        }),
+      );
     }
   };
-
   const handleQuantySelection = () => {
     let _qunantity = parseFloat(tempData);
     if (_qunantity > 0) {
@@ -293,6 +349,36 @@ const useRequestOrderModel = ({navigation}) => {
     }
   };
 
+  const handleOrderTypeSelection = () => {
+    if (!tempData?.orderType?.value) {
+      dispatch(
+        setErrorModal({show: true, message: 'Please Select Order Type'}),
+      );
+      return;
+    }
+    if (tempData?.orderType?.value !== 'Cash') {
+      if (!tempData?.paymentTerms?.value) {
+        dispatch(
+          setErrorModal({show: true, message: 'Please Select Payment Term'}),
+        );
+        return;
+      }
+      handleOrderDetail({
+        value: tempData,
+        property: 'orderType',
+        step: 2.1,
+        id: 1.1,
+      });
+      return;
+    }
+    handleOrderDetail({
+      value: tempData,
+      property: 'orderType',
+      step: 2.1,
+      id: 1.1,
+    });
+  };
+
   const scrollToTop = () => {
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({y: 0, animated: true});
@@ -300,7 +386,10 @@ const useRequestOrderModel = ({navigation}) => {
   };
 
   let showNavButton =
-    currentStep == 2.2 || currentStep == 4.1 || currentStep == 4.2
+    currentStep == 1.1 ||
+    currentStep == 2.2 ||
+    currentStep == 4.1 ||
+    currentStep == 4.2
       ? true
       : false;
   return {
@@ -309,7 +398,6 @@ const useRequestOrderModel = ({navigation}) => {
       expandedOrder,
       currentStep,
       products,
-      transportModes,
       issuingStore,
       locations,
       showSuccessModal,
@@ -321,6 +409,10 @@ const useRequestOrderModel = ({navigation}) => {
       orderResponce,
       tempData,
       showNavButton,
+      paymentTerms,
+      paymentTermLoading,
+      transportModes,
+      trasnportModeLoading,
     },
     functions: {
       toggleAccordion,
@@ -334,6 +426,7 @@ const useRequestOrderModel = ({navigation}) => {
       closeModal,
       handleNext,
       setTempData,
+      fetchPaymentTerms,
     },
   };
 };
