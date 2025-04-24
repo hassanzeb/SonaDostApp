@@ -108,9 +108,11 @@ const RequestOrderView = ({
     },
 
     {
-      label:
-        orderDetails[4.1]?.transport?.deliveryType?.label ??
-        'Choose\nTransport\nMode',
+      label: orderDetails[4.1]?.transport?.deliveryType?.value
+        ? orderDetails[4.1]?.transport?.deliveryType?.value == 'companyCarriage'
+          ? 'CC'
+          : 'OC'
+        : 'Choose\nTransport\nMode',
       components: [
         <TransportView
           id={4.1}

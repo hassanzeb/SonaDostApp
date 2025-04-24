@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   lineView: {
-    width: vw * 17,
+    width: vw * 19,
     height: vh * 0.5,
     backgroundColor: COLORS.darkGrey,
   },
