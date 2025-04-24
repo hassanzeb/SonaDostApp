@@ -98,7 +98,7 @@ const SalesOrderRequestView = ({
         {!loading && data?.length > 0 && (
           <DMSansBold
             style={styles.totalCount}
-            name={`Total Count:${data?.length}`}
+            name={`Total Count : ${data?.length}`}
           />
         )}
       </View>

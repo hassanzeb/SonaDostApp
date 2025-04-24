@@ -15,7 +15,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const [createOrderLoading, setCreateOrderLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fiData, setfiData] = useState([]);
-  const [showDropDown, setShowDropDown] = useState(false);
   const [saleOrderResponce, setSaleOrderResponce] = useState(null);
   const [showMessagesModal, setShowMessagesModal] = useState(false);
   const [selectedPercentage, setSelectedPercentage] = useState(0);
@@ -112,7 +111,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       value: item?.Location === '01' ? 'Plant' : 'Warehouse',
     },
     item?.StoreDesc && {
-      label: 'Issuing Store:',
+      label: 'Store:',
       value: item?.Location === '01' ? 'Plant' : item?.StoreDesc ?? '--',
       ...(isHighlighted('Store')
         ? {isHighlighted: true, color: COLORS.rejected}

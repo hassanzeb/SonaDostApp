@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   buttonNameStyle: {
-    fontSize: vw *2.5,
+    fontSize: vw * 2.5,
     color: COLORS.black,
   },
 });

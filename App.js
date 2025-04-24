@@ -14,7 +14,11 @@ const App = () => {
       <PersistGate persistor={persistor} loading={null}>
         <SafeAreaView style={styles.container}>
           <NavigationContainer>
-            <StatusBar translucent backgroundColor={'transparent'} />
+            <StatusBar
+              barStyle={'lightF-content'}
+              translucent
+              backgroundColor={'transparent'}
+            />
             <MainStack />
             <Toast />
             <ErrorModal />

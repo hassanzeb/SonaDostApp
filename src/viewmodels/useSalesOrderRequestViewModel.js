@@ -57,7 +57,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
           getSalesOrderRequests(selectedStatus);
         } else {
           getSalesOrderRequests(selectedStatus, {
-            $filter: `ReqId eq '${search}' `,
+            $filter: `ReqId like '${search}' `,
             $format: 'json',
           });
         }

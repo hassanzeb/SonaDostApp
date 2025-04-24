@@ -190,6 +190,11 @@ const DrawerStack = () => {
       to: 'PrivacyPolicy',
       icon: drawerIcons.drawerPrivacyPolicy,
     },
+    {
+      id: 13,
+      name: 'Logout',
+      icon: drawerIcons.drawerLogout,
+    },
   ];
 
   const salesRoute = [
@@ -261,6 +266,11 @@ const DrawerStack = () => {
       to: 'PrivacyPolicy',
       icon: drawerIcons.drawerPrivacyPolicy,
     },
+    {
+      id: 13,
+      name: 'Logout',
+      icon: drawerIcons.drawerLogout,
+    },
   ];
 
   const handleRoutes = useMemo(() => {
@@ -284,6 +294,28 @@ const DrawerStack = () => {
             <Image style={styles.closeIcon} source={icons.close} />
           </TouchableOpacity>
         </View>
+        <View style={styles.marginLeft}>
+          {user?.type !== 'DEALER' && (
+            <DMSansMedium
+              style={[
+                styles.dealerName,
+                {fontSize: vh * 1.7, marginTop: vh * 2},
+              ]}
+              name={`${user?.DESIG} - ${user?.DIST}`}
+            />
+          )}
+          {user?.type === 'DEALER' && (
+            <DMSansRegular
+              style={styles.dealerName}
+              name={`Dealer Code:${user?.CUSTCODE ?? '--'}`}
+            />
+          )}
+          <DMSansSemiBold
+            style={[styles.dealerName, {fontSize: vh * 1.7}]}
+            name={user?.NAME}
+          />
+        </View>
+
         <ScrollView
           contentContainerStyle={styles.contentContainerStyle}
           showsVerticalScrollIndicator={false}>
@@ -291,6 +323,10 @@ const DrawerStack = () => {
             handleRoutes?.map((route, index) => (
               <TouchableOpacity
                 onPress={() => {
+                  if (route?.id == 13) {
+                    dispatch(setUser(null));
+                    return;
+                  }
                   if (route?.url) {
                     Linking.openURL(route?.url);
                     return;
@@ -340,35 +376,6 @@ const DrawerStack = () => {
               </TouchableOpacity>
             ))}
         </ScrollView>
-        <View style={styles.marginLeft}>
-          <DMSansSemiBold
-            style={[styles.dealerName, {fontSize: vh * 1.7}]}
-            name={user?.NAME}
-          />
-          {user?.type !== 'DEALER' && (
-            <DMSansMedium
-              style={[styles.dealerName, {fontSize: vh * 1.7, marginTop: vh}]}
-              name={`${user?.DESIG} - ${user?.DIST}`}
-            />
-          )}
-
-          {user?.type === 'DEALER' && (
-            <DMSansRegular
-              style={styles.dealerName}
-              name={`Dealer Code:${user?.CUSTCODE ?? '--'}`}
-            />
-          )}
-
-          <TouchableOpacity
-            onPress={() => {
-              dispatch(setUser(null));
-            }}
-            activeOpacity={0.8}
-            style={styles.row}>
-            <Image style={styles.icon} source={drawerIcons.drawerLogout} />
-            <DMSansSemiBold style={styles.title} name={'Logout'} />
-          </TouchableOpacity>
-        </View>
       </LinearGradient>
     );
   };
@@ -535,7 +542,7 @@ const styles = StyleSheet.create({
     marginLeft: vw * 4,
   },
   dealerName: {
-    marginTop: vh * 2,
+    marginTop: vh,
     textAlign: 'left',
     fontSize: vh * 1.6,
     color: COLORS.drawerItemsColor,
