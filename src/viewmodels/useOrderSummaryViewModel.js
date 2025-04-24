@@ -15,8 +15,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const [createOrderLoading, setCreateOrderLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fiData, setfiData] = useState([]);
-  const [selectedTerm, setSelectedTerm] = useState(null);
-  const [paymentTerms, setPaymentTerms] = useState([]);
   const [showDropDown, setShowDropDown] = useState(false);
   const [saleOrderResponce, setSaleOrderResponce] = useState(null);
   const [showMessagesModal, setShowMessagesModal] = useState(false);
@@ -43,29 +41,8 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     }
   };
 
-  const onPressTerm = item => setSelectedTerm(item);
-
-  const onPressPaymentTermDropdDown = value => setShowDropDown(value);
-
-  const fetchPaymentTerms = async () => {
-    try {
-      let apiData = {
-        $format: 'json',
-      };
-      const res = await get(endpoints.sales.getPaymentTerms, apiData);
-      if (res?.d?.results?.length > 0) {
-        setPaymentTerms(res?.d?.results);
-      } else {
-        setPaymentTerms([]);
-      }
-    } catch (e) {
-      setPaymentTerms([]);
-    }
-  };
-
   useFocusEffect(
     useCallback(() => {
-      fetchPaymentTerms();
       getFis();
     }, []),
   );
@@ -117,6 +94,10 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       label: 'Location:',
       value: item?.Location === '01' ? 'Plant' : 'Warehouse',
     },
+    item?.StoreDesc && {
+      label: 'Issuing Store:',
+      value: item?.Location === '01' ? 'Plant' : item?.StoreDesc ?? '--',
+    },
     {
       label: 'Delivery Type:',
       value: item?.Deliverytype ?? '--',
@@ -125,10 +106,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       label: 'Payment Term:',
       value: item?.PayTermDesc ?? '--',
     },
-    item?.StoreDesc && {
-      label: 'Issuing Store:',
-      value: item?.StoreDesc ?? '--',
-    },
+
     {
       label: 'Grand Total',
       value: item?.NewPrice
@@ -254,6 +232,9 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       const totalPrice = parseFloat(
         item?.NewPrice ? item?.NewPrice : item?.Price,
       );
+      if (!totalPrice > 0) {
+        throw new Error('Order cannot be generated for price 0');
+      }
       let totalAmounForFi = 0;
       const selectedFis = item?.PaymentMode == '01' ? fiData : [];
       fiData.forEach(_item => {
@@ -264,17 +245,14 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
           }
         }
       });
-      if (item?.PaymentMode == '02' && !selectedTerm) {
-        throw new Error('Please Select Payment Term');
-      }
       if (totalAmounForFi < totalPrice) {
         throw new Error('Insufficient Balance');
       }
       if (item?.PaymentMode !== '01') {
         apiData.FIDSet = selectedFis;
       }
-      if (item?.PaymentMode === '02') {
-        apiData.PayTerm = selectedTerm?.Pay_Term;
+      if (item?.PaymentMode !== '01') {
+        apiData.PayTerm = item?.PayTerm;
       }
       setCreateOrderLoading(true);
       console.log('apiData', apiData);
@@ -323,9 +301,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       orderNumber,
       loading,
       createOrderLoading,
-      paymentTerms,
-      selectedTerm,
-      showDropDown,
       saleOrderResponce,
       showMessagesModal,
       selectedPercentage,
@@ -339,8 +314,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       handleCancel,
       handleSubmit,
       onSelectFi,
-      onPressTerm,
-      onPressPaymentTermDropdDown,
       onCloseMessageModal,
       copyToClipboard,
       onPressGenerateSalesOrder,

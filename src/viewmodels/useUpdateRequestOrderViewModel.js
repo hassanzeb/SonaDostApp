@@ -100,12 +100,14 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
         Quantity: requestData?.Quantity?.toString(),
         Status: requestData?.Status,
       };
-      console.log(apiData);
       if (requestData?.Location == '02') {
         apiData.Store = requestData?.Store;
       }
       if (requestData?.Remarks) {
         apiData.Remarks = requestData?.Remarks;
+      }
+      if (requestData?.PayTerm) {
+        apiData.PayTerm = requestData?.PayTerm;
       }
       setLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);

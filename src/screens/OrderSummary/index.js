@@ -12,9 +12,6 @@ const OrderSummary = ({navigation, route}) => {
     showSuccessModal,
     loading,
     createOrderLoading,
-    paymentTerms,
-    selectedTerm,
-    showDropDown,
     saleOrderResponce,
     showMessagesModal,
     selectedPercentage,
@@ -28,8 +25,6 @@ const OrderSummary = ({navigation, route}) => {
     handleCancel,
     handleSubmit,
     onSelectFi,
-    onPressTerm,
-    onPressPaymentTermDropdDown,
     onCloseMessageModal,
     copyToClipboard,
     onPressGenerateSalesOrder,
@@ -48,13 +43,8 @@ const OrderSummary = ({navigation, route}) => {
       showSuccessModal={showSuccessModal}
       loading={loading}
       data={data}
-      selectedTerm={selectedTerm}
-      onPressTerm={onPressTerm}
       onSelectFi={onSelectFi}
-      paymentTerms={paymentTerms}
       createOrderLoading={createOrderLoading}
-      onPressPaymentTermDropdDown={onPressPaymentTermDropdDown}
-      showDropDown={showDropDown}
       saleOrderResponce={saleOrderResponce}
       showMessagesModal={showMessagesModal}
       onCloseMessageModal={onCloseMessageModal}

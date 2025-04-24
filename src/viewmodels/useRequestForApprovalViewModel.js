@@ -2,7 +2,7 @@ import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {cleanNumber, formatCurrency, showToast} from '../utils';
+import {cleanNumber, formatCurrency} from '../utils';
 import {setErrorModal} from '../redux/generalSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import moment from 'moment';
@@ -47,6 +47,9 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     };
     if (data?.Location === '01') {
       delete apiData.Store;
+    }
+    if (data?.PayTerm) {
+      apiData.PayTerm = data?.PayTerm;
     }
     try {
       if (!data?.Remarks) {
@@ -196,14 +199,15 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       label: 'Location:',
       value: data?.Location === '02' ? 'Warehouse' : 'Plant',
     },
+    data?.StoreDesc && {
+      label: 'Store:',
+      value: data?.Location == '01' ? 'Plant' : data?.StoreDesc,
+    },
     {
       label: 'Delivery Type:',
       value: data?.Deliverytype ?? '--',
     },
-    data?.Store && {
-      label: 'Store:',
-      value: data?.StoreDesc ?? '--',
-    },
+
     data?.PayTerm && {
       label: 'Payment Term:',
       value: data?.PayTermDesc ?? '--',

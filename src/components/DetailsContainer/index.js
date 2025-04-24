@@ -5,10 +5,8 @@ import {
   View,
   TouchableOpacity,
   LayoutAnimation,
-  Platform,
-  UIManager,
 } from 'react-native';
-import {DMSansBold, DMSansMedium, DMSansRegular} from '../../components';
+import {DMSansBold, DMSansMedium} from '../../components';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import {icons} from '../../assets';
@@ -136,7 +134,7 @@ const DetailsContainer = ({
                     name={item?.value}
                   />
                 ) : (
-                  <DMSansRegular
+                  <DMSansBold
                     style={[
                       styles.detail,
                       isDelivered && {color: COLORS.darkBlue},

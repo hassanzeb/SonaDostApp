@@ -4,7 +4,6 @@ import {
   ConfimrationModal,
   DetailsContainer,
   DMSansBold,
-  DMSansRegular,
   DMSansSemiBold,
   Loading,
   LoadingModal,
@@ -14,7 +13,7 @@ import styles from './style';
 import {icons} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
-import {MessagesModal, SingleTermView, SuccessModal} from './component';
+import {MessagesModal, SuccessModal} from './component';
 
 const OrderSummaryView = ({
   toggleAccordion,
@@ -50,7 +49,7 @@ const OrderSummaryView = ({
             styles.headerRow,
             expandedOrder ? styles.expandedAccordion : null,
           ]}>
-          <DMSansSemiBold style={styles.title} name="Order List" />
+          <DMSansSemiBold style={styles.title} name="Order Summary" />
           <Image
             source={expandedOrder ? icons.upIcon : icons.downIcon}
             style={styles.accordionIcon}
