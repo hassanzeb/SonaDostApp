@@ -4,6 +4,7 @@ import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
 import {
+  DMSansBold,
   DMSansSemiBold,
   InputField,
   Loading,
@@ -71,6 +72,8 @@ const SalesOrderRequestView = ({
         lastRowRightTitleValue={'View Remarks'}
         lastRowLeftTitleValue={item?.ProductDesc}
         lastRowRightIcon={icons.remarks}
+        lastRowRightIconStyle={styles.tintColor}
+        lastRowLeftTitleStyle={styles.lastRow}
         iconInCircleView={
           item?.PaymentMode === '01'
             ? icons.cashCircleIcon
@@ -92,6 +95,12 @@ const SalesOrderRequestView = ({
           placeholder="Search Sales Order Request"
           containerStyle={styles.search}
         />
+        {!loading && data?.length > 0 && (
+          <DMSansBold
+            style={styles.totalCount}
+            name={`Total Count:${data?.length}`}
+          />
+        )}
       </View>
       <View style={styles.buttonContainer}>
         {!search &&

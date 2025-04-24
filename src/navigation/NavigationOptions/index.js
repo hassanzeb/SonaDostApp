@@ -63,7 +63,7 @@ const englishTitles = {
   FFCTax: 'FFC',
   OFTRegistration: 'OFT Registration',
   TopUpRequest: 'Top Up Request',
-  SalesOrderRequest: 'Request Order',
+  SalesOrderRequest: 'Request Management',
   CreateSaleOrder: 'Request Order',
   OftRegistration: 'OFT Registration',
   CashCreditRatios: 'Cash Credit Ratios',

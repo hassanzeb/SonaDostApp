@@ -15,11 +15,8 @@ const RemarksModal = ({show, handleClose, data}) => {
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <DMSansBold style={styles.title} name="Remarks" />
-
-          <View style={styles.subheading}>
-            <DMSansBold style={styles.text} name="Sales Officer: " />
-            <DMSansMedium style={styles.date} name={data} />
-          </View>
+          <DMSansBold style={styles.text} name="Sales Officer: " />
+          <DMSansMedium style={styles.date} name={data} />
           <DMSansMedium name={data.text} style={styles.remarks} />
           <LinearGradient colors={COLORS.orangeGradient} style={styles.button}>
             <TouchableOpacity style={styles.button} onPress={handleClose}>
@@ -42,11 +39,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.black + 88,
   },
   modalView: {
-    gap: vw * 4,
-    width: vw * 80,
+    width: '80%',
     backgroundColor: 'white',
     borderRadius: vw * 4,
-    padding: vw * 5,
+    paddingVertical: vh * 2,
+    paddingHorizontal: vw * 3,
     alignItems: 'flex-start',
     shadowColor: '#000',
     shadowOffset: {
@@ -66,9 +63,11 @@ const styles = StyleSheet.create({
   },
   image: {height: vw * 8, width: vw * 8, resizeMode: 'contain'},
   title: {fontSize: vw * 5},
-  text: {fontSize: vw * 3.5, textAlign: 'left'},
+  text: {fontSize: vw * 3.5, textAlign: 'left', marginTop: vh},
   date: {
+    width: '100%',
     fontSize: vw * 3.5,
+    marginTop: vh,
     textAlign: 'left',
   },
   button: {
@@ -81,6 +80,7 @@ const styles = StyleSheet.create({
   saveText: {color: 'white', fontSize: vw * 4},
   subheading: {
     flexDirection: 'row',
+    width: '100%',
   },
   remarks: {
     fontSize: vw * 3.5,

@@ -60,7 +60,7 @@ const OrderDetailView = ({
             expandedOrder ? styles.expandedAccordion : null,
             borderColor,
           ]}>
-          <DMSansSemiBold style={styles.title} name="Order List" />
+          <DMSansSemiBold style={styles.title} name="Order Summary" />
           <Image
             source={expandedOrder ? icons.upIcon : icons.downIcon}
             style={styles.accordionIcon}

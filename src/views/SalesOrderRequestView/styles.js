@@ -43,6 +43,17 @@ const styles = StyleSheet.create({
     fontSize: vw * 4,
     color: COLORS.white,
   },
+  totalCount: {
+    textAlign: 'left',
+    fontSize: vw * 4,
+    marginVertical: vh,
+  },
+  lastRow: {
+    color: COLORS.rejected,
+  },
+  tintColor: {
+    tintColor: COLORS.rejected,
+  },
 });
 
 export default styles;

@@ -34,6 +34,8 @@ const SingleRequestView = ({
   topButtonColor,
   topSideButtonStyle,
   removeLastRow,
+  lastRowLeftTitleStyle,
+  lastRowRightIconStyle,
 }) => {
   return (
     <LinearGradient
@@ -157,9 +159,16 @@ const SingleRequestView = ({
             onPress={onPressLastRowRightButton}
             activeOpacity={0.8}
             style={styles.simpleRow}>
-            <Image style={styles.lastRowRightIcon} source={lastRowRightIcon} />
+            <Image
+              style={[styles.lastRowRightIcon, lastRowRightIconStyle]}
+              source={lastRowRightIcon}
+            />
             <DMSansBold
-              style={[styles.lastRowLeftTitle, {marginLeft: vw}]}
+              style={[
+                styles.lastRowLeftTitle,
+                lastRowLeftTitleStyle && lastRowLeftTitleStyle,
+                {marginLeft: vw},
+              ]}
               name={lastRowRightTitleValue}
             />
           </TouchableOpacity>
