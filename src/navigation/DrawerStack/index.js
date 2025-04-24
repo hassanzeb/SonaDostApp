@@ -15,7 +15,12 @@ import Tabs from '../TabNavigator';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
-import {DMSansMedium, DMSansRegular, DMSansSemiBold} from '../../components';
+import {
+  ConfimrationModal,
+  DMSansMedium,
+  DMSansRegular,
+  DMSansSemiBold,
+} from '../../components';
 import NavigationOptions from '../NavigationOptions';
 import AccountBalance from '../../screens/AccountBalance';
 import AboutApp from '../../screens/AboutApp';
@@ -24,15 +29,26 @@ import ContactOfficers from '../../screens/ContactOfficers';
 import {useDispatch, useSelector} from 'react-redux';
 import SalesOfficerStack from '../SalesOfficerStack';
 import {setBiometrics, setUser} from '../../redux/authSlice';
-import {useMemo} from 'react';
+import {Fragment, useMemo, useState} from 'react';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setErrorModal} from '../../redux/generalSlice';
 const DrawerStack = () => {
+  const [showModal, setShowModal] = useState(false);
+  const [localSelection, setLocalSelection] = useState(null);
   const dispatch = useDispatch();
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
 
-  const onChangeValue = async value => {
+  const onPressNo = () => {
+    setShowModal(false);
+  };
+
+  const onPressYes = () => {
+    setShowModal(false);
+    onPressValue();
+  };
+
+  const onPressValue = async () => {
     try {
       if (biometrics?.isBiometric && biometrics?.type !== user?.type) {
         dispatch(
@@ -43,7 +59,7 @@ const DrawerStack = () => {
         );
       } else {
         const rnBiometrics = new ReactNativeBiometrics();
-        if (value === true) {
+        if (localSelection === true) {
           const {available} = await rnBiometrics.isSensorAvailable();
           if (!available) {
             throw new Error('No Sensor Available!');
@@ -73,6 +89,11 @@ const DrawerStack = () => {
         }),
       );
     }
+  };
+
+  const onPressBiometric = async value => {
+    setShowModal(true);
+    setLocalSelection(value);
   };
 
   const routes = [
@@ -208,6 +229,15 @@ const DrawerStack = () => {
       params: {status: '03'},
     },
     {
+      id: 4,
+      route: 'Home',
+      name: 'Expired Request',
+      icon: icons.rejectedRequest,
+      mainParent: 'SalesOfficerStack',
+      stChild: 'OrderRequests',
+      params: {status: '05'},
+    },
+    {
       id: 5,
       route: 'Home',
       name: 'Quota Summary By Dealer',
@@ -224,6 +254,12 @@ const DrawerStack = () => {
       mainParent: 'SalesOfficerStack',
       stChild: 'ProductWiseQouta',
       params: {type: 'Product'},
+    },
+    {
+      id: 12,
+      name: 'Biometric Login',
+      to: 'PrivacyPolicy',
+      icon: drawerIcons.drawerPrivacyPolicy,
     },
   ];
 
@@ -296,7 +332,7 @@ const DrawerStack = () => {
                         ? biometrics?.isBiometric
                         : false
                     }
-                    onValueChange={onChangeValue}
+                    onValueChange={onPressBiometric}
                     trackColor={{false: '#767577', true: '#81b0ff'}}
                     ios_backgroundColor="#3e3e3e"
                   />
@@ -391,22 +427,34 @@ const DrawerStack = () => {
   }
 
   return (
-    <Drawer.Navigator
-      drawerContent={DrawerContent}
-      screenOptions={{
-        drawerPosition: 'right',
-        drawerStyle: styles.container,
-      }}
-      initialRouteName={user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'}>
-      {returnStackBasedOnRole()?.map((stack, index) => (
-        <Drawer.Screen
-          key={index}
-          options={stack?.options}
-          component={stack?.component}
-          name={stack?.name}
-        />
-      ))}
-    </Drawer.Navigator>
+    <Fragment>
+      <Drawer.Navigator
+        drawerContent={DrawerContent}
+        screenOptions={{
+          drawerPosition: 'right',
+          drawerStyle: styles.container,
+        }}
+        initialRouteName={
+          user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'
+        }>
+        {returnStackBasedOnRole()?.map((stack, index) => (
+          <Drawer.Screen
+            key={index}
+            options={stack?.options}
+            component={stack?.component}
+            name={stack?.name}
+          />
+        ))}
+      </Drawer.Navigator>
+      <ConfimrationModal
+        message={
+          'Enablement of Biometric will have access to your account are you sure you want to continue ?'
+        }
+        onPressYes={onPressYes}
+        onPressNo={onPressNo}
+        show={showModal}
+      />
+    </Fragment>
   );
 };
 

@@ -25,7 +25,7 @@ const Tabs = () => {
       }}>
       <Tab.Screen
         options={{
-          tabBarLabel: 'Dashboard',
+          tabBarLabel: 'Stats',
 
           tabBarIcon: ({focused}) => (
             <Image

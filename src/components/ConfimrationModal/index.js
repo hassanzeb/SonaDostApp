@@ -6,6 +6,7 @@ import DMSansRegular from '../DMSansRegular';
 import DMSansBold from '../DMSansBold';
 import Button from '../Button';
 import {icons} from '../../assets';
+import LinearGradient from 'react-native-linear-gradient';
 
 const ConfimrationModal = ({show, message, onPressYes, onPressNo}) => {
   return (
@@ -20,16 +21,24 @@ const ConfimrationModal = ({show, message, onPressYes, onPressNo}) => {
           <DMSansBold style={styles.confirmation} name={'Confirmation'} />
           <DMSansRegular name={message ?? '-'} style={styles.message} />
           <View style={styles.row}>
-            <Button
-              onPress={onPressYes}
-              buttonName={'Yes'}
-              containerStyle={[styles.button, styles.yesStyle]}
-            />
-            <Button
-              onPress={onPressNo}
-              buttonName={'No'}
-              containerStyle={[styles.button, styles.noStyle]}
-            />
+            <LinearGradient
+              style={styles.button}
+              colors={COLORS.rejectedButtonGradient}>
+              <Button
+                onPress={onPressNo}
+                buttonName={'No'}
+                containerStyle={styles.customButton}
+              />
+            </LinearGradient>
+            <LinearGradient
+              style={styles.button}
+              colors={COLORS.orangeGradient}>
+              <Button
+                onPress={onPressYes}
+                buttonName={'Yes'}
+                containerStyle={styles.customButton}
+              />
+            </LinearGradient>
           </View>
         </View>
       </View>
@@ -84,5 +93,8 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     width: vw * 20,
     marginVertical: vh,
+  },
+  customButton: {
+    backgroundColor: 'transparent',
   },
 });

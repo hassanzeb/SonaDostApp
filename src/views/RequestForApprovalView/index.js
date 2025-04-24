@@ -99,6 +99,7 @@ const RequestForApprovalView = ({
               }
               onChangeText={onChangeText}
               multiline
+              maxLength={80}
               value={data?.Remarks}
               placeholder="Enter Remarks"
               style={[

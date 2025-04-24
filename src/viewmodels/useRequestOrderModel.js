@@ -121,9 +121,11 @@ const useRequestOrderModel = ({navigation}) => {
       Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
     };
+
     if (orderDetails['1.1']?.orderType?.orderType?.value !== 'Cash') {
       apiData.PayTerm = orderDetails['1.1']?.orderType?.paymentTerms?.value;
     }
+    console.log('apiData', apiData);
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
@@ -216,6 +218,9 @@ const useRequestOrderModel = ({navigation}) => {
             setTempData({deliveryType: plantOptions[0]});
             fetchOrderPrice();
           }
+        } else {
+          setTempData({deliveryType: plantOptions[0]});
+          fetchOrderPrice();
         }
         setTransportModes(plantOptions);
       } else {

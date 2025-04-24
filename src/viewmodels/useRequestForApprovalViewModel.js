@@ -5,6 +5,7 @@ import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {cleanNumber, formatCurrency, showToast} from '../utils';
 import {setErrorModal} from '../redux/generalSlice';
 import {useDispatch, useSelector} from 'react-redux';
+import moment from 'moment';
 
 const useRequestForApprovalViewModel = ({route, navigation}) => {
   const {user} = useSelector(state => state.auth);
@@ -95,7 +96,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
 
   const onChangeText = text => {
     let temp = {...data};
-    temp.Remarks = text?.trim();
+    temp.Remarks = text;
     setData(temp);
   };
 
@@ -164,7 +165,10 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     {label: 'Request ID:', value: data?.ReqId ?? '--'},
     {label: 'Dealer Name:', value: data?.CustomerDesc ?? '--'},
     {label: 'Dealer Code:', value: data?.Customer ?? '--'},
-    {label: 'Requested Date:', value: data?.Createon ?? '--'},
+    {
+      label: 'Requested Date:',
+      value: moment(data?.Createon).format('DD/MM/YYYY') ?? '--',
+    },
     {label: 'Time:', value: data?.Createtime ?? '--'},
     {label: 'Dealer Quota:', value: 'View Quota', isLink: true},
   ];
@@ -186,7 +190,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     },
     {
       label: 'Price (Bag):',
-      value: data?.Price ? formatCurrency(data?.Price) : '--',
+      value: formatCurrency(data?.NewPrice ? data?.NewPrice : data?.Price),
     },
     {
       label: 'Location:',

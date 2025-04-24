@@ -37,6 +37,7 @@ const useOTPVerifcationViewModal = ({route}) => {
         apiData.Email = _res?.d?.EMAIL;
       }
       const res = await post(endpoints.account.generateOtp, apiData);
+      console.log("Ress",res)
       if (res?.d?.Msg !== 'OK') {
         throw new Error(res?.d?.Msg);
       }
@@ -74,6 +75,7 @@ const useOTPVerifcationViewModal = ({route}) => {
           navigation.replace('ResetPassword', {data});
           return;
         }
+        console.log('_apiData12323121', _apiData);
         const _res = await post(endpoints.account.signup, _apiData);
         if (_res?.d?.MSG !== 'User Registered') {
           throw new Error(_res?.d?.MSG);

@@ -64,7 +64,7 @@ const englishTitles = {
   OFTRegistration: 'OFT Registration',
   TopUpRequest: 'Top Up Request',
   SalesOrderRequest: 'Request Management',
-  CreateSaleOrder: 'Request Order',
+  CreateSaleOrder: 'Create Order Request',
   OftRegistration: 'OFT Registration',
   CashCreditRatios: 'Cash Credit Ratios',
   OrderSummary: 'Order Summary',

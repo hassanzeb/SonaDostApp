@@ -25,6 +25,7 @@ const OTPVerificationView = ({
   const buttonText = 'Next';
   const renderView = (
     <OtpInput
+      key={String(countdownId)}
       numberOfDigits={4}
       focusColor="green"
       autoFocus

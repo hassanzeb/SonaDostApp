@@ -51,7 +51,6 @@ const useSignupViewModel = () => {
         setLoading(true);
         if (selectedRole !== 'dealer') {
           delete apiData.UUID;
-          console.log('apiData?.ID', apiData?.ID);
           const _res = await get(
             endpoints.account.getSaleOfficerBasedOnId(apiData?.ID),
             {
@@ -65,6 +64,7 @@ const useSignupViewModel = () => {
             throw new Error('User not found');
           }
         }
+        console.log("ASDASDASDA",apiData)
         const res = await post(endpoints.account.generateOtp, apiData);
         if (res?.d?.Msg === 'OK') {
           let _valuesToSend = {
@@ -77,6 +77,7 @@ const useSignupViewModel = () => {
           if (selectedRole !== 'dealer') {
             delete _valuesToSend.UUID;
           }
+
           navigation.replace('OtpVerification', {
             type: 'signup',
             data: _valuesToSend,
