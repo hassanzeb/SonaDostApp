@@ -31,7 +31,7 @@ const TransportView = ({
           ) {
             fetchIssingStores();
           } else {
-            fetchOrderPrice();
+            fetchOrderPrice(e);
           }
           setTempData(prevTempData => ({
             ...prevTempData,
@@ -50,7 +50,7 @@ const TransportView = ({
             state={tempData.issuingStore}
             handleSelection={e => {
               setTempData(prevTempData => ({...prevTempData, issuingStore: e}));
-              fetchOrderPrice(e);
+              fetchOrderPrice(tempData?.deliveryType, e);
             }}
           />
         </>

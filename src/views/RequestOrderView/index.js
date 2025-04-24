@@ -45,6 +45,8 @@ const RequestOrderView = ({
   fetchPaymentTerms,
   paymentTermLoading,
   trasnportModeLoading,
+  productImages,
+  returnProductImage,
 }) => {
   const steps = [
     {
@@ -70,9 +72,11 @@ const RequestOrderView = ({
           id={2.1}
           handleOrderDetail={handleOrderDetail}
           products={products}
+          productsImages={productImages}
           productsLoading={productsLoading}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
+          returnProductImage={returnProductImage}
           step={2.2}
         />,
 
@@ -87,6 +91,7 @@ const RequestOrderView = ({
           step={3.1}
           setTempData={setTempData}
           tempData={tempData}
+          returnProductImage={returnProductImage}
         />,
       ],
     },
@@ -142,6 +147,7 @@ const RequestOrderView = ({
           toggleAccordion={toggleAccordion}
           handleSubmit={handleSubmit}
           handleCancelOrder={handleCancelOrder}
+          returnProductImage={returnProductImage}
         />,
       ],
     },

@@ -39,6 +39,7 @@ const RequestOrder = ({navigation}) => {
     setTempData,
     fetchPaymentTerms,
     resetTempData,
+    returnProductImage,
   } = functions;
   return (
     <RequestOrderView
@@ -74,6 +75,7 @@ const RequestOrder = ({navigation}) => {
       resetTempData={resetTempData}
       transportModes={transportModes}
       trasnportModeLoading={trasnportModeLoading}
+      returnProductImage={returnProductImage}
     />
   );
 };

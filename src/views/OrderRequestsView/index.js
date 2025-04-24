@@ -11,7 +11,13 @@ const OrderRequestsView = ({data, loading, status, onPressView}) => {
     <SingleRequestView
       key={index}
       topButtonTextColor={COLORS.white}
-      iconInCircleView={icons.dealer}
+      iconInCircleView={
+        item?.PaymentMode === '01'
+          ? icons.cashCircleIcon
+          : item?.PaymentMode === '02'
+          ? icons.creditCircleIcon
+          : icons.dcfCircleIcon
+      }
       titleStyle={styles.titleStyle}
       title={`Request ID:${item?.ReqId}`}
       titleValue={`${item?.CustomerDesc} (${item?.Customer})`}

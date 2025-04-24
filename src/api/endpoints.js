@@ -57,6 +57,7 @@ const endpoints = {
   },
   products: {
     getList: 'ZIX_MAT_MASS_SRV/GETPRODUCTSSet',
+    getImages: 'ZIX_SRV_MAT_IMAGE_SRV/DetailSet ',
   },
   fi: {
     getFi: 'ZIX_FI_SRV/GETFISet',

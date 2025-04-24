@@ -6,6 +6,7 @@ import {cleanNumber, formatCurrency} from '../utils';
 import {setErrorModal} from '../redux/generalSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import moment from 'moment';
+import {COLORS} from '../theme/colors';
 
 const useRequestForApprovalViewModel = ({route, navigation}) => {
   const {user} = useSelector(state => state.auth);
@@ -103,6 +104,13 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     setData(temp);
   };
 
+  const changedFields =
+    typeof data?.ChangedObjects === 'string'
+      ? data?.ChangedObjects?.split('-')
+      : [];
+
+  const isHighlighted = key => changedFields.includes(key);
+
   const onPressEdit = () => navigation.navigate('UpdateRequestOrder', {data});
 
   const getSoRequestDetails = async () => {
@@ -186,10 +194,20 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
           ? 'Credit'
           : 'DCF',
     },
-    {label: 'Product:', value: data?.ProductDesc ?? '--'},
+    {
+      label: 'Product:',
+      value: data?.ProductDesc ?? '--',
+
+      ...(isHighlighted('Product')
+        ? {isHighlighted: true, color: COLORS.rejected}
+        : {}),
+    },
     {
       label: 'Quantity (Bag):',
       value: data?.Quantity ? cleanNumber(data?.Quantity) : '--',
+      ...(isHighlighted('Quantity')
+        ? {isHighlighted: true, color: COLORS.rejected}
+        : {}),
     },
     {
       label: 'Price (Bag):',
@@ -202,6 +220,9 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     data?.StoreDesc && {
       label: 'Store:',
       value: data?.Location == '01' ? 'Plant' : data?.StoreDesc,
+      ...(isHighlighted('Store')
+        ? {isHighlighted: true, color: COLORS.rejected}
+        : {}),
     },
     {
       label: 'Delivery Type:',

@@ -19,12 +19,18 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
   const [showModal, setShowModal] = useState(false);
   const [successModal, setShowSuccessModal] = useState(false);
   const [message, setMessage] = useState('');
+  const [previousSavedValues, setPreviosSavedValues] = useState({});
 
   useEffect(() => {
     if (data?.Quantity) {
       data.Quantity = cleanNumber(data?.Quantity);
     }
     setRequestData(data);
+    setPreviosSavedValues({
+      Quantity: cleanNumber(data?.Quantity),
+      Product: data?.Product,
+      Store: data?.Store,
+    });
   }, [route]);
 
   const fetchProducts = async () => {
@@ -79,6 +85,7 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       });
     }, []),
   );
+
   const onPressYes = async () => {
     setShowModal(false);
     try {
@@ -89,6 +96,13 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       if (requestData?.Location == '02' && !requestData?.Store) {
         throw new Error('Store is required');
       }
+      let changeString = Object.keys(previousSavedValues)
+        .filter(
+          key =>
+            requestData[key]?.toString() !==
+            previousSavedValues[key]?.toString(),
+        )
+        .join('-');
       let apiData = {
         ReqId: requestData?.ReqId,
         Product: requestData?.Product,
@@ -108,6 +122,14 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       }
       if (requestData?.PayTerm) {
         apiData.PayTerm = requestData?.PayTerm;
+      }
+      if (requestData.ChangedObjects) {
+        apiData.ChangedObjects = requestData?.ChangedObjects;
+      }
+      if (changeString !== '') {
+        apiData.ChangedObjects = requestData?.ChangedObjects
+          ? requestData?.ChangedObjects + '-' + changeString
+          : changeString;
       }
       setLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);

@@ -2,7 +2,6 @@ import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
-import {images} from '../../../assets';
 import {
   DMSansSemiBold,
   Loading,
@@ -16,6 +15,7 @@ const ProductSelectionView = ({
   step,
   id,
   productsLoading,
+  returnProductImage,
 }) => {
   const handlePress = item => {
     handleOrderDetail({value: item, property: 'product', step: step, id: id});
@@ -38,7 +38,10 @@ const ProductSelectionView = ({
                 onPress={() => handlePress(product)}
                 style={styles.product}
                 key={product?.Material}>
-                <Image source={images.mopBag} style={styles.productImage} />
+                <Image
+                  source={returnProductImage(product)}
+                  style={styles.productImage}
+                />
                 <DMSansSemiBold
                   style={styles.productLabel}
                   name={product?.Description}

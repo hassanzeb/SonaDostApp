@@ -1,5 +1,5 @@
 import {useCallback, useRef, useState} from 'react';
-import {icons} from '../assets';
+import {icons, images} from '../assets';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
@@ -17,6 +17,7 @@ const useRequestOrderModel = ({navigation}) => {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [productsLoading, setProductsLoading] = useState(false);
   const [products, setProducts] = useState([]);
+  const [productImages, setProductImages] = useState([]);
   const [issuingStore, setIssuingStores] = useState([]);
   const [issuingStoreLoading, setIssuingStoresLoading] = useState(false);
   const [priceLoading, setPriceLoading] = useState(false);
@@ -64,6 +65,7 @@ const useRequestOrderModel = ({navigation}) => {
     useCallback(() => {
       if (currentStep == 2.1) {
         fetchProducts();
+        fetchProductImages();
       }
       if (currentStep == 4.1) {
         fetchTransportMode();
@@ -87,6 +89,19 @@ const useRequestOrderModel = ({navigation}) => {
     }
   };
 
+  const fetchProductImages = async () => {
+    try {
+      setProductsLoading(true);
+      const res = await get(endpoints.products.getImages);
+      if (res?.d?.results?.length > 0) {
+        setProductImages(res?.d?.results);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setPriceLoading(false);
+    }
+  };
   const fetchIssingStores = async () => {
     try {
       let apiData = {
@@ -108,7 +123,18 @@ const useRequestOrderModel = ({navigation}) => {
     }
   };
 
-  const fetchOrderPrice = async () => {
+  const returnProductImage = product => {
+    let image = images.mop;
+    productImages.forEach(_product => {
+      if (_product?.Matnr == product?.Material && _product?.Imagebase !== '') {
+        const base64ImageString = `data:image/png;base64,${_product?.Imagebase}`;
+        image = {uri: base64ImageString};
+      }
+    });
+    return image;
+  };
+
+  const fetchOrderPrice = async (deliveryType, issuingStore) => {
     let apiData = {
       Product: orderDetails['2.1']?.product?.Material,
       Customer: user?.CUSTCODE,
@@ -121,14 +147,23 @@ const useRequestOrderModel = ({navigation}) => {
       Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
     };
-
     if (orderDetails['1.1']?.orderType?.orderType?.value !== 'Cash') {
       apiData.PayTerm = orderDetails['1.1']?.orderType?.paymentTerms?.value;
+    }
+    if (deliveryType) {
+      apiData.DeliveryType =
+        deliveryType?.value == 'companyCarriage' ? 'CC' : 'OC';
+    }
+    if (issuingStore) {
+      apiData.Store = issuingStore?.value;
     }
     console.log('apiData', apiData);
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
+      if (res?.d?.Msg) {
+        dispatch(setErrorModal({show: true, message: res?.d?.Msg}));
+      }
       setOrderDetails({
         ...orderDetails,
         [2.1]: {
@@ -207,6 +242,7 @@ const useRequestOrderModel = ({navigation}) => {
           endpoints.sales.checkPlanTransportOption,
           apiData,
         );
+        console.log('REssss', res?.d?.results);
         if (res?.d?.results?.length > 0) {
           if (res?.d?.results[0]?.Key == 'X') {
             plantOptions.push({
@@ -216,11 +252,11 @@ const useRequestOrderModel = ({navigation}) => {
             });
           } else {
             setTempData({deliveryType: plantOptions[0]});
-            fetchOrderPrice();
+            fetchOrderPrice(plantOptions[0]);
           }
         } else {
           setTempData({deliveryType: plantOptions[0]});
-          fetchOrderPrice();
+          fetchOrderPrice(plantOptions[0]);
         }
         setTransportModes(plantOptions);
       } else {
@@ -432,6 +468,7 @@ const useRequestOrderModel = ({navigation}) => {
       handleNext,
       setTempData,
       fetchPaymentTerms,
+      returnProductImage,
     },
   };
 };

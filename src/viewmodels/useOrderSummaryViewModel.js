@@ -46,6 +46,13 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       getFis();
     }, []),
   );
+
+  const changedFields =
+    typeof item?.ChangedObjects === 'string'
+      ? item?.ChangedObjects?.split('-')
+      : [];
+
+  const isHighlighted = key => changedFields?.includes(key);
   let orderDetails = [
     {
       label: 'Request Id:',
@@ -60,13 +67,23 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
           ? 'Credit'
           : 'DCF',
     },
+    item?.PayTerm && {
+      label: 'Payment Term:',
+      value: item?.PayTermDesc ?? '--',
+    },
     {
       label: 'Product:',
       value: item?.ProductDesc ?? '--',
+      ...(isHighlighted('Product')
+        ? {isHighlighted: true, color: COLORS.rejected}
+        : {}),
     },
     {
       label: 'Quantity(BAG):',
       value: item?.Quantity ? cleanNumber(item?.Quantity) : '--',
+      ...(isHighlighted('Quantity')
+        ? {isHighlighted: true, color: COLORS.rejected}
+        : {}),
     },
     {
       label: 'Request Price',
@@ -97,14 +114,13 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     item?.StoreDesc && {
       label: 'Issuing Store:',
       value: item?.Location === '01' ? 'Plant' : item?.StoreDesc ?? '--',
+      ...(isHighlighted('Store')
+        ? {isHighlighted: true, color: COLORS.rejected}
+        : {}),
     },
     {
       label: 'Delivery Type:',
       value: item?.Deliverytype ?? '--',
-    },
-    item?.PayTerm && {
-      label: 'Payment Term:',
-      value: item?.PayTermDesc ?? '--',
     },
 
     {

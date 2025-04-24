@@ -3,13 +3,20 @@ import React from 'react';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
 import OrderDetailView from './OrderDetailView';
-import {images} from '../../../assets';
 
-const OrderTypeView = ({orderDetails, toggleAccordion, expandedOrder}) => {
+const OrderTypeView = ({
+  orderDetails,
+  toggleAccordion,
+  expandedOrder,
+  returnProductImage,
+}) => {
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
-        <Image source={images.mopBag} style={styles.image} />
+        <Image
+          source={returnProductImage(orderDetails[2.1]?.product)}
+          style={styles.image}
+        />
       </View>
       <OrderDetailView
         expandedOrder={expandedOrder}
@@ -35,7 +42,6 @@ const styles = StyleSheet.create({
   image: {
     height: '80%',
     width: '80%',
-    resizeMethod: 'scale',
     resizeMode: 'contain',
   },
   header: {

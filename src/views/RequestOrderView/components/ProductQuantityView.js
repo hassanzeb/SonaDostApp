@@ -12,6 +12,7 @@ const ProductQuantityView = ({
   expandedOrder,
   setTempData,
   tempData,
+  returnProductImage,
 }) => {
   const handleChange = text => {
     const digitsOnly = text.replace(/[^0-9]/g, '');
@@ -27,7 +28,10 @@ const ProductQuantityView = ({
         </View>
         <View style={styles.quantityContainer}>
           <View style={styles.productImage}>
-            <Image source={images.mopBag} style={styles.image} />
+            <Image
+              source={returnProductImage(orderDetails[2.1]?.product)}
+              style={styles.image}
+            />
           </View>
           <View style={styles.selectionContainer}>
             <DMSansSemiBold
@@ -108,14 +112,14 @@ const styles = StyleSheet.create({
   productImage: {
     justifyContent: 'center',
     alignItems: 'center',
-    padding: vw * 2,
     width: vw * 20,
+    paddingVertical: vh,
     backgroundColor: COLORS.appBackground,
     borderRadius: vw * 2,
   },
   image: {
-    width: '100%',
-    height: '100%',
+    width: '85%',
+    height: '85%',
     resizeMode: 'contain',
   },
   productName: {
