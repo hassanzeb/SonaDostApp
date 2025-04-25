@@ -140,6 +140,7 @@ export const icons = {
   error: require('./icons/error.png'),
   askIcon: require('./icons/askIcon.png'),
   requestManagement: require('./icons/requestManagement.png'),
+  date: require('./icons/date.png'),
 };
 
 export const tabIcons = {

@@ -33,6 +33,7 @@ const endpoints = {
     issuingStore: 'ZWHCAPN_SRV/ZWhCap',
     verifyDealer: 'ZSDADEALVERIF_SRV/ZSDADealVerif',
     generateOtp: 'ZIX_APP_AUTHENTICATE_SRV/OTPSet',
+    permissions: 'ZIX_APP_AUTHENTICATE_SRV/PermissionSet',
     getSaleOfficerBasedOnId: id => `ZCONTACTS_SRV/ZSDAContact1('${id}')`,
   },
   invoice: {

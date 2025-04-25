@@ -6,6 +6,11 @@ const initalState = {
   showErrorModal: false,
   errorMessage: null,
   balances: null,
+  allowNavigation: {
+    topup: true,
+    orderRequest: true,
+    orderGeneration: true,
+  },
 };
 export const generalSlice = createSlice({
   name: 'generalSlice',
@@ -27,7 +32,14 @@ export const generalSlice = createSlice({
     setBalances: (state, {payload}) => {
       state.balances = payload;
     },
+    setAllowNavigation: (state, payload) => {
+      state.allowNavigation = {
+        ...state.allowNavigation,
+        ...payload,
+      };
+    },
   },
 });
-export const {setModalState, setErrorModal, setBalances} = generalSlice.actions;
+export const {setModalState, setErrorModal, setBalances, setAllowNavigation} =
+  generalSlice.actions;
 export const generalReducer = generalSlice.reducer;

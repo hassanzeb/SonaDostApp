@@ -174,8 +174,8 @@ const useLoginViewModel = () => {
     setShowBiometricIssueModal(false);
     dispatch(
       setBiometrics({
-        id: null,
-        password: null,
+        id: localCredentials?.Id,
+        password: localCredentials?.Pass,
         type: null,
         isBiometric: false,
       }),

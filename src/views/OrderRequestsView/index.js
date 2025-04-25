@@ -2,14 +2,24 @@ import React from 'react';
 import {FlatList, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
-import {Loading, NoData, SingleRequestView} from '../../components';
+import {InputField, Loading, NoData, SingleRequestView} from '../../components';
 import {COLORS} from '../../theme/colors';
 import {cleanNumber, formatCurrency} from '../../utils';
+import moment from 'moment';
 
-const OrderRequestsView = ({data, loading, status, onPressView}) => {
+const OrderRequestsView = ({
+  data,
+  loading,
+  status,
+  onPressView,
+  setSearch,
+  search,
+  filterData,
+}) => {
   const renderItem = ({item, index}) => (
     <SingleRequestView
       key={index}
+      date={item?.Createon ? moment(item?.Createon).format('DD/MM/YYYY') : '--'}
       topButtonTextColor={COLORS.white}
       iconInCircleView={
         item?.PaymentMode === '01'
@@ -50,8 +60,15 @@ const OrderRequestsView = ({data, loading, status, onPressView}) => {
 
   return (
     <View style={styles.container}>
+      <InputField
+        onChangeText={setSearch}
+        value={search}
+        setIcon={icons.searchIcon}
+        placeholder="Search"
+        containerStyle={styles.search}
+      />
       <FlatList
-        data={data}
+        data={search ? filterData : data}
         ListFooterComponent={loading && Loading}
         ListEmptyComponent={!loading && NoData}
         showsVerticalScrollIndicator={false}

@@ -7,12 +7,13 @@ import endpoints from '../api/endpoints';
 import {get} from '../api';
 import {CLIENT} from '../../config';
 import {COLORS} from '../theme/colors';
-import {removeCurrencyPrefix} from '../utils';
+import {fetchPermissions, removeCurrencyPrefix} from '../utils';
 import {setBalances} from '../redux/generalSlice';
 
 const useHomeViewModel = ({navigation}) => {
   const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
+  const {general} = useSelector(state => state.general);
   const [loading, setLoading] = useState(false);
   const [balance, setBalance] = useState({
     CASH: 0,
@@ -48,6 +49,7 @@ const useHomeViewModel = ({navigation}) => {
     useCallback(() => {
       getNotificationDetails();
       getBalances();
+      fetchPermissions(dispatch);
     }, []),
   );
 

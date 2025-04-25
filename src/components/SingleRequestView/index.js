@@ -5,6 +5,7 @@ import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import DMSansMedium from '../DMSansMedium';
 import DMSansBold from '../DMSansBold';
+import {icons} from '../../assets';
 
 const SingleRequestView = ({
   iconInCircleView,
@@ -36,6 +37,7 @@ const SingleRequestView = ({
   removeLastRow,
   lastRowLeftTitleStyle,
   lastRowRightIconStyle,
+  date,
 }) => {
   return (
     <LinearGradient
@@ -99,6 +101,15 @@ const SingleRequestView = ({
           </LinearGradient>
         )}
       </View>
+      {date && (
+        <View style={[styles.simpleRow, styles.dateRow]}>
+          <Image style={styles.dateIcon} source={icons.date} />
+          <DMSansMedium
+            style={[styles.leftTtileValue, {marginLeft: vw}]}
+            name={`Date: ${date}`}
+          />
+        </View>
+      )}
       <View style={styles.singleLineView} />
       <View style={styles.row}>
         <View style={styles.simpleRow}>
@@ -286,5 +297,13 @@ const styles = StyleSheet.create({
     height: vh,
     width: vw * 5,
     resizeMode: 'contain',
+  },
+  dateIcon: {
+    height: vh * 2,
+    width: vw * 6,
+    resizeMode: 'contain',
+  },
+  dateRow: {
+    marginTop: vh * 0.5,
   },
 });

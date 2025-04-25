@@ -1,4 +1,8 @@
 import Toast from 'react-native-toast-message';
+import {get} from '../api';
+import endpoints from '../api/endpoints';
+import {setAllowNavigation} from '../redux/generalSlice';
+
 const getInitials = name => {
   if (!name) return '';
 
@@ -83,6 +87,35 @@ const truncate = str => {
   }
 };
 
+const fetchPermissions = async dispatch => {
+  try {
+    let apiData = {
+      $format: 'json',
+    };
+    const res = await get(endpoints.account.permissions, apiData);
+    if (res?.d) {
+      dispatch(
+        setAllowNavigation({
+          topup: res?.d?.topup,
+          orderRequest: res?.d?.topup,
+          orderGeneration: res?.d?.topup,
+        }),
+      );
+    }
+  } catch (e) {
+    console.log('Error', e);
+  }
+};
+
+const universalSearch = (query, searchableFields, data) => {
+  const lowerQuery = query.toLowerCase();
+  return data?.filter(item =>
+    searchableFields.some(field =>
+      item[field]?.toLowerCase().includes(lowerQuery),
+    ),
+  );
+};
+
 export {
   getInitials,
   formatCurrency,
@@ -92,4 +125,6 @@ export {
   cleanNumber,
   truncate,
   removeCurrencyPrefix,
+  fetchPermissions,
+  universalSearch,
 };

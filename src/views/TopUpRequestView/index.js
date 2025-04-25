@@ -6,6 +6,7 @@ import {DMSansBold, Loading, NoData, SingleRequestView} from '../../components';
 import {SuccessModal, TopUpRequestModal} from './component';
 import {formatCurrency} from '../../utils';
 import {COLORS} from '../../theme/colors';
+import moment from 'moment';
 
 const TopUpRequestView = ({
   data,
@@ -28,6 +29,9 @@ const TopUpRequestView = ({
         iconInCircleView={icons.dealer}
         smallCirlceIcon={
           item?.Status === '02' ? icons.pending : icons.stepperTick
+        }
+        date={
+          item?.Createdon ? moment(item?.Createdon).format('DD/MM/YYYY') : '--'
         }
         circleColor={item?.Status === '02' ? COLORS.yellow : COLORS.approved}
         titleValue={item?.Reqid}

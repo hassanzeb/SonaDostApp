@@ -13,6 +13,10 @@ const styles = StyleSheet.create({
   titleStyle: {
     fontFamily: fonts.DMSans.semibold,
   },
+  search: {
+    height: vh * 6.5,
+    alignSelf: 'center',
+  },
 });
 
 export default styles;

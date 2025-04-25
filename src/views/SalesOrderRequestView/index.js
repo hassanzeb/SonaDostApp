@@ -14,6 +14,7 @@ import {
 import {RemarksModal} from './component';
 import LinearGradient from 'react-native-linear-gradient';
 import {formatCurrency} from '../../utils';
+import moment from 'moment';
 
 const SalesOrderRequestView = ({
   onSelectTab,
@@ -74,6 +75,9 @@ const SalesOrderRequestView = ({
         lastRowRightIcon={icons.remarks}
         lastRowRightIconStyle={styles.tintColor}
         lastRowLeftTitleStyle={styles.lastRow}
+        date={
+          item?.Createon ? moment(item?.Createon).format('DD/MM/YYYY') : '--'
+        }
         iconInCircleView={
           item?.PaymentMode === '01'
             ? icons.cashCircleIcon

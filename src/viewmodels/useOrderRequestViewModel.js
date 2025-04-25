@@ -1,14 +1,17 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {useSelector} from 'react-redux';
+import {universalSearch} from '../utils';
 
 const useOrderRequestViewModel = ({navigation, route}) => {
   const {user} = useSelector(state => state.auth);
   const {status} = route?.params || {};
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
+  const [filterData, setFilterData] = useState([]);
+  const [search, setSearch] = useState(null);
 
   const getSalesOrderRequest = async () => {
     try {
@@ -31,6 +34,29 @@ const useOrderRequestViewModel = ({navigation, route}) => {
     }
   };
 
+  useEffect(() => {
+    setLoading(true);
+    const delayDebounceFn = setTimeout(() => {
+      if (search !== null) {
+        if (search === '') {
+          setFilterData([]);
+        } else {
+          let searchData = universalSearch(
+            search,
+            ['ReqId', 'CustomerDesc', 'ProductDesc'],
+            data,
+          );
+          setFilterData(searchData);
+        }
+      }
+      setLoading(false);
+    }, 1000);
+
+    return () => {
+      clearTimeout(delayDebounceFn);
+    };
+  }, [search]);
+
   useFocusEffect(
     useCallback(() => {
       getSalesOrderRequest();
@@ -45,9 +71,12 @@ const useOrderRequestViewModel = ({navigation, route}) => {
     states: {
       data,
       loading,
+      search,
+      filterData,
     },
     functions: {
       onPressView,
+      setSearch,
     },
   };
 };

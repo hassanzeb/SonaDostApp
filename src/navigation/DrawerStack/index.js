@@ -48,6 +48,8 @@ const DrawerStack = () => {
     onPressValue();
   };
 
+  console.log(biometrics?.isBiometric);
+
   const onPressValue = async () => {
     try {
       if (biometrics?.isBiometric && biometrics?.type !== user?.type) {
