@@ -52,10 +52,11 @@ const useLoginViewModel = () => {
         throw new Error('Biometric not available!');
       }
     } catch (e) {
+      console.log(e?.message);
       dispatch(setErrorModal({show: true, message: e?.message}));
     }
   };
-  const onPressLogin = async (dataFromBiometric, saveCredentials = true) => {
+  const onPressLogin = async (dataFromBiometric, removeBiometric = false) => {
     try {
       const allowedToProceed = dataFromBiometric ? true : checkForError();
       if (allowedToProceed) {
@@ -75,7 +76,7 @@ const useLoginViewModel = () => {
           biometrics?.password &&
           biometrics?.id &&
           biometrics?.isBiometric &&
-          saveCredentials
+          !removeBiometric
         ) {
           if (
             apiData?.Pass !== biometrics?.password ||
@@ -89,15 +90,16 @@ const useLoginViewModel = () => {
             return;
           }
         }
-        if (saveCredentials) {
-          dispatch(
-            setBiometrics({
-              id: apiData?.Id,
-              password: apiData?.Pass,
-              type: res?.d?.Key === '01' ? 'DEALER' : 'SALES',
-            }),
-          );
-        }
+
+        dispatch(
+          setBiometrics({
+            id: apiData?.Id,
+            password: apiData?.Pass,
+            type: res?.d?.Key === '01' ? 'DEALER' : 'SALES',
+            isBiometric: removeBiometric ? false : biometrics?.isBiometric,
+          }),
+        );
+
         if (res?.d?.Key == '01') {
           // dispatch(
           //   setUser({
@@ -162,24 +164,23 @@ const useLoginViewModel = () => {
     }
   };
 
-  const onPressYes = () => {
-    onPressLogin(
-      {
-        Id: localCredentials?.Id,
-        UUID: deviceId,
-        Pass: localCredentials?.Pass,
-      },
-      false,
-    );
+  const onPressYes = async () => {
     setShowBiometricIssueModal(false);
-    dispatch(
-      setBiometrics({
-        id: localCredentials?.Id,
-        password: localCredentials?.Pass,
-        type: null,
-        isBiometric: false,
-      }),
-    );
+    try {
+      const rnBiometrics = new ReactNativeBiometrics();
+      onPressLogin(
+        {
+          Id: localCredentials?.Id,
+          UUID: deviceId,
+          Pass: localCredentials?.Pass,
+        },
+        true,
+      );
+      let {keysExist} = await rnBiometrics.biometricKeysExist();
+      if (keysExist) {
+        await rnBiometrics.deleteKeys();
+      }
+    } catch (e) {}
   };
 
   const onPressNo = () => setShowBiometricIssueModal(false);

@@ -8,12 +8,13 @@ import {get} from '../api';
 import {CLIENT} from '../../config';
 import {COLORS} from '../theme/colors';
 import {fetchPermissions, removeCurrencyPrefix} from '../utils';
-import {setBalances} from '../redux/generalSlice';
+import {setBalances, setErrorModal} from '../redux/generalSlice';
+import {setUser} from '../redux/authSlice';
 
 const useHomeViewModel = ({navigation}) => {
   const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
-  const {general} = useSelector(state => state.general);
+  const {allowNavigation} = useSelector(state => state.general);
   const [loading, setLoading] = useState(false);
   const [balance, setBalance] = useState({
     CASH: 0,
@@ -45,11 +46,30 @@ const useHomeViewModel = ({navigation}) => {
       setLoading(false);
     }
   };
+
+  const fetchSalesOfficer = async () => {
+    try {
+      let apiData = {
+        'sap-client': CLIENT,
+        $format: 'json',
+        $filter: `DIST eq '${user?.SDIST}'`,
+      };
+      const res = await get(endpoints.account.getSaleOfficerEmail, apiData);
+      if (res?.d) {
+        dispatch(
+          setUser({...user, SALE_OFFICER_EMAIL: res?.d?.results[0]?.EMAIL}),
+        );
+      }
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
   useFocusEffect(
     useCallback(() => {
       getNotificationDetails();
       getBalances();
       fetchPermissions(dispatch);
+      fetchSalesOfficer();
     }, []),
   );
 
@@ -79,8 +99,20 @@ const useHomeViewModel = ({navigation}) => {
       console.log('Error', e);
     }
   };
-
-  const onPressIconButton = route => navigation.navigate(route);
+  const onPressIconButton = route => {
+    if (route == 'CreateSaleOrder') {
+      if (allowNavigation?.SoReq?.toLowerCase() == 'x') {
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: 'Sale order request is currently blocked by FFC',
+          }),
+        );
+        return;
+      }
+    }
+    navigation.navigate(route);
+  };
 
   const ccdMenu = [
     {
@@ -159,6 +191,7 @@ const useHomeViewModel = ({navigation}) => {
       loading,
       notificationCount,
       ccdMenu,
+      allowNavigation,
     },
     functions: {
       onPressMenu,

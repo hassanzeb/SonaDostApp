@@ -55,6 +55,19 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
     setShowModal(true);
   };
 
+  const sendEmail = async (dealer, type, reqId) => {
+    let apiData = {
+      Dealer: dealer,
+      Type: type,
+      Reqid: reqId,
+    };
+    console.log(apiData);
+    try {
+      await post(endpoints.sales.sorEmail, apiData);
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
   const onPressNo = () => setShowModal(false);
   const fetchIssingStores = async () => {
     try {
@@ -136,6 +149,7 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       if (res?.d?.Msg === 'Sales Order Request Updated Successfully') {
         setMessage(res?.d?.Msg);
         setShowSuccessModal(true);
+        sendEmail(requestData?.Customer, 'U', requestData?.ReqId);
         return;
       }
       throw new Error(res?.d?.Msg);

@@ -3,11 +3,14 @@ import {useCallback, useEffect, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {universalSearch} from '../utils';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useSalesOrderRequestViewModel = ({navigation}) => {
+  const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
+  const {allowNavigation} = useSelector(state => state.general);
   const [remarksDetails, setRemarksDetails] = useState('');
   const [showRemarksModal, setShowRemarksModal] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -80,7 +83,18 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     setSearch(null);
     getSalesOrderRequests(tab);
   };
-  const onPressOrderNow = item => navigation.navigate('OrderSummary', item);
+  const onPressOrderNow = item => {
+    if (allowNavigation?.So?.toLowerCase() == 'x') {
+      dispatch(
+        setErrorModal({
+          show: true,
+          message: 'Sale order creation has been blocked by FFC',
+        }),
+      );
+      return;
+    }
+    navigation.navigate('OrderSummary', item);
+  };
   const onPressRemarks = item => {
     setRemarksDetails(item?.Remarks);
     setShowRemarksModal(true);

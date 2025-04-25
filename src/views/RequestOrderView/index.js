@@ -11,7 +11,7 @@ import {
   TransportView,
   StepNavigationButtonView,
 } from './components';
-import {LoadingModal, SuccessModal} from '../../components';
+import {ConfimrationModal, LoadingModal, SuccessModal} from '../../components';
 import {truncate} from '../../utils';
 const RequestOrderView = ({
   orderDetails,
@@ -187,6 +187,7 @@ const RequestOrderView = ({
             trasnportModeLoading
           }
         />
+        <ConfimrationModal />
       </ScrollView>
       {showNavButton && (
         <StepNavigationButtonView

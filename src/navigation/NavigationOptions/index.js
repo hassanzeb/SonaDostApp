@@ -12,8 +12,8 @@ import {COLORS} from '../../theme/colors';
 import {DMSansSemiBold, NotoNastaliqSemiBold} from '../../components';
 import moment from 'moment';
 import LinearGradient from 'react-native-linear-gradient';
-import {useDispatch} from 'react-redux';
-import {setModalState} from '../../redux/generalSlice';
+import {useDispatch, useSelector} from 'react-redux';
+import {setErrorModal, setModalState} from '../../redux/generalSlice';
 import {CommonActions} from '@react-navigation/native';
 
 const englishTitles = {
@@ -150,6 +150,8 @@ const returnTitle = props => {
 const CustomHeader = props => {
   const dispatch = useDispatch();
 
+  const {allowNavigation} = useSelector(state => state.general);
+
   if (props?.route?.name == 'Home') {
     return (
       <View style={styles.homeHeaderContainer}>
@@ -211,6 +213,15 @@ const CustomHeader = props => {
             colors={COLORS.gradientButton}>
             <TouchableOpacity
               onPress={() => {
+                if (allowNavigation?.TopUp?.toLowerCase() == 'x') {
+                  dispatch(
+                    setErrorModal({
+                      show: true,
+                      message: 'Topup request currently blocked by FFC',
+                    }),
+                  );
+                  return;
+                }
                 dispatch(setModalState({type: 'topup', show: true}));
               }}
               style={styles.inherit}>

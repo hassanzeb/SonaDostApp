@@ -277,6 +277,20 @@ const useRequestOrderModel = ({navigation}) => {
   };
 
   const handleCancelOrder = () => navigation.pop();
+
+  const sendEmail = async _orderResponce => {
+    let apiData = {
+      Dealer: user?.CUSTCODE,
+      Type: 'SOR',
+      Reqid: _orderResponce?.ReqId,
+      SOEmail: user?.SALE_OFFICER_EMAIL,
+    };
+    try {
+      await post(endpoints.sales.sorEmail, apiData);
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
   const handleSubmit = async () => {
     let apiData = {
       Product: orderDetails['2.1']?.product?.Material,
@@ -305,13 +319,13 @@ const useRequestOrderModel = ({navigation}) => {
     if (orderDetails['4.1']?.remarks) {
       apiData.Remarks = orderDetails['4.1'].remarks;
     }
-    console.log(apiData);
     try {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
       if (res?.d?.Msg === 'Sales Order Request Created Successfully') {
         setShowSuccessModal(true);
         setOrderResponce(res?.d);
+        sendEmail(res?.d);
         return;
       }
       throw new Error(res?.d?.Msg);

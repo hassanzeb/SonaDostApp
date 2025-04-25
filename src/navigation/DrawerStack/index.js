@@ -31,7 +31,7 @@ import SalesOfficerStack from '../SalesOfficerStack';
 import {setBiometrics, setUser} from '../../redux/authSlice';
 import {Fragment, useMemo, useState} from 'react';
 import ReactNativeBiometrics from 'react-native-biometrics';
-import {setErrorModal} from '../../redux/generalSlice';
+import {setAllowNavigation, setErrorModal} from '../../redux/generalSlice';
 const DrawerStack = () => {
   const [showModal, setShowModal] = useState(false);
   const [localSelection, setLocalSelection] = useState(null);
@@ -47,8 +47,6 @@ const DrawerStack = () => {
     setShowModal(false);
     onPressValue();
   };
-
-  console.log(biometrics?.isBiometric);
 
   const onPressValue = async () => {
     try {
@@ -66,7 +64,7 @@ const DrawerStack = () => {
           if (!available) {
             throw new Error('No Sensor Available!');
           }
-          await rnBiometrics.createKeys({allowDeviceCredentials: true});
+          await rnBiometrics.createKeys();
           if (biometrics?.id && biometrics?.password) {
             dispatch(setBiometrics({...biometrics, isBiometric: true}));
           } else {
@@ -297,6 +295,10 @@ const DrawerStack = () => {
           </TouchableOpacity>
         </View>
         <View style={styles.marginLeft}>
+          <DMSansSemiBold
+            style={[styles.dealerName, {fontSize: vh * 1.7}]}
+            name={user?.NAME}
+          />
           {user?.type !== 'DEALER' && (
             <DMSansMedium
               style={[
@@ -312,10 +314,6 @@ const DrawerStack = () => {
               name={`Dealer Code:${user?.CUSTCODE ?? '--'}`}
             />
           )}
-          <DMSansSemiBold
-            style={[styles.dealerName, {fontSize: vh * 1.7}]}
-            name={user?.NAME}
-          />
         </View>
 
         <ScrollView
@@ -327,6 +325,13 @@ const DrawerStack = () => {
                 onPress={() => {
                   if (route?.id == 13) {
                     dispatch(setUser(null));
+                    dispatch(
+                      setAllowNavigation({
+                        So: null,
+                        SoReq: null,
+                        TopUp: null,
+                      }),
+                    );
                     return;
                   }
                   if (route?.url) {

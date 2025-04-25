@@ -93,12 +93,12 @@ const fetchPermissions = async dispatch => {
       $format: 'json',
     };
     const res = await get(endpoints.account.permissions, apiData);
-    if (res?.d) {
+    if (res?.d?.results?.length > 0) {
       dispatch(
         setAllowNavigation({
-          topup: res?.d?.topup,
-          orderRequest: res?.d?.topup,
-          orderGeneration: res?.d?.topup,
+          So: res?.d?.results[0]?.So,
+          SoReq: res?.d?.results[0]?.SoReq,
+          TopUp: res?.d?.results[0]?.TopUp,
         }),
       );
     }

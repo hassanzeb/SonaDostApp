@@ -24,6 +24,7 @@ const endpoints = {
     createOrder: 'ZIX_SO_SRV/SALESORDERSet',
     getPaymentTerms: 'ZIX_PAYMENT_TERMS_SRV/GetPaytermSet',
     checkPlanTransportOption: 'ZIX_PLANT_OC_DEALER_SRV/GETOCSet',
+    sorEmail: 'ZIX_NOTIFICATIONS_SRV/SENDSet',
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
@@ -33,7 +34,8 @@ const endpoints = {
     issuingStore: 'ZWHCAPN_SRV/ZWhCap',
     verifyDealer: 'ZSDADEALVERIF_SRV/ZSDADealVerif',
     generateOtp: 'ZIX_APP_AUTHENTICATE_SRV/OTPSet',
-    permissions: 'ZIX_APP_AUTHENTICATE_SRV/PermissionSet',
+    permissions: 'ZIX_BLOCK_SRV/GETBLOCKSet',
+    getSaleOfficerEmail: 'ZCONTACTS_SRV/ZSDAContact1',
     getSaleOfficerBasedOnId: id => `ZCONTACTS_SRV/ZSDAContact1('${id}')`,
   },
   invoice: {

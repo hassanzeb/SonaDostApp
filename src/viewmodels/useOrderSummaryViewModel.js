@@ -3,12 +3,14 @@ import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {cleanNumber, formatCurrency, showToast} from '../utils';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {setErrorModal} from '../redux/generalSlice';
 import {COLORS} from '../theme/colors';
 import Clipboard from '@react-native-clipboard/clipboard';
+import moment from 'moment';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
+  const {user} = useSelector(state => state.auth);
   const item = route?.params || {};
   const dispatch = useDispatch();
   const [showSuccessModal, setShowSuccessModal] = useState(false);
@@ -45,6 +47,21 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       getFis();
     }, []),
   );
+
+  const sendEmail = async saleOrderNumber => {
+    let apiData = {
+      Dealer: user?.CUSTCODE,
+      Type: 'SOC',
+      SO: saleOrderNumber,
+      SOEmail: user?.SALE_OFFICER_EMAIL,
+    };
+    console.log(apiData);
+    try {
+      await post(endpoints.sales.sorEmail, apiData);
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
 
   const changedFields =
     typeof item?.ChangedObjects === 'string'
@@ -159,7 +176,12 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
         value: item?.PaymentMode === '03' ? 'DCF' : _item?.PaymentMode ?? '--',
       },
       {label: 'Instrument Number:', value: _item?.FI_No ?? '--'},
-      {label: 'Doc Date:', value: _item?.EnteredOn},
+      {
+        label: 'Doc Date:',
+        value: _item?.EnteredOn
+          ? moment(_item?.EnteredOn).format('DD/MM/YYYY')
+          : '--',
+      },
       {
         label: 'Amount:',
         value: _item?.Amount
@@ -285,6 +307,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
         if (hasCreated) {
           setMessage(res?.d?.RETURNSet?.results[index]?.Msg);
           setShowSuccessModal(true);
+          sendEmail(res?.d?.RETURNSet?.results[index]?.SO);
           return;
         }
         setShowMessagesModal(true);

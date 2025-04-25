@@ -7,9 +7,9 @@ const initalState = {
   errorMessage: null,
   balances: null,
   allowNavigation: {
-    topup: true,
-    orderRequest: true,
-    orderGeneration: true,
+    So: null,
+    SoReq: null,
+    TopUp: null,
   },
 };
 export const generalSlice = createSlice({
@@ -32,9 +32,8 @@ export const generalSlice = createSlice({
     setBalances: (state, {payload}) => {
       state.balances = payload;
     },
-    setAllowNavigation: (state, payload) => {
+    setAllowNavigation: (state, {payload}) => {
       state.allowNavigation = {
-        ...state.allowNavigation,
         ...payload,
       };
     },

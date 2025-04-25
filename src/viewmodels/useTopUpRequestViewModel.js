@@ -1,5 +1,5 @@
 import {useDispatch, useSelector} from 'react-redux';
-import {setModalState} from '../redux/generalSlice';
+import {setErrorModal, setModalState} from '../redux/generalSlice';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
@@ -50,7 +50,7 @@ const useTopUpRequestViewModel = () => {
 
   const copyToClipboard = () => {
     Clipboard.setString(billId);
-    showToast({type: 'success', message: 'Device ID copied to clipboard'});
+    showToast({type: 'success', message: '1 Bill ID copied to clipboard'});
   };
 
   const handleTopUpRequest = async () => {
@@ -66,15 +66,17 @@ const useTopUpRequestViewModel = () => {
 
         setLoading(true);
         let res = await post(endpoints.topup.createNewTopUp, data);
-        if (res?.d) {
-          setBillId(res?.d?.Reqid);
+        if (res?.d?.Msg !== 'Record created Successfully.') {
           dispatch(setModalState({type: 'topup', show: false}));
-          resetStates();
-          dispatch(setModalState({type: 'topupsuccessModal', show: true}));
+          throw new Error(res?.d?.Msg);
         }
+        setBillId(res?.d?.Reqid);
+        dispatch(setModalState({type: 'topup', show: false}));
+        resetStates();
+        dispatch(setModalState({type: 'topupsuccessModal', show: true}));
       }
     } catch (e) {
-      console.log('Error', e);
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setLoading(false);
     }

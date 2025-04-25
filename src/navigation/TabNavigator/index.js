@@ -29,17 +29,14 @@ const Tabs = () => {
 
           tabBarIcon: ({focused}) => (
             <Image
-              style={[
-                styles.tabBarIcon,
-                focused && {tintColor: COLORS.primary, height: vh * 3.6},
-              ]}
+              style={[styles.tabBarIcon, focused && {height: vh * 3.6}]}
               source={tabIcons.dashboard}
             />
           ),
 
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
-            color: COLORS.black,
+            color: COLORS.white,
             top: vh,
             fontFamily: fonts.DMSans.bold,
           },
@@ -53,17 +50,14 @@ const Tabs = () => {
 
           tabBarIcon: ({focused}) => (
             <Image
-              style={[
-                styles.tabBarIcon,
-                focused && {tintColor: COLORS.primary, height: vh * 3.6},
-              ]}
+              style={[styles.tabBarIcon, focused && {height: vh * 3.6}]}
               source={icons.dealerName}
             />
           ),
 
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
-            color: COLORS.black,
+            color: COLORS.white,
             top: vh,
 
             fontFamily: fonts.DMSans.bold,
@@ -93,16 +87,13 @@ const Tabs = () => {
           tabBarLabel: 'Fertilizers',
           tabBarIcon: ({focused}) => (
             <Image
-              style={[
-                styles.tabBarIcon,
-                focused && {tintColor: COLORS.primary, height: vh * 3.6},
-              ]}
+              style={[styles.tabBarIcon, focused && {height: vh * 3.6}]}
               source={tabIcons.fertilizers}
             />
           ),
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
-            color: COLORS.black,
+            color: COLORS.white,
             top: vh,
             fontFamily: fonts.DMSans.bold,
           },
@@ -116,16 +107,13 @@ const Tabs = () => {
 
           tabBarIcon: ({focused}) => (
             <Image
-              style={[
-                styles.tabBarIcon,
-                focused && {tintColor: COLORS.primary, height: vh * 3.6},
-              ]}
+              style={[styles.tabBarIcon, focused && {height: vh * 3.6}]}
               source={tabIcons.help}
             />
           ),
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
-            color: COLORS.black,
+            color: COLORS.white,
             top: vh,
 
             fontFamily: fonts.DMSans.bold,
@@ -141,7 +129,7 @@ export default Tabs;
 
 const styles = StyleSheet.create({
   tabBarStyle: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.homeHeaderColor,
     height: vh * 10,
     borderWidth: 0,
     borderTopLeftRadius: vw * 6,
@@ -149,6 +137,7 @@ const styles = StyleSheet.create({
   },
 
   tabBarIcon: {
+    tintColor: COLORS.white,
     marginTop: vh,
     height: vh * 2.5,
     width: vw * 10,

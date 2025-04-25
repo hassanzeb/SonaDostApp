@@ -45,6 +45,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       Quantity: data?.Quantity,
       Status: data?.Status,
       Remarks: data?.Remarks,
+      ChangedObjects: data?.ChangedObjects,
     };
     if (data?.Location === '01') {
       delete apiData.Store;
@@ -61,6 +62,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       if (res?.d?.Msg === 'Sales Order Request Updated Successfully') {
         setMessage(res?.d?.Msg);
         setShowModal(true);
+        sendEmail(data?.Customer, 'U', data?.ReqId);
         return;
       }
       throw new Error(res?.d?.Msg);
@@ -131,6 +133,20 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     }
   };
 
+  const sendEmail = async (dealer, type, reqId) => {
+    let apiData = {
+      Dealer: dealer,
+      Type: type,
+      Reqid: reqId,
+    };
+    console.log(apiData);
+    try {
+      await post(endpoints.sales.sorEmail, apiData);
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
+
   const onPressApproveReject = async () => {
     try {
       let apiData = {
@@ -144,6 +160,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
         Store: data?.Store,
         Quantity: data?.Quantity,
         Status: confirmationModal?.status,
+        ChangedObjects: data?.ChangedObjects,
       };
       if (data?.Remarks) {
         apiData.Remarks = data?.Remarks;
@@ -162,6 +179,11 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       ) {
         setMessage(res?.d?.Msg);
         setShowModal(true);
+        sendEmail(
+          data?.Customer,
+          confirmationModal?.status == '02' ? 'A' : 'R',
+          data?.ReqId,
+        );
         return;
       }
       throw new Error(res?.d?.Msg);
