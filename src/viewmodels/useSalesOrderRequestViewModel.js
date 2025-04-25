@@ -4,6 +4,7 @@ import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {useSelector} from 'react-redux';
+import {universalSearch} from '../utils';
 
 const useSalesOrderRequestViewModel = ({navigation}) => {
   const {user} = useSelector(state => state.auth);
@@ -13,6 +14,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   const [selectedStatus, setSelectedStatus] = useState('Approved');
   const [data, setData] = useState([]);
   const [search, setSearch] = useState(null);
+  const [filterData, setFilterData] = useState([]);
   const tabs = ['Approved', 'Pending', 'Rejected'];
   const getSalesOrderRequests = async (tab, searchFilter) => {
     try {
@@ -51,19 +53,25 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   );
 
   useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      if (search !== null) {
+    if (search !== null) {
+      setLoading(true);
+      const delayDebounceFn = setTimeout(() => {
         if (search === '') {
-          getSalesOrderRequests(selectedStatus);
+          setFilterData([]);
         } else {
-          getSalesOrderRequests(selectedStatus, {
-            $filter: `ReqId like '${search}' `,
-            $format: 'json',
-          });
+          let searchData = universalSearch(
+            search,
+            ['ReqId', 'CustomerDesc', 'ProductDesc'],
+            data,
+          );
+          setFilterData(searchData);
         }
-      }
-    }, 1000);
-    return () => clearTimeout(delayDebounceFn);
+        setLoading(false);
+      }, 1000);
+      return () => {
+        clearTimeout(delayDebounceFn);
+      };
+    }
   }, [search]);
 
   const onSelectTab = tab => {
@@ -88,6 +96,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
       loading,
       tabs,
       search,
+      filterData,
     },
     functions: {
       onPressOrderNow,

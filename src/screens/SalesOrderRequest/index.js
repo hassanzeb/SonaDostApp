@@ -12,6 +12,7 @@ const SalesOrderRequest = ({navigation}) => {
     loading,
     tabs,
     search,
+    filterData,
   } = states;
   const {
     onPressOrderNow,
@@ -34,6 +35,7 @@ const SalesOrderRequest = ({navigation}) => {
       tabs={tabs}
       search={search}
       setSearch={setSearch}
+      filterData={filterData}
     />
   );
 };

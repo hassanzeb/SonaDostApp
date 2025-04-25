@@ -29,6 +29,7 @@ const SalesOrderRequestView = ({
   tabs,
   search,
   setSearch,
+  filterData,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -96,13 +97,13 @@ const SalesOrderRequestView = ({
           onChangeText={setSearch}
           value={search}
           setIcon={icons.searchIcon}
-          placeholder="Search Sales Order Request"
+          placeholder="Search"
           containerStyle={styles.search}
         />
         {!loading && data?.length > 0 && (
           <DMSansBold
             style={styles.totalCount}
-            name={`Total Count : ${data?.length}`}
+            name={`Total Count : ${search ? filterData?.length : data?.length}`}
           />
         )}
       </View>
@@ -126,7 +127,7 @@ const SalesOrderRequestView = ({
       </View>
       <FlatList
         key="saleOrderRequestList"
-        data={data}
+        data={search ? filterData : data}
         showsVerticalScrollIndicator={false}
         ListFooterComponent={loading && Loading}
         keyExtractor={(item, index) => index.toString()}

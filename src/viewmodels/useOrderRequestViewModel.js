@@ -35,9 +35,9 @@ const useOrderRequestViewModel = ({navigation, route}) => {
   };
 
   useEffect(() => {
-    setLoading(true);
-    const delayDebounceFn = setTimeout(() => {
-      if (search !== null) {
+    if (search !== null) {
+      setLoading(true);
+      const delayDebounceFn = setTimeout(() => {
         if (search === '') {
           setFilterData([]);
         } else {
@@ -48,13 +48,12 @@ const useOrderRequestViewModel = ({navigation, route}) => {
           );
           setFilterData(searchData);
         }
-      }
-      setLoading(false);
-    }, 1000);
-
-    return () => {
-      clearTimeout(delayDebounceFn);
-    };
+        setLoading(false);
+      }, 1000);
+      return () => {
+        clearTimeout(delayDebounceFn);
+      };
+    }
   }, [search]);
 
   useFocusEffect(
