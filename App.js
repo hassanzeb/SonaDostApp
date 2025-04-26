@@ -7,23 +7,24 @@ import {PersistGate} from 'redux-persist/integration/react';
 import MainStack from './src/navigation/MainStack';
 import Toast from 'react-native-toast-message';
 import {ErrorModal} from './src/components';
+import {vh} from './src/theme/dimenstion';
 
 const App = () => {
   return (
     <Provider store={store}>
       <PersistGate persistor={persistor} loading={null}>
-        <SafeAreaView style={styles.container}>
-          <NavigationContainer>
+        <NavigationContainer>
+          <SafeAreaView style={styles.container}>
             <StatusBar
-              barStyle={'light-content'}
               translucent
-              backgroundColor={'transparent'}
+              backgroundColor="transparent"
+              barStyle="dark-content"
             />
             <MainStack />
             <Toast />
             <ErrorModal />
-          </NavigationContainer>
-        </SafeAreaView>
+          </SafeAreaView>
+        </NavigationContainer>
       </PersistGate>
     </Provider>
   );
@@ -34,5 +35,6 @@ export default App;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: vh * 10,
   },
 });

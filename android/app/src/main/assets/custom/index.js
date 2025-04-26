@@ -4,19 +4,19 @@ export const fonts = {
   DMSans: {
     bold: Platform.select({
       android: 'DMSans_18pt-Bold',
-      ios: 'DMSans_18pt-Bold',
+      ios: 'DMSans18pt-Bold',
     }),
     regular: Platform.select({
       android: 'DMSans_18pt-Regular',
-      ios: 'DMSans_18pt-Regular',
+      ios: 'DMSans18pt-Regular',
     }),
     medium: Platform.select({
       android: 'DMSans_18pt-Medium',
-      ios: 'DMSans_18pt-Medium',
+      ios: 'DMSans18pt-Medium',
     }),
     semibold: Platform.select({
       android: 'DMSans_18pt-SemiBold',
-      ios: 'DMSans_18pt-SemiBold',
+      ios: 'DMSans18pt-SemiBold',
     }),
   },
   NotoNastaliqUrdu: {

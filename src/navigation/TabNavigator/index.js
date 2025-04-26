@@ -131,9 +131,9 @@ const styles = StyleSheet.create({
   tabBarStyle: {
     backgroundColor: COLORS.homeHeaderColor,
     height: vh * 10,
+    paddingTop: vh * 0.5,
     borderWidth: 0,
-    borderTopLeftRadius: vw * 6,
-    borderTopRightRadius: vw * 6,
+    borderRadius: vw * 5,
   },
 
   tabBarIcon: {
