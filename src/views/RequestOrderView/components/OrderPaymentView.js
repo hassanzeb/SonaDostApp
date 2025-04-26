@@ -32,7 +32,7 @@ const OrderPaymentView = ({
           }
         }}
       />
-      {tempData && tempData?.orderType?.value !== 'Cash' && (
+      {tempData && tempData?.orderType?.value == 'Credit' && (
         <ValuePicker
           onSelectValue={e => {
             setTempData({...tempData, paymentTerms: e});

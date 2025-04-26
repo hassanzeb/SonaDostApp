@@ -17,6 +17,9 @@ const styles = StyleSheet.create({
     height: vh * 6.5,
     alignSelf: 'center',
   },
+  bold: {
+    fontFamily: fonts.DMSans.bold,
+  },
 });
 
 export default styles;

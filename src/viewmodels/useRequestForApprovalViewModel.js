@@ -9,6 +9,7 @@ import moment from 'moment';
 import {COLORS} from '../theme/colors';
 
 const useRequestForApprovalViewModel = ({route, navigation}) => {
+  const {allowNavigation} = useSelector(state => state.general);
   const {user} = useSelector(state => state.auth);
   const dispatch = useDispatch();
   const navigate = useNavigation();
@@ -149,6 +150,9 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
 
   const onPressApproveReject = async () => {
     try {
+      if (allowNavigation?.So?.toLowerCase() == 'x') {
+        throw new Error('Sale Order Creation has been blocked by FFC');
+      }
       let apiData = {
         ReqId: data?.ReqId,
         Product: data?.Product,

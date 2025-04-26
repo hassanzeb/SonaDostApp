@@ -37,6 +37,7 @@ const SingleRequestView = ({
   removeLastRow,
   lastRowLeftTitleStyle,
   lastRowRightIconStyle,
+  lastLeftTitleStyle,
   date,
 }) => {
   return (
@@ -157,7 +158,7 @@ const SingleRequestView = ({
       <View style={styles.row}>
         <View style={styles.simpleRow}>
           <DMSansMedium
-            style={styles.lastRowLeftTitle}
+            style={[styles.lastRowLeftTitle, lastLeftTitleStyle]}
             name={lastRowLeftTitle}
           />
           <DMSansBold

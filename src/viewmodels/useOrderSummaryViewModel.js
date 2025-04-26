@@ -288,7 +288,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       if (item?.PaymentMode !== '01') {
         apiData.FIDSet = selectedFis;
       }
-      if (item?.PaymentMode !== '01') {
+      if (item?.PaymentMode == '02') {
         apiData.PayTerm = item?.PayTerm;
       }
       setCreateOrderLoading(true);

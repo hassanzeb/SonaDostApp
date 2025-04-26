@@ -213,7 +213,7 @@ const CustomHeader = props => {
             colors={COLORS.gradientButton}>
             <TouchableOpacity
               onPress={() => {
-                if (allowNavigation?.TopUp?.toLowerCase() == 'x') {
+                if (allowNavigation?.TopUp?.toLowerCase() === 'x') {
                   dispatch(
                     setErrorModal({
                       show: true,
@@ -262,7 +262,6 @@ const styles = StyleSheet.create({
     paddingTop: vh * 2,
     backgroundColor: COLORS.homeHeaderColor,
   },
-
   backViewContainer: {
     width: vw * 15,
     borderRadius: vw * 5,

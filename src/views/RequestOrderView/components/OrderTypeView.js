@@ -3,6 +3,7 @@ import React from 'react';
 import {COLORS} from '../../../theme/colors';
 import {vh, vw} from '../../../theme/dimenstion';
 import OrderDetailView from './OrderDetailView';
+import {DMSansBold} from '../../../components';
 
 const OrderTypeView = ({
   orderDetails,
@@ -18,6 +19,18 @@ const OrderTypeView = ({
           style={styles.image}
         />
       </View>
+      <DMSansBold style={styles.disclaimerText} name={'Disclaimer'} />
+      <DMSansBold
+        style={styles.disclaimerPoints}
+        name={
+          '1.THIS ORDER IS SUBJECT TO AVAILABILITY OF PRODUCT AND TRANSPORT.'
+        }
+      />
+      <DMSansBold
+        style={styles.disclaimerPoints}
+        name={'2.THIS ORDER IS SUBJECT TO ANY PRICE CHANGE'}
+      />
+
       <OrderDetailView
         expandedOrder={expandedOrder}
         toggleAccordion={toggleAccordion}
@@ -30,7 +43,9 @@ const OrderTypeView = ({
 export default OrderTypeView;
 
 const styles = StyleSheet.create({
-  container: {gap: vh * 2.5},
+  container: {
+    marginTop: vh,
+  },
   imageContainer: {
     backgroundColor: COLORS.grey,
     height: vh * 25,
@@ -61,5 +76,16 @@ const styles = StyleSheet.create({
     height: vh * 15,
     fontSize: vw * 4,
     flexWrap: 'wrap',
+  },
+  disclaimerText: {
+    marginVertical: vh,
+    textAlign: 'left',
+    fontSize: vw * 4,
+  },
+  disclaimerPoints: {
+    marginVertical: vh,
+    fontSize: vw * 3.2,
+    color: COLORS.rejected,
+    textAlign: 'left',
   },
 });

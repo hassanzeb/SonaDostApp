@@ -1,12 +1,14 @@
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {icons} from '../assets';
 import {COLORS} from '../theme/colors';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {useCallback, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
+import {setAllowNavigation} from '../redux/generalSlice';
 
 const useSalesOfficerDashboardViewModel = () => {
+  const dispatch = useDispatch();
   const navigation = useNavigation();
   const {user} = useSelector(state => state?.auth);
   const [countObject, setCountObject] = useState({});
@@ -26,6 +28,26 @@ const useSalesOfficerDashboardViewModel = () => {
       };
       const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
       return res?.d?.results;
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
+
+  const fetchPermissions = async dispatch => {
+    try {
+      let apiData = {
+        $format: 'json',
+      };
+      const res = await get(endpoints.account.permissions, apiData);
+      if (res?.d?.results?.length > 0) {
+        dispatch(
+          setAllowNavigation({
+            So: res?.d?.results[0]?.So,
+            SoReq: res?.d?.results[0]?.SoReq,
+            TopUp: res?.d?.results[0]?.TopUp,
+          }),
+        );
+      }
     } catch (e) {
       console.log('Error', e);
     }
@@ -105,17 +127,20 @@ const useSalesOfficerDashboardViewModel = () => {
   useFocusEffect(
     useCallback(() => {
       getSaleOfficerTarget();
+      fetchPermissions(dispatch);
       setLoading(true);
       Promise.all([
         getSalesOrderRequest('01'),
         getSalesOrderRequest('02'),
         getSalesOrderRequest('03'),
+        getSalesOrderRequest('05'),
       ])
         .then(data => {
           setCountObject({
             '01': data[0]?.length ?? '0',
             '02': data[1]?.length ?? '0',
             '03': data[2]?.length ?? '0',
+            '05': data[3]?.length ?? '0',
           });
           setNewOrderData(
             mergeDuplicateLabels(

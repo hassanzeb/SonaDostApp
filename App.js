@@ -15,7 +15,7 @@ const App = () => {
         <SafeAreaView style={styles.container}>
           <NavigationContainer>
             <StatusBar
-              barStyle={'lightF-content'}
+              barStyle={'light-content'}
               translucent
               backgroundColor={'transparent'}
             />

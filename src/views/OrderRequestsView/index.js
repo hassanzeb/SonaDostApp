@@ -48,6 +48,7 @@ const OrderRequestsView = ({
       rightTitle={'Amount'}
       rightTitleValue={item?.Price ? formatCurrency(item?.Price) : '--'}
       lastRowLeftTitle={`Product: ${item?.ProductDesc}`}
+      lastLeftTitleStyle={styles.bold}
       topButtonColor={
         status === '02'
           ? COLORS.approvedButtonGradient

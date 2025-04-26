@@ -187,7 +187,6 @@ const RequestOrderView = ({
             trasnportModeLoading
           }
         />
-        <ConfimrationModal />
       </ScrollView>
       {showNavButton && (
         <StepNavigationButtonView

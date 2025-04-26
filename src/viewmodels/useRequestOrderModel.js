@@ -147,7 +147,7 @@ const useRequestOrderModel = ({navigation}) => {
       Location: orderDetails['3.1']?.location?.value === 'Plant' ? '01' : '02',
       Quantity: orderDetails['2.2']?.quantity?.toString(),
     };
-    if (orderDetails['1.1']?.orderType?.orderType?.value !== 'Cash') {
+    if (orderDetails['1.1']?.orderType?.orderType?.value == 'Credit') {
       apiData.PayTerm = orderDetails['1.1']?.orderType?.paymentTerms?.value;
     }
     if (deliveryType) {
@@ -157,7 +157,6 @@ const useRequestOrderModel = ({navigation}) => {
     if (issuingStore) {
       apiData.Store = issuingStore?.value;
     }
-    console.log('apiData', apiData);
     try {
       setPriceLoading(true);
       const res = await post(endpoints.order.getOrderPrice, apiData);
@@ -411,7 +410,7 @@ const useRequestOrderModel = ({navigation}) => {
       );
       return;
     }
-    if (tempData?.orderType?.value !== 'Cash') {
+    if (tempData?.orderType?.value == 'Credit') {
       if (!tempData?.paymentTerms?.value) {
         dispatch(
           setErrorModal({show: true, message: 'Please Select Payment Term'}),
