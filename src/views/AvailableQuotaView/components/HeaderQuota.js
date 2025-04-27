@@ -1,18 +1,12 @@
 import React from 'react';
 import PieChart from 'react-native-pie-chart';
-import {
-  DMSansBold,
-  DMSansMedium,
-  DMSansRegular,
-  DMSansSemiBold,
-} from '../../../components';
+import {DMSansBold, DMSansRegular, DMSansSemiBold} from '../../../components';
 import {View} from 'react-native';
 import styles from '../styles';
 
 const HeaderQuota = ({
   dealerName,
   dealerId,
-  location,
   total,
   available,
   series,
@@ -27,11 +21,6 @@ const HeaderQuota = ({
           name={`${dealerName} (${dealerId})`}
         />
       </View>
-
-      {/* <View style={styles.row}>
-        <DMSansSemiBold style={styles.dealerName} name={'Location: '} />
-        <DMSansRegular style={styles.location} name={location} />
-      </View> */}
 
       <View style={styles.quotaContainer}>
         <View style={styles.chartBox}>
@@ -57,7 +46,7 @@ const HeaderQuota = ({
           />
           <DMSansBold
             style={styles.chartInside}
-            name={`Available ${available} MT`}
+            name={`Available ${available && available?.toFixed(1)} MT`}
           />
         </View>
       </View>

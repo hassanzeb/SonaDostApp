@@ -173,7 +173,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     const details = [
       {
         label: 'FI Type:',
-        value: item?.PaymentMode === '03' ? 'DCF' : _item?.PaymentMode ?? '--',
+        value: item?.FI_Type ?? '--',
       },
       {label: 'Instrument Number:', value: _item?.FI_No ?? '--'},
       {

@@ -3,7 +3,6 @@ import {View} from 'react-native';
 import {PieChart} from 'react-native-gifted-charts';
 import {DMSansBold, DMSansMedium} from '../../../components';
 import styles from '../styles';
-import {COLORS} from '../../../theme/colors';
 
 const SalesPieChart = ({salesPieData}) => {
   return (
@@ -20,7 +19,7 @@ const SalesPieChart = ({salesPieData}) => {
       </View>
 
       <View style={styles.legendContainer}>
-        {salesPieData.map((item, index) => (
+        {salesPieData?.map((item, index) => (
           <View key={index} style={styles.legendItem}>
             <View style={[styles.legendColor, {backgroundColor: item.color}]} />
             <DMSansMedium style={styles.legendText} name={item.label} />

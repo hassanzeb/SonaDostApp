@@ -4,11 +4,11 @@ import useAvailableQuotaViewModel from '../../viewmodels/useAvailableQuotaViewMo
 
 const AvailableQuota = ({route}) => {
   const {states} = useAvailableQuotaViewModel({route});
-  const {data, series, seriesAvailable,loading} = states;
+  const {data, series, seriesAvailable, loading} = states;
 
   return (
     <AvailableQuotaView
-    loading={loading}
+      loading={loading}
       data={data}
       series={series}
       seriesAvailable={seriesAvailable}

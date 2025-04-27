@@ -48,7 +48,7 @@ const useOrderReportViewMdodel = () => {
             ? RNFetchBlob.fs.dirs.DownloadDir
             : RNFetchBlob.fs.dirs.DocumentDir;
         const filePath =
-          dir + `/PaySlip${Math.floor(Math.random() * 1000)}.pdf`;
+          dir + `/SaleOrder${Math.floor(Math.random() * 1000)}.pdf`;
         await RNFetchBlob.fs.writeFile(filePath, pdfData, 'base64');
         if (Platform.OS == 'android') {
           await RNFS.scanFile(filePath)

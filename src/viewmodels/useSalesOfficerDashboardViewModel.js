@@ -71,6 +71,7 @@ const useSalesOfficerDashboardViewModel = () => {
           totalAvaiable += parseFloat(quota?.Available);
           totalConsumed += parseFloat(quota?.Consumed);
         });
+        
         setSalesPieData([
           {value: totalConsumed, color: COLORS.PieConsumed, label: 'Consumed'},
           {value: totalAvaiable, color: COLORS.PieBalance, label: 'Balance'},

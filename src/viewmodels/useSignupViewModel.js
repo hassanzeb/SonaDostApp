@@ -108,7 +108,7 @@ const useSignupViewModel = () => {
   const heading = 'Signup';
   const subHeading =
     selectedRole === 'dealer'
-      ? 'Please enter your Id associated with your account to get started'
+      ? 'Please enter your ID associated with your account to get started'
       : 'Please enter your P.No to get started.';
 
   const urduText =
