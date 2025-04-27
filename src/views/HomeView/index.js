@@ -14,9 +14,7 @@ const HomeView = ({
   ccdMenu,
   onPressIconButton,
   onPressCardMenu,
-  allowNavigation,
 }) => {
-
   return (
     <View style={styles.container}>
       <View style={[styles.simpleRow, styles.justifyFlexEnd]}>

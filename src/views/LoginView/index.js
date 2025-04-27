@@ -1,5 +1,5 @@
 import React from 'react';
-import {icons} from '../../assets/index.js';
+import {icons, images} from '../../assets/index.js';
 import {
   AuthView,
   DMSansRegular,
@@ -65,14 +65,14 @@ const LoginView = ({
         showsVerticalScrollIndicator={false}>
         <View style={styles.subContainer}>
           <AuthView
-            icon={icons.login}
+            icon={images.sonaDost}
             renderView={renderView}
             heading={heading}
             subheading={subHeading}
             buttonText={buttonText}
-            showOnlyLogo={true}
             urduText={urduText}
             loading={loading}
+            showTintOnLogo={false}
             handlePress={onPressLogin}
           />
           <View style={styles.biometricContainer}>

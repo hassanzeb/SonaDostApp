@@ -24,9 +24,6 @@ const SalesOfficerDashboardView = ({
     <View showsVerticalScrollIndicator={false} style={styles.container}>
       <View style={[styles.row, styles.alignOnRight]}>
         <DMSansBold style={styles.nameHeading} name={user?.NAME ?? '--'} />
-        <TouchableOpacity onPress={onPressDrawer} style={styles.drawerView}>
-          <Image style={styles.drawerIcon} source={icons.drawerIcon} />
-        </TouchableOpacity>
       </View>
       <DMSansMedium
         style={styles.subHeading}

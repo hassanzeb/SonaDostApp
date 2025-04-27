@@ -19,16 +19,18 @@ const AuthView = ({
   onPressRole,
   selectedRole,
   showOnlyLogo = false,
+  showTintOnLogo = true,
 }) => {
   return (
     <View style={styles.container}>
-      {showOnlyLogo && <Image source={images.sonaDost} style={styles.logo} />}
       {typeof onPressBack === 'function' && (
         <View style={styles.navigation}>
           <TouchableOpacity style={styles.navButton} onPress={onPressBack}>
             <Image source={icons.authArrowBack} style={styles.arrow} />
           </TouchableOpacity>
-          <Image source={images.sonaDost} style={styles.logo} />
+          {showOnlyLogo && (
+            <Image source={images.sonaDost} style={styles.logo} />
+          )}
         </View>
       )}
       <View>
@@ -80,7 +82,10 @@ const AuthView = ({
             </TouchableOpacity>
           </View>
         )}
-        <Image style={styles.image} source={icon} />
+        <Image
+          style={[styles.image, showTintOnLogo && {tintColor: COLORS.white}]}
+          source={icon}
+        />
         <DMSansRegular name={heading} style={styles.title} />
         <DMSansRegular style={styles.text} name={subheading} />
         <NotoNastaliqRegular name={urduText} style={styles.urduHeader} />
@@ -106,6 +111,9 @@ const AuthView = ({
 export default AuthView;
 
 const styles = StyleSheet.create({
+  container: {
+    marginVertical: vh,
+  },
   navigation: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -148,8 +156,7 @@ const styles = StyleSheet.create({
     width: vw * 25,
     resizeMode: 'contain',
     alignSelf: 'center',
-    marginBottom: vh * 2,
-    tintColor: COLORS.white,
+    marginVertical: vh * 2,
   },
   buttonGradient: {
     width: vw * 92,

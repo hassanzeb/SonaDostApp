@@ -15,42 +15,43 @@ const ButtonMapping = ({
     <View style={styles.container}>
       {optionDetails?.length > 0 ? (
         optionDetails?.map((item, index) => (
-          <LinearGradient
-            key={index}
-            style={styles.subcontainer}
-            colors={
-              state?.value === item?.value
-                ? COLORS.orangeGradient
-                : [COLORS.white, COLORS.white]
-            }>
-            <TouchableOpacity
-              onPress={() => handleSelection(item)}
-              style={styles.button}>
-              {showIcon && (
-                <Image
+          <View key={index} style={styles.shadowContainer}>
+            <LinearGradient
+              style={styles.subcontainer}
+              colors={
+                state?.value === item?.value
+                  ? COLORS.orangeGradient
+                  : [COLORS.white, COLORS.white]
+              }>
+              <TouchableOpacity
+                onPress={() => handleSelection(item)}
+                style={styles.button}>
+                {showIcon && (
+                  <Image
+                    style={[
+                      styles.image,
+                      {
+                        tintColor:
+                          state?.value !== item?.value
+                            ? COLORS.orange
+                            : COLORS.white,
+                      },
+                    ]}
+                    source={item?.icon}
+                  />
+                )}
+                <DMSansSemiBold
                   style={[
-                    styles.image,
-                    {
-                      tintColor:
-                        state?.value !== item?.value
-                          ? COLORS.orange
-                          : COLORS.white,
+                    styles.text,
+                    state?.value === item?.value && {
+                      color: COLORS.white,
                     },
                   ]}
-                  source={item?.icon}
+                  name={item?.label}
                 />
-              )}
-              <DMSansSemiBold
-                style={[
-                  styles.text,
-                  state?.value === item?.value && {
-                    color: COLORS.white,
-                  },
-                ]}
-                name={item?.label}
-              />
-            </TouchableOpacity>
-          </LinearGradient>
+              </TouchableOpacity>
+            </LinearGradient>
+          </View>
         ))
       ) : (
         <NoData />
@@ -70,8 +71,7 @@ const styles = StyleSheet.create({
     marginBottom: vh * 2,
     rowGap: vh * 2,
   },
-  subcontainer: {
-    display: 'flex',
+  shadowContainer: {
     width: '45%',
     borderRadius: vw * 2,
     shadowColor: '#000000',
@@ -79,6 +79,11 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 5,
     elevation: 2,
+    backgroundColor: COLORS.white, // Helps iOS render shadow properly
+  },
+  subcontainer: {
+    borderRadius: vw * 2,
+    overflow: 'hidden', // Ensures gradient stays within rounded corners
   },
   button: {
     paddingVertical: vh * 2,

@@ -18,7 +18,6 @@ const SalesOfficerStack = () => {
       initialRouteName={'SalesOfficerDashboard'}
       screenOptions={NavigationOptions}>
       <Stack.Screen
-        options={{headerShown: false}}
         name="SalesOfficerDashboard"
         component={SalesOfficerDashboard}
       />

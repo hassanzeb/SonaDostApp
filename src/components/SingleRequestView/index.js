@@ -41,195 +41,197 @@ const SingleRequestView = ({
   date,
 }) => {
   return (
-    <LinearGradient
-      style={styles.container}
-      colors={[COLORS.summaryTopGradient, COLORS.white]}>
-      <View style={[styles.row, {alignItems: 'flex-start'}]}>
-        <View style={[styles.simpleRow, {width: '70%'}]}>
-          <View style={styles.circleView}>
-            <Image style={styles.iconInCircle} source={iconInCircleView} />
+    <View style={styles.shadowContainer}>
+      <LinearGradient
+        style={styles.container}
+        colors={[COLORS.summaryTopGradient, COLORS.white]}>
+        <View style={[styles.row, {alignItems: 'flex-start'}]}>
+          <View style={[styles.simpleRow, {width: '70%'}]}>
+            <View style={styles.circleView}>
+              <Image style={styles.iconInCircle} source={iconInCircleView} />
+            </View>
+            <View>
+              <DMSansMedium
+                style={[styles.title, titleStyle]}
+                name={title ?? '--'}
+              />
+              <DMSansBold
+                style={[styles.title, titleStyle]}
+                name={titleValue ?? '--'}
+              />
+            </View>
           </View>
-          <View>
-            <DMSansMedium
-              style={[styles.title, titleStyle]}
-              name={title ?? '--'}
-            />
-            <DMSansBold
-              style={[styles.title, titleStyle]}
-              name={titleValue ?? '--'}
-            />
-          </View>
-        </View>
-        {topSideButtonName && (
-          <LinearGradient
-            style={[styles.topSideButton, topSideButtonStyle]}
-            colors={
-              topButtonColor
-                ? topButtonColor
-                : disableTopRightButton
-                ? COLORS.disabledButton
-                : COLORS.buttonGradient
-            }>
-            <TouchableOpacity
-              disabled={disableTopRightButton}
-              onPress={onPressButton}
-              activeOpacity={0.8}>
-              <View style={styles.simpleRow}>
-                {topButtonIcon && (
-                  <Image
+          {topSideButtonName && (
+            <LinearGradient
+              style={[styles.topSideButton, topSideButtonStyle]}
+              colors={
+                topButtonColor
+                  ? topButtonColor
+                  : disableTopRightButton
+                  ? COLORS.disabledButton
+                  : COLORS.buttonGradient
+              }>
+              <TouchableOpacity
+                disabled={disableTopRightButton}
+                onPress={onPressButton}
+                activeOpacity={0.8}>
+                <View style={styles.simpleRow}>
+                  {topButtonIcon && (
+                    <Image
+                      style={[
+                        styles.topButtonIconStyle,
+                        {tintColor: topButtonIconTintColor},
+                      ]}
+                      source={topButtonIcon}
+                    />
+                  )}
+                  <DMSansBold
                     style={[
-                      styles.topButtonIconStyle,
-                      {tintColor: topButtonIconTintColor},
+                      styles.topSideButtonName,
+                      {
+                        color: topButtonTextColor
+                          ? topButtonTextColor
+                          : disableTopRightButton
+                          ? COLORS.black + '88'
+                          : COLORS.white,
+                      },
                     ]}
-                    source={topButtonIcon}
+                    name={topSideButtonName}
                   />
+                </View>
+              </TouchableOpacity>
+            </LinearGradient>
+          )}
+        </View>
+        {date && (
+          <View style={[styles.simpleRow, styles.dateRow]}>
+            <Image style={styles.dateIcon} source={icons.date} />
+            <DMSansMedium
+              style={[styles.leftTitleValue, {marginLeft: vw}]}
+              name={`Date: ${date}`}
+            />
+          </View>
+        )}
+        <View style={styles.singleLineView} />
+        <View style={styles.row}>
+          <View style={styles.simpleRow}>
+            <Image style={styles.leftIcon} source={leftIcon} />
+            <View>
+              <DMSansMedium style={styles.title} name={leftTitle ?? '--'} />
+              <View style={styles.simpleRow}>
+                {smallCirlceIcon && (
+                  <View
+                    style={[
+                      styles.smallCirlceView,
+                      {backgroundColor: circleColor},
+                    ]}>
+                    <Image
+                      style={styles.smallCirlceIcon}
+                      source={smallCirlceIcon}
+                    />
+                  </View>
                 )}
                 <DMSansBold
                   style={[
-                    styles.topSideButtonName,
-                    {
-                      color: topButtonTextColor
-                        ? topButtonTextColor
-                        : disableTopRightButton
-                        ? COLORS.black + '88'
-                        : COLORS.white,
-                    },
+                    styles.leftTitleValue,
+                    !smallCirlceIcon && {marginLeft: vw * 2},
                   ]}
-                  name={topSideButtonName}
+                  name={leftTitleValue}
                 />
               </View>
-            </TouchableOpacity>
-          </LinearGradient>
-        )}
-      </View>
-      {date && (
-        <View style={[styles.simpleRow, styles.dateRow]}>
-          <Image style={styles.dateIcon} source={icons.date} />
-          <DMSansMedium
-            style={[styles.leftTtileValue, {marginLeft: vw}]}
-            name={`Date: ${date}`}
-          />
-        </View>
-      )}
-      <View style={styles.singleLineView} />
-      <View style={styles.row}>
-        <View style={styles.simpleRow}>
-          <Image style={styles.leftIcon} source={leftIcon} />
-          <View>
-            <DMSansMedium style={styles.title} name={leftTitle ?? '--'} />
-            <View style={styles.simpleRow}>
-              {smallCirlceIcon && (
-                <View
-                  style={[
-                    styles.smallCirlceView,
-                    {backgroundColor: circleColor},
-                  ]}>
-                  <Image
-                    style={styles.smallCirlceIcon}
-                    source={smallCirlceIcon}
-                  />
-                </View>
-              )}
-              <DMSansBold
-                style={[
-                  styles.leftTtileValue,
-                  !smallCirlceIcon && {marginLeft: vw * 2},
-                ]}
-                name={leftTitleValue}
-              />
+            </View>
+          </View>
+          <View style={styles.verticalLine} />
+          <View style={styles.simpleRow}>
+            <Image style={styles.leftIcon} source={rightIcon} />
+            <View>
+              <DMSansMedium style={styles.title} name={rightTitle ?? '--'} />
+              <View style={styles.simpleRow}>
+                <DMSansBold
+                  style={styles.leftTitleValue}
+                  name={rightTitleValue}
+                />
+              </View>
             </View>
           </View>
         </View>
-        <View style={styles.verticalLine} />
-        <View style={styles.simpleRow}>
-          <Image style={styles.leftIcon} source={rightIcon} />
-          <View>
-            <DMSansMedium style={styles.title} name={rightTitle ?? '--'} />
-            <View style={styles.simpleRow}>
-              <DMSansBold
-                style={styles.leftTtileValue}
-                name={rightTitleValue}
-              />
-            </View>
-          </View>
-        </View>
-      </View>
-      {!removeLastRow && <View style={styles.singleLineView} />}
-      <View style={styles.row}>
-        <View style={styles.simpleRow}>
-          <DMSansMedium
-            style={[styles.lastRowLeftTitle, lastLeftTitleStyle]}
-            name={lastRowLeftTitle}
-          />
-          <DMSansBold
-            style={[styles.lastRowLeftTitle, {marginLeft: vw, width: '50%'}]}
-            name={lastRowLeftTitleValue}
-          />
-        </View>
-        {showLastRightButton && (
-          <TouchableOpacity
-            onPress={onPressLastRowRightButton}
-            activeOpacity={0.8}
-            style={styles.simpleRow}>
-            <Image
-              style={[styles.lastRowRightIcon, lastRowRightIconStyle]}
-              source={lastRowRightIcon}
+        {!removeLastRow && <View style={styles.singleLineView} />}
+        <View style={styles.row}>
+          <View style={styles.simpleRow}>
+            <DMSansMedium
+              style={[styles.lastRowLeftTitle, lastLeftTitleStyle]}
+              name={lastRowLeftTitle}
             />
             <DMSansBold
-              style={[
-                styles.lastRowLeftTitle,
-                lastRowLeftTitleStyle && lastRowLeftTitleStyle,
-                {marginLeft: vw},
-              ]}
-              name={lastRowRightTitleValue}
+              style={[styles.lastRowLeftTitle, {marginLeft: vw, width: '50%'}]}
+              name={lastRowLeftTitleValue}
             />
-          </TouchableOpacity>
-        )}
-      </View>
-    </LinearGradient>
+          </View>
+          {showLastRightButton && (
+            <TouchableOpacity
+              onPress={onPressLastRowRightButton}
+              activeOpacity={0.8}
+              style={styles.simpleRow}>
+              <Image
+                style={[styles.lastRowRightIcon, lastRowRightIconStyle]}
+                source={lastRowRightIcon}
+              />
+              <DMSansBold
+                style={[
+                  styles.lastRowLeftTitle,
+                  lastRowLeftTitleStyle && lastRowLeftTitleStyle,
+                  {marginLeft: vw},
+                ]}
+                name={lastRowRightTitleValue}
+              />
+            </TouchableOpacity>
+          )}
+        </View>
+      </LinearGradient>
+    </View>
   );
 };
 export default SingleRequestView;
 
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: vw * 3,
-    paddingVertical: vh * 2,
+  shadowContainer: {
+    backgroundColor: COLORS.white,
     borderRadius: vw * 3,
     shadowColor: COLORS.black,
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
+    shadowOffset: {width: 0, height: 1},
     shadowOpacity: 0.22,
     shadowRadius: 2.22,
     elevation: 3,
     marginVertical: vh,
   },
+  container: {
+    paddingHorizontal: vw * 3,
+    paddingVertical: vh * 2,
+    borderRadius: vw * 3,
+    overflow: 'hidden',
+  },
   row: {
     flexDirection: 'row',
-    width: '100%',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
   },
   simpleRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   circleView: {
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-    elevation: 3,
     height: vw * 9,
     width: vw * 9,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: COLORS.white,
     borderRadius: (vw * 9) / 2,
+    shadowColor: COLORS.black,
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+    elevation: 3,
   },
   iconInCircle: {
     height: '60%',
@@ -237,10 +239,10 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   title: {
-    textAlign: 'left',
-    marginVertical: vh * 0.2,
     fontSize: vh * 1.5,
     marginLeft: vw * 2,
+    textAlign: 'left',
+    marginVertical: vh * 0.2,
   },
   topSideButton: {
     borderRadius: vw * 4,
@@ -250,6 +252,11 @@ const styles = StyleSheet.create({
   topSideButtonName: {
     fontSize: vh * 1.4,
     color: COLORS.white,
+  },
+  topButtonIconStyle: {
+    height: vh,
+    width: vw * 5,
+    resizeMode: 'contain',
   },
   singleLineView: {
     width: '100%',
@@ -271,13 +278,18 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.darkGreen,
     borderRadius: (vw * 3.2) / 2,
   },
-  leftTtileValue: {
-    marginLeft: vw,
+  smallCircleIcon: {
+    height: '50%',
+    width: '50%',
+    resizeMode: 'contain',
+  },
+  leftTitleValue: {
     fontSize: vh * 1.5,
+    marginLeft: vw,
   },
   verticalLine: {
-    height: vh * 2,
     width: vw * 0.4,
+    height: vh * 2,
     backgroundColor: COLORS.borderColor,
   },
   smallCirlceIcon: {
@@ -294,17 +306,12 @@ const styles = StyleSheet.create({
     width: vw * 5,
     resizeMode: 'contain',
   },
-  topButtonIconStyle: {
-    height: vh,
-    width: vw * 5,
-    resizeMode: 'contain',
+  dateRow: {
+    marginTop: vh * 0.5,
   },
   dateIcon: {
     height: vh * 2,
     width: vw * 6,
     resizeMode: 'contain',
-  },
-  dateRow: {
-    marginTop: vh * 0.5,
   },
 });

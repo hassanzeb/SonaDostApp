@@ -152,7 +152,10 @@ const CustomHeader = props => {
 
   const {allowNavigation} = useSelector(state => state.general);
 
-  if (props?.route?.name == 'Home') {
+  if (
+    props?.route?.name == 'Home' ||
+    props?.route?.name === 'SalesOfficerDashboard'
+  ) {
     return (
       <View style={styles.homeHeaderContainer}>
         <View style={styles.simpleRow}>
@@ -160,12 +163,14 @@ const CustomHeader = props => {
           <DMSansSemiBold style={styles.sonaDostHeading} name="Sona Dost" />
         </View>
         <View style={styles.simpleRow}>
-          <Pressable
-            onPress={() => props?.navigation?.navigate('Notifications')}
-            android_ripple={true}
-            style={styles.circleView}>
-            <Image style={styles.circleIcons} source={icons.notification} />
-          </Pressable>
+          {props?.route?.name !== 'SalesOfficerDashboard' && (
+            <Pressable
+              onPress={() => props?.navigation?.navigate('Notifications')}
+              android_ripple={true}
+              style={styles.circleView}>
+              <Image style={styles.circleIcons} source={icons.notification} />
+            </Pressable>
+          )}
           <Pressable
             onPress={() => props?.navigation?.openDrawer()}
             android_ripple={true}
@@ -248,7 +253,7 @@ export default NavigationOptions = props => {
 
 const styles = StyleSheet.create({
   headerImage: {
-    height: vh * 14,
+    height: vh * 16,
     width: vw * 100,
     backgroundColor: COLORS.screenHeaderColor,
   },

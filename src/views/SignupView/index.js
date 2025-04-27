@@ -1,5 +1,5 @@
 import React from 'react';
-import {icons} from '../../assets';
+import {icons, images} from '../../assets';
 import {
   AuthView,
   DMSansBold,
@@ -106,7 +106,7 @@ const SignupView = ({
         showsVerticalScrollIndicator={false}>
         <AuthView
           loading={loading}
-          icon={icons.signup}
+          icon={images.sonaDost}
           renderView={renderView}
           heading={heading}
           subheading={subHeading}
@@ -116,6 +116,7 @@ const SignupView = ({
           onPressBack={onPressBack}
           onPressRole={onPressRole}
           selectedRole={selectedRole}
+          showTintOnLogo={false}
         />
         <View style={styles.divider} />
       </KeyboardAwareScrollView>
