@@ -6,6 +6,8 @@ import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.zoontek.rnbootsplash.RNBootSplash
+import android.view.WindowManager;
+
 
 class MainActivity : ReactActivity() {
 
@@ -17,6 +19,8 @@ override fun onCreate(savedInstanceState: Bundle?) {
     RNBootSplash.init(this, R.style.BootSplashTheme) // Show splash screen
     setTheme(R.style.AppTheme) // 👈 Reset the theme to your normal app theme
     super.onCreate(null)
+    getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+
 }
 
 
