@@ -45,41 +45,25 @@ const DrawerStack = () => {
 
   const onPressYes = () => {
     setShowModal(false);
-    onPressValue();
+    onPressValue(localSelection);
   };
 
-  const onPressValue = async () => {
+  const onPressValue = async localSelection => {
     try {
-      if (biometrics?.isBiometric && biometrics?.type !== user?.type) {
-        dispatch(
-          setErrorModal({
-            show: true,
-            message: `Biometric login is not available for ${user?.type}`,
-          }),
-        );
-      } else {
-        const rnBiometrics = new ReactNativeBiometrics();
-        if (localSelection === true) {
-          const {available} = await rnBiometrics.isSensorAvailable();
-          if (!available) {
-            throw new Error('No Sensor Available!');
-          }
-          await rnBiometrics.createKeys();
-          if (biometrics?.id && biometrics?.password) {
-            dispatch(setBiometrics({...biometrics, isBiometric: true}));
-          } else {
-            throw new Error('Please Logout and Login Again for biometric');
-          }
-        } else {
-          let {keysExist} = await rnBiometrics.biometricKeysExist();
-          if (keysExist) {
-            const {keysDeleted} = await rnBiometrics.deleteKeys();
-            if (!keysDeleted) {
-              throw new Error('Can not remove biometrics');
-            }
-            dispatch(setBiometrics({...biometrics, isBiometric: false}));
-          }
+      const rnBiometrics = new ReactNativeBiometrics();
+      const {available} = await rnBiometrics.isSensorAvailable();
+      if (!available) {
+        throw new Error('Biometric Not Available');
+      }
+      if (!localSelection) {
+        const {keysExist} = await rnBiometrics.biometricKeysExist();
+        if (keysExist) {
+          await rnBiometrics.deleteKeys();
         }
+        dispatch(setBiometrics({...biometrics, isBiometric: false}));
+      } else {
+        await rnBiometrics.createKeys();
+        dispatch(setBiometrics({...biometrics, isBiometric: true}));
       }
     } catch (e) {
       dispatch(
@@ -92,8 +76,12 @@ const DrawerStack = () => {
   };
 
   const onPressBiometric = async value => {
-    setShowModal(true);
-    setLocalSelection(value);
+    if (value) {
+      setShowModal(true);
+      setLocalSelection(value);
+    } else {
+      onPressValue(value);
+    }
   };
 
   const routes = [

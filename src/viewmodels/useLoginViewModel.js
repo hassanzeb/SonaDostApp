@@ -30,15 +30,15 @@ const useLoginViewModel = () => {
       const rnBiometrics = new ReactNativeBiometrics({
         allowDeviceCredentials: true,
       });
+      const {keysExist} = await rnBiometrics.biometricKeysExist();
+      if (!keysExist) {
+        throw new Error('Please Login and enable biometric');
+      }
       const {available} = await rnBiometrics.isSensorAvailable();
       if (available) {
-        let {keysExist} = await rnBiometrics.biometricKeysExist();
-        if (!keysExist) {
-          throw new Error('Please login and enable biometric login first!');
-        }
         const {success} = await rnBiometrics.createSignature({
           promptMessage: 'Biometric Login',
-          payload: biometrics ? String(biometrics) : null,
+          payload: '22',
         });
         if (success) {
           let apiData = {
@@ -168,6 +168,10 @@ const useLoginViewModel = () => {
     setShowBiometricIssueModal(false);
     try {
       const rnBiometrics = new ReactNativeBiometrics();
+      let {keysExist} = await rnBiometrics.biometricKeysExist();
+      if (keysExist) {
+        await rnBiometrics.deleteKeys();
+      }
       onPressLogin(
         {
           Id: localCredentials?.Id,
@@ -176,11 +180,9 @@ const useLoginViewModel = () => {
         },
         true,
       );
-      let {keysExist} = await rnBiometrics.biometricKeysExist();
-      if (keysExist) {
-        await rnBiometrics.deleteKeys();
-      }
-    } catch (e) {}
+    } catch (e) {
+      console.log('Error', e);
+    }
   };
 
   const onPressNo = () => setShowBiometricIssueModal(false);
