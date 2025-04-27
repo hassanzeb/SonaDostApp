@@ -12,6 +12,7 @@ const usePendingOrderDetailsViewModel = ({route}) => {
   const [data, setData] = useState([]);
   const {product} = route?.params || {};
 
+
   const getPendingOrderDetailsAndFilterByName = async () => {
     let apiData = {
       'sap-client': CLIENT,
@@ -21,6 +22,7 @@ const usePendingOrderDetailsViewModel = ({route}) => {
     try {
       setLoading(true);
       const res = await get(endpoints.order.getPendingOrderDetails, apiData);
+      console.log(res?.d?.results);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results?.filter(_product => _product?.PROD == product));
       }

@@ -11,13 +11,15 @@ const usePendingOrdersViewModel = ({navigation}) => {
   const [data, setData] = useState([]);
   const getAllPendingOrders = async () => {
     let apiData = {
-      'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $filter: `KUNNR eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
     try {
       setLoading(true);
       const res = await get(endpoints.order.getPendingOrders, apiData);
+
+      console.log(res?.d?.results);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
       }

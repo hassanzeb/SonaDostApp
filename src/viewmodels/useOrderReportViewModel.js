@@ -4,14 +4,20 @@ import endpoints from '../api/endpoints';
 import {useSelector} from 'react-redux';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
-import {Linking} from 'react-native';
+import {Linking, PermissionsAndroid, Platform} from 'react-native';
 import {CLIENT} from '../../config';
+import RNFetchBlob from 'rn-fetch-blob';
+import RNFS from 'react-native-fs';
+import FileViewer from 'react-native-file-viewer';
+import Toast from 'react-native-toast-message';
+import {showToast} from '../utils';
 
 const useOrderReportViewMdodel = () => {
   const navigation = useNavigation();
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
+  const [pdfLoading, setPdfLoading] = useState(false);
 
   const getSalesOrders = async () => {
     let apiData = {
@@ -29,6 +35,77 @@ const useOrderReportViewMdodel = () => {
       console.log('Error', e);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const onPressDowload = async pdfData => {
+    try {
+      const permissionGranted = await requestStoragePermission();
+      if (permissionGranted) {
+        setPdfLoading(true);
+        const dir =
+          Platform.OS === 'android'
+            ? RNFetchBlob.fs.dirs.DownloadDir
+            : RNFetchBlob.fs.dirs.DocumentDir;
+        const filePath =
+          dir + `/PaySlip${Math.floor(Math.random() * 1000)}.pdf`;
+        await RNFetchBlob.fs.writeFile(filePath, pdfData, 'base64');
+        if (Platform.OS == 'android') {
+          await RNFS.scanFile(filePath)
+            .then(() => console.log('Media scan complete'))
+            .catch(err => console.log('Media scan failed', err));
+        }
+        await FileViewer.open(filePath);
+        showToast({message: 'Downloaded', type: 'success'});
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setPdfLoading(false);
+    }
+  };
+
+  const requestStoragePermission = async () => {
+    try {
+      if (Platform.OS == 'android' && Platform.Version < 33) {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+          {
+            title: 'Storage Permission',
+            message: 'App needs access to storage to save PDF file.',
+            buttonNeutral: 'Ask Me Later',
+            buttonNegative: 'Cancel',
+            buttonPositive: 'OK',
+          },
+        );
+        return granted === PermissionsAndroid.RESULTS.GRANTED;
+      } else {
+        return true;
+      }
+    } catch (err) {
+      return false;
+    }
+  };
+
+  const onPressViewAndDownload = async (orderNumber, type = 'view') => {
+    try {
+      let apiData = {
+        $filter: `SO eq '${3500011954}'`,
+        $format: 'json',
+      };
+      setPdfLoading(true);
+      const res = await get(endpoints.sales.getPdf, apiData);
+      if (res?.d?.results?.length > 0) {
+        if (type === 'view') {
+          navigation.navigate('Pdf', {data: res?.d?.results[0]?.Filebase});
+        } else {
+          onPressDowload(res?.d?.results[0]?.Filebase);
+        }
+      }
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setPdfLoading(false);
     }
   };
 
@@ -65,19 +142,17 @@ const useOrderReportViewMdodel = () => {
     // setData(temp);
   };
 
-  const onPressView = orderNo => {
-    navigation.navigate('Pdf', {orderNo});
-  };
   return {
     states: {
       data,
       loading,
+      pdfLoading,
     },
     functions: {
       getF1Details,
       toggleAccordion,
       onPressViewSaleOrderReport,
-      onPressView,
+      onPressViewAndDownload,
     },
   };
 };

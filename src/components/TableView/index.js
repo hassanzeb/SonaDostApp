@@ -43,7 +43,6 @@ const TableView = ({
           return header?.key === 'detail' ? (
             <React.Fragment key={headerIndex}>
               <TouchableOpacity
-                disabled={eye}
                 onPress={() => {
                   if (onPressDetails) {
                     onPressDetails(index);

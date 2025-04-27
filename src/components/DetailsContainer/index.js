@@ -28,6 +28,7 @@ const DetailsContainer = ({
   customStyleContainer,
   showDownloadAndViewIcons = false,
   onPressView,
+  onPressDownload,
 }) => {
   const handlePress = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -155,7 +156,9 @@ const DetailsContainer = ({
                 style={styles.downloadIcon}>
                 <Image style={styles.download} source={icons.viewIcon} />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.downloadIcon}>
+              <TouchableOpacity
+                onPress={onPressDownload}
+                style={styles.downloadIcon}>
                 <Image style={styles.download} source={icons.downloadIcon} />
               </TouchableOpacity>
             </View>

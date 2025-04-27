@@ -6,6 +6,7 @@ import {
   DMSansSemiBold,
   IconButton,
   Loading,
+  LottieLoader,
   NoData,
   NoteContainer,
 } from '../../components';
@@ -17,7 +18,8 @@ const OrderReportView = ({
   toggleAccordion,
   loading,
   onPressViewSaleOrderReport,
-  onPressView,
+  pdfLoading,
+  onPressViewAndDownload,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -34,7 +36,10 @@ const OrderReportView = ({
         issuedDate={item?.issuedDate}
         isDelivered={item?.DELIVERED == 'Yes' ? true : false}
         showDownloadAndViewIcons
-        onPressView={() => onPressView(item?.ORDERNO)}
+        onPressView={() => onPressViewAndDownload(item?.ORDERNO, 'view')}
+        onPressDownload={() =>
+          onPressViewAndDownload(item?.ORDERNO, 'download')
+        }
         isExpanded={item?.isOpen == undefined ? true : item?.isOpen}
       />
     );
@@ -69,6 +74,7 @@ const OrderReportView = ({
           ListFooterComponent={loading && Loading}
         />
       </View>
+      <LottieLoader show={pdfLoading} />
     </View>
   );
 };

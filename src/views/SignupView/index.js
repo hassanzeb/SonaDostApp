@@ -59,10 +59,10 @@ const SignupView = ({
       <InputField
         inputLabel={`${
           selectedRole === 'dealer' ? 'Dealer' : 'Sales Officer'
-        } Id`}
+        } ID`}
         placeholder={`Enter ${
           selectedRole === 'dealer' ? 'Dealer' : 'Sales Officer'
-        } Id`}
+        } ID`}
         setIcon={icons.idCard}
         error={data?.error_id}
         value={data?.id}

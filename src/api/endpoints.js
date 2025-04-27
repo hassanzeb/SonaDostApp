@@ -25,6 +25,7 @@ const endpoints = {
     getPaymentTerms: 'ZIX_PAYMENT_TERMS_SRV/GetPaytermSet',
     checkPlanTransportOption: 'ZIX_PLANT_OC_DEALER_SRV/GETOCSet',
     sorEmail: 'ZIX_NOTIFICATIONS_SRV/SENDSet',
+    getPdf: 'ZIX_SO_PRINT_SRV/GETPDFSet',
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
