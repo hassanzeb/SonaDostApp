@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   topButtonIconStyle: {
-    height: vh,
+    height: vh * 1.28,
     width: vw * 5,
     resizeMode: 'contain',
   },

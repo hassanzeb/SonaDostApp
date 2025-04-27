@@ -36,8 +36,10 @@ const OrderRequestsView = ({
       topButtonIcon={
         status === '02'
           ? icons.stepperTick
-          : status === '03' || status == '05'
+          : status === '03'
           ? icons.close
+          : status == '05'
+          ? icons.expire
           : null
       }
       onPressButton={() => onPressView(item)}
