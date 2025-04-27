@@ -26,6 +26,8 @@ const DetailsContainer = ({
   read,
   isDelivered = false,
   customStyleContainer,
+  showDownloadAndViewIcons = false,
+  onPressView,
 }) => {
   const handlePress = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -146,6 +148,18 @@ const DetailsContainer = ({
               </View>
             );
           })}
+          {showDownloadAndViewIcons && (
+            <View style={styles.labelContainer}>
+              <TouchableOpacity
+                onPress={onPressView}
+                style={styles.downloadIcon}>
+                <Image style={styles.download} source={icons.viewIcon} />
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.downloadIcon}>
+                <Image style={styles.download} source={icons.downloadIcon} />
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
       )}
     </TouchableOpacity>
@@ -227,5 +241,14 @@ const styles = StyleSheet.create({
     width: vw * 4,
     height: vh * 2,
     marginRight: vw * 2,
+  },
+  downloadIcon: {
+    height: vh * 3,
+    width: vw * 10,
+  },
+  download: {
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
   },
 });

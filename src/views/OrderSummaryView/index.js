@@ -6,7 +6,7 @@ import {
   DMSansBold,
   DMSansSemiBold,
   Loading,
-  LoadingModal,
+  LottieLoader,
   NoData,
 } from '../../components';
 import styles from './style';
@@ -177,7 +177,7 @@ const OrderSummaryView = ({
         show={showSuccessModal}
         handleClose={handleCloseModal}
       />
-      <LoadingModal show={createOrderLoading} />
+      <LottieLoader show={createOrderLoading} />
       <MessagesModal
         onClose={onCloseMessageModal}
         list={saleOrderResponce}

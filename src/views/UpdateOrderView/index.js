@@ -7,7 +7,7 @@ import {
   ConfimrationModal,
   DMSansSemiBold,
   Loading,
-  LoadingModal,
+  LottieLoader,
   SuccessModal,
   ValuePicker,
 } from '../../components';
@@ -83,7 +83,7 @@ const UpdateOrderView = ({
         show={showModal}
         message={'Are you sure you want to update ?'}
       />
-      <LoadingModal show={loading} />
+      <LottieLoader show={loading} />
     </View>
   );
 };

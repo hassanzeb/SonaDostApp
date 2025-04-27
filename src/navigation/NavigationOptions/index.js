@@ -78,7 +78,6 @@ const englishTitles = {
   QuotaSummaryList: 'Quota Summary',
   UpdateRequestOrder: 'Update Sale Order Request',
 };
-
 const urduTitles = {
   Profile: 'میرا پروفائل',
   Ffc: 'کھاد',

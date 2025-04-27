@@ -141,6 +141,8 @@ export const icons = {
   askIcon: require('./icons/askIcon.png'),
   requestManagement: require('./icons/requestManagement.png'),
   date: require('./icons/date.png'),
+  viewIcon: require('./icons/viewIcon.png'),
+  downloadIcon: require('./icons/downloadIcon.png'),
 };
 
 export const tabIcons = {

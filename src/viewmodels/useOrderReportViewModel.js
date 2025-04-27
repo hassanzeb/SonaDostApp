@@ -2,19 +2,20 @@ import {useCallback, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useSelector} from 'react-redux';
-import {useFocusEffect} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
 import {Linking} from 'react-native';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
 
 const useOrderReportViewMdodel = () => {
+  const navigation = useNavigation();
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
 
   const getSalesOrders = async () => {
     let apiData = {
-  'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $filter: `DEALER eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
@@ -55,24 +56,28 @@ const useOrderReportViewMdodel = () => {
     {label: 'Plant - Warehouse::', value: item?.NAME ?? '--'},
   ];
   const toggleAccordion = (index, isClose) => {
-    let temp = [...data];
-    if (isClose) {
-      temp[index].isOpen = false;
-    } else {
-      temp[index].isOpen = !temp[index].isOpen;
-    }
-    setData(temp);
+    // let temp = [...data];
+    // if (isClose) {
+    //   temp[index].isOpen = false;
+    // } else {
+    //   temp[index].isOpen = false;
+    // }
+    // setData(temp);
+  };
+
+  const onPressView = orderNo => {
+    navigation.navigate('Pdf', {orderNo});
   };
   return {
     states: {
       data,
       loading,
     },
-
     functions: {
       getF1Details,
       toggleAccordion,
       onPressViewSaleOrderReport,
+      onPressView,
     },
   };
 };

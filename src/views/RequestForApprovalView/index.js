@@ -7,7 +7,7 @@ import {
   DMSansMedium,
   DMSansSemiBold,
   Loading,
-  LoadingModal,
+  LottieLoader,
   SuccessModal,
 } from '../../components';
 import styles from './styles';
@@ -161,7 +161,7 @@ const RequestForApprovalView = ({
           )}
         </View>
       )}
-      <LoadingModal show={remarksLoading || approveRejectLoading} />
+      <LottieLoader show={remarksLoading || approveRejectLoading} />
       <SuccessModal
         handleClose={onCloseModal}
         message={message}

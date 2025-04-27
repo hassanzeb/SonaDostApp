@@ -11,7 +11,7 @@ import {
   TransportView,
   StepNavigationButtonView,
 } from './components';
-import {ConfimrationModal, LoadingModal, SuccessModal} from '../../components';
+import {LottieLoader, SuccessModal} from '../../components';
 import {truncate} from '../../utils';
 const RequestOrderView = ({
   orderDetails,
@@ -178,7 +178,7 @@ const RequestOrderView = ({
           message={orderResponce?.Msg ?? '--'}
           show={showSuccessModal}
         />
-        <LoadingModal
+        <LottieLoader
           show={
             priceLoading ||
             issuingStoreLoading ||

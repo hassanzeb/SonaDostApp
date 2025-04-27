@@ -47,7 +47,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     backgroundColor: COLORS.white,
   },
-  deviceIdValue: {fontSize: vw * 4},
+  deviceIdValue: {
+    textAlign: 'left',
+    fontSize: vw * 4,
+    width: '60%',
+  },
   copyButtonGradient: {
     borderRadius: vw * 4,
     height: '100%',

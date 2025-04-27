@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   Linking,
   Switch,
+  Platform,
 } from 'react-native';
 import {drawerIcons, icons, images} from '../../assets';
 import Tabs from '../TabNavigator';
@@ -32,6 +33,7 @@ import {setBiometrics, setUser} from '../../redux/authSlice';
 import {Fragment, useMemo, useState} from 'react';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setAllowNavigation, setErrorModal} from '../../redux/generalSlice';
+import Pdf from '../../screens/Pdf';
 const DrawerStack = () => {
   const [showModal, setShowModal] = useState(false);
   const [localSelection, setLocalSelection] = useState(null);
@@ -358,6 +360,11 @@ const DrawerStack = () => {
                 <DMSansSemiBold style={styles.title} name={route?.name} />
                 {route?.id === 12 && (
                   <Switch
+                    style={
+                      Platform.OS == 'ios' && {
+                        transform: [{scaleX: 0.5}, {scaleY: 0.5}],
+                      }
+                    }
                     value={
                       biometrics?.type === user?.type
                         ? biometrics?.isBiometric
@@ -447,6 +454,11 @@ const DrawerStack = () => {
             name={stack?.name}
           />
         ))}
+        <Drawer.Screen
+          options={NavigationOptions}
+          component={Pdf}
+          name={'Pdf'}
+        />
       </Drawer.Navigator>
       <ConfimrationModal
         message={

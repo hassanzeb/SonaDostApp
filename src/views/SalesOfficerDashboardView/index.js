@@ -1,14 +1,8 @@
 import React from 'react';
-import {ScrollView, View, TouchableOpacity, Image} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import styles from './styles';
-import {DMSansBold, DMSansMedium, LoadingModal} from '../../components';
-import {
-  ProductWiseChart,
-  SaleOrdersChart,
-  SalesPieChart,
-  SingleOverview,
-} from './components';
-import {icons} from '../../assets';
+import {DMSansBold, DMSansMedium, LottieLoader} from '../../components';
+import {ProductWiseChart, SalesPieChart, SingleOverview} from './components';
 const SalesOfficerDashboardView = ({
   data,
   newOrderData,
@@ -70,7 +64,7 @@ const SalesOfficerDashboardView = ({
         )}
       </ScrollView>
 
-      <LoadingModal show={loading} />
+      <LottieLoader show={loading} />
     </View>
   );
 };

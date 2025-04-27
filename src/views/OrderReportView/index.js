@@ -17,6 +17,7 @@ const OrderReportView = ({
   toggleAccordion,
   loading,
   onPressViewSaleOrderReport,
+  onPressView,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -32,6 +33,8 @@ const OrderReportView = ({
         onToggle={() => toggleAccordion(index)}
         issuedDate={item?.issuedDate}
         isDelivered={item?.DELIVERED == 'Yes' ? true : false}
+        showDownloadAndViewIcons
+        onPressView={() => onPressView(item?.ORDERNO)}
         isExpanded={item?.isOpen == undefined ? true : item?.isOpen}
       />
     );

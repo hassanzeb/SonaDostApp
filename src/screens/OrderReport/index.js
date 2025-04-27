@@ -5,7 +5,12 @@ import useOrderReportViewMdodel from '../../viewmodels/useOrderReportViewModel';
 const OrderReport = () => {
   const {states, functions} = useOrderReportViewMdodel();
   const {data, loading} = states;
-  const {getF1Details, toggleAccordion, onPressViewSaleOrderReport} = functions;
+  const {
+    getF1Details,
+    toggleAccordion,
+    onPressViewSaleOrderReport,
+    onPressView,
+  } = functions;
 
   return (
     <OrderReportView
@@ -13,6 +18,7 @@ const OrderReport = () => {
       loading={loading}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
+      onPressView={onPressView}
       onPressViewSaleOrderReport={onPressViewSaleOrderReport}
     />
   );
