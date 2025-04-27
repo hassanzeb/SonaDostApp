@@ -143,6 +143,8 @@ export const icons = {
   date: require('./icons/date.png'),
   viewIcon: require('./icons/viewIcon.png'),
   downloadIcon: require('./icons/downloadIcon.png'),
+  placeholder: require('./icons/placeholder.png'),
+  expire: require('./icons/expire.png'),
 };
 
 export const tabIcons = {

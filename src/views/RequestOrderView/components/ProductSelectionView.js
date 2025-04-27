@@ -63,10 +63,8 @@ export default ProductSelectionView;
 
 const styles = StyleSheet.create({
   container: {
-    gap: vh * 2.5,
     marginBottom: vh * 3,
   },
-
   searchSection: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -102,9 +100,12 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     paddingVertical: vh * 2,
   },
-  productLabel: {fontSize: vw * 3, marginTop: vh * 0.5},
+  productLabel: {
+    fontSize: vw * 3,
+    marginTop: vh * 0.5,
+  },
   productImage: {
-    height: vh * 8,
+    height: vh * 7,
     width: '100%',
     resizeMode: 'contain',
   },

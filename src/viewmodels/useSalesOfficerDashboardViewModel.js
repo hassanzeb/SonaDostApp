@@ -195,7 +195,7 @@ const useSalesOfficerDashboardViewModel = () => {
         value: countObject ? countObject['05'] : '0',
         to: 'OrderRequests',
         params: '05',
-        icon: icons.rejectedRequest,
+        icon: icons.expire,
       },
     ],
     quotaSummary: {

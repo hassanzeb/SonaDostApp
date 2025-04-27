@@ -227,7 +227,7 @@ const DrawerStack = () => {
       id: 4,
       route: 'Home',
       name: 'Expired Request',
-      icon: icons.rejectedRequest,
+      icon: icons.expire,
       mainParent: 'SalesOfficerStack',
       stChild: 'OrderRequests',
       params: {status: '05'},

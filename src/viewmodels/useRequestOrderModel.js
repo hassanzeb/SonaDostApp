@@ -124,7 +124,7 @@ const useRequestOrderModel = ({navigation}) => {
   };
 
   const returnProductImage = product => {
-    let image = images.mop;
+    let image = icons.placeholder;
     productImages.forEach(_product => {
       if (_product?.Matnr == product?.Material && _product?.Imagebase !== '') {
         const base64ImageString = `data:image/png;base64,${_product?.Imagebase}`;
