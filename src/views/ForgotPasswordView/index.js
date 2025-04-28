@@ -27,7 +27,7 @@ const ForgotPasswordView = ({
   const renderView = (
     <>
       <InputField
-        inputLabel="Dealer/Sale Officer Id"
+        inputLabel="Dealer/Sale Officer ID"
         placeholder="Enter your Dealer/Sale Officer ID"
         setIcon={icons.idCard}
         keyboardType="number-pad"

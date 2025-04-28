@@ -518,7 +518,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = UX9S3K7BRW;
+				DEVELOPMENT_TEAM = HHGG57R488;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = SonaDost/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sona Dost New";
@@ -550,7 +550,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = UX9S3K7BRW;
+				DEVELOPMENT_TEAM = HHGG57R488;
 				INFOPLIST_FILE = SonaDost/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sona Dost New";
 				LD_RUNPATH_SEARCH_PATHS = (
