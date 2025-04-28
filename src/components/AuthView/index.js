@@ -20,6 +20,7 @@ const AuthView = ({
   selectedRole,
   showOnlyLogo = false,
   showTintOnLogo = true,
+  disableLogin,
 }) => {
   return (
     <View style={styles.container}>
@@ -91,12 +92,15 @@ const AuthView = ({
         <NotoNastaliqRegular name={urduText} style={styles.urduHeader} />
         <View style={styles.renderedItem}>{renderView ?? renderView}</View>
         <LinearGradient
-          colors={COLORS.orangeGradient}
+          colors={
+            disableLogin ? [COLORS.grey, COLORS.grey] : COLORS.orangeGradient
+          }
           style={styles.buttonGradient}>
           {loading ? (
             <Loading color={COLORS.white} />
           ) : (
             <TouchableOpacity
+              disabled={disableLogin}
               onPress={() => handlePress()}
               style={styles.button}>
               <DMSansRegular name={buttonText} style={styles.buttonText} />

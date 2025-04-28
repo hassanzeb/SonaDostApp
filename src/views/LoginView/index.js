@@ -29,6 +29,7 @@ const LoginView = ({
   onPressNo,
   showBiometricModal,
   onPressToucdId,
+  wrongAttempt,
 }) => {
   const renderView = (
     <>
@@ -73,11 +74,13 @@ const LoginView = ({
             urduText={urduText}
             loading={loading}
             showTintOnLogo={false}
+            disableLogin={wrongAttempt == 3}
             handlePress={onPressLogin}
           />
           <View style={styles.biometricContainer}>
             {Platform.OS === 'ios' && (
               <TouchableOpacity
+                disabled={wrongAttempt == 3}
                 onPress={onPressToucdId}
                 style={styles.biometricButton}>
                 <Image source={icons.faceID} style={styles.biometricIcon} />
@@ -85,6 +88,7 @@ const LoginView = ({
             )}
             {Platform.OS === 'android' && (
               <TouchableOpacity
+                disabled={wrongAttempt == 3}
                 onPress={onPressToucdId}
                 style={styles.biometricButton}>
                 <Image source={icons.touchID} style={styles.biometricIcon} />

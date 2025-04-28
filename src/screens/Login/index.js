@@ -22,6 +22,7 @@ const Login = () => {
     data,
     loading,
     showBiometriModal,
+    wrongAttempt,
   } = states;
   return (
     <LoginView
@@ -40,6 +41,7 @@ const Login = () => {
       onPressToucdId={onPressToucdId}
       onPressYes={onPressYes}
       onPressNo={onPressNo}
+      wrongAttempt={wrongAttempt}
     />
   );
 };

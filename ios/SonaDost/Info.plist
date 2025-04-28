@@ -30,7 +30,7 @@
 		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
-			<key>ablmobhr-uat.abl.com.pk</key>
+			<key>ffcportal.ffc.com.pk</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
@@ -39,14 +39,8 @@
 			</dict>
 		</dict>
 	</dict>
-	<key>NSCameraUsageDescription</key>
-	<string>For adding Attachment in leave request</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Permission required for Face ID login</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>For adding Attachment in leave request</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>For adding Attachment in leave request</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>DMSans_18pt-Bold.ttf</string>

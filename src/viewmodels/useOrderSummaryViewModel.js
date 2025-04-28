@@ -148,6 +148,9 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     },
   ].filter(Boolean);
 
+
+
+
   const calculateConsumedInCashCase = (_item, index) => {
     let totalOrderAmount = parseFloat(
       item?.NewPrice ? item?.NewPrice : item?.Price,
@@ -164,7 +167,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       return formatCurrency(_item?.Amount);
     }
     if (totalFiAmount < totalOrderAmount) {
-      return formatCurrency(0);
+      return formatCurrency(_item?.Amount);
     }
     return formatCurrency(totalOrderAmount - totalFiAmountExceptLast);
   };
@@ -173,7 +176,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     const details = [
       {
         label: 'FI Type:',
-        value: item?.FI_Type ?? '--',
+        value: _item?.FI_Type ?? '--',
       },
       {label: 'Instrument Number:', value: _item?.FI_No ?? '--'},
       {

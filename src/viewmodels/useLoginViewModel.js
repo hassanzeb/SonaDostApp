@@ -8,7 +8,6 @@ import {CLIENT} from '../../config';
 import {setBiometrics, setUser} from '../redux/authSlice';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setErrorModal} from '../redux/generalSlice';
-import {BackHandler} from 'react-native';
 
 const useLoginViewModel = () => {
   const dispatch = useDispatch();
@@ -73,9 +72,6 @@ const useLoginViewModel = () => {
         const res = await post(endpoints.account.login, apiData);
         if (res?.d?.Msg !== 'OK') {
           setWrongAttempt(wrongAttempt + 1);
-          if (wrongAttempt == 3) {
-            BackHandler.exitApp();
-          }
           throw new Error(res?.d?.Msg);
         }
         if (
@@ -213,6 +209,7 @@ const useLoginViewModel = () => {
       data,
       loading,
       showBiometriModal,
+      wrongAttempt,
     },
     functions: {
       onPressLogin,

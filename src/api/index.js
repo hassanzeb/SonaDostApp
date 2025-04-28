@@ -1,5 +1,4 @@
 import axios from 'axios';
-import {EventRegister} from 'react-native-event-listeners';
 import {BASE_URL, PASSWORD, USER_NAME} from '../../config';
 const api = axios.create({
   baseURL: BASE_URL,
@@ -31,14 +30,11 @@ api.interceptors.response.use(
     return response?.data;
   },
   error => {
-    console.log("Boilerplate",error)
+    console.log('Boilerplate', error);
     const {data, status} = error?.response || {};
-    if (status == 401) {
-      EventRegister.emit('logout');
-    }
-    // return Promise.reject(
-    //   status == 500 ? 'Something Went Wrong' : data ?? error,
-    // );
+    return Promise.reject(
+      status == 500 ? 'Something Went Wrong' : data ?? error,
+    );
   },
 );
 
