@@ -38,6 +38,7 @@ const endpoints = {
     permissions: 'ZIX_BLOCK_SRV/GETBLOCKSet',
     getSaleOfficerEmail: 'ZCONTACTS_SRV/ZSDAContact1',
     getSaleOfficerBasedOnId: id => `ZCONTACTS_SRV/ZSDAContact1('${id}')`,
+    logout: 'ZIX_APP_AUTHENTICATE_SRV/LogoutSet',
   },
   invoice: {
     getInvoice: 'ZSDAINVOICES_SRV/ZSDAInvoices',

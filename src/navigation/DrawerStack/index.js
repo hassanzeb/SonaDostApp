@@ -34,6 +34,8 @@ import {Fragment, useMemo, useState} from 'react';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setAllowNavigation, setErrorModal} from '../../redux/generalSlice';
 import Pdf from '../../screens/Pdf';
+import {post} from '../../api';
+import endpoints from '../../api/endpoints';
 const DrawerStack = () => {
   const [showModal, setShowModal] = useState(false);
   const [localSelection, setLocalSelection] = useState(null);
@@ -273,6 +275,17 @@ const DrawerStack = () => {
     return routes;
   }, [user]);
 
+  const removeUser = () => {
+    dispatch(setUser(null));
+    dispatch(
+      setAllowNavigation({
+        So: null,
+        SoReq: null,
+        TopUp: null,
+      }),
+    );
+  };
+
   const DrawerContent = ({navigation}) => {
     return (
       <LinearGradient style={styles.container} colors={COLORS.drawerColor}>
@@ -312,16 +325,19 @@ const DrawerStack = () => {
           {handleRoutes?.length > 0 &&
             handleRoutes?.map((route, index) => (
               <TouchableOpacity
-                onPress={() => {
+                onPress={async () => {
                   if (route?.id == 13) {
-                    dispatch(setUser(null));
-                    dispatch(
-                      setAllowNavigation({
-                        So: null,
-                        SoReq: null,
-                        TopUp: null,
-                      }),
-                    );
+                    if (user?.type == 'SALES') {
+                      let apiData = {
+                        ID: user?.PNO,
+                      };
+                      const res = await post(endpoints.account.logout, apiData);
+                      if (res?.d?.Msg == 'Logout successful!') {
+                        removeUser();
+                      }
+                    } else {
+                      removeUser();
+                    }
                     return;
                   }
                   if (route?.url) {

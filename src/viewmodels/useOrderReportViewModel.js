@@ -9,7 +9,6 @@ import {CLIENT} from '../../config';
 import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
 import FileViewer from 'react-native-file-viewer';
-import Toast from 'react-native-toast-message';
 import {showToast} from '../utils';
 
 const useOrderReportViewMdodel = () => {
@@ -38,17 +37,15 @@ const useOrderReportViewMdodel = () => {
     }
   };
 
-  const onPressDowload = async pdfData => {
+  const onPressDowload = async (pdfData, orderNumber) => {
     try {
       const permissionGranted = await requestStoragePermission();
       if (permissionGranted) {
-        setPdfLoading(true);
         const dir =
           Platform.OS === 'android'
             ? RNFetchBlob.fs.dirs.DownloadDir
             : RNFetchBlob.fs.dirs.DocumentDir;
-        const filePath =
-          dir + `/SaleOrder${Math.floor(Math.random() * 1000)}.pdf`;
+        const filePath = dir + `/SalesOrder-${orderNumber}.pdf`;
         await RNFetchBlob.fs.writeFile(filePath, pdfData, 'base64');
         if (Platform.OS == 'android') {
           await RNFS.scanFile(filePath)
@@ -56,12 +53,12 @@ const useOrderReportViewMdodel = () => {
             .catch(err => console.log('Media scan failed', err));
         }
         await FileViewer.open(filePath);
-        showToast({message: 'Downloaded', type: 'success'});
+        if (Platform.OS === 'android') {
+          showToast({message: 'Downloaded', type: 'success'});
+        }
       }
     } catch (e) {
       console.log('Error', e);
-    } finally {
-      setPdfLoading(false);
     }
   };
 
@@ -99,7 +96,7 @@ const useOrderReportViewMdodel = () => {
         if (type === 'view') {
           navigation.navigate('Pdf', {data: res?.d?.results[0]?.Filebase});
         } else {
-          onPressDowload(res?.d?.results[0]?.Filebase);
+          onPressDowload(res?.d?.results[0]?.Filebase, orderNumber);
         }
       }
     } catch (e) {
