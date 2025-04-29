@@ -34,10 +34,11 @@ const useForgotPasswordViewModel = () => {
           endpoints.account.getSaleOfficerBasedOnId(apiData?.ID),
           {client: CLIENT, $format: 'json'},
         );
+        console.log(_res);
         if (_res?.d) {
           apiData.Email = _res?.d?.EMAIL;
         }
-        console.log(apiData);
+        console.log('apiData', apiData);
         const res = await post(endpoints.account.generateOtp, apiData);
         if (res?.d?.Msg !== 'OK') {
           throw new Error(res?.d?.Msg);

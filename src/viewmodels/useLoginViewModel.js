@@ -69,7 +69,6 @@ const useLoginViewModel = () => {
               Pass: data?.password && data?.password?.trim(),
             };
         setLoading(true);
-        // post(endpoints.account.logout, {ID: '1499'});
         const res = await post(endpoints.account.login, apiData);
         if (res?.d?.Msg !== 'OK') {
           setWrongAttempt(wrongAttempt + 1);
