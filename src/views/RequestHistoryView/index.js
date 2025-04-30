@@ -32,10 +32,8 @@ const RequestHistoryView = ({
         onToggle={() => toggleAccordion(index)}
         issuedDate={item?.issuedDate}
         showDownloadAndViewIcons
-        onPressView={() => onPressViewAndDownload(item?.ORDERNO, 'view')}
-        onPressDownload={() =>
-          onPressViewAndDownload(item?.ORDERNO, 'download')
-        }
+        onPressView={() => onPressViewAndDownload(item?.SO, 'view')}
+        onPressDownload={() => onPressViewAndDownload(item?.SO, 'download')}
         isExpanded={item?.isOpen === undefined ? true : item?.isOpen}
       />
     );
@@ -66,7 +64,7 @@ const RequestHistoryView = ({
         ListHeaderComponent={data?.length > 0 && ListHeaderComponent}
         contentContainerStyle={styles.paddingBottom}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item?.ROWID?.toString()}
+        keyExtractor={item => item?.SO?.toString()}
         renderItem={renderItem}
         ListEmptyComponent={!loading && NoData}
         ListFooterComponent={loading && Loading}

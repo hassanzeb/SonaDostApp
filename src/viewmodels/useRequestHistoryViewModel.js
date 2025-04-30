@@ -5,7 +5,6 @@ import {useSelector} from 'react-redux';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
 import {Linking, PermissionsAndroid, Platform} from 'react-native';
-import {CLIENT} from '../../config';
 import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
 import FileViewer from 'react-native-file-viewer';
@@ -20,13 +19,12 @@ const useRequestHistoryViewModel = () => {
 
   const getSalesOrders = async () => {
     let apiData = {
-      'sap-client': CLIENT,
-      $filter: `DEALER eq '${user?.CUSTCODE}'`,
+      $filter: `Customer eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
     try {
       setLoading(true);
-      const res = await get(endpoints.order.getSaleOrderReport, apiData);
+      const res = await get(endpoints.order.getOrderJourney, apiData);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
       }
@@ -118,16 +116,22 @@ const useRequestHistoryViewModel = () => {
   );
 
   const getF1Details = item => [
-    {label: 'Order Number:', value: item?.ORDERNO ?? '--'},
+    {label: 'SO Request:', value: item?.SOReq ?? '--'},
+    {label: 'SO Number:', value: item?.SO ?? '--'},
     {
-      label: 'Date:',
-      value: item.CDATE
-        ? moment(item?.CDATE, 'DDMMYYYY').format('DD-MM-YYYY')
+      label: 'Request Approval Date:',
+      value: item?.Approvedon
+        ? moment(item?.Approvedon).format('DD/MM/YYYY')
         : '--',
     },
-    {label: 'Product:', value: item?.PROD ?? '--'},
-    {label: 'Quantity:', value: item?.QTY ?? '--'},
-    {label: 'Plant - Warehouse::', value: item?.NAME ?? '--'},
+
+    {
+      label: 'Sale Order Creation Date:',
+      value: item?.SOCreatedon
+        ? moment(item?.SOCreatedon).format('DD/MM/YYYY')
+        : '--',
+    },
+    {label: 'Sales Group:', value: item?.SalesGroup ?? '--'},
   ];
   const toggleAccordion = index => {
     let temp = [...data];

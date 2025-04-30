@@ -7,6 +7,7 @@ const endpoints = {
     getSaleOrderReport: 'ZSDAORDERSS_SRV/ZSDAOrderss',
     getOrders: 'ZSDAORDNOTNEW_SRV/ZSDAOrdNotNew',
     getOrderPrice: 'ZIX_PRICE_SIMULATE_SRV/GETPRICESet',
+    getOrderJourney: 'ZIX_SO_JOURNEY_SRV/GETHISTORYSet',
   },
   dtp: {
     getTax: custCode => `ZSDATAX_SRV/ZSDATax('${custCode}')`,
