@@ -381,8 +381,9 @@ const DrawerStack = () => {
           {handleRoutes?.length > 0 &&
             handleRoutes?.map((route, index) => (
               <TouchableOpacity
+                disabled={route?.id === 12}
                 onPress={async () => {
-                  if (route?.id == 13) {
+                  if (route?.id === 13) {
                     if (user?.type == 'SALES') {
                       let apiData = {
                         ID: user?.PNO,

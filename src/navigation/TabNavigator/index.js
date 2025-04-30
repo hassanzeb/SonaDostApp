@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unstable-nested-components */
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import React from 'react';
 import {StyleSheet, Image} from 'react-native';
@@ -21,23 +22,22 @@ const Tabs = () => {
       screenOptions={{
         tabBarStyle: styles.tabBarStyle,
         headerShown: false,
+        unmountOnBlur: true,
         tabBarHideOnKeyboard: true,
       }}>
       <Tab.Screen
         options={{
           tabBarLabel: 'Stats',
-
           tabBarIcon: ({focused}) => (
             <Image
               style={[styles.tabBarIcon, focused && {height: vh * 3.6}]}
               source={tabIcons.dashboard}
             />
           ),
-
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
             color: COLORS.white,
-            top: vh,
+
             fontFamily: fonts.DMSans.bold,
           },
         }}
@@ -47,7 +47,6 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarLabel: 'My Profile',
-
           tabBarIcon: ({focused}) => (
             <Image
               style={[styles.tabBarIcon, focused && {height: vh * 3.6}]}
@@ -58,7 +57,6 @@ const Tabs = () => {
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
             color: COLORS.white,
-            top: vh,
 
             fontFamily: fonts.DMSans.bold,
           },
@@ -94,7 +92,7 @@ const Tabs = () => {
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
             color: COLORS.white,
-            top: vh,
+
             fontFamily: fonts.DMSans.bold,
           },
         }}
@@ -114,7 +112,6 @@ const Tabs = () => {
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
             color: COLORS.white,
-            top: vh,
 
             fontFamily: fonts.DMSans.bold,
           },
@@ -130,11 +127,11 @@ export default Tabs;
 const styles = StyleSheet.create({
   tabBarStyle: {
     backgroundColor: COLORS.homeHeaderColor,
-    height: vh * 10,
-    paddingTop: vh * 0.5,
+    height: vh * 9.5,
     borderWidth: 0,
     borderTopLeftRadius: vw * 5,
     borderTopRightRadius: vw * 5,
+    paddingBottom: vh,
   },
   tabBarIcon: {
     tintColor: COLORS.white,
