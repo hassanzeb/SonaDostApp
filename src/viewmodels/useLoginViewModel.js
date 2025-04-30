@@ -69,6 +69,7 @@ const useLoginViewModel = () => {
               Pass: data?.password && data?.password?.trim(),
             };
         setLoading(true);
+        // post(endpoints.account.logout, {ID: '1499'});
         const res = await post(endpoints.account.login, apiData);
         if (res?.d?.Msg !== 'OK') {
           setWrongAttempt(wrongAttempt + 1);
@@ -128,7 +129,13 @@ const useLoginViewModel = () => {
           };
           const _res = await get(endpoints.account.verifyDealer, _apiData);
           if (_res?.d?.results?.length > 0) {
-            dispatch(setUser({..._res?.d?.results[0], type: 'DEALER'}));
+            dispatch(
+              setUser({
+                ..._res?.d?.results[0],
+                type: 'DEALER',
+                Email: res?.d?.Email,
+              }),
+            );
             return;
           }
           throw new Error('User Not Found');

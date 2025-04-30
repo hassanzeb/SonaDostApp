@@ -129,14 +129,10 @@ const useOrderReportViewMdodel = () => {
     {label: 'Quantity:', value: item?.QTY ?? '--'},
     {label: 'Plant - Warehouse::', value: item?.NAME ?? '--'},
   ];
-  const toggleAccordion = (index, isClose) => {
-    // let temp = [...data];
-    // if (isClose) {
-    //   temp[index].isOpen = false;
-    // } else {
-    //   temp[index].isOpen = false;
-    // }
-    // setData(temp);
+  const toggleAccordion = index => {
+    let temp = [...data];
+    temp[index].isOpen = !temp[index].isOpen;
+    setData(temp);
   };
 
   return {

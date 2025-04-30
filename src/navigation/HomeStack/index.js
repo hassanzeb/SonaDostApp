@@ -1,3 +1,4 @@
+/* eslint-disable react/react-in-jsx-scope */
 import {createStackNavigator} from '@react-navigation/stack';
 import Home from '../../screens/Home';
 import PendingOrders from '../../screens/PendingOrders';
@@ -25,6 +26,7 @@ import OftRegistration from '../../screens/OftRegistration';
 import OFTRegMCB from '../../screens/OFTRegMCB';
 import OrderSummary from '../../screens/OrderSummary';
 import OFTRegHBL from '../../screens/OFTRegHBL';
+import RequestHistory from '../../screens/RequestHistory';
 
 const HomeStack = () => {
   const Stack = createStackNavigator();
@@ -68,6 +70,7 @@ const HomeStack = () => {
       <Stack.Screen name="OrderSummary" component={OrderSummary} />
       <Stack.Screen name="OFTRegHBL" component={OFTRegHBL} />
       <Stack.Screen name="OFTRegMCB" component={OFTRegMCB} />
+      <Stack.Screen name="RequestHistory" component={RequestHistory} />
     </Stack.Navigator>
   );
 };

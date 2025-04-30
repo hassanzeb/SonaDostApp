@@ -8,6 +8,7 @@ import {setErrorModal} from '../redux/generalSlice';
 import {COLORS} from '../theme/colors';
 import Clipboard from '@react-native-clipboard/clipboard';
 import moment from 'moment';
+import {LayoutAnimation} from 'react-native';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
   const {user} = useSelector(state => state.auth);
@@ -23,6 +24,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const [message, setMessage] = useState(null);
   const [orderNumber, setOrderNumber] = useState(null);
   const [showAskModal, setShowAskModal] = useState(false);
+  const [expandedOrder, setShowExpandedOrder] = useState(true);
 
   const getFis = async () => {
     let apiData = {
@@ -148,9 +150,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     },
   ].filter(Boolean);
 
-
-
-
   const calculateConsumedInCashCase = (_item, index) => {
     let totalOrderAmount = parseFloat(
       item?.NewPrice ? item?.NewPrice : item?.Price,
@@ -204,10 +203,9 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     return details;
   };
 
-  const toggleAccordion = index => {
-    // let temp = [...fiData];
-    // temp[index].isOpen = !temp[index]?.isOpen;
-    // setfiData(temp);
+  const toggleAccordion = bool => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setShowExpandedOrder(bool);
   };
 
   const onSelectFi = index => {
@@ -347,6 +345,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       selectedPercentage,
       message,
       showAskModal,
+      expandedOrder,
     },
     functions: {
       toggleAccordion,

@@ -17,6 +17,7 @@ const OrderSummary = ({navigation, route}) => {
     selectedPercentage,
     message,
     showAskModal,
+    expandedOrder,
   } = states;
   const {
     toggleAccordion,
@@ -54,6 +55,7 @@ const OrderSummary = ({navigation, route}) => {
       showAskModal={showAskModal}
       onPressGenerateSalesOrder={onPressGenerateSalesOrder}
       onPressNo={onPressNo}
+      expandedOrder={expandedOrder}
     />
   );
 };

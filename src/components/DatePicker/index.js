@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     marginBottom: vh * 3,
   },
   subContainer: {
-    height: vh * 4.5,
+    height: vh * 5,
     width: '100%',
   },
   labelContainer: {

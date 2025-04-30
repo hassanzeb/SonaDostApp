@@ -77,6 +77,7 @@ const englishTitles = {
   ProductWiseQouta: 'Dealer/Product Wise Quota',
   QuotaSummaryList: 'Quota Summary',
   UpdateRequestOrder: 'Update Sale Order Request',
+  RequestHistory: 'SO Request Journey',
 };
 const urduTitles = {
   Profile: 'میرا پروفائل',

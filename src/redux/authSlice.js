@@ -3,7 +3,6 @@ import {createSlice} from '@reduxjs/toolkit';
 const initalState = {
   deviceId: null,
   user: null,
-  token: null,
   deviceName: null,
   biometrics: {
     id: null,
@@ -18,9 +17,6 @@ export const authSlice = createSlice({
   reducers: {
     setUser: (state, action) => {
       state.user = action.payload;
-    },
-    setToken: (state, action) => {
-      state.token = action.payload;
     },
     setDevieId: (state, action) => {
       state.deviceId = action.payload;
