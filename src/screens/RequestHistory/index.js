@@ -10,6 +10,7 @@ const RequestHistory = () => {
     toggleAccordion,
     onPressViewSaleOrderReport,
     onPressViewAndDownload,
+    setSelectedDate,
   } = functions;
   return (
     <RequestHistoryView
@@ -19,6 +20,7 @@ const RequestHistory = () => {
       toggleAccordion={toggleAccordion}
       onPressView={onPressViewSaleOrderReport}
       onPressViewAndDownload={onPressViewAndDownload}
+      setSelectedDate={setSelectedDate}
       pdfLoading={pdfLoading}
     />
   );

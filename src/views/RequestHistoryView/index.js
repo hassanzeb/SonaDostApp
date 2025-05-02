@@ -17,6 +17,7 @@ const RequestHistoryView = ({
   loading,
   pdfLoading,
   onPressViewAndDownload,
+  setSelectedDate,
 }) => {
   const renderItem = ({item, index}) => {
     return (

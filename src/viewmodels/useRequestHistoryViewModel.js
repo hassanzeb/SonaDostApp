@@ -16,6 +16,12 @@ const useRequestHistoryViewModel = () => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   const [pdfLoading, setPdfLoading] = useState(false);
+  const [selectedDate, setSelectedDate] = useState({
+    fromDateLabel: '',
+    toDateLabel: '',
+    fromDate: '',
+    toDate: '',
+  });
 
   const getSalesOrders = async () => {
     let apiData = {
@@ -150,6 +156,7 @@ const useRequestHistoryViewModel = () => {
       toggleAccordion,
       onPressViewSaleOrderReport,
       onPressViewAndDownload,
+      setSelectedDate,
     },
   };
 };

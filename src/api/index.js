@@ -32,9 +32,9 @@ api.interceptors.response.use(
   error => {
     console.log('Boilerplate', error);
     const {data, status} = error?.response || {};
-    // return Promise.reject(
-    //   status == 500 ? 'Something Went Wrong' : data ?? error,
-    // );
+    if (status !== 500) {
+      return Promise.reject(data ?? error);
+    }
   },
 );
 
