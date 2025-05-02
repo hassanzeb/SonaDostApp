@@ -5,12 +5,9 @@ import {DMSansBold, DMSansMedium, LottieLoader} from '../../components';
 import {ProductWiseChart, SalesPieChart, SingleOverview} from './components';
 const SalesOfficerDashboardView = ({
   data,
-  newOrderData,
-  approvedData,
   productWiseData,
   salesPieData,
   onPressTile,
-  onPressDrawer,
   user,
   loading,
 }) => {
@@ -43,9 +40,17 @@ const SalesOfficerDashboardView = ({
         <DMSansBold style={styles.nameHeading} name={'Quota Overview'} />
         <SingleOverview
           showCount={false}
-          onPress={() => onPressTile({to: 'QuotaSummary'})}
+          onPress={() => onPressTile({to: data?.quotaSummary?.to})}
           title={data?.quotaSummary?.title}
           icon={data?.quotaSummary?.icon}
+        />
+
+        <DMSansBold style={styles.nameHeading} name={'SO Journey Overview'} />
+        <SingleOverview
+          showCount={false}
+          onPress={() => onPressTile({to: data?.soJourney?.to})}
+          title={data?.soJourney?.title}
+          icon={data?.soJourney?.icon}
         />
 
         {(productWiseData?.length > 0 || salesPieData?.length > 0) && (

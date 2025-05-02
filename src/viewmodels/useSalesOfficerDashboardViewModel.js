@@ -71,7 +71,7 @@ const useSalesOfficerDashboardViewModel = () => {
           totalAvaiable += parseFloat(quota?.Available);
           totalConsumed += parseFloat(quota?.Consumed);
         });
-        
+
         setSalesPieData([
           {value: totalConsumed, color: COLORS.PieConsumed, label: 'Consumed'},
           {value: totalAvaiable, color: COLORS.PieBalance, label: 'Balance'},
@@ -204,10 +204,10 @@ const useSalesOfficerDashboardViewModel = () => {
       icon: icons.quotaSummary,
       to: 'QuotaSummary',
     },
-    notifications: {
-      title: 'Activity Notification',
-      icon: icons.activity,
-      to: 'OrderRequests',
+    soJourney: {
+      title: 'Sale Order Journey',
+      icon: icons.requestManagement,
+      to: 'RequestHistory',
     },
   };
   const allocatedQuotaData = [

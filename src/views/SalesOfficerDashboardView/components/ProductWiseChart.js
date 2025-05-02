@@ -5,6 +5,7 @@ import styles from '../styles';
 import {COLORS} from '../../../theme/colors';
 import {DMSansBold, DMSansMedium} from '../../../components';
 import {vw} from '../../../theme/dimenstion';
+import {fonts} from '../../../assets/fonts';
 
 const ProductWiseChart = ({productWiseData}) => {
   return (
@@ -18,8 +19,11 @@ const ProductWiseChart = ({productWiseData}) => {
         width={70 * vw}
         yAxisTextStyle={styles.yAxisStyle}
         noOfSections={5}
+        yAxisColor={COLORS.black}
         xAxisLabelTextStyle={{
           fontSize: 9,
+          fontFamily: fonts.DMSans.regular,
+          color: COLORS.black,
           width: 50,
         }}
       />

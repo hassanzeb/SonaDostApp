@@ -17,7 +17,8 @@ const RequestHistoryView = ({
   loading,
   pdfLoading,
   onPressViewAndDownload,
-  setSelectedDate,
+  onSelectDate,
+  selectedDate,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -25,7 +26,7 @@ const RequestHistoryView = ({
         key={item?.ROWID}
         expandable
         showSerialNumber
-        title={'Order Report'}
+        title={'SO Request Journey'}
         details={getF1Details(item)}
         index={index}
         description={item?.description}
@@ -44,10 +45,14 @@ const RequestHistoryView = ({
     <>
       <View style={styles.row}>
         <DatePicker
+          value={selectedDate?.fromDateLabel}
+          onSelectValue={date => onSelectDate('fromDate', date)}
           placeholder={'Start Date'}
           containerStyle={styles.datePicker}
         />
         <DatePicker
+          value={selectedDate?.toDateLabel}
+          onSelectValue={date => onSelectDate('toDate', date)}
           placeholder={'End Date'}
           containerStyle={styles.datePicker}
         />
@@ -62,7 +67,7 @@ const RequestHistoryView = ({
     <View style={styles.container}>
       <FlatList
         data={data}
-        ListHeaderComponent={data?.length > 0 && ListHeaderComponent}
+        ListHeaderComponent={ListHeaderComponent}
         contentContainerStyle={styles.paddingBottom}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item?.SO?.toString()}

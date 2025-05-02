@@ -3,7 +3,6 @@ import {Image, StyleSheet, View, TouchableOpacity} from 'react-native';
 import {icons} from '../../assets';
 import {COLORS} from '../../theme/colors';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
-import moment from 'moment';
 import {vh, vw} from '../../theme/dimenstion';
 import DMSansMedium from '../DMSansMedium';
 
@@ -50,7 +49,7 @@ const DatePicker = ({
         isVisible={showModal}
         onConfirm={date => {
           if (onSelectValue && typeof onSelectValue === 'function') {
-            onSelectValue(moment(date).format('DD/MMM/YYYY'));
+            onSelectValue(date);
           }
           setShowModal(false);
         }}

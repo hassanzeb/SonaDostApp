@@ -60,7 +60,7 @@ const DrawerStack = () => {
           setErrorModal({message: 'Application Session Expired', show: true}),
         );
       }
-    }, 1 * 60 * 1000);
+    }, 10 * 60 * 1000);
   };
 
   useEffect(() => {
@@ -301,6 +301,14 @@ const DrawerStack = () => {
       mainParent: 'SalesOfficerStack',
       stChild: 'ProductWiseQouta',
       params: {type: 'Product'},
+    },
+    {
+      id: 6,
+      route: 'Home',
+      name: 'Sale Order Journey',
+      icon: icons.requestManagement,
+      mainParent: 'SalesOfficerStack',
+      stChild: 'RequestHistory',
     },
     {
       id: 12,

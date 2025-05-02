@@ -23,16 +23,24 @@ const useRequestHistoryViewModel = () => {
     toDate: '',
   });
 
-  const getSalesOrders = async () => {
+  const getRequestHistory = async (fromDate, toDate) => {
     let apiData = {
-      $filter: `Customer eq '${user?.CUSTCODE}'`,
+      $filter:
+        user?.type === 'SALES'
+          ? `SalesGroup eq '${user?.SalesGroup}'`
+          : `Customer eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
+    if (fromDate && toDate) {
+      apiData.$filter = `${apiData?.$filter} and DateFrom eq '${fromDate}' and DateTo eq '${toDate}'`;
+    }
     try {
       setLoading(true);
       const res = await get(endpoints.order.getOrderJourney, apiData);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
+      } else {
+        setData([]);
       }
     } catch (e) {
       console.log('Error', e);
@@ -117,13 +125,13 @@ const useRequestHistoryViewModel = () => {
 
   useFocusEffect(
     useCallback(() => {
-      getSalesOrders();
-    }, []),
+      getRequestHistory(selectedDate?.fromDate, selectedDate?.toDate);
+    }, [selectedDate?.fromDate, selectedDate?.toDate]),
   );
 
   const getF1Details = item => [
-    {label: 'SO Request:', value: item?.SOReq ?? '--'},
-    {label: 'SO Number:', value: item?.SO ?? '--'},
+    {label: 'SO Request:', value: item?.SOReq ? item?.SOReq : '--'},
+    {label: 'SO Number:', value: item?.SO ? item?.SO : '--'},
     {
       label: 'Request Approval Date:',
       value: item?.Approvedon
@@ -137,7 +145,7 @@ const useRequestHistoryViewModel = () => {
         ? moment(item?.SOCreatedon).format('DD/MM/YYYY')
         : '--',
     },
-    {label: 'Sales Group:', value: item?.SalesGroup ?? '--'},
+    {label: 'Sales Group:', value: item?.SalesGroup ? item?.SalesGroup : '--'},
   ];
   const toggleAccordion = index => {
     let temp = [...data];
@@ -145,18 +153,27 @@ const useRequestHistoryViewModel = () => {
     setData(temp);
   };
 
+  const onSelectDate = (key, value) => {
+    setSelectedDate({
+      ...selectedDate,
+      [`${key}Label`]: moment(value).format('DD/MM/YYYY'),
+      [key]: moment(value).format('YYYYMMDD'),
+    });
+  };
+
   return {
     states: {
       data,
       loading,
       pdfLoading,
+      selectedDate,
     },
     functions: {
       getF1Details,
       toggleAccordion,
       onPressViewSaleOrderReport,
       onPressViewAndDownload,
-      setSelectedDate,
+      onSelectDate,
     },
   };
 };
