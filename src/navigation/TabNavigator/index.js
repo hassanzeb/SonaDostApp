@@ -37,7 +37,7 @@ const Tabs = () => {
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
             color: COLORS.white,
-
+            bottom: vh * 0.5,
             fontFamily: fonts.DMSans.bold,
           },
         }}
@@ -57,7 +57,7 @@ const Tabs = () => {
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
             color: COLORS.white,
-
+            bottom: vh * 0.5,
             fontFamily: fonts.DMSans.bold,
           },
         }}
@@ -92,7 +92,7 @@ const Tabs = () => {
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
             color: COLORS.white,
-
+            bottom: vh * 0.5,
             fontFamily: fonts.DMSans.bold,
           },
         }}
@@ -112,7 +112,7 @@ const Tabs = () => {
           tabBarLabelStyle: {
             fontSize: vh * 1.3,
             color: COLORS.white,
-
+            bottom: vh * 0.5,
             fontFamily: fonts.DMSans.bold,
           },
         }}
@@ -127,11 +127,11 @@ export default Tabs;
 const styles = StyleSheet.create({
   tabBarStyle: {
     backgroundColor: COLORS.homeHeaderColor,
-    height: vh * 9.5,
+    height: vh * 10,
     borderWidth: 0,
     borderTopLeftRadius: vw * 5,
     borderTopRightRadius: vw * 5,
-    paddingBottom: vh,
+    paddingBottom: vh * 1.5,
   },
   tabBarIcon: {
     tintColor: COLORS.white,

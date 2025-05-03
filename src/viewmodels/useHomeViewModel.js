@@ -118,18 +118,21 @@ const useHomeViewModel = ({navigation}) => {
     {
       name: 'Cash (PKR)',
       value: balance?.CASH ?? '0',
+      urduText: 'نقد بیلنس',
       icon: icons.cashCard,
       colors: COLORS.cashCardColorGradient,
     },
     {
       name: 'Credit (PKR) ',
       icon: icons.creditCard,
+      urduText: 'کریڈٹ بیلنس',
       value: balance?.CREDIT ?? '0',
       colors: COLORS.creditCardColorGradient,
     },
     {
       name: 'DCF (PKR)',
       icon: icons.dcfCard,
+      urduText: 'ڈی سی ایف بیلنس',
       value: balance?.DCF ?? '0',
       colors: COLORS.dcfCardColorGradient,
     },

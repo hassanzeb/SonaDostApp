@@ -58,7 +58,13 @@ const InputField = ({
             style={styles.iconView}>
             <Image
               style={styles.eyeIcon}
-              source={secureTextEntry ? icons.eyeIcon : setIcon}
+              source={
+                secureTextEntry
+                  ? !showPassword
+                    ? icons.viewIcon
+                    : icons.eyeIcon
+                  : setIcon
+              }
             />
           </Wrapper>
         )}

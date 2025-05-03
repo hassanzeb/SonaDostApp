@@ -67,7 +67,7 @@ const ForgotPasswordView = ({
           <DMSansRegular style={styles.textButton} name=" Log in" />
         </TouchableOpacity>
       </View>
-      <View style={styles.textContainer}>
+      <View style={[styles.textContainer, styles.bottomSpace]}>
         <TouchableOpacity onPress={onPressLogin}>
           <NotoNastaliqSemiBold style={styles.textButton} name="لاگ ان کریں۔" />
         </TouchableOpacity>
