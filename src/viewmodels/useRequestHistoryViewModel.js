@@ -1,26 +1,33 @@
-import {useCallback, useState} from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import {useCallback, useEffect, useMemo, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useSelector} from 'react-redux';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
-import {Linking, PermissionsAndroid, Platform} from 'react-native';
+import {PermissionsAndroid, Platform} from 'react-native';
 import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
 import FileViewer from 'react-native-file-viewer';
-import {showToast} from '../utils';
+import {showToast, universalSearch} from '../utils';
 
 const useRequestHistoryViewModel = () => {
+  const thirtyDaysBack = useMemo(() => {
+    return moment().subtract(30, 'days').startOf('day');
+  }, []);
+
   const navigation = useNavigation();
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   const [pdfLoading, setPdfLoading] = useState(false);
+  const [filterData, setFilterData] = useState([]);
+  const [search, setSearch] = useState(null);
   const [selectedDate, setSelectedDate] = useState({
-    fromDateLabel: '',
-    toDateLabel: '',
-    fromDate: '',
-    toDate: '',
+    fromDateLabel: thirtyDaysBack.format('DD/MM/YYYY'),
+    toDateLabel: moment().format('DD/MM/YYYY'),
+    fromDate: thirtyDaysBack.format('YYYYMMDD'),
+    toDate: moment().format('YYYYMMDD'),
   });
 
   const getRequestHistory = async (fromDate, toDate) => {
@@ -32,6 +39,7 @@ const useRequestHistoryViewModel = () => {
       $format: 'json',
     };
     if (fromDate && toDate) {
+      setSearch(null);
       apiData.$filter = `${apiData?.$filter} and DateFrom eq '${fromDate}' and DateTo eq '${toDate}'`;
     }
     try {
@@ -49,6 +57,28 @@ const useRequestHistoryViewModel = () => {
     }
   };
 
+  useEffect(() => {
+    if (search !== null) {
+      setLoading(true);
+      const delayDebounceFn = setTimeout(() => {
+        if (search === '') {
+          setFilterData([]);
+        } else {
+          let searchData = universalSearch(
+            search,
+            ['SO', 'SOReq', 'Customer', 'SalesGroup'],
+            data,
+          );
+          setFilterData(searchData);
+        }
+        setLoading(false);
+      }, 1000);
+      return () => {
+        clearTimeout(delayDebounceFn);
+      };
+    }
+  }, [search]);
+
   const onPressDowload = async (pdfData, orderNumber) => {
     try {
       const permissionGranted = await requestStoragePermission();
@@ -59,7 +89,7 @@ const useRequestHistoryViewModel = () => {
             : RNFetchBlob.fs.dirs.DocumentDir;
         const filePath = dir + `/SalesOrder-${orderNumber}.pdf`;
         await RNFetchBlob.fs.writeFile(filePath, pdfData, 'base64');
-        if (Platform.OS == 'android') {
+        if (Platform.OS === 'android') {
           await RNFS.scanFile(filePath)
             .then(() => console.log('Media scan complete'))
             .catch(err => console.log('Media scan failed', err));
@@ -118,11 +148,6 @@ const useRequestHistoryViewModel = () => {
     }
   };
 
-  const onPressViewSaleOrderReport = () =>
-    Linking.openURL(
-      `https://ffcportal.ffc.com.pk:8881/opendocumentnew/ordersreport.jsp?dealer=${user?.CUSTCODE}41c19b9a34371b8d`,
-    );
-
   useFocusEffect(
     useCallback(() => {
       getRequestHistory(selectedDate?.fromDate, selectedDate?.toDate);
@@ -167,13 +192,15 @@ const useRequestHistoryViewModel = () => {
       loading,
       pdfLoading,
       selectedDate,
+      search,
+      filterData,
     },
     functions: {
       getF1Details,
       toggleAccordion,
-      onPressViewSaleOrderReport,
       onPressViewAndDownload,
       onSelectDate,
+      setSearch,
     },
   };
 };

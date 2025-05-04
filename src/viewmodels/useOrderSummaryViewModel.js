@@ -73,7 +73,7 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
   const isHighlighted = key => changedFields?.includes(key);
   let orderDetails = [
     {
-      label: 'Request Id:',
+      label: 'Request ID:',
       value: item?.ReqId ?? '--',
     },
     {

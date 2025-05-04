@@ -71,7 +71,6 @@ const englishTitles = {
   OFTRegHBL: 'OFT Registration',
   OFTRegMCB: 'OFT Registration',
   SalesPreviousYear: `Sales ${moment().year() - 1}`,
-  RequestForApproval: 'Request For Approval',
   QuotaSummary: 'Quota Summary',
   AvailableQuota: 'Available Quota',
   ProductWiseQouta: 'Dealer/Product Wise Quota',
@@ -135,7 +134,7 @@ const returnTitle = props => {
       return 'New Requests';
     }
     if (props?.route?.params?.status === '02') {
-      return 'Approve Requests';
+      return 'Approved Requests';
     }
     if (props?.route?.params?.status === '03') {
       return 'Rejected Requests';
@@ -144,7 +143,18 @@ const returnTitle = props => {
       return 'Expired Requests';
     }
   }
-
+  if (props?.route?.name === 'RequestForApproval') {
+    if (props?.route?.params?.Status === '02') {
+      return 'Approved Request';
+    }
+    if (props?.route?.params?.Status === '03') {
+      return 'Rejected Request';
+    }
+    if (props?.route?.params?.Status === '05') {
+      return 'Expired Request';
+    }
+    return 'Request For Approval';
+  }
   return englishTitles[props?.route?.name];
 };
 const CustomHeader = props => {

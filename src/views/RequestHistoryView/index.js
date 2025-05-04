@@ -3,12 +3,14 @@ import {View, FlatList} from 'react-native';
 import {
   DetailsContainer,
   DMSansSemiBold,
+  InputField,
   Loading,
   LottieLoader,
   NoData,
 } from '../../components';
 import styles from './styles';
 import DatePicker from '../../components/DatePicker';
+import {icons} from '../../assets';
 
 const RequestHistoryView = ({
   data,
@@ -19,6 +21,9 @@ const RequestHistoryView = ({
   onPressViewAndDownload,
   onSelectDate,
   selectedDate,
+  setSearch,
+  search,
+  filterData,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -57,16 +62,23 @@ const RequestHistoryView = ({
           containerStyle={styles.datePicker}
         />
       </View>
+      <InputField
+        onChangeText={setSearch}
+        value={search}
+        setIcon={icons.searchIcon}
+        placeholder="Search"
+        containerStyle={styles.search}
+      />
       <DMSansSemiBold
         style={styles.totalOrdersCount}
-        name={`Total Orders: ${data?.length}`}
+        name={`Total Orders: ${search ? filterData?.length : data?.length}`}
       />
     </>
   );
   return (
     <View style={styles.container}>
       <FlatList
-        data={data}
+        data={search ? filterData : data}
         ListHeaderComponent={ListHeaderComponent}
         contentContainerStyle={styles.paddingBottom}
         showsVerticalScrollIndicator={false}

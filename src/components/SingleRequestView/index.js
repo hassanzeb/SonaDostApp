@@ -39,6 +39,8 @@ const SingleRequestView = ({
   lastRowRightIconStyle,
   lastLeftTitleStyle,
   date,
+  showApproveRejectButtons = false,
+  onPressApproveReject,
 }) => {
   return (
     <View style={styles.shadowContainer}>
@@ -157,13 +159,13 @@ const SingleRequestView = ({
         </View>
         {!removeLastRow && <View style={styles.singleLineView} />}
         <View style={styles.row}>
-          <View style={styles.simpleRow}>
+          <View style={[styles.simpleRow, {width: '50%'}]}>
             <DMSansMedium
               style={[styles.lastRowLeftTitle, lastLeftTitleStyle]}
               name={lastRowLeftTitle}
             />
             <DMSansBold
-              style={[styles.lastRowLeftTitle, {marginLeft: vw, width: '50%'}]}
+              style={[styles.lastRowLeftTitle, {marginLeft: vw}]}
               name={lastRowLeftTitleValue}
             />
           </View>
@@ -185,6 +187,24 @@ const SingleRequestView = ({
                 name={lastRowRightTitleValue}
               />
             </TouchableOpacity>
+          )}
+          {showApproveRejectButtons && (
+            <View
+              style={[styles.simpleRow, styles.approveRejectButtonsContainer]}>
+              <TouchableOpacity
+                onPress={() => onPressApproveReject('Approve')}
+                style={styles.approveRejectButtons}>
+                <Image style={styles.approveIcon} source={icons.stepperTick} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => onPressApproveReject('Reject')}
+                style={styles.approveRejectButtons}>
+                <Image
+                  style={[styles.approveIcon, {tintColor: COLORS.rejected}]}
+                  source={icons.close}
+                />
+              </TouchableOpacity>
+            </View>
           )}
         </View>
       </LinearGradient>
@@ -313,5 +333,21 @@ const styles = StyleSheet.create({
     height: vh * 2,
     width: vw * 6,
     resizeMode: 'contain',
+  },
+  approveRejectButtons: {
+    width: '15%',
+    marginLeft: vw * 3,
+    height: vh * 3,
+  },
+  approveIcon: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'contain',
+    tintColor: COLORS.approved,
+  },
+  approveRejectButtonsContainer: {
+    width: '50%',
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
   },
 });

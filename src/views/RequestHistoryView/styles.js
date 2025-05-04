@@ -40,6 +40,10 @@ const styles = StyleSheet.create({
   datePicker: {
     width: '42%',
   },
+  search: {
+    height: vh * 6.5,
+    alignSelf: 'center',
+  },
 });
 
 export default styles;

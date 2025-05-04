@@ -35,7 +35,7 @@ const TopUpRequestView = ({
         }
         circleColor={item?.Status === '02' ? COLORS.yellow : COLORS.approved}
         titleValue={item?.Reqid}
-        title={'Request Id'}
+        title={'Request ID'}
         leftIcon={icons.productQty}
         leftTitle={'Payment Status'}
         leftTitleValue={item?.Status === '02' ? 'Unpaid' : 'Paid'}

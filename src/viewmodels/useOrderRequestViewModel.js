@@ -1,18 +1,27 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import {useCallback, useEffect, useState} from 'react';
-import {get} from '../api';
+import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {universalSearch} from '../utils';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useOrderRequestViewModel = ({navigation, route}) => {
+  const dispatch = useDispatch();
+  const {allowNavigation} = useSelector(state => state.general);
   const {user} = useSelector(state => state.auth);
   const {status} = route?.params || {};
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   const [filterData, setFilterData] = useState([]);
   const [search, setSearch] = useState(null);
-
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [type, setType] = useState(null);
+  const [message, setMessage] = useState('');
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showConfirmationModal, setShowConfirmationModal] = useState(false);
+  const [approveRejectLoading, setApproveRejectLoading] = useState(false);
 
   const getSalesOrderRequest = async () => {
     try {
@@ -63,8 +72,92 @@ const useOrderRequestViewModel = ({navigation, route}) => {
     }, []),
   );
 
+  const onPressApproveReject = async (item, _status) => {
+    setShowConfirmationModal(true);
+    setType(_status);
+    setSelectedItem(item);
+  };
+
+  const onPressNo = () => {
+    setShowConfirmationModal(false);
+    setSelectedItem(null);
+    setType(null);
+  };
+
+  const onCloseSuccessModal = () => {
+    setShowSuccessModal(false);
+  };
   const onPressView = item => {
     navigation.navigate('RequestForApproval', item);
+  };
+
+  const sendEmail = async (dealer, _type, reqId) => {
+    let apiData = {
+      Dealer: dealer,
+      Type: _type,
+      Reqid: reqId,
+    };
+    try {
+      await post(endpoints.sales.sorEmail, apiData);
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
+
+  const onPressYes = async () => {
+    setShowConfirmationModal(false);
+    try {
+      if (allowNavigation?.So?.toLowerCase() === 'x') {
+        throw new Error('Sale Order Creation has been blocked by FFC');
+      }
+      let apiData = {
+        ReqId: selectedItem?.ReqId,
+        Product: selectedItem?.Product,
+        Customer: selectedItem?.Customer,
+        Deliverytype: selectedItem?.Deliverytype,
+        PaymentMode: selectedItem?.PaymentMode,
+        SalesOfficer: user?.PNO,
+        Location: selectedItem?.Location,
+        Store: selectedItem?.Store,
+        Quantity: selectedItem?.Quantity,
+        Status: type === 'Approve' ? '02' : '03',
+        ChangedObjects: selectedItem?.ChangedObjects,
+      };
+      if (selectedItem?.Remarks) {
+        apiData.Remarks = selectedItem?.Remarks;
+      }
+      if (selectedItem?.PayTerm) {
+        apiData.PayTerm = selectedItem?.PayTerm;
+      }
+      if (selectedItem?.Location === '01') {
+        delete apiData.Store;
+      }
+
+      setApproveRejectLoading(true);
+      const res = await post(endpoints.sales.createOrderRequest, apiData);
+      if (
+        res?.d?.Msg === 'Sales Order Request Approved Successfully' ||
+        res?.d?.Msg === 'Sales Order Request Rejected Successfully'
+      ) {
+        setMessage(res?.d?.Msg);
+        setShowSuccessModal(true);
+        setSearch('');
+        getSalesOrderRequest();
+        sendEmail(
+          selectedItem?.Customer,
+          type === 'Approve' ? 'A' : 'R',
+          selectedItem?.ReqId,
+        );
+        setSelectedItem(null);
+        setType(null);
+        return;
+      }
+      throw new Error(res?.d?.Msg);
+    } catch (e) {
+      dispatch(setErrorModal({show: true, message: e?.message}));
+    } finally {
+      setApproveRejectLoading(false);
+    }
   };
 
   return {
@@ -73,10 +166,20 @@ const useOrderRequestViewModel = ({navigation, route}) => {
       loading,
       search,
       filterData,
+      selectedItem,
+      type,
+      showConfirmationModal,
+      approveRejectLoading,
+      message,
+      showSuccessModal,
     },
     functions: {
       onPressView,
       setSearch,
+      onPressApproveReject,
+      onPressNo,
+      onPressYes,
+      onCloseSuccessModal,
     },
   };
 };

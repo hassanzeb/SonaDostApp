@@ -2,7 +2,15 @@ import React from 'react';
 import {FlatList, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
-import {InputField, Loading, NoData, SingleRequestView} from '../../components';
+import {
+  ConfimrationModal,
+  InputField,
+  Loading,
+  LottieLoader,
+  NoData,
+  SingleRequestView,
+  SuccessModal,
+} from '../../components';
 import {COLORS} from '../../theme/colors';
 import {cleanNumber, formatCurrency} from '../../utils';
 import moment from 'moment';
@@ -15,6 +23,16 @@ const OrderRequestsView = ({
   setSearch,
   search,
   filterData,
+  showConfirmationModal,
+  selectedItem,
+  type,
+  onPressApproveReject,
+  onPressNo,
+  onPressYes,
+  approveRejectLoading,
+  onCloseSuccessModal,
+  message,
+  showSuccessModal,
 }) => {
   const renderItem = ({item, index}) => (
     <SingleRequestView
@@ -38,7 +56,7 @@ const OrderRequestsView = ({
           ? icons.stepperTick
           : status === '03'
           ? icons.close
-          : status == '05'
+          : status === '05'
           ? icons.expire
           : null
       }
@@ -58,6 +76,8 @@ const OrderRequestsView = ({
           ? COLORS.rejectedButtonGradient
           : null
       }
+      onPressApproveReject={_type => onPressApproveReject(item, _type)}
+      showApproveRejectButtons={status === '01'}
     />
   );
 
@@ -77,6 +97,18 @@ const OrderRequestsView = ({
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item?.ReqId}
         renderItem={renderItem}
+      />
+      <ConfimrationModal
+        onPressYes={onPressYes}
+        onPressNo={onPressNo}
+        message={`Are you sure you want to ${type} Request ID ${selectedItem?.ReqId}?`}
+        show={showConfirmationModal}
+      />
+      <LottieLoader show={approveRejectLoading} />
+      <SuccessModal
+        handleClose={onCloseSuccessModal}
+        message={message}
+        show={showSuccessModal}
       />
     </View>
   );
