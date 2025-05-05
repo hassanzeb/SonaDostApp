@@ -1,12 +1,7 @@
 import React from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
-import {
-  Card,
-  DMSansBold,
-  IconButton,
-  NotoNastaliqRegular,
-} from '../../components';
+import {Card, DMSansBold, IconButton, NotoNastaliqBold} from '../../components';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
@@ -57,7 +52,7 @@ const HomeView = ({
             <TouchableOpacity activeOpacity={0.8} onPress={onPressCardMenu}>
               <Image style={styles.cardIcon} source={cardItem?.icon} />
               <DMSansBold style={styles.cardName} name={cardItem?.name} />
-              <NotoNastaliqRegular
+              <NotoNastaliqBold
                 style={styles.cardLabel}
                 name={cardItem?.urduText}
               />
