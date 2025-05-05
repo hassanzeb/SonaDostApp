@@ -32,6 +32,11 @@ api.interceptors.response.use(
   error => {
     console.log('Boilerplate', error);
     const {data, status} = error?.response || {};
+    if (error.message === 'Network Error') {
+      return Promise.reject({
+        message: 'Please check your internet connection.',
+      });
+    }
     if (status !== 500) {
       return Promise.reject(data ?? error);
     }
