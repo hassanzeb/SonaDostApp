@@ -2,7 +2,7 @@
 /* eslint-disable react-native/no-inline-styles */
 // InactivityHandler.js
 import React, {useEffect, useRef} from 'react';
-import {View, PanResponder, AppState} from 'react-native';
+import {View, PanResponder, AppState, Platform} from 'react-native';
 import {post} from '../../../api';
 import endpoints from '../../../api/endpoints';
 import {useDispatch, useSelector} from 'react-redux';
@@ -38,10 +38,16 @@ const InactivityHandler = ({children, timeout}) => {
 
   const panResponder = useRef(
     PanResponder.create({
-      onStartShouldSetPanResponder: () => false,
-      onMoveShouldSetPanResponder: (_, gestureState) => {
-        return Math.abs(gestureState.dx) > 10 || Math.abs(gestureState.dy) > 10;
+      onMoveShouldSetPanResponder: gestureState => {
+        if (Platform.OS === 'android') {
+          return (
+            Math.abs(gestureState.dx) > 10 || Math.abs(gestureState.dy) > 10
+          );
+        }
+        resetTimer();
+        return false;
       },
+      onStartShouldSetPanResponder: () => false,
       onPanResponderGrant: resetTimer,
       onPanResponderMove: resetTimer,
       onPanResponderRelease: resetTimer,

@@ -129,7 +129,7 @@ const useRequestHistoryViewModel = () => {
   const onPressViewAndDownload = async (orderNumber, type = 'view') => {
     try {
       let apiData = {
-        $filter: `SO eq '${3500011954}'`,
+        $filter: `SO eq '${orderNumber}'`,
         $format: 'json',
       };
       setPdfLoading(true);

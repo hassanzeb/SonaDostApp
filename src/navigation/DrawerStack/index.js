@@ -49,7 +49,7 @@ const DrawerStack = () => {
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
   const timeOutDuration = useMemo(() => {
-    return 5 * 60 * 1000;
+    return 0.5 * 60 * 1000;
   }, []);
 
   const resetTimer = () => {

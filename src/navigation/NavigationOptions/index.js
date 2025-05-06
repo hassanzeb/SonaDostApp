@@ -59,7 +59,7 @@ const englishTitles = {
     'YYYY',
   )}`,
   InvoiceReport: 'Invoice Report',
-  Pdf: 'PDF',
+  Pdf: 'Sale Order PDF',
   FFCTax: 'FFC',
   OFTRegistration: 'OFT Registration',
   TopUpRequest: 'Top Up Request',

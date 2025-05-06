@@ -5,7 +5,7 @@ import {useCallback, useState} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
 import {useSelector} from 'react-redux';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
 
 const useProfileViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -265,7 +265,7 @@ const useProfileViewModel = () => {
 
   const getProfileData = async () => {
     let apiData = {
-  'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
@@ -291,12 +291,17 @@ const useProfileViewModel = () => {
     {
       icon: icons.dealerName,
       label: 'Dealer Name',
-      value: profileData?.NAME ?? '--',
+      value: profileData?.NAME ? profileData?.NAME : '--',
     },
     {
       icon: icons.dealerCode,
       label: 'Dealer Code',
-      value: profileData?.CUSTCODE ?? '--',
+      value: profileData?.CUSTCODE ? profileData?.CUSTCODE : '--',
+    },
+    {
+      icon: icons.email,
+      label: 'Dealer Email',
+      value: user?.Email ? user?.Email : '--',
     },
     {
       icon: icons.setUpDate,
@@ -308,25 +313,29 @@ const useProfileViewModel = () => {
     {
       icon: icons.proprietor,
       label: 'Proprietor',
-      value: profileData?.PROPRIETOR ?? '--',
+      value: profileData?.PROPRIETOR ? profileData?.PROPRIETOR : '--',
     },
     {
       icon: icons.call,
       label: 'Dealer Contact Number',
-      value: profileData?.MOBILE ?? '--',
+      value: profileData?.MOBILE ? profileData?.MOBILE : '--',
     },
     {
       icon: icons.call,
       label: 'Contact Person',
-      value: profileData?.CONTNAME ?? '--',
+      value: profileData?.CONTNAME ? profileData?.CONTNAME : '--',
     },
 
     {
       icon: icons.call,
       label: 'Contact Person Cell Number',
-      value: profileData?.CONTCELL ?? '--',
+      value: profileData?.CONTCELL ? profileData?.CONTCELL : '--',
     },
-    {icon: icons.call, label: 'CNIC Number', value: profileData?.CNIC ?? '--'},
+    {
+      icon: icons.call,
+      label: 'CNIC Number',
+      value: profileData?.CNIC ? profileData?.CNIC : '--',
+    },
     {
       icon: icons.incomeTax,
       label: 'Income Tax Filer Status',
@@ -340,7 +349,7 @@ const useProfileViewModel = () => {
     {
       icon: icons.gstRegistrationsStatus,
       label: 'GST Registrations Status',
-      value: profileData?.GSTDESC ?? '--',
+      value: profileData?.GSTDESC ? profileData?.GSTDESC : '--',
     },
     {
       icon: icons.strnInfo,
@@ -355,7 +364,7 @@ const useProfileViewModel = () => {
     {
       icon: icons.location,
       label: 'Address',
-      value: profileData?.ADDR ?? '--',
+      value: profileData?.ADDR ? profileData?.ADDR : '--',
     },
     {
       icon: icons.salesDistrict,
