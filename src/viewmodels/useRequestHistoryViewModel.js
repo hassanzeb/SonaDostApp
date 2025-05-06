@@ -66,7 +66,7 @@ const useRequestHistoryViewModel = () => {
         } else {
           let searchData = universalSearch(
             search,
-            ['SO', 'SOReq', 'Customer', 'SalesGroup'],
+            ['SO', 'SOReq', 'Customer', 'SalesGroup', 'CustomerDesc'],
             data,
           );
           setFilterData(searchData);
@@ -154,24 +154,32 @@ const useRequestHistoryViewModel = () => {
     }, [selectedDate?.fromDate, selectedDate?.toDate]),
   );
 
-  const getF1Details = item => [
-    {label: 'SO Request:', value: item?.SOReq ? item?.SOReq : '--'},
-    {label: 'SO Number:', value: item?.SO ? item?.SO : '--'},
-    {
-      label: 'Request Approval Date:',
-      value: item?.Approvedon
-        ? moment(item?.Approvedon).format('DD/MM/YYYY')
-        : '--',
-    },
+  const getF1Details = item =>
+    [
+      {label: 'SO Request:', value: item?.SOReq ? item?.SOReq : '--'},
+      {label: 'SO Number:', value: item?.SO ? item?.SO : '--'},
+      {
+        label: 'Request Approval Date:',
+        value: item?.Approvedon
+          ? moment(item?.Approvedon).format('DD/MM/YYYY')
+          : '--',
+      },
 
-    {
-      label: 'Sale Order Creation Date:',
-      value: item?.SOCreatedon
-        ? moment(item?.SOCreatedon).format('DD/MM/YYYY')
-        : '--',
-    },
-    {label: 'Sales Group:', value: item?.SalesGroup ? item?.SalesGroup : '--'},
-  ];
+      {
+        label: 'Sale Order Creation Date:',
+        value: item?.SOCreatedon
+          ? moment(item?.SOCreatedon).format('DD/MM/YYYY')
+          : '--',
+      },
+      user?.type === 'SALES' && {
+        label: 'Dealer',
+        value: item?.CustomerDesc ? item?.CustomerDesc : '--',
+      },
+      {
+        label: 'Sales Group:',
+        value: item?.SalesGroup ? item?.SalesGroup : '--',
+      },
+    ].filter(Boolean);
   const toggleAccordion = index => {
     let temp = [...data];
     temp[index].isOpen = !temp[index].isOpen;
