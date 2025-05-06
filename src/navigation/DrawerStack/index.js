@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react/react-in-jsx-scope */
 /* eslint-disable react/no-unstable-nested-components */
 import {createDrawerNavigator} from '@react-navigation/drawer';
@@ -38,13 +39,18 @@ import {setAllowNavigation, setErrorModal} from '../../redux/generalSlice';
 import Pdf from '../../screens/Pdf';
 import {post} from '../../api';
 import endpoints from '../../api/endpoints';
+import InactivityHandler from './components/Inactivity';
 const DrawerStack = () => {
   const timeoutRef = useRef(null);
   const [showModal, setShowModal] = useState(false);
   const [localSelection, setLocalSelection] = useState(null);
   const dispatch = useDispatch();
+  const lastBackgroundTimeRef = useRef(null);
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
+  const timeOutDuration = useMemo(() => {
+    return 5 * 60 * 1000;
+  }, []);
 
   const resetTimer = () => {
     if (timeoutRef.current) {
@@ -68,8 +74,30 @@ const DrawerStack = () => {
     const appStateListener = AppState.addEventListener(
       'change',
       nextAppState => {
+        if (nextAppState === 'background') {
+          lastBackgroundTimeRef.current = Date.now();
+        }
         if (nextAppState === 'active') {
-          resetTimer();
+          const now = Date.now();
+          if (
+            lastBackgroundTimeRef.current &&
+            now - lastBackgroundTimeRef.current > timeOutDuration
+          ) {
+            if (user?.type === 'SALES') {
+              post(endpoints.account.logout, {ID: user?.PNO}).catch(e => {
+                console.log('Error', e);
+              });
+              dispatch(setUser(null));
+              dispatch(
+                setErrorModal({
+                  message: 'Application Session Expired',
+                  show: true,
+                }),
+              );
+            }
+          } else {
+            resetTimer();
+          }
         }
       },
     );
@@ -215,13 +243,13 @@ const DrawerStack = () => {
       icon: drawerIcons.drawerFfc,
     },
     {
-      id: 10,
+      id: 11,
       name: 'About App',
       to: 'AboutApp',
       icon: drawerIcons.drawerAbout,
     },
     {
-      id: 11,
+      id: 14,
       name: 'Privacy Policy',
       to: 'PrivacyPolicy',
       icon: drawerIcons.drawerPrivacyPolicy,
@@ -518,29 +546,32 @@ const DrawerStack = () => {
 
   return (
     <Fragment>
-      <Drawer.Navigator
-        drawerContent={DrawerContent}
-        screenOptions={{
-          drawerPosition: 'right',
-          drawerStyle: styles.container,
-        }}
-        initialRouteName={
-          user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'
-        }>
-        {returnStackBasedOnRole()?.map((stack, index) => (
+      <InactivityHandler timeout={timeOutDuration}>
+        <Drawer.Navigator
+          drawerContent={DrawerContent}
+          screenOptions={{
+            drawerPosition: 'right',
+            drawerStyle: styles.container,
+          }}
+          initialRouteName={
+            user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'
+          }>
+          {returnStackBasedOnRole()?.map((stack, index) => (
+            <Drawer.Screen
+              key={index}
+              options={stack?.options}
+              component={stack?.component}
+              name={stack?.name}
+            />
+          ))}
           <Drawer.Screen
-            key={index}
-            options={stack?.options}
-            component={stack?.component}
-            name={stack?.name}
+            options={NavigationOptions}
+            component={Pdf}
+            name={'Pdf'}
           />
-        ))}
-        <Drawer.Screen
-          options={NavigationOptions}
-          component={Pdf}
-          name={'Pdf'}
-        />
-      </Drawer.Navigator>
+        </Drawer.Navigator>
+      </InactivityHandler>
+
       <ConfimrationModal
         message={
           'Enablement of Biometric will have access to your account are you sure you want to continue ?'

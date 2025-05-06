@@ -98,7 +98,7 @@ const useLoginViewModel = () => {
           setBiometrics({
             id: apiData?.Id,
             password: apiData?.Pass,
-            type: res?.d?.Key === '01' ? 'DEALER' : ']',
+            type: res?.d?.Key === '01' ? 'DEALER' : 'SALES',
             isBiometric: removeBiometric ? false : biometrics?.isBiometric,
           }),
         );

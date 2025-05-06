@@ -18,6 +18,9 @@ const styles = StyleSheet.create({
   },
   text: {fontSize: vw * 4},
   textButton: {fontSize: vw * 4, color: COLORS.orange},
+  bottomSpace: {
+    marginBottom: vh * 3,
+  },
 });
 
 export default styles;

@@ -4,13 +4,13 @@ import RequestHistoryView from '../../views/RequestHistoryView';
 
 const RequestHistory = () => {
   const {states, functions} = useRequestHistoryViewModel();
-  const {data, loading, pdfLoading, selectedDate} = states;
+  const {data, loading, pdfLoading, selectedDate, search, filterData} = states;
   const {
     getF1Details,
     toggleAccordion,
-    onPressViewSaleOrderReport,
     onPressViewAndDownload,
     onSelectDate,
+    setSearch,
   } = functions;
   return (
     <RequestHistoryView
@@ -18,9 +18,11 @@ const RequestHistory = () => {
       loading={loading}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
-      onPressView={onPressViewSaleOrderReport}
       onPressViewAndDownload={onPressViewAndDownload}
       onSelectDate={onSelectDate}
+      setSearch={setSearch}
+      search={search}
+      filterData={filterData}
       selectedDate={selectedDate}
       pdfLoading={pdfLoading}
     />

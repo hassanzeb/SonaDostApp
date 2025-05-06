@@ -138,7 +138,6 @@ const styles = StyleSheet.create({
   cardLabel: {
     textAlign: 'left',
     color: COLORS.white,
-    marginTop: vh,
   },
   cardArrow: {
     height: vh * 3,

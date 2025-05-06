@@ -4,7 +4,7 @@ import {get} from '../api';
 import endpoints from '../api/endpoints';
 import moment from 'moment';
 import {useFocusEffect} from '@react-navigation/native';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
 
 const useDtpViewModel = () => {
   const {user} = useSelector(state => state.auth);
