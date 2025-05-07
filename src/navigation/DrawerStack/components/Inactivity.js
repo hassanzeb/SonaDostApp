@@ -10,6 +10,7 @@ import {setUser} from '../../../redux/authSlice';
 import {setErrorModal} from '../../../redux/generalSlice';
 
 const InactivityHandler = ({children, timeout}) => {
+  console.log(timeout);
   const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
   const timeoutRef = useRef(null);

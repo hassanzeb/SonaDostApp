@@ -3,7 +3,7 @@ import {View} from 'react-native';
 import {DMSansBold, DMSansMedium, DMSansSemiBold} from '../../../components';
 import styles from '../styles';
 
-const SingleAvailableView = ({name, allocated, remaining}) => {
+const SingleAvailableView = ({name, allocated, consumed, available}) => {
   return (
     <View style={styles.card}>
       <DMSansBold style={styles.productName} name={name} />
@@ -14,7 +14,7 @@ const SingleAvailableView = ({name, allocated, remaining}) => {
           name={`Allocated Quota (${allocated} MT)`}
         />
         <View style={styles.allocatedValueContainer}>
-          <DMSansMedium style={styles.allocatedValue} name={allocated} />
+          <DMSansMedium style={styles.allocatedValue} name={consumed} />
           <DMSansSemiBold style={styles.allocatedUnit} name={' MT'} />
         </View>
       </View>
@@ -23,14 +23,14 @@ const SingleAvailableView = ({name, allocated, remaining}) => {
         <View
           style={[
             styles.progressBar,
-            {width: `${(remaining / allocated) * 100}%`},
+            {width: `${(consumed / allocated) * 100}%`},
           ]}
         />
       </View>
       <View style={styles.percentageRow}>
         <DMSansSemiBold
           style={styles.chartText}
-          name={`Remaining ${((remaining / allocated) * 100).toFixed(2)}%`}
+          name={`Available Quota ${parseFloat(available).toFixed(2)} MT`}
         />
       </View>
     </View>

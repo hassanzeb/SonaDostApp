@@ -3,21 +3,26 @@ import {View} from 'react-native';
 import {PieChart} from 'react-native-gifted-charts';
 import {DMSansBold, DMSansMedium} from '../../../components';
 import styles from '../styles';
+import {COLORS} from '../../../theme/colors';
+import {vw} from '../../../theme/dimenstion';
 
 const SalesPieChart = ({salesPieData}) => {
   return (
     <View style={styles.chartContainer}>
-      <DMSansBold style={styles.chartTitle} name="Sales Officer Target (MT)" />
+      <DMSansBold
+        style={styles.chartTitle}
+        name="Sales Officer overall Quota Status"
+      />
       <View style={styles.pieContainer}>
         <PieChart
           data={salesPieData}
-          isThreeD
-          tiltAngle={40}
+          showText
           shadow
-          radius={90}
+          textColor={COLORS.white}
+          textSize={vw * 2.5}
+          radius={vw * 20}
         />
       </View>
-
       <View style={styles.legendContainer}>
         {salesPieData?.map((item, index) => (
           <View key={index} style={styles.legendItem}>

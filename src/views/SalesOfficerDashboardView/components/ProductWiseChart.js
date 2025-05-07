@@ -1,30 +1,34 @@
+/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import {View} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
 import styles from '../styles';
 import {COLORS} from '../../../theme/colors';
 import {DMSansBold, DMSansMedium} from '../../../components';
-import {vw} from '../../../theme/dimenstion';
+import {vh, vw} from '../../../theme/dimenstion';
 import {fonts} from '../../../assets/fonts';
 
-const ProductWiseChart = ({productWiseData}) => {
+const ProductWiseChart = ({productWiseData, onPressBar}) => {
   return (
     <View style={styles.chartContainer}>
-      <DMSansBold style={styles.chartTitle} name="Product Wise Quota (MT)" />
-
+      <DMSansBold
+        style={styles.chartTitle}
+        name="Product Wise Quota (MT) as on current date"
+      />
       <BarChart
+        onPress={data => onPressBar(data)}
         stackData={productWiseData}
-        barWidth={28}
-        spacing={20}
+        barWidth={vw * 6}
+        spacing={vw * 15}
         width={70 * vw}
         yAxisTextStyle={styles.yAxisStyle}
         noOfSections={5}
         yAxisColor={COLORS.black}
         xAxisLabelTextStyle={{
-          fontSize: 9,
-          fontFamily: fonts.DMSans.regular,
+          fontSize: vw * 2,
+          width: vw * 20,
+          fontFamily: fonts.DMSans.bold,
           color: COLORS.black,
-          width: 50,
         }}
       />
       <View style={styles.legendContainer}>

@@ -55,7 +55,6 @@ const useSalesOfficerDashboardViewModel = () => {
 
   const getSaleOfficerTarget = async () => {
     try {
-      let totalAllocated = 0;
       let totalAvaiable = 0;
       let totalConsumed = 0;
       let apiData = {
@@ -67,18 +66,22 @@ const useSalesOfficerDashboardViewModel = () => {
         getProductWiseQupota(res?.d?.results);
         let data = res?.d?.results;
         data?.forEach(quota => {
-          totalAllocated += parseFloat(quota?.Allocated);
           totalAvaiable += parseFloat(quota?.Available);
           totalConsumed += parseFloat(quota?.Consumed);
         });
 
         setSalesPieData([
-          {value: totalConsumed, color: COLORS.PieConsumed, label: 'Consumed'},
-          {value: totalAvaiable, color: COLORS.PieBalance, label: 'Balance'},
           {
-            value: totalAllocated,
-            color: COLORS.PieAllocate,
-            label: 'Allocated',
+            text: totalConsumed > 0 ? totalConsumed?.toFixed(2) + 'MT' : 'N/A',
+            value: totalConsumed,
+            color: COLORS.PieConsumed,
+            label: 'Consumed',
+          },
+          {
+            text: totalAvaiable > 0 ? totalAvaiable?.toFixed(2) + 'MT' : 'N/A',
+            value: totalAvaiable,
+            color: COLORS.PieBalance,
+            label: 'Balance',
           },
         ]);
       } else {
@@ -104,6 +107,7 @@ const useSalesOfficerDashboardViewModel = () => {
         },
       ],
       label: record?.MatDesc,
+      material: record?.Material,
     }));
 
     setProductWiseData(pwd);
@@ -226,23 +230,6 @@ const useSalesOfficerDashboardViewModel = () => {
     {value: 900},
     {value: 700},
   ];
-  // const newOrderData = [
-  //   {value: 16, label: 'Sona Urea'},
-  //   {value: 24, label: 'Sona Zinc'},
-  //   {value: 85, label: 'Sona Boron'},
-  //   {value: 73, label: 'FFC DAP'},
-  //   {value: 65, label: 'FFC SOP'},
-  //   {value: 55, label: 'FFC MOP'},
-  // ];
-
-  // const approvedData = [
-  //   {value: 6},
-  //   {value: 18},
-  //   {value: 73},
-  //   {value: 65},
-  //   {value: 55},
-  //   {value: 9},
-  // ];
 
   const onPressTile = item => {
     if (item?.params) {
@@ -250,6 +237,10 @@ const useSalesOfficerDashboardViewModel = () => {
     } else {
       navigation.navigate(item?.to);
     }
+  };
+
+  const onPressBar = barData => {
+    navigation.navigate('QuotaSummary', {selectedBar: barData});
   };
 
   return {
@@ -267,6 +258,7 @@ const useSalesOfficerDashboardViewModel = () => {
     functions: {
       onPressTile,
       onPressDrawer,
+      onPressBar,
     },
   };
 };

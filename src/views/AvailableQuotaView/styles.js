@@ -1,6 +1,6 @@
-import { StyleSheet } from 'react-native';
-import { COLORS } from '../../theme/colors';
-import { vw, vh } from '../../theme/dimenstion';
+import {StyleSheet} from 'react-native';
+import {COLORS} from '../../theme/colors';
+import {vw, vh} from '../../theme/dimenstion';
 
 const styles = StyleSheet.create({
   container: {
@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
   quotaContainer: {
     flexDirection: 'row',
     marginVertical: vh,
-    justifyContent: 'space-around'
+    justifyContent: 'space-around',
   },
   chartBox: {
     alignItems: 'center',
@@ -26,13 +26,12 @@ const styles = StyleSheet.create({
     padding: '5%',
     borderRadius: vw * 3,
     width: vh * 19,
-
   },
-  chartInside:{
+  chartInside: {
     fontSize: vw * 3.5,
     position: 'absolute',
     bottom: '35%',
-    width: '60%'
+    width: '60%',
   },
   chartText: {
     fontSize: vw * 3.5,
@@ -46,6 +45,7 @@ const styles = StyleSheet.create({
   },
   productName: {
     fontSize: vw * 4,
+    marginVertical: vh,
     textAlign: 'left',
   },
   allocatedRow: {
@@ -58,10 +58,10 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
   },
   allocatedValue: {
-    fontSize: vh * 2.5, 
+    fontSize: vh * 2.5,
   },
   allocatedUnit: {
-    fontSize: vh * 1.5, 
+    fontSize: vh * 1.5,
   },
   allocatedText: {
     fontSize: vw * 3.5,
@@ -69,14 +69,14 @@ const styles = StyleSheet.create({
   },
   progressBarContainer: {
     height: vw * 1.5,
-    backgroundColor: COLORS.borderColor,
+    backgroundColor: COLORS.barBalanced,
     borderRadius: vh * 0.5,
     overflow: 'hidden',
     marginTop: vw,
   },
   progressBar: {
     height: '100%',
-    backgroundColor: COLORS.progress,
+    backgroundColor: COLORS.barConsumed,
     borderRadius: vh * 0.5,
   },
   percentageRow: {
@@ -86,11 +86,29 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    alignItems: 'center', 
+    alignItems: 'center',
   },
-  headerContainer:{
+  headerContainer: {
     marginLeft: vw,
-  }
+  },
+  pieContainer: {
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: COLORS.white,
+    borderRadius: vw * 3,
+    marginVertical: vh,
+    paddingVertical: vh * 2,
+  },
+  consumedContainer: {
+    marginVertical: vh * 1.5,
+    height: vh * 1.5,
+    width: vw * 3,
+    backgroundColor: COLORS.barConsumed,
+  },
+  spacedText: {
+    marginLeft: vw * 2,
+  },
 });
 
 export default styles;

@@ -9,6 +9,7 @@ const SalesOfficerDashboardView = ({
   salesPieData,
   onPressTile,
   user,
+  onPressBar,
   loading,
 }) => {
   return (
@@ -57,7 +58,10 @@ const SalesOfficerDashboardView = ({
           <DMSansBold style={styles.heading} name={'Activity Summary'} />
         )}
         {productWiseData?.length > 0 && (
-          <ProductWiseChart productWiseData={productWiseData} />
+          <ProductWiseChart
+            onPressBar={onPressBar}
+            productWiseData={productWiseData}
+          />
         )}
         {salesPieData?.length > 0 && (
           <SalesPieChart salesPieData={salesPieData} />

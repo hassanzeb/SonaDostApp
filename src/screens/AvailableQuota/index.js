@@ -4,16 +4,8 @@ import useAvailableQuotaViewModel from '../../viewmodels/useAvailableQuotaViewMo
 
 const AvailableQuota = ({route}) => {
   const {states} = useAvailableQuotaViewModel({route});
-  const {data, series, seriesAvailable, loading} = states;
-
-  return (
-    <AvailableQuotaView
-      loading={loading}
-      data={data}
-      series={series}
-      seriesAvailable={seriesAvailable}
-    />
-  );
+  const {data, pieData, product} = states;
+  return <AvailableQuotaView product={product} data={data} pieData={pieData} />;
 };
 
 export default AvailableQuota;

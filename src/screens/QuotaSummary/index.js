@@ -2,13 +2,21 @@ import React from 'react';
 import QuotaSummaryView from '../../views/QuotaSummaryView';
 import useQuotaSummaryViewModel from '../../viewmodels/useQuotaSummaryViewModel';
 
-const QuotaSummary = () => {
-  const {states, functions} = useQuotaSummaryViewModel();
-  const {data, loading} = states;
-  const {onPressView} = functions;
+const QuotaSummary = ({route}) => {
+  const {states, functions} = useQuotaSummaryViewModel({route});
+  const {data, loading, selectedBar, filterData, search} = states;
+  const {onPressView, setSearch} = functions;
 
   return (
-    <QuotaSummaryView data={data} loading={loading} onPressView={onPressView} />
+    <QuotaSummaryView
+      selectedProduct={selectedBar}
+      data={data}
+      loading={loading}
+      search={search}
+      filterData={filterData}
+      setSearch={setSearch}
+      onPressView={onPressView}
+    />
   );
 };
 

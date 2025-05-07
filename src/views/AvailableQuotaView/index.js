@@ -2,35 +2,30 @@ import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {HeaderQuota, SingleAvailableView} from './components';
-import { Loading } from '../../components';
 
-const AvailableQuotaView = ({data, series, seriesAvailable,loading}) => {
+const AvailableQuotaView = ({data, pieData, product}) => {
   const renderItem = ({item}) => (
     <SingleAvailableView
-      name={item?.name}
-      allocated={item?.allocated}
-      remaining={item?.remaining}
+      name={product?.label}
+      allocated={parseFloat(item?.Allocated) || 0}
+      available={parseFloat(item?.Available) || 0}
+      consumed={parseFloat(item?.Consumed) || 0}
     />
   );
   const renderListHeader = () => (
     <HeaderQuota
-      dealerName={data?.dealer?.name}
-      dealerId={data?.dealer?.id}
-      location={data?.dealer?.location}
-      total={data?.quota?.total}
-      available={data?.quota?.available}
-      series={series}
-      seriesAvailable={seriesAvailable}
+      totalQuota={parseFloat(data?.Allocated) || 0}
+      dealerName={data?.Customer}
+      dealerId={data?.CustomerName}
+      pieData={pieData}
     />
   );
 
   return (
     <View style={styles.container}>
       <FlatList
-      ListEmptyComponent={loading && Loading}
-        ListHeaderComponent={!loading && renderListHeader}
-        data={data?.products}
-        keyExtractor={data?.products?.id}
+        ListHeaderComponent={renderListHeader}
+        data={[data]}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
       />

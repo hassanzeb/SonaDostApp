@@ -11,8 +11,6 @@ import {
   Linking,
   Switch,
   Platform,
-  AppState,
-  Keyboard,
 } from 'react-native';
 import {drawerIcons, icons, images} from '../../assets';
 import Tabs from '../TabNavigator';
@@ -33,7 +31,7 @@ import ContactOfficers from '../../screens/ContactOfficers';
 import {useDispatch, useSelector} from 'react-redux';
 import SalesOfficerStack from '../SalesOfficerStack';
 import {setBiometrics, setUser} from '../../redux/authSlice';
-import {Fragment, useEffect, useMemo, useRef, useState} from 'react';
+import {Fragment, useMemo, useState} from 'react';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setAllowNavigation, setErrorModal} from '../../redux/generalSlice';
 import Pdf from '../../screens/Pdf';
@@ -41,85 +39,12 @@ import {post} from '../../api';
 import endpoints from '../../api/endpoints';
 import InactivityHandler from './components/Inactivity';
 const DrawerStack = () => {
-  const timeoutRef = useRef(null);
   const [showModal, setShowModal] = useState(false);
   const [localSelection, setLocalSelection] = useState(null);
   const dispatch = useDispatch();
-  const lastBackgroundTimeRef = useRef(null);
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
-  const timeOutDuration = useMemo(() => {
-    return 0.5 * 60 * 1000;
-  }, []);
-
-  const resetTimer = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-    timeoutRef.current = setTimeout(() => {
-      if (user?.type === 'SALES') {
-        post(endpoints.account.logout, {ID: user?.PNO}).catch(e => {
-          console.log('Error', e);
-        });
-        dispatch(setUser(null));
-        dispatch(
-          setErrorModal({message: 'Application Session Expired', show: true}),
-        );
-      }
-    }, 10 * 60 * 1000);
-  };
-
-  useEffect(() => {
-    resetTimer();
-    const appStateListener = AppState.addEventListener(
-      'change',
-      nextAppState => {
-        if (nextAppState === 'background') {
-          lastBackgroundTimeRef.current = Date.now();
-        }
-        if (nextAppState === 'active') {
-          const now = Date.now();
-          if (
-            lastBackgroundTimeRef.current &&
-            now - lastBackgroundTimeRef.current > timeOutDuration
-          ) {
-            if (user?.type === 'SALES') {
-              post(endpoints.account.logout, {ID: user?.PNO}).catch(e => {
-                console.log('Error', e);
-              });
-              dispatch(setUser(null));
-              dispatch(
-                setErrorModal({
-                  message: 'Application Session Expired',
-                  show: true,
-                }),
-              );
-            }
-          } else {
-            resetTimer();
-          }
-        }
-      },
-    );
-
-    const keyboardShowListener = Keyboard.addListener(
-      'keyboardDidShow',
-      resetTimer,
-    );
-    const keyboardHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      resetTimer,
-    );
-
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-      appStateListener.remove();
-      keyboardShowListener.remove();
-      keyboardHideListener.remove();
-    };
-  }, []);
+  const timeOutDuration = 30 * 60 * 1000;
 
   const onPressNo = () => {
     setShowModal(false);

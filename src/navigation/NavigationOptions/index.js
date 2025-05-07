@@ -77,6 +77,7 @@ const englishTitles = {
   QuotaSummaryList: 'Quota Summary',
   UpdateRequestOrder: 'Update Sale Order Request',
   RequestHistory: 'SO Request Journey',
+  AvailableQuotaForAllProducts: 'Available Quota',
 };
 const urduTitles = {
   Profile: 'میرا پروفائل',
@@ -126,6 +127,7 @@ const urduTitles = {
   OFTRegMCB: 'او ایف ٹی رجسٹریشن',
   SalesPreviousYear: `سیلز  ${moment().year() - 1}`,
   AvailableQuota: 'دستیاب کوٹہ',
+  AvailableQuotaForAllProducts: 'دستیاب کوٹہ',
 };
 
 const returnTitle = props => {

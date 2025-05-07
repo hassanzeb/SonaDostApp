@@ -15,7 +15,7 @@ const SalesOfficerDashboard = () => {
     user,
     loading,
   } = states;
-  const {onPressTile, onPressDrawer} = functions;
+  const {onPressTile, onPressDrawer, onPressBar} = functions;
   return (
     <SalesOfficerDashboardView
       data={data}
@@ -27,6 +27,7 @@ const SalesOfficerDashboard = () => {
       salesPieData={salesPieData}
       onPressTile={onPressTile}
       onPressDrawer={onPressDrawer}
+      onPressBar={onPressBar}
       user={user}
       loading={loading}
     />

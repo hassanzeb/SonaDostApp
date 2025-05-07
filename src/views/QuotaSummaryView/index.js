@@ -2,16 +2,34 @@ import React from 'react';
 import {FlatList, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
-import {Loading, NoData, SingleRequestView} from '../../components';
+import {
+  DMSansBold,
+  InputField,
+  Loading,
+  NoData,
+  SingleRequestView,
+} from '../../components';
 
-const QuotaSummaryView = ({data, onPressView, loading}) => {
+const QuotaSummaryView = ({
+  data,
+  onPressView,
+  loading,
+  selectedProduct,
+  setSearch,
+  search,
+  filterData,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <SingleRequestView
         key={index}
-        onPressButton={() => onPressView(item)}
+        onPressButton={() => onPressView(item, selectedProduct)}
         iconInCircleView={icons.dealer}
-        titleValue={`${item?.Name}-(${item?.Customer})`}
+        titleValue={
+          selectedProduct
+            ? `${item?.Customer}-(${item?.CustomerName})`
+            : `${item?.Name}-(${item?.Customer})`
+        }
         title={'Dealer Name'}
         leftIcon={icons.productQty}
         leftTitle={'Allocated Quota'}
@@ -23,10 +41,24 @@ const QuotaSummaryView = ({data, onPressView, loading}) => {
       />
     );
   };
+
   return (
     <View style={styles.container}>
+      {selectedProduct && (
+        <DMSansBold
+          style={styles.selectedProduct}
+          name={selectedProduct?.label}
+        />
+      )}
+      <InputField
+        onChangeText={setSearch}
+        value={search}
+        setIcon={icons.searchIcon}
+        placeholder="Search"
+        containerStyle={styles.search}
+      />
       <FlatList
-        data={data}
+        data={search ? filterData : data}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={!loading && NoData}
         ListFooterComponent={loading && Loading}

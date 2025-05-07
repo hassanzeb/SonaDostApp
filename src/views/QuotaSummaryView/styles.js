@@ -19,5 +19,14 @@ const styles = StyleSheet.create({
   valuePicker: {
     width: '45%',
   },
+  selectedProduct: {
+    marginVertical: vh,
+    textAlign: 'left',
+    fontSize: vw * 4,
+  },
+  search: {
+    height: vh * 6.5,
+    alignSelf: 'center',
+  },
 });
 export default styles;

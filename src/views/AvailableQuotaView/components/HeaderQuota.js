@@ -1,17 +1,12 @@
 import React from 'react';
-import PieChart from 'react-native-pie-chart';
+import {PieChart} from 'react-native-gifted-charts';
 import {DMSansBold, DMSansRegular, DMSansSemiBold} from '../../../components';
 import {View} from 'react-native';
 import styles from '../styles';
+import {COLORS} from '../../../theme/colors';
+import {vw} from '../../../theme/dimenstion';
 
-const HeaderQuota = ({
-  dealerName,
-  dealerId,
-  total,
-  available,
-  series,
-  seriesAvailable,
-}) => {
+const HeaderQuota = ({dealerName, dealerId, pieData, totalQuota}) => {
   return (
     <View style={styles.headerContainer}>
       <View style={styles.row}>
@@ -22,34 +17,37 @@ const HeaderQuota = ({
         />
       </View>
 
-      <View style={styles.quotaContainer}>
-        <View style={styles.chartBox}>
-          <DMSansSemiBold
-            style={styles.productName}
-            name={'Total Allocated Quota'}
-          />
-          <PieChart widthAndHeight={130} series={series} cover={0.75} />
-          <DMSansBold
-            style={styles.chartInside}
-            name={`Total Quota ${total} MT`}
-          />
-        </View>
-        <View style={styles.chartBox}>
-          <DMSansSemiBold
-            style={styles.productName}
-            name={'Available    Quota'}
-          />
+      <DMSansSemiBold
+        style={styles.productName}
+        name={`Total Allocated Quota : ${totalQuota} MT`}
+      />
+      {pieData?.length > 0 && (
+        <View style={styles.pieContainer}>
           <PieChart
-            widthAndHeight={130}
-            series={seriesAvailable}
-            cover={0.75}
+            data={pieData}
+            showText
+            textColor={COLORS.white}
+            radius={vw * 25}
+            textSize={vw * 3}
           />
-          <DMSansBold
-            style={styles.chartInside}
-            name={`Available ${available && available?.toFixed(1)} MT`}
-          />
+          <View style={styles.row}>
+            <View style={styles.row}>
+              <View style={styles.consumedContainer} />
+              <DMSansBold style={styles.spacedText} name={'Consumed Quota'} />
+            </View>
+            <View style={styles.row}>
+              <View
+                style={[
+                  styles.consumedContainer,
+                  styles.spacedText,
+                  {backgroundColor: COLORS.barBalanced},
+                ]}
+              />
+              <DMSansBold style={styles.spacedText} name={'Available Quota'} />
+            </View>
+          </View>
         </View>
-      </View>
+      )}
     </View>
   );
 };
