@@ -100,7 +100,11 @@ const useSalesOfficerDashboardViewModel = () => {
           color: COLORS.barConsumed,
         },
         {
-          value: record?.Available ? parseFloat(record?.Available) : 0,
+          value: record?.Available
+            ? parseFloat(record?.Available) > 0
+              ? parseFloat(record?.Available)
+              : 0
+            : 0,
           color: COLORS.barBalanced,
           borderTopLeftRadius: 7,
           borderTopRightRadius: 7,

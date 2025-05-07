@@ -68,13 +68,7 @@ const useLoginViewModel = () => {
               UUID: deviceId,
               Pass: data?.password && data?.password?.trim(),
             };
-        setLoading(true);
-        post(endpoints.account.logout, {ID: '1499'});
-        const res = await post(endpoints.account.login, apiData);
-        if (res?.d?.Msg !== 'OK') {
-          setWrongAttempt(wrongAttempt + 1);
-          throw new Error(res?.d?.Msg);
-        }
+
         if (
           biometrics?.password &&
           biometrics?.id &&
@@ -92,6 +86,13 @@ const useLoginViewModel = () => {
             setShowBiometricIssueModal(true);
             return;
           }
+        }
+        setLoading(true);
+        // post(endpoints.account.logout, {ID: '1499'});
+        const res = await post(endpoints.account.login, apiData);
+        if (res?.d?.Msg !== 'OK') {
+          setWrongAttempt(wrongAttempt + 1);
+          throw new Error(res?.d?.Msg);
         }
 
         dispatch(
@@ -194,7 +195,9 @@ const useLoginViewModel = () => {
     }
   };
 
-  const onPressNo = () => setShowBiometricIssueModal(false);
+  const onPressNo = () => {
+    setShowBiometricIssueModal(false);
+  };
 
   const onPressSignUp = () => navigation.navigate('Signup');
   const onPressForgotPassword = () => navigation.navigate('ForgotPassword');

@@ -44,7 +44,7 @@ const DrawerStack = () => {
   const dispatch = useDispatch();
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
-  const timeOutDuration = 30 * 60 * 1000;
+  const timeOutDuration = 5 * 60 * 1000;
 
   const onPressNo = () => {
     setShowModal(false);
