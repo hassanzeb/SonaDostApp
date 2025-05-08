@@ -9,7 +9,7 @@ const useHelpDeskViewModel = ({navigation}) => {
     {
       id: 2,
       title: 'Dealer Account Balance',
-      titleUrdu: 'ڈیلر کے لئے قیمت',
+      titleUrdu: 'اکاؤنٹ بیلنس',
       to: 'AccountBalanceInfo',
     },
     {

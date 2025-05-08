@@ -63,8 +63,8 @@ const englishTitles = {
   FFCTax: 'FFC',
   OFTRegistration: 'OFT Registration',
   TopUpRequest: 'Top Up Request',
-  SalesOrderRequest: 'Request Management',
-  CreateSaleOrder: 'Create Order Request',
+  SalesOrderRequest: 'Request\nManagement',
+  CreateSaleOrder: 'Create Order\nRequest',
   OftRegistration: 'OFT Registration',
   CashCreditRatios: 'Cash Credit Ratios',
   OrderSummary: 'Order Summary',
@@ -128,6 +128,8 @@ const urduTitles = {
   SalesPreviousYear: `سیلز  ${moment().year() - 1}`,
   AvailableQuota: 'دستیاب کوٹہ',
   AvailableQuotaForAllProducts: 'دستیاب کوٹہ',
+  SalesOrderRequest: 'پچھلی آرڈر درخواستیں',
+  CreateSaleOrder: 'آرڈر کی درخواست',
 };
 
 const returnTitle = props => {

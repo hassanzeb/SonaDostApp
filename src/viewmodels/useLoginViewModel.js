@@ -88,7 +88,7 @@ const useLoginViewModel = () => {
           }
         }
         setLoading(true);
-        // post(endpoints.account.logout, {ID: '1499'});
+        post(endpoints.account.logout, {ID: '1499'});
         const res = await post(endpoints.account.login, apiData);
         if (res?.d?.Msg !== 'OK') {
           setWrongAttempt(wrongAttempt + 1);
@@ -139,6 +139,7 @@ const useLoginViewModel = () => {
             );
             return;
           }
+          setWrongAttempt(wrongAttempt + 1);
           throw new Error('User Not Found');
         } else if (res?.d?.Key == '02') {
           const saleOfficerResponce = await get(
@@ -154,6 +155,8 @@ const useLoginViewModel = () => {
               }),
             );
           } else {
+            await post(endpoints.account.logout, {ID: apiData?.Id});
+            setWrongAttempt(wrongAttempt + 1);
             throw new Error('User Not found');
           }
           // dispatch(
