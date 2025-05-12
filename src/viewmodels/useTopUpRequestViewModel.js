@@ -63,7 +63,6 @@ const useTopUpRequestViewModel = () => {
           Status: '02',
           Amount: apiData?.Amount,
         };
-
         setLoading(true);
         let res = await post(endpoints.topup.createNewTopUp, data);
         if (res?.d?.Msg !== 'Record created Successfully.') {

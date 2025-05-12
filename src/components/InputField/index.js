@@ -24,6 +24,7 @@ const InputField = ({
   keyboardType = 'default',
   error,
   onEndEditing,
+  maxLength,
 }) => {
   const [showPassword, setShowPassword] = useState(true);
   const Wrapper = secureTextEntry ? TouchableOpacity : View;
@@ -48,6 +49,7 @@ const InputField = ({
             keyboardType={keyboardType}
             onChangeText={onChangeText}
             value={value}
+            maxLength={maxLength}
             onEndEditing={onEndEditing}
           />
         </View>

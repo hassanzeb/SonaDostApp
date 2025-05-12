@@ -41,6 +41,7 @@ const TopUpRequestModal = ({
           <View>
             <InputField inputLabel="Payment Option" placeholder="For order" />
             <InputField
+              maxLength={10}
               error={apiData?.error_Amount}
               value={apiData?.Amount}
               keyboardType="number-pad"
