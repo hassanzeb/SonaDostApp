@@ -44,9 +44,12 @@ const TopUpRequestModal = ({
               error={apiData?.error_Amount}
               value={apiData?.Amount}
               keyboardType="number-pad"
-              onChangeText={value => setterForApiData('Amount', value)}
-              inputLabel="Enter Amount"
-              placeholder="0.00"
+              onChangeText={value => {
+                const cleanedValue = value?.replace(/[^0-9]/g, '');
+                setterForApiData('Amount', cleanedValue);
+              }}
+              inputLabel="Amount"
+              placeholder="Enter Amount"
             />
           </View>
           <LinearGradient colors={COLORS.orangeGradient} style={styles.button}>
