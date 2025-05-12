@@ -1,9 +1,9 @@
 import React from 'react';
 import {View} from 'react-native';
-import {Button, UrduTextContainer} from '../../components';
+import {UrduTextContainer} from '../../components';
 import styles from './styles';
 
-const FfcDapView = ({goBack}) => {
+const FfcDapView = () => {
   return (
     <View style={styles.container}>
       <View style={styles.subContainer}>

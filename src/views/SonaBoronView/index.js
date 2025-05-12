@@ -1,9 +1,9 @@
 import React from 'react';
 import {View} from 'react-native';
 import styles from './styles';
-import {Button, UrduTextContainer} from '../../components';
+import {UrduTextContainer} from '../../components';
 
-const SonaBoronView = ({goBack}) => {
+const SonaBoronView = () => {
   return (
     <View style={styles.container}>
       <View style={styles.subContainer}>
