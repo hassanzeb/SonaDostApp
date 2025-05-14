@@ -5,7 +5,8 @@ import {COLORS} from '../../theme/colors';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingVertical: vh * 2,
+    paddingTop: vh * 2,
+    paddingBottom: vh * 7,
     backgroundColor: COLORS.appBackground,
     paddingHorizontal: vw * 3,
   },

@@ -39,9 +39,9 @@ import {post} from '../../api';
 import endpoints from '../../api/endpoints';
 import InactivityHandler from './components/Inactivity';
 const DrawerStack = () => {
+  const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
   const [localSelection, setLocalSelection] = useState(null);
-  const dispatch = useDispatch();
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
   const timeOutDuration = 5 * 60 * 1000;
@@ -185,11 +185,6 @@ const DrawerStack = () => {
       to: 'PrivacyPolicy',
       icon: drawerIcons.drawerPrivacyPolicy,
     },
-    {
-      id: 13,
-      name: 'Logout',
-      icon: drawerIcons.drawerLogout,
-    },
   ];
 
   const salesRoute = [
@@ -269,11 +264,6 @@ const DrawerStack = () => {
       to: 'PrivacyPolicy',
       icon: drawerIcons.drawerPrivacyPolicy,
     },
-    {
-      id: 13,
-      name: 'Logout',
-      icon: drawerIcons.drawerLogout,
-    },
   ];
 
   const handleRoutes = useMemo(() => {
@@ -297,16 +287,35 @@ const DrawerStack = () => {
     );
   };
 
+  const logout = async () => {
+    if (user?.type === 'SALES') {
+      let apiData = {
+        ID: user?.PNO,
+      };
+      const res = await post(endpoints.account.logout, apiData);
+      if (res?.d?.Msg === 'Logout successful!') {
+        removeUser();
+      }
+    } else {
+      removeUser();
+    }
+  };
+
   const DrawerContent = ({navigation}) => {
     return (
       <LinearGradient style={styles.container} colors={COLORS.drawerColor}>
         <View style={[styles.row, styles.fixAreaView]}>
           <Image style={styles.logo} source={images.ffcLogoDashed} />
-          <TouchableOpacity
-            onPress={() => navigation.closeDrawer()}
-            style={styles.closeView}>
-            <Image style={styles.closeIcon} source={icons.close} />
-          </TouchableOpacity>
+          <View style={styles.simpleRow}>
+            <TouchableOpacity onPress={() => logout()} style={styles.closeView}>
+              <Image style={styles.closeIcon} source={icons.logoutTop} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => navigation.closeDrawer()}
+              style={styles.closeView}>
+              <Image style={styles.closeIcon} source={icons.close} />
+            </TouchableOpacity>
+          </View>
         </View>
         <View style={styles.marginLeft}>
           <DMSansSemiBold
@@ -344,20 +353,6 @@ const DrawerStack = () => {
               <TouchableOpacity
                 disabled={route?.id === 12}
                 onPress={async () => {
-                  if (route?.id === 13) {
-                    if (user?.type == 'SALES') {
-                      let apiData = {
-                        ID: user?.PNO,
-                      };
-                      const res = await post(endpoints.account.logout, apiData);
-                      if (res?.d?.Msg == 'Logout successful!') {
-                        removeUser();
-                      }
-                    } else {
-                      removeUser();
-                    }
-                    return;
-                  }
                   if (route?.url) {
                     Linking.openURL(route?.url);
                     return;
@@ -534,6 +529,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: vh * 2,
   },
+  simpleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   logo: {
     width: vw * 25,
     height: vh * 5,
@@ -557,8 +556,8 @@ const styles = StyleSheet.create({
     width: vw * 10,
   },
   closeIcon: {
-    width: '70%',
-    height: '70%',
+    width: '75%',
+    height: '75%',
     resizeMode: 'contain',
   },
   nameBreaker: {

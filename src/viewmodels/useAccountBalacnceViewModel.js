@@ -4,7 +4,7 @@ import endpoints from '../api/endpoints';
 import {useCallback, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
-import {formatCurrency, formatNumber} from '../utils';
+import {formatNumber} from '../utils';
 import {CLIENT} from '../../config';
 
 const useAccountBalacnceViewModel = () => {
@@ -25,7 +25,7 @@ const useAccountBalacnceViewModel = () => {
           ...item,
           AMOUNT: item?.AMT ? formatNumber(parseFloat(item?.AMT)) : '--',
           FIDATE: item?.FIDATE
-            ? moment(item?.FIDATE, 'DDMMMYYYY').format('DD-MM-YYYY')
+            ? moment(item?.FIDATE, 'DDMMYYYY').format('DD-MM-YYYY')
             : '--',
         }));
         setData(_res);

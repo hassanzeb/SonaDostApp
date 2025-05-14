@@ -145,6 +145,7 @@ export const icons = {
   downloadIcon: require('./icons/downloadIcon.png'),
   placeholder: require('./icons/placeholder.png'),
   expire: require('./icons/expire.png'),
+  logoutTop: require('./icons/logoutTop.png'),
 };
 
 export const tabIcons = {

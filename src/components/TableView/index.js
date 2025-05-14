@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     paddingVertical: vh * 1.5,
   },
   rowText: {
-    fontSize: vw * 3.8,
+    fontSize: vw * 3.3,
   },
   iconContainer: {
     flex: 1,
