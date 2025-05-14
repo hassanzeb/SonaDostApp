@@ -38,7 +38,7 @@ const DatePicker = ({
             name={value ? value : placeholder}
           />
           <View style={styles.iconView}>
-            <Image style={styles.dropDownIcon} source={icons.calender} />
+            <Image style={styles.dropDownIcon} source={icons.date} />
           </View>
         </TouchableOpacity>
       </View>

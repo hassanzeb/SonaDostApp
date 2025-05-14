@@ -13,7 +13,6 @@ const InactivityHandler = ({children, timeout}) => {
   const lastBackgroundTimeRef = useRef(null);
 
   const resetTimer = () => {
-    console.log('Activity detected: resetTimer');
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
