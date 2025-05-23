@@ -22,7 +22,7 @@ const AccountBalanceView = ({
         name={`As on ${moment().format('MMMM DD,YYYY hh:mm:ss A')}`}
       />
       <View style={styles.row}>
-        <DMSansBold style={styles.disclaimer} name={'[Disclaimer'} />
+        <DMSansBold style={styles.disclaimer} name={'[Disclaimer:'} />
         <DMSansMedium
           style={styles.subjectText}
           name={' Subject to confirmation & verification]'}

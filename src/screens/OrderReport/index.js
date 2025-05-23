@@ -4,12 +4,13 @@ import useOrderReportViewMdodel from '../../viewmodels/useOrderReportViewModel';
 
 const OrderReport = () => {
   const {states, functions} = useOrderReportViewMdodel();
-  const {data, loading, pdfLoading} = states;
+  const {data, loading, pdfLoading, scrollViewRef} = states;
   const {
     getF1Details,
     toggleAccordion,
     onPressViewSaleOrderReport,
     onPressViewAndDownload,
+    scrollToTop,
   } = functions;
   return (
     <OrderReportView
@@ -20,6 +21,8 @@ const OrderReport = () => {
       onPressView={onPressViewSaleOrderReport}
       onPressViewAndDownload={onPressViewAndDownload}
       pdfLoading={pdfLoading}
+      scrollToTop={scrollToTop}
+      scrollViewRef={scrollViewRef}
     />
   );
 };

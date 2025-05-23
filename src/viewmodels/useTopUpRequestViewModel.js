@@ -3,13 +3,14 @@ import {setErrorModal, setModalState} from '../redux/generalSlice';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
-import {useCallback, useState} from 'react';
+import {useCallback, useRef, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {showToast} from '../utils';
 
 const useTopUpRequestViewModel = () => {
   const dispatch = useDispatch();
+  const scrollViewRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [topupLoading, setTopUpLoading] = useState(false);
   const [data, setData] = useState([]);
@@ -84,7 +85,11 @@ const useTopUpRequestViewModel = () => {
     resetStates();
     dispatch(setModalState({type: type, show: false}));
   };
-
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
       data,
@@ -95,12 +100,14 @@ const useTopUpRequestViewModel = () => {
       topupLoading,
       billId,
       balances,
+      scrollViewRef,
     },
     functions: {
       handleTopUpRequest,
       handleCloseModal,
       setterForApiData,
       copyToClipboard,
+      scrollToTop,
     },
   };
 };

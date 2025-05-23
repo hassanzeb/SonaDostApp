@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   row:{
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
   },
 });
 

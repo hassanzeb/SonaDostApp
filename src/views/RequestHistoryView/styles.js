@@ -9,20 +9,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw * 3,
     paddingVertical: vh,
   },
-
-  button: {
-    marginVertical: vh * 4,
-    backgroundColor: COLORS.buttonColor,
-    width: '100%',
-    borderRadius: vw * 3,
-  },
   totalOrdersCount: {
     textAlign: 'left',
     marginVertical: vh * 2,
     fontSize: vh * 2,
-  },
-  paddingBottom: {
-    paddingBottom: vh * 12,
   },
   iconButton: {
     backgroundColor: COLORS.orange,
@@ -43,6 +33,11 @@ const styles = StyleSheet.create({
   search: {
     height: vh * 6.5,
     alignSelf: 'center',
+  },
+  upIcon:{
+    width: vw * 5.5,
+    height: vh * 3,
+    objectFit: 'contain'
   },
 });
 

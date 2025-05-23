@@ -13,12 +13,14 @@ const TopUpRequest = () => {
     topupLoading,
     billId,
     balances,
+    scrollViewRef,
   } = states;
   const {
     handleTopUpRequest,
     handleCloseModal,
     setterForApiData,
     copyToClipboard,
+    scrollToTop,
   } = functions;
   return (
     <TopUpRequestView
@@ -34,6 +36,8 @@ const TopUpRequest = () => {
       topupLoading={topupLoading}
       copyToClipboard={copyToClipboard}
       balances={balances}
+      scrollToTop={scrollToTop}
+      scrollViewRef={scrollViewRef}
     />
   );
 };

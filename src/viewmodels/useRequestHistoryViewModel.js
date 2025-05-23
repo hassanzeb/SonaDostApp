@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useSelector} from 'react-redux';
@@ -15,7 +15,7 @@ const useRequestHistoryViewModel = () => {
   const thirtyDaysBack = useMemo(() => {
     return moment().subtract(30, 'days').startOf('day');
   }, []);
-
+  const scrollViewRef = useRef(null);
   const navigation = useNavigation();
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
@@ -193,7 +193,11 @@ const useRequestHistoryViewModel = () => {
       [key]: moment(value).format('YYYYMMDD'),
     });
   };
-
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
       data,
@@ -202,6 +206,7 @@ const useRequestHistoryViewModel = () => {
       selectedDate,
       search,
       filterData,
+      scrollViewRef,
     },
     functions: {
       getF1Details,
@@ -209,6 +214,7 @@ const useRequestHistoryViewModel = () => {
       onPressViewAndDownload,
       onSelectDate,
       setSearch,
+      scrollToTop,
     },
   };
 };

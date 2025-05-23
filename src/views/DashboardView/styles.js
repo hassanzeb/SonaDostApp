@@ -7,8 +7,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
-    paddingHorizontal: vw * 3,
-    paddingTop: vh * 2,
   },
   accordion: {
     padding: vh * 1.5,
@@ -50,6 +48,8 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     paddingVertical: vh * 3,
+    paddingHorizontal: vw * 3,
+    paddingTop: vh * 2,
   },
   barChartContainer: {
     backgroundColor: COLORS.white,

@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
+import { View, FlatList, TouchableOpacity, Image } from 'react-native';
 import {
   DetailsContainer,
   DMSansSemiBold,
@@ -10,7 +10,7 @@ import {
 } from '../../components';
 import styles from './styles';
 import DatePicker from '../../components/DatePicker';
-import {icons} from '../../assets';
+import { icons } from '../../assets';
 
 const RequestHistoryView = ({
   data,
@@ -24,8 +24,9 @@ const RequestHistoryView = ({
   setSearch,
   search,
   filterData,
+  scrollViewRef, scrollToTop,
 }) => {
-  const renderItem = ({item, index}) => {
+  const renderItem = ({ item, index }) => {
     return (
       <DetailsContainer
         key={item?.ROWID}
@@ -46,41 +47,46 @@ const RequestHistoryView = ({
     );
   };
 
-  const ListHeaderComponent = (
-    <>
-      <View style={styles.row}>
-        <DatePicker
-          value={selectedDate?.fromDateLabel}
-          onSelectValue={date => onSelectDate('fromDate', date)}
-          placeholder={'Start Date'}
-          containerStyle={styles.datePicker}
-        />
-        <DatePicker
-          value={selectedDate?.toDateLabel}
-          onSelectValue={date => onSelectDate('toDate', date)}
-          placeholder={'End Date'}
-          containerStyle={styles.datePicker}
-        />
-      </View>
-      <InputField
-        onChangeText={setSearch}
-        value={search}
-        setIcon={icons.searchIcon}
-        placeholder="Search"
-        containerStyle={styles.search}
-      />
-      <DMSansSemiBold
-        style={styles.totalOrdersCount}
-        name={`Total Orders: ${search ? filterData?.length : data?.length}`}
-      />
-    </>
-  );
   return (
     <View style={styles.container}>
+      {data?.length > 0 && (
+        <>
+          <View style={styles.row}>
+            <DatePicker
+              value={selectedDate?.fromDateLabel}
+              onSelectValue={date => onSelectDate('fromDate', date)}
+              placeholder={'Start Date'}
+              containerStyle={styles.datePicker}
+            />
+            <DatePicker
+              value={selectedDate?.toDateLabel}
+              onSelectValue={date => onSelectDate('toDate', date)}
+              placeholder={'End Date'}
+              containerStyle={styles.datePicker}
+            />
+          </View>
+          <InputField
+            onChangeText={setSearch}
+            value={search}
+            setIcon={icons.searchIcon}
+            placeholder="Search"
+            containerStyle={styles.search}
+          />
+          <View style={styles.row}>
+            <DMSansSemiBold
+              style={styles.totalOrdersCount}
+              name={`Total Orders: ${search ? filterData?.length : data?.length}`}
+            />
+            <TouchableOpacity onPress={scrollToTop}>
+              <Image source={icons.topArrow} style={styles.upIcon} />
+            </TouchableOpacity>
+          </View>
+
+        </>
+      )}
       <FlatList
+        ref={scrollViewRef}
         data={search ? filterData : data}
-        ListHeaderComponent={ListHeaderComponent}
-        contentContainerStyle={styles.paddingBottom}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item?.SO?.toString()}
         renderItem={renderItem}

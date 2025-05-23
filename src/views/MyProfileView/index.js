@@ -17,7 +17,6 @@ const MyProfileView = ({data, loading, onPressCall}) => {
   return (
     <View style={styles.container}>
       <NoteContainer
-        onPressCall={onPressCall}
         containerStyle={styles.noteContainer}
         note={'بنیادی معلومات میں تبدیلی کے لیے افسر سے رابطہ کریں'}
       />

@@ -4,8 +4,8 @@ import DtpView from '../../views/DtpView';
 
 const Dtp = () => {
   const {states, functions} = useDtpViewModel();
-  const {data, loading} = states;
-  const {getF1Details, toggleAccordion} = functions;
+  const {data, loading, scrollViewRef} = states;
+  const {getF1Details, toggleAccordion, scrollToTop} = functions;
 
   return (
     <DtpView
@@ -13,6 +13,8 @@ const Dtp = () => {
       loading={loading}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
+      scrollToTop={scrollToTop}
+      scrollViewRef={scrollViewRef}
     />
   );
 };

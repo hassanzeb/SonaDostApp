@@ -8,22 +8,14 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.appBackground,
   },
   container: {
+    flex: 1,
     paddingHorizontal: vw * 3,
-    paddingVertical: vh * 2,
-  },
-  button: {
-    marginVertical: vh * 4,
-    backgroundColor: COLORS.buttonColor,
-    width: '100%',
-    borderRadius: vw * 3,
+    paddingTop: vh,
   },
   totalOrdersCount: {
     textAlign: 'left',
-    marginVertical: vh * 2,
+    marginVertical: vh,
     fontSize: vh * 2,
-  },
-  paddingBottom: {
-    paddingBottom: vh * 12,
   },
   iconButton: {
     backgroundColor: COLORS.orange,

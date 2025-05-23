@@ -4,13 +4,14 @@ import RequestHistoryView from '../../views/RequestHistoryView';
 
 const RequestHistory = () => {
   const {states, functions} = useRequestHistoryViewModel();
-  const {data, loading, pdfLoading, selectedDate, search, filterData} = states;
+  const {data, loading, pdfLoading, selectedDate, search, filterData, scrollViewRef} = states;
   const {
     getF1Details,
     toggleAccordion,
     onPressViewAndDownload,
     onSelectDate,
     setSearch,
+    scrollToTop,
   } = functions;
   return (
     <RequestHistoryView
@@ -25,6 +26,8 @@ const RequestHistory = () => {
       filterData={filterData}
       selectedDate={selectedDate}
       pdfLoading={pdfLoading}
+      scrollViewRef={scrollViewRef}
+      scrollToTop={scrollToTop}
     />
   );
 };

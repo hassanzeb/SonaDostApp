@@ -7,12 +7,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.appBackground,
     paddingHorizontal: vw * 3,
-    paddingVertical: vh * 2,
+    paddingVertical: vh,
   },
   title: {
     fontSize: vh * 2,
     textAlign: 'left',
-    padding: '2.5%',
+    padding: '2%',
   },
   search: {
     height: vh * 6.5,
@@ -27,6 +27,16 @@ const styles = StyleSheet.create({
   },
   titleStyle: {
     fontSize: vh * 1.7,
+  },
+  upIcon:{
+    width: vw * 5.5,
+    height: vh * 3,
+    objectFit: 'contain'
+  },
+  row:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
 });
 

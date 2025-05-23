@@ -9,12 +9,6 @@ const styles = StyleSheet.create({
     padding: vw * 3,
     paddingVertical: vh * 2,
   },
-  button: {
-    marginVertical: vh * 4,
-    backgroundColor: COLORS.buttonColor,
-    width: '100%',
-    borderRadius: vw * 3,
-  },
 });
 
 export default styles;

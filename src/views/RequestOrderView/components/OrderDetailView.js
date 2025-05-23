@@ -120,6 +120,7 @@ const styles = StyleSheet.create({
   accordionIcon: {
     width: vw * 5,
     height: vh * 2.5,
+    objectFit: 'contain',
   },
   accordionBody: {
     backgroundColor: null,

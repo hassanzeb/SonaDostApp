@@ -1,5 +1,5 @@
 import React from 'react';
-import {FlatList, View} from 'react-native';
+import {FlatList, Image, TouchableOpacity, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
 import {DMSansBold, Loading, NoData, SingleRequestView} from '../../components';
@@ -21,6 +21,7 @@ const TopUpRequestView = ({
   billId,
   balances,
   copyToClipboard,
+  scrollViewRef, scrollToTop,
 }) => {
   const renderItem = ({item}) => {
     return (
@@ -52,10 +53,16 @@ const TopUpRequestView = ({
   return (
     <View style={styles.container}>
       {data?.length > 0 && (
+        <View style={styles.row}>
         <DMSansBold style={styles.title} name={'Top Up Payments'} />
+        <TouchableOpacity onPress={scrollToTop}>
+                <Image source={icons.topArrow} style={styles.upIcon} />
+              </TouchableOpacity>
+          </View>
       )}
       <FlatList
         data={data}
+        ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item?.Reqid}
         renderItem={renderItem}

@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useRef, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useSelector} from 'react-redux';
@@ -17,6 +17,7 @@ const useOrderReportViewMdodel = () => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   const [pdfLoading, setPdfLoading] = useState(false);
+  const scrollViewRef = useRef(null);
 
   const getSalesOrders = async () => {
     let apiData = {
@@ -127,25 +128,31 @@ const useOrderReportViewMdodel = () => {
     },
     {label: 'Product:', value: item?.PROD ?? '--'},
     {label: 'Quantity:', value: item?.QTY ?? '--'},
-    {label: 'Plant - Warehouse::', value: item?.NAME ?? '--'},
+    {label: 'Plant - Warehouse:', value: item?.NAME ?? '--'},
   ];
   const toggleAccordion = index => {
     let temp = [...data];
     temp[index].isOpen = !temp[index].isOpen;
     setData(temp);
   };
-
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
       data,
       loading,
       pdfLoading,
+      scrollViewRef
     },
     functions: {
       getF1Details,
       toggleAccordion,
       onPressViewSaleOrderReport,
       onPressViewAndDownload,
+      scrollToTop,
     },
   };
 };

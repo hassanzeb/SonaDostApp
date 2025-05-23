@@ -3,7 +3,6 @@ import {View, FlatList} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
-  IconButton,
   NoNotificationFound,
 } from '../../components';
 import {icons} from '../../assets';
@@ -36,11 +35,6 @@ const OtherNotificationsView = ({data, getF1Details, toggleAccordion}) => {
         ListEmptyComponent={
           <NoNotificationFound urduTitle="فی الحال کوئی دیگر اطلاعات نہیں ہیں۔" />
         }
-      />
-      <IconButton
-        buttonName={'Back'}
-        icon={icons.forwardArrow}
-        containerStyle={styles.button}
       />
     </View>
   );

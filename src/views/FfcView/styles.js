@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw * 3,
   },
   taxObligationContainer: {
-    marginTop: vh * 4,
+    marginTop: vh,
     gap: vh * 2.5,
     paddingBottom: vh * 4,
   },
@@ -62,6 +62,7 @@ const styles = StyleSheet.create({
   tax: {
     fontSize: vh * 1.75,
     textAlign: 'left',
+    alignSelf:'flex-start'
   },
   taxContainer: {
     display: 'flex',

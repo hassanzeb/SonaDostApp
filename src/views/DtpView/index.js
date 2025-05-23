@@ -1,9 +1,10 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import {DetailsContainer, Loading, NoData} from '../../components';
+import { icons } from '../../assets';
 
-const DtpView = ({data, getF1Details, toggleAccordion, loading}) => {
+const DtpView = ({data, getF1Details, toggleAccordion, loading, scrollViewRef, scrollToTop}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
@@ -23,12 +24,16 @@ const DtpView = ({data, getF1Details, toggleAccordion, loading}) => {
 
   return (
     <View style={styles.container}>
+      <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
+                <Image source={icons.topArrow} style={styles.upIcon} />
+              </TouchableOpacity>
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
         renderItem={renderItem}
         ListEmptyComponent={!loading && NoData}
         ListFooterComponent={loading && Loading}
+        ref={scrollViewRef}
       />
     </View>
   );

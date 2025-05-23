@@ -3,7 +3,6 @@ import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
-  IconButton,
   NoNotificationFound,
 } from '../../components';
 import {icons} from '../../assets';

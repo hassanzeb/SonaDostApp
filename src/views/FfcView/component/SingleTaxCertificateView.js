@@ -11,7 +11,7 @@ const SingleTaxCertificateView = ({data, onPressLink}) => {
       activeOpacity={0.8}
       onPress={onPressLink}
       style={styles.item}>
-      <Image source={icons.download} />
+      <Image source={icons.download} style={styles.icon}/>
       <View style={styles.textContainer}>
         <DMSansMedium name="Validity:" style={styles.text} />
         <DMSansRegular name={data} style={styles.text} />
@@ -42,5 +42,10 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: vw * 4,
+  },
+  icon:{
+    width: vw * 7,
+    height: vh * 2.5,
+    objectFit: 'contain'
   },
 });

@@ -22,7 +22,7 @@ const FfcView = ({data, toggleTab, tab, loading, onPressOpenLink}) => {
         }
         style={styles.englishHeader}
       />
-      <DMSansBold name="ٹیکس استثنیٰ سرٹیفکیٹس" style={styles.urduHeader} />
+      <DMSansBold name="ٹیکس استثنیٰ سرٹیفیکیٹس" style={styles.urduHeader} />
     </View>
   );
 
@@ -41,7 +41,7 @@ const FfcView = ({data, toggleTab, tab, loading, onPressOpenLink}) => {
           />
         </View>
         <View style={styles.taxContainer}>
-          <DMSansRegular style={styles.tax} name="2" />
+          <DMSansRegular style={styles.tax} name="2." />
           <DMSansRegular
             style={styles.tax}
             name="Only withholding agents prescribed under the law are obligated to withhold income tax under Section 153 of the Ordinance. An individual or association of persons, having turnover (total turnover from all business) of one hundred million rupees or above in any of the preceding tax years is prescribed as withholding agent. Customers having lower turnover are not required to withhold income tax under the Ordinance."

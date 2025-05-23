@@ -47,7 +47,7 @@ const OrderRequestsView = ({
           : icons.dcfCircleIcon
       }
       titleStyle={styles.titleStyle}
-      title={`Request ID:${item?.ReqId}`}
+      title={`Request ID: ${item?.ReqId}`}
       titleValue={`${item?.CustomerDesc} (${item?.Customer})`}
       leftIcon={icons.productQty}
       topSideButtonName={'View'}

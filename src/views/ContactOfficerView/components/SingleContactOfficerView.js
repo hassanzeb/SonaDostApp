@@ -12,7 +12,7 @@ const SingleContactOfficerView = ({ttile, name, cell, email, onPressItem}) => {
       <DMSansBold style={styles.headingStyle} name={ttile} />
       <DMSansMedium style={styles.personName} name={name} />
       <DMSansMedium style={styles.cellNo} name={`Cell No:${cell}`} />
-      <DMSansMedium style={styles.email} name={`Email ${email}`} />
+      <DMSansMedium style={styles.email} name={`Email: ${email}`} />
       <View style={styles.row}>
         <TouchableOpacity
           onPress={() => onPressItem('call', cell)}

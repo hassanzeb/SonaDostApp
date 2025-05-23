@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   },
   iconContainer: {
     backgroundColor: COLORS.iconsBg,
-    borderRadius: '50%',
+    borderRadius: 50,
     justifyContent: 'center',
     alignItems: 'center',
     padding: vh,

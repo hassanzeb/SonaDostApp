@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
+import { View, FlatList, TouchableOpacity, Image } from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
@@ -10,7 +10,7 @@ import {
   NoData,
   NoteContainer,
 } from '../../components';
-import {icons} from '../../assets';
+import { icons } from '../../assets';
 
 const OrderReportView = ({
   data,
@@ -20,8 +20,10 @@ const OrderReportView = ({
   onPressViewSaleOrderReport,
   pdfLoading,
   onPressViewAndDownload,
+  scrollToTop,
+  scrollViewRef,
 }) => {
-  const renderItem = ({item, index}) => {
+  const renderItem = ({ item, index }) => {
     return (
       <DetailsContainer
         key={item?.ROWID}
@@ -45,28 +47,33 @@ const OrderReportView = ({
     );
   };
 
-  const ListHeaderComponent = (
-    <>
-      <IconButton
-        onPress={onPressViewSaleOrderReport}
-        buttonName={'View Sales Order Report'}
-        containerStyle={styles.iconButton}
-        icon={icons.motion}
-      />
-      <DMSansSemiBold
-        style={styles.totalOrdersCount}
-        name={`Total Orders: ${data?.length}`}
-      />
-    </>
-  );
   return (
     <View style={styles.noteViewContainer}>
       <NoteContainer note={'نیلے رنگ میں درج آرڈرز مکمل انوائس ہو چکے ہیں۔'} />
       <View style={styles.container}>
+        {data?.length > 0 && (
+          <>
+            <IconButton
+              onPress={onPressViewSaleOrderReport}
+              buttonName={'View Sales Order Report'}
+              containerStyle={styles.iconButton}
+              icon={icons.motion}
+            />
+            <View style={styles.row}>
+              <DMSansSemiBold
+                style={styles.totalOrdersCount}
+                name={`Total Orders: ${data?.length}`}
+              />
+              <TouchableOpacity onPress={scrollToTop}>
+                <Image source={icons.topArrow} style={styles.upIcon} />
+              </TouchableOpacity>
+            </View>
+
+          </>
+        )}
         <FlatList
           data={data}
-          ListHeaderComponent={data?.length > 0 && ListHeaderComponent}
-          contentContainerStyle={styles.paddingBottom}
+          ref={scrollViewRef}
           showsVerticalScrollIndicator={false}
           keyExtractor={item => item?.ROWID?.toString()}
           renderItem={renderItem}
