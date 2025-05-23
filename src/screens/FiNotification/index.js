@@ -4,14 +4,16 @@ import FiNotificationView from '../../views/FiNotificationView';
 
 const FiNotification = () => {
   const {states, functions} = useFiNotificationViewModel();
-  const {data} = states;
-  const {getF1Details, toggleAccordion} = functions;
+  const {data, scrollViewRef} = states;
+  const {getF1Details, toggleAccordion, scrollToTop} = functions;
 
   return (
     <FiNotificationView
       data={data}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
+      scrollToTop={scrollToTop}
+      scrollViewRef={scrollViewRef}
     />
   );
 };

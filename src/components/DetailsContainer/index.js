@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     flexWrap: 'wrap',
   },
   labelContainer: {
@@ -196,9 +196,9 @@ const styles = StyleSheet.create({
     fontSize: vw * 4.5,
   },
   icon: {
-    width: vw * 6,
+    width: vw * 5,
     height: vh * 3,
-    resizeMode: 'containF',
+    resizeMode: 'contain',
   },
   detailsContainer: {
     marginTop: vh,

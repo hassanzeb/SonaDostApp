@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { get } from '../api';
 import endpoints from '../api/endpoints';
@@ -9,6 +9,7 @@ const useNewOrdersViewModel = () => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [newOrdersData, setnewOrdersData] = useState(null);
+  const scrollViewRef = useRef(null);
 
   const getNewOrderDetails = async() => {
     let apiData = {
@@ -51,12 +52,17 @@ const useNewOrdersViewModel = () => {
     }
     setnewOrdersData(temp);
   };  
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
-      newOrdersData, loading
+      newOrdersData, loading, scrollViewRef
     },
     functions: {
-      getDetails,toggleAccordion
+      getDetails,toggleAccordion, scrollToTop
     },
   };
 };

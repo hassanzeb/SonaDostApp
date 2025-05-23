@@ -1,11 +1,12 @@
-import {useCallback, useRef, useState} from 'react';
-import {icons, images} from '../assets';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {icons} from '../assets';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
 import {CLIENT} from '../../config';
 import {setErrorModal} from '../redux/generalSlice';
+import { universalSearch } from '../utils';
 
 const useRequestOrderModel = ({navigation}) => {
   const dispatch = useDispatch();
@@ -28,6 +29,8 @@ const useRequestOrderModel = ({navigation}) => {
   const [paymentTermLoading, setPaymentTermLoading] = useState(false);
   const [trasnportModeLoading, setTransportModeLoading] = useState(false);
   const [transportModes, setTransportModes] = useState([]);
+  const [search, setSearch] = useState(null);
+  const [filterData, setFilterData] = useState([]);
   const [orderDetails, setOrderDetails] = useState({
     orderType: '---',
     product: '---',
@@ -88,6 +91,28 @@ const useRequestOrderModel = ({navigation}) => {
       setProductsLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (search !== null) {
+      setProductsLoading(true);
+      const delayDebounceFn = setTimeout(() => {
+        if (search === '') {
+          setFilterData([]);
+        } else {
+          let searchData = universalSearch(
+            search,
+            ['Description', 'UrduDesc'],
+            products,
+          );
+          setFilterData(searchData);
+        }
+        setProductsLoading(false);
+      }, 1000);
+      return () => {
+        clearTimeout(delayDebounceFn);
+      };
+    }
+  }, [search]);
 
   const fetchProductImages = async () => {
     try {
@@ -467,6 +492,8 @@ const useRequestOrderModel = ({navigation}) => {
       paymentTermLoading,
       transportModes,
       trasnportModeLoading,
+      search,
+      filterData,
     },
     functions: {
       toggleAccordion,
@@ -482,6 +509,7 @@ const useRequestOrderModel = ({navigation}) => {
       setTempData,
       fetchPaymentTerms,
       returnProductImage,
+      setSearch,
     },
   };
 };

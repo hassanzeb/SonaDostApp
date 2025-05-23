@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useRef, useState} from 'react';
 import {useSelector} from 'react-redux';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
@@ -10,6 +10,7 @@ const useInvoiceNotificationViewModel = () => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState(null);
+  const scrollViewRef = useRef(null);
 
   const getInvoice = async () => {
     let apiData = {
@@ -57,14 +58,21 @@ const useInvoiceNotificationViewModel = () => {
     }
     setData(temp);
   };
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
       data,
       loading,
+      scrollViewRef,
     },
     functions: {
       getInvoiceDetails,
       toggleAccordion,
+      scrollToTop,
     },
   };
 };

@@ -330,8 +330,8 @@ const styles = StyleSheet.create({
     marginTop: vh * 0.5,
   },
   dateIcon: {
-    height: vh * 2,
-    width: vw * 6,
+    height: vh * 2.5,
+    width: vw * 6.5,
     resizeMode: 'contain',
   },
   approveRejectButtons: {

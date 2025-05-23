@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
@@ -16,6 +16,8 @@ const OrderLast60DaysView = ({
   toggleAccordion,
   loading,
   onPressLast60DaysOrderReport,
+  scrollViewRef,
+  scrollToTop,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -40,15 +42,20 @@ const OrderLast60DaysView = ({
             buttonName={'View last 60 days orders report'}
             containerStyle={styles.button}
           />
-
-          <DMSansBold
-            style={styles.totalOrdersCount}
-            name={`Total Orders:${data?.length}`}
-          />
+          <View style={styles.row}>
+            <DMSansBold
+              style={styles.totalOrdersCount}
+              name={`Total Orders:${data?.length}`}
+            />
+            <TouchableOpacity onPress={scrollToTop}>
+              <Image source={icons.topArrow} style={styles.upIcon} />
+            </TouchableOpacity>
+          </View>
         </>
       )}
       <FlatList
         data={data}
+        ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}

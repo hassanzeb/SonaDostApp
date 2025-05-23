@@ -47,6 +47,9 @@ const RequestOrderView = ({
   trasnportModeLoading,
   productImages,
   returnProductImage,
+  search,
+  setSearch,
+  filterData,
 }) => {
   const steps = [
     {
@@ -78,6 +81,9 @@ const RequestOrderView = ({
           toggleAccordion={toggleAccordion}
           returnProductImage={returnProductImage}
           step={2.2}
+          search={search}
+          setSearch={setSearch}
+          filterData={filterData}
         />,
 
         <ProductQuantityView

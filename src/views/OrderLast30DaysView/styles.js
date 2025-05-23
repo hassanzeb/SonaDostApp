@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     paddingVertical: vh * 2,
   },
   button: {
-    marginVertical: vh * 4,
+    marginVertical: vh * 2,
     backgroundColor: COLORS.buttonColor,
     width: '100%',
     borderRadius: vw * 3,
@@ -19,6 +19,16 @@ const styles = StyleSheet.create({
     textAlign: 'left',
     marginVertical: vh,
     fontSize: vh * 2,
+  },
+  upIcon:{
+    width: vw * 5.5,
+    height: vh * 3,
+    objectFit: 'contain'
+  },
+  row:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
 });
 

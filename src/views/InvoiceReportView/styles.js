@@ -32,6 +32,16 @@ const styles = StyleSheet.create({
     borderRadius: vw * 3,
     marginBottom: vh,
   },
+  row:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  upIcon:{
+    width: vw * 5.5,
+    height: vh * 3,
+    objectFit: 'contain'
+  },
 });
 
 export default styles;

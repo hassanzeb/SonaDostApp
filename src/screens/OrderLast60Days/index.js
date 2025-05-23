@@ -4,8 +4,8 @@ import OrderLast60DaysView from '../../views/OrderLast60DaysView';
 
 const OrderLast60Days = () => {
   const {states, functions} = useOrderLast60DaysViewModel();
-  const {data, loading} = states;
-  const {getF1Details, toggleAccordion, onPressLast60DaysOrderReport} =
+  const {data, loading, scrollViewRef} = states;
+  const {getF1Details, toggleAccordion, onPressLast60DaysOrderReport, scrollToTop} =
     functions;
 
   return (
@@ -15,6 +15,8 @@ const OrderLast60Days = () => {
       loading={loading}
       toggleAccordion={toggleAccordion}
       onPressLast60DaysOrderReport={onPressLast60DaysOrderReport}
+      scrollToTop={scrollToTop}
+      scrollViewRef={scrollViewRef}
     />
   );
 };

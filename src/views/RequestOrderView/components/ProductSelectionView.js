@@ -1,4 +1,4 @@
-import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {Image, StyleSheet, TextInput, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
@@ -8,6 +8,7 @@ import {
   NoData,
   NotoNastaliqRegular,
 } from '../../../components';
+import { icons } from '../../../assets';
 
 const ProductSelectionView = ({
   handleOrderDetail,
@@ -16,24 +17,30 @@ const ProductSelectionView = ({
   id,
   productsLoading,
   returnProductImage,
+  search,
+  setSearch,
+  filterData,
 }) => {
   const handlePress = item => {
     handleOrderDetail({value: item, property: 'product', step: step, id: id});
   };
+  const displayProducts = search ? filterData : products;
   return (
     <View style={styles.container}>
-      {/* <View style={styles.searchSection}>
+      <View style={styles.searchSection}>
         <TextInput
           placeholderTextColor={COLORS.black + 88}
           style={styles.input}
           placeholder="Search Product"
+          onChangeText={setSearch}
+          value={search}
         />
         <Image source={icons.search} />
-      </View> */}
+      </View>
       <DMSansSemiBold style={styles.header} name="Related Products" />
       <View style={styles.productsContainer}>
-        {products?.length > 0
-          ? products?.map(product => (
+        {displayProducts?.length > 0
+          ? displayProducts?.map(product => (
               <TouchableOpacity
                 onPress={() => handlePress(product)}
                 style={styles.product}
@@ -71,8 +78,9 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     borderWidth: 1,
     borderRadius: vw * 2,
-    padding: vw * 2,
+    paddingHorizontal: vw * 2,
     borderColor: COLORS.black + 22,
+    marginBottom: vh * 1.5,
   },
   input: {
     flex: 1,

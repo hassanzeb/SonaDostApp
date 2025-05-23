@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
@@ -8,7 +8,7 @@ import {
 } from '../../components';
 import {icons} from '../../assets';
 
-const NewOrdersView = ({newOrdersData,loading, getDetails, toggleAccordion}) => {
+const NewOrdersView = ({newOrdersData,loading, getDetails, toggleAccordion, scrollViewRef, scrollToTop}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
@@ -29,7 +29,11 @@ const NewOrdersView = ({newOrdersData,loading, getDetails, toggleAccordion}) => 
   };
   return (
     <View style={styles.container}>
+      <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
+        <Image source={icons.topArrow} style={styles.upIcon}/>
+      </TouchableOpacity>
       <FlatList
+        ref={scrollViewRef}
         data={newOrdersData}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.ROWID.toString()}

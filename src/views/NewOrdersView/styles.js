@@ -7,14 +7,18 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.appBackground,
     padding: vw * 3,
-    paddingTop: vh * 2,
+    paddingTop: vh,
   },
-  button: {
-    marginVertical: vh * 4,
-    backgroundColor: COLORS.buttonColor,
-    width: '100%',
-    borderRadius: vw * 3,
+  upIcon:{
+    width: vw * 5.5,
+    height: vh * 3,
+    objectFit: 'contain'
   },
+  upButton:{
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginBottom: vh,
+  }
 });
 
 export default styles;

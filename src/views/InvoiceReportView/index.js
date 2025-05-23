@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
@@ -17,6 +17,7 @@ const InvoiceReportView = ({
   toggleAccordion,
   loading,
   onPressViewInvoiceReport,
+  scrollViewRef, scrollToTop
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -44,10 +45,16 @@ const InvoiceReportView = ({
         containerStyle={styles.iconButton}
         icon={icons.motion}
       />
-      <DMSansSemiBold
+      <View style={styles.row}>
+        <DMSansSemiBold
         style={styles.totalOrdersCount}
         name={`Total Orders: ${data?.length}`}
       />
+      <TouchableOpacity onPress={scrollToTop}>
+        <Image source={icons.topArrow} style={styles.upIcon}/>
+      </TouchableOpacity>
+      </View>
+      
     </>
   );
   return (
@@ -57,6 +64,7 @@ const InvoiceReportView = ({
       />
       <View style={styles.container}>
         <FlatList
+          ref={scrollViewRef}
           data={data}
           ListHeaderComponent={data?.length > 0 && ListHeaderComponent}
           contentContainerStyle={styles.paddingBottom}

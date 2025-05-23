@@ -24,6 +24,8 @@ const RequestOrder = ({navigation}) => {
     paymentTermLoading,
     transportModes,
     trasnportModeLoading,
+    search,
+    filterData,
   } = states;
   const {
     toggleAccordion,
@@ -40,6 +42,7 @@ const RequestOrder = ({navigation}) => {
     fetchPaymentTerms,
     resetTempData,
     returnProductImage,
+    setSearch,
   } = functions;
   return (
     <RequestOrderView
@@ -76,6 +79,9 @@ const RequestOrder = ({navigation}) => {
       transportModes={transportModes}
       trasnportModeLoading={trasnportModeLoading}
       returnProductImage={returnProductImage}
+      search={search}
+      setSearch={setSearch}
+      filterData={filterData}
     />
   );
 };

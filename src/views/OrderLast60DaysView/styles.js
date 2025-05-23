@@ -17,8 +17,18 @@ const styles = StyleSheet.create({
   },
   totalOrdersCount: {
     textAlign: 'left',
-    marginVertical: vh *2,
+    marginVertical: vh,
     fontSize: vh * 2,
+  },
+  upIcon:{
+    width: vw * 5.5,
+    height: vh * 3,
+    objectFit: 'contain'
+  },
+  row:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
 });
 

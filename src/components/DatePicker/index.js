@@ -88,17 +88,18 @@ const styles = StyleSheet.create({
     fontSize: vh * 1.5,
     textAlign: 'left',
     color: COLORS.black,
-    width: '80%',
+    width: '75%',
   },
   iconView: {
     width: '25%',
+    height:'100%',
     justifyContent: 'center',
     alignItems: 'center',
   },
   dropDownIcon: {
-    width: '44%',
+    width: '100%',
     resizeMode: 'contain',
-    height: '60%',
+    height: '55%',
   },
   label: {
     fontSize: vh * 1.55,

@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useRef, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
@@ -11,6 +11,7 @@ const useInvoiceReportViewModel = () => {
   const {user} = useSelector(state => state.auth);
   const [data, setData] = useState();
   const [loading, setLoading] = useState(true);
+  const scrollViewRef = useRef(null);
 
   const getInvoiceData = async () => {
     let apiData = {
@@ -61,16 +62,22 @@ const useInvoiceReportViewModel = () => {
       getInvoiceData();
     }, []),
   );
-
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
       data,
       loading,
+      scrollViewRef,
     },
     functions: {
       getF1Details,
       toggleAccordion,
       onPressViewInvoiceReport,
+      scrollToTop,
     },
   };
 };

@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
@@ -18,6 +18,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   const [data, setData] = useState([]);
   const [search, setSearch] = useState(null);
   const [filterData, setFilterData] = useState([]);
+  const scrollViewRef = useRef(null);
   const tabs = ['Approved', 'Pending', 'Rejected'];
   const getSalesOrderRequests = async (tab, searchFilter) => {
     try {
@@ -100,7 +101,11 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
     setShowRemarksModal(true);
   };
   const handleCloseModal = () => setShowRemarksModal(false);
-
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
       data,
@@ -111,6 +116,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
       tabs,
       search,
       filterData,
+      scrollViewRef,
     },
     functions: {
       onPressOrderNow,
@@ -118,6 +124,7 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
       onPressRemarks,
       handleCloseModal,
       setSearch,
+      scrollToTop,
     },
   };
 };

@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useRef, useState} from 'react';
 import endpoints from '../api/endpoints';
 import {get} from '../api';
 import {useFocusEffect} from '@react-navigation/native';
@@ -11,6 +11,8 @@ const useOrderLast60DaysViewModel = () => {
   const {user} = useSelector(state => state.auth);
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const scrollViewRef = useRef(null);
+
   const getOrders = async () => {
     let apiData = {
   'sap-client':CLIENT,
@@ -61,14 +63,21 @@ const useOrderLast60DaysViewModel = () => {
     }
     setData(temp);
   };
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
       data,
       loading,
+      scrollViewRef
     },
     functions: {
       getF1Details,
       toggleAccordion,
+      scrollToTop,
       onPressLast60DaysOrderReport,
     },
   };

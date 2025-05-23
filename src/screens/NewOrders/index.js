@@ -4,8 +4,8 @@ import useNewOrdersViewModel from '../../viewmodels/useNewOrdersViewModel';
 
 const NewOrders = () => {
   const {states, functions} = useNewOrdersViewModel();
-  const {newOrdersData, loading} = states;
-  const {getDetails, toggleAccordion} = functions;
+  const {newOrdersData, loading, scrollViewRef} = states;
+  const {getDetails, toggleAccordion, scrollToTop} = functions;
 
   return (
     <NewOrdersView
@@ -13,6 +13,8 @@ const NewOrders = () => {
       loading={loading}
       getDetails={getDetails}
       toggleAccordion={toggleAccordion}
+      scrollToTop={scrollToTop}
+      scrollViewRef={scrollViewRef}
     />
   );
 };

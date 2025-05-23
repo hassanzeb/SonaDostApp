@@ -33,12 +33,12 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.black + 22,
   },
   title: {
-    marginLeft: vw * 2,
     fontSize: vw * 4.5,
   },
   accordionIcon: {
     width: vw * 5,
-    height: vh * 3,
+    height: vh * 2,
+    objectFit: 'contain',
   },
   accordionBody: {
     backgroundColor: null,

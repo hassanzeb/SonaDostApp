@@ -1,5 +1,5 @@
 import React from 'react';
-import {FlatList, TouchableOpacity, View} from 'react-native';
+import {FlatList, Image, TouchableOpacity, View} from 'react-native';
 import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 import styles from './styles';
@@ -30,6 +30,8 @@ const SalesOrderRequestView = ({
   search,
   setSearch,
   filterData,
+  scrollToTop,
+  scrollViewRef,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -101,10 +103,16 @@ const SalesOrderRequestView = ({
           containerStyle={styles.search}
         />
         {!loading && data?.length > 0 && (
-          <DMSansBold
+          <View style={styles.row}>
+            <DMSansBold
             style={styles.totalCount}
             name={`Total Count : ${search ? filterData?.length : data?.length}`}
-          />
+            />
+            <TouchableOpacity onPress={scrollToTop}>
+              <Image source={icons.topArrow} style={styles.upIcon}/>
+            </TouchableOpacity>
+          </View>
+          
         )}
       </View>
       <View style={styles.buttonContainer}>
@@ -126,6 +134,7 @@ const SalesOrderRequestView = ({
           ))}
       </View>
       <FlatList
+        ref={scrollViewRef}
         key="saleOrderRequestList"
         data={search ? filterData : data}
         showsVerticalScrollIndicator={false}

@@ -1,6 +1,7 @@
-import {useState} from 'react';
+import {useRef, useState} from 'react';
 
 const useFiNotificationViewModel = () => {
+  const scrollViewRef = useRef(null);
   const [data, setData] = useState([
     {
       id: 1,
@@ -64,13 +65,20 @@ const useFiNotificationViewModel = () => {
     }
     setData(temp);
   };
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
   return {
     states: {
       data,
+      scrollViewRef,
     },
     functions: {
       getF1Details,
       toggleAccordion,
+      scrollToTop,
     },
   };
 };

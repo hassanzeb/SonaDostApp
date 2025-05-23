@@ -1,10 +1,10 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import { DetailsContainer, Loading, NoNotificationFound } from '../../components';
 import { icons } from '../../assets';
 
-const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion, loading }) => {  
+const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion, loading, scrollViewRef, scrollToTop}) => {  
   const renderItem = ({ item, index }) => { 
     return (
       <DetailsContainer totalPendingIcon={icons.tickCircle} showSerialNumber
@@ -17,7 +17,11 @@ const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion, loa
   };
   return (
     <View style={styles.container}>
+      <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
+        <Image source={icons.topArrow} style={styles.upIcon}/>
+      </TouchableOpacity>
       <FlatList
+        ref={scrollViewRef}
         data={data}
         keyExtractor={item => item.ROWID.toString()}
         renderItem={renderItem}

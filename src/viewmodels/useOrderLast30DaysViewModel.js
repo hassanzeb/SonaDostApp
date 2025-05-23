@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useRef, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import moment from 'moment';
@@ -11,6 +11,7 @@ const useOrderLast30DaysViewModel = () => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
+  const scrollViewRef = useRef(null);
 
   const getOrders = async () => {
     let apiData = {
@@ -63,15 +64,22 @@ const useOrderLast30DaysViewModel = () => {
     }
     setData(temp);
   };
+  const scrollToTop = () => {
+  if (scrollViewRef.current) {
+    scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+  }
+}
   return {
     states: {
       data,
       loading,
+      scrollViewRef,
     },
     functions: {
       getF1Details,
       toggleAccordion,
       onPressLast30DaysOrderReport,
+      scrollToTop,
     },
   };
 };
