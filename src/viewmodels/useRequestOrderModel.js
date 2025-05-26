@@ -6,7 +6,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
 import {CLIENT} from '../../config';
 import {setErrorModal} from '../redux/generalSlice';
-import { universalSearch } from '../utils';
+import {universalSearch} from '../utils';
 
 const useRequestOrderModel = ({navigation}) => {
   const dispatch = useDispatch();
@@ -69,6 +69,7 @@ const useRequestOrderModel = ({navigation}) => {
       if (currentStep == 2.1) {
         fetchProducts();
         fetchProductImages();
+        setSearch('');
       }
       if (currentStep == 4.1) {
         fetchTransportMode();
