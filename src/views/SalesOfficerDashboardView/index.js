@@ -1,7 +1,7 @@
 import React from 'react';
 import {ScrollView, View} from 'react-native';
 import styles from './styles';
-import {DMSansBold, DMSansMedium, LottieLoader} from '../../components';
+import {DMSansBold, DMSansMedium} from '../../components';
 import {ProductWiseChart, SalesPieChart, SingleOverview} from './components';
 const SalesOfficerDashboardView = ({
   data,
@@ -67,8 +67,6 @@ const SalesOfficerDashboardView = ({
           <SalesPieChart salesPieData={salesPieData} />
         )}
       </ScrollView>
-
-      <LottieLoader show={loading} />
     </View>
   );
 };
