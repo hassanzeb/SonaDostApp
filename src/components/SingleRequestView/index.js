@@ -41,6 +41,7 @@ const SingleRequestView = ({
   date,
   showApproveRejectButtons = false,
   onPressApproveReject,
+  smallCircleIconStyle,
 }) => {
   return (
     <View style={styles.shadowContainer}>
@@ -128,7 +129,7 @@ const SingleRequestView = ({
                       {backgroundColor: circleColor},
                     ]}>
                     <Image
-                      style={styles.smallCirlceIcon}
+                      style={[styles.smallCirlceIcon, smallCircleIconStyle]}
                       source={smallCirlceIcon}
                     />
                   </View>

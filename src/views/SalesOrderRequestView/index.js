@@ -42,7 +42,9 @@ const SalesOrderRequestView = ({
             ? 'Pending'
             : item?.Status === '02'
             ? 'Approved'
-            : 'Rejected'
+            : item?.Status === '03'
+            ? 'Rejected'
+            : 'Expired'
         }
         onPressButton={() => onPressOrderNow(item)}
         smallCirlceIcon={
@@ -50,8 +52,11 @@ const SalesOrderRequestView = ({
             ? icons.pending
             : item?.Status === '02'
             ? icons.stepperTick
-            : icons.cross
+            : item?.Status === '03'
+            ? icons.cross
+            : icons.expire
         }
+        smallCircleIconStyle={item?.Status === '05' && styles.smallCircleIcon}
         onPressLastRowRightButton={() => onPressRemarks(item)}
         rightIcon={icons.amount}
         circleColor={
@@ -105,20 +110,24 @@ const SalesOrderRequestView = ({
         {!loading && data?.length > 0 && (
           <View style={styles.row}>
             <DMSansBold
-            style={styles.totalCount}
-            name={`Total Count : ${search ? filterData?.length : data?.length}`}
+              style={styles.totalCount}
+              name={`Total Count : ${
+                search ? filterData?.length : data?.length
+              }`}
             />
             <TouchableOpacity onPress={scrollToTop}>
-              <Image source={icons.topArrow} style={styles.upIcon}/>
+              <Image source={icons.topArrow} style={styles.upIcon} />
             </TouchableOpacity>
           </View>
-          
         )}
       </View>
       <View style={styles.buttonContainer}>
         {!search &&
           tabs?.map(status => (
-            <TouchableOpacity key={status} onPress={() => onSelectTab(status)}>
+            <TouchableOpacity
+              style={styles.statusButton}
+              key={status}
+              onPress={() => onSelectTab(status)}>
               {selectedStatus === status ? (
                 <LinearGradient
                   style={styles.gradientButton}

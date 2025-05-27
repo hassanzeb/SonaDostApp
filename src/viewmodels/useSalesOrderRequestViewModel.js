@@ -19,12 +19,18 @@ const useSalesOrderRequestViewModel = ({navigation}) => {
   const [search, setSearch] = useState(null);
   const [filterData, setFilterData] = useState([]);
   const scrollViewRef = useRef(null);
-  const tabs = ['Approved', 'Pending', 'Rejected'];
+  const tabs = ['Approved', 'Pending', 'Rejected', 'Expired'];
   const getSalesOrderRequests = async (tab, searchFilter) => {
     try {
       let apiData = {
         $filter: `Customer eq '${user?.CUSTCODE}' and Status eq '${
-          tab === 'Pending' ? '01' : tab === 'Approved' ? '02' : '03'
+          tab === 'Pending'
+            ? '01'
+            : tab === 'Approved'
+            ? '02'
+            : tab === 'Rejected'
+            ? '03'
+            : '05'
         }'`,
         $format: 'json',
       };

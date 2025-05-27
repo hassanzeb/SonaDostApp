@@ -17,30 +17,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: vh,
   },
   buttonContainer: {
+    width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     marginVertical: vh,
   },
   button: {
     paddingVertical: vh,
-    paddingHorizontal: vw * 4,
+    paddingHorizontal: vw,
     borderRadius: vw * 2,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: COLORS.white,
     borderColor: COLORS.borderColor,
     borderWidth: 1,
   },
   gradientButton: {
     paddingVertical: vh,
-    paddingHorizontal: vw * 4,
+    paddingHorizontal: vw,
     borderRadius: vw * 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonText: {
-    fontSize: vw * 4,
+    fontSize: vw * 3.3,
   },
   activeText: {
-    fontSize: vw * 4,
+    fontSize: vw * 3.3,
     color: COLORS.white,
   },
   totalCount: {
@@ -55,15 +58,23 @@ const styles = StyleSheet.create({
     tintColor: COLORS.rejected,
     width: vw * 4.4,
   },
-  upIcon:{
+  upIcon: {
     width: vw * 5.5,
     height: vh * 3,
-    objectFit: 'contain'
+    objectFit: 'contain',
   },
-  row:{
+  row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  statusButton: {
+    width: '24%',
+  },
+  smallCircleIcon: {
+    width: '70%',
+    height: '70%',
+    tintColor: COLORS.white,
   },
 });
 
