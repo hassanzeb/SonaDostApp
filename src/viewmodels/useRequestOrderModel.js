@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {icons} from '../assets';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
@@ -7,6 +7,8 @@ import {useDispatch, useSelector} from 'react-redux';
 import {CLIENT} from '../../config';
 import {setErrorModal} from '../redux/generalSlice';
 import {universalSearch} from '../utils';
+import {COLORS} from '../theme/colors';
+import {vh, vw} from '../theme/dimenstion';
 
 const useRequestOrderModel = ({navigation}) => {
   const dispatch = useDispatch();
@@ -39,6 +41,24 @@ const useRequestOrderModel = ({navigation}) => {
     location: '---',
     transport: '---',
   });
+
+  useLayoutEffect(() => {
+    navigation.getParent()?.setOptions({
+      tabBarStyle: {display: 'none'},
+    });
+    return () => {
+      navigation.getParent()?.setOptions({
+        tabBarStyle: {
+          backgroundColor: COLORS.homeHeaderColor,
+          height: vh * 10,
+          borderWidth: 0,
+          borderTopLeftRadius: vw * 5,
+          borderTopRightRadius: vw * 5,
+          paddingBottom: vh * 1.5,
+        },
+      });
+    };
+  }, [navigation]);
 
   const fetchPaymentTerms = async () => {
     try {

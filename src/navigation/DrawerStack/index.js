@@ -41,18 +41,25 @@ import InactivityHandler from './components/Inactivity';
 const DrawerStack = () => {
   const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
+  const [modalType, setModalType] = useState(null);
   const [localSelection, setLocalSelection] = useState(null);
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
   const timeOutDuration = 5 * 60 * 1000;
 
   const onPressNo = () => {
+    setModalType(null);
     setShowModal(false);
   };
 
   const onPressYes = () => {
     setShowModal(false);
-    onPressValue(localSelection);
+    setModalType(null);
+    if (modalType === 'logout') {
+      logout();
+    } else {
+      onPressValue(localSelection);
+    }
   };
 
   const onPressValue = async localSelection => {
@@ -84,6 +91,7 @@ const DrawerStack = () => {
 
   const onPressBiometric = async value => {
     if (value) {
+      setModalType('biometric');
       setShowModal(true);
       setLocalSelection(value);
     } else {
@@ -307,7 +315,12 @@ const DrawerStack = () => {
         <View style={[styles.row, styles.fixAreaView]}>
           <Image style={styles.logo} source={images.ffcLogoDashed} />
           <View style={styles.simpleRow}>
-            <TouchableOpacity onPress={() => logout()} style={styles.closeView}>
+            <TouchableOpacity
+              onPress={() => {
+                setModalType('logout');
+                setShowModal(true);
+              }}
+              style={styles.closeView}>
               <Image style={styles.closeIcon} source={icons.logoutTop} />
             </TouchableOpacity>
             <TouchableOpacity
@@ -494,7 +507,9 @@ const DrawerStack = () => {
 
       <ConfimrationModal
         message={
-          'Enablement of Biometric will have access to your account are you sure you want to continue ?'
+          modalType === 'logout'
+            ? 'Are you sure you want to logout ?'
+            : 'Enablement of Biometric will have access to your account are you sure you want to continue ?'
         }
         onPressYes={onPressYes}
         onPressNo={onPressNo}

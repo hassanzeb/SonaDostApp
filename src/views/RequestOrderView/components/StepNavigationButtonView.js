@@ -38,7 +38,8 @@ export default StepNavigationButtonView;
 
 const styles = StyleSheet.create({
   container: {
-    gap: vh * 1.5,
+    marginBottom: vh * 1.5,
+    gap: vh,
   },
   next: {
     borderRadius: vw * 3,

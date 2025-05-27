@@ -159,21 +159,28 @@ const useRequestHistoryViewModel = () => {
       {label: 'SO Request:', value: item?.SOReq ? item?.SOReq : '--'},
       {label: 'SO Number:', value: item?.SO ? item?.SO : '--'},
       {
-        label: 'Request Approval Date:',
+        label: 'SO Request Creation Date:',
+        value: item?.Createdon
+          ? moment(item?.Createdon).format('DD/MM/YYYY')
+          : '--',
+      },
+
+      {
+        label: 'SO Request Approval Date:',
         value: item?.Approvedon
           ? moment(item?.Approvedon).format('DD/MM/YYYY')
           : '--',
       },
 
       {
-        label: 'Sale Order Creation Date:',
+        label: 'SO Creation Date:',
         value: item?.SOCreatedon
           ? moment(item?.SOCreatedon).format('DD/MM/YYYY')
           : '--',
       },
       user?.type === 'SALES' && {
         label: 'Dealer',
-        value: item?.CustomerDesc ? item?.CustomerDesc : '--',
+        value: item?.Customer ? item?.Customer : '--',
       },
       {
         label: 'Sales Group:',
