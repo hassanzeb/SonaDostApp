@@ -2,7 +2,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
 import {PermissionsAndroid, Platform} from 'react-native';
@@ -10,8 +10,10 @@ import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
 import FileViewer from 'react-native-file-viewer';
 import {showToast, universalSearch} from '../utils';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useRequestHistoryViewModel = () => {
+  const dispatch = useDispatch();
   const thirtyDaysBack = useMemo(() => {
     return moment().subtract(30, 'days').startOf('day');
   }, []);
@@ -194,10 +196,47 @@ const useRequestHistoryViewModel = () => {
   };
 
   const onSelectDate = (key, value) => {
+    const formattedLabel = moment(value).format('DD/MM/YYYY');
+    const formattedDate = moment(value).format('YYYYMMDD');
+    if (key === 'toDate') {
+      if (!selectedDate.fromDate) {
+        dispatch(
+          setErrorModal({show: true, message: 'Please select Start Date'}),
+        );
+        return;
+      }
+      const fromDate = moment(selectedDate.fromDate, 'YYYYMMDD');
+      const toDate = moment(formattedDate, 'YYYYMMDD');
+
+      if (toDate.isBefore(fromDate)) {
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: 'End Date cannot be earlier than Start Date.',
+          }),
+        );
+        return;
+      }
+    }
+    if (key === 'fromDate') {
+      if (selectedDate.toDate) {
+        const _toDate = moment(selectedDate.toDate, 'YYYYMMDD');
+        const _fromDate = moment(formattedDate, 'YYYYMMDD');
+        if (_fromDate.isAfter(_toDate)) {
+          dispatch(
+            setErrorModal({
+              show: true,
+              message: 'End Date cannot be earlier than Start Date.',
+            }),
+          );
+          return;
+        }
+      }
+    }
     setSelectedDate({
       ...selectedDate,
-      [`${key}Label`]: moment(value).format('DD/MM/YYYY'),
-      [key]: moment(value).format('YYYYMMDD'),
+      [`${key}Label`]: formattedLabel,
+      [key]: formattedDate,
     });
   };
   const scrollToTop = () => {

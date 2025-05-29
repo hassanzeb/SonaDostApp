@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, FlatList, TouchableOpacity, Image } from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import {
   DetailsContainer,
   DMSansSemiBold,
@@ -10,7 +10,7 @@ import {
 } from '../../components';
 import styles from './styles';
 import DatePicker from '../../components/DatePicker';
-import { icons } from '../../assets';
+import {icons} from '../../assets';
 
 const RequestHistoryView = ({
   data,
@@ -24,9 +24,10 @@ const RequestHistoryView = ({
   setSearch,
   search,
   filterData,
-  scrollViewRef, scrollToTop,
+  scrollViewRef,
+  scrollToTop,
 }) => {
-  const renderItem = ({ item, index }) => {
+  const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
         key={item?.ROWID}
@@ -46,7 +47,6 @@ const RequestHistoryView = ({
       />
     );
   };
-
   return (
     <View style={styles.container}>
       {data?.length > 0 && (
@@ -57,12 +57,20 @@ const RequestHistoryView = ({
               onSelectValue={date => onSelectDate('fromDate', date)}
               placeholder={'Start Date'}
               containerStyle={styles.datePicker}
+              minimumDate={
+                new Date(new Date().setMonth(new Date().getMonth() - 3))
+              }
+              maximumDate={new Date()}
             />
             <DatePicker
               value={selectedDate?.toDateLabel}
               onSelectValue={date => onSelectDate('toDate', date)}
               placeholder={'End Date'}
               containerStyle={styles.datePicker}
+              maximumDate={new Date()}
+              minimumDate={
+                new Date(new Date().setMonth(new Date().getMonth() - 3))
+              }
             />
           </View>
           <InputField
@@ -75,13 +83,14 @@ const RequestHistoryView = ({
           <View style={styles.row}>
             <DMSansSemiBold
               style={styles.totalOrdersCount}
-              name={`Total Orders: ${search ? filterData?.length : data?.length}`}
+              name={`Total Orders: ${
+                search ? filterData?.length : data?.length
+              }`}
             />
             <TouchableOpacity onPress={scrollToTop}>
               <Image source={icons.topArrow} style={styles.upIcon} />
             </TouchableOpacity>
           </View>
-
         </>
       )}
       <FlatList

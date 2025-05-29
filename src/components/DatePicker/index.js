@@ -15,6 +15,8 @@ const DatePicker = ({
   containerStyle,
   onSelectValue,
   mode,
+  maximumDate,
+  minimumDate,
 }) => {
   const [showModal, setShowModal] = useState(false);
   return (
@@ -43,7 +45,8 @@ const DatePicker = ({
         </TouchableOpacity>
       </View>
       <DateTimePickerModal
-        maximumDate={new Date()}
+        minimumDate={minimumDate ?? null}
+        maximumDate={maximumDate ? maximumDate : new Date()}
         onCancel={() => setShowModal(false)}
         mode={mode ? mode : 'date'}
         isVisible={showModal}
@@ -92,7 +95,7 @@ const styles = StyleSheet.create({
   },
   iconView: {
     width: '25%',
-    height:'100%',
+    height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   },
