@@ -41,14 +41,14 @@ const useMoreOptionViewModel = () => {
       engName: 'Tax Exempt Cert',
       urduName: 'ٹیکس استثنیٰ کا سرٹیفکیٹد',
       icon: icons.tec,
-      to:'FFCTax'
+      to: 'FFCTax',
     },
 
     {
-      engName: 'OFT Registration',
-      urduName: 'ٹیکس استثنیٰ کا سرٹیفکیٹد',
+      engName: 'OFT Registration Guide',
+      urduName: 'او ایف ٹی رجسٹریشن',
       icon: icons.oft,
-      to:'OftRegistration'
+      to: 'OftRegistration',
     },
 
     {
@@ -57,7 +57,6 @@ const useMoreOptionViewModel = () => {
       url: 'https://ffcportal.ffc.com.pk:8881/opendocumentnew/zsda.jsp',
       icon: icons.userGuide,
     },
-
   ];
 
   const onPressMenu = (url, mainParent, stRoute, ndRoute, route) => {

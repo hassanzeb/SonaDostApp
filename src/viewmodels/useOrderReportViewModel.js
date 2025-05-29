@@ -88,7 +88,7 @@ const useOrderReportViewMdodel = () => {
   const onPressViewAndDownload = async (orderNumber, type = 'view') => {
     try {
       let apiData = {
-        $filter: `SO eq '${3500011954}'`,
+        $filter: `SO eq '${orderNumber}'`,
         $format: 'json',
       };
       setPdfLoading(true);
@@ -145,7 +145,7 @@ const useOrderReportViewMdodel = () => {
       data,
       loading,
       pdfLoading,
-      scrollViewRef
+      scrollViewRef,
     },
     functions: {
       getF1Details,
