@@ -115,6 +115,7 @@ const universalSearch = (query, searchableFields, data) => {
     ),
   );
 };
+const bankPrefix = '1001145186';
 
 export {
   getInitials,
@@ -127,4 +128,5 @@ export {
   removeCurrencyPrefix,
   fetchPermissions,
   universalSearch,
+  bankPrefix,
 };

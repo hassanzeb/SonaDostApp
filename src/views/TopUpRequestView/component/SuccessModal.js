@@ -5,6 +5,7 @@ import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import {icons} from '../../../assets';
 import Toast from 'react-native-toast-message';
+import {bankPrefix} from '../../../utils';
 const SuccessModal = ({show, handleClose, billId, copyToClipboard}) => {
   return (
     <Modal
@@ -26,7 +27,10 @@ const SuccessModal = ({show, handleClose, billId, copyToClipboard}) => {
 
           <DMSansBold style={styles.text} name="1BILL Top-up No" />
           <View style={styles.copyInput}>
-            <DMSansBold style={styles.inputText} name={billId} />
+            <DMSansBold
+              style={styles.inputText}
+              name={`${bankPrefix}${billId}`}
+            />
             <TouchableOpacity
               onPress={copyToClipboard}
               activeOpacity={0.8}
@@ -105,16 +109,19 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   buttonImage: {height: vw * 4, width: vw * 4, resizeMode: 'contain'},
-  inputText: {fontSize: vh * 1.4, width: '70%', textAlign: 'left'},
+  inputText: {fontSize: vh * 1.4, width: '68%', textAlign: 'left'},
   buttonText: {ontSize: vh * 1.7, color: COLORS.white, marginLeft: vw},
 
-  closeText: {color: COLORS.modalCloseButton, fontSize: vw * 4},
+  closeText: {
+    color: COLORS.white,
+    fontSize: vw * 4,
+  },
   closeButton: {
     alignContent: 'center',
     justifyContent: 'center',
     width: '100%',
     borderRadius: vw * 4,
     height: vh * 5,
-    backgroundColor: COLORS.grey,
+    backgroundColor: COLORS.closeButton,
   },
 });

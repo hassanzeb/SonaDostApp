@@ -112,9 +112,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  image: {height: vw * 8, width: vw * 8, resizeMode: 'contain'},
-  title: {fontSize: vw * 5},
-  subheading: {fontSize: vw * 3.5, textAlign: 'left', width: '100%'},
+  image: {
+    height: vw * 8,
+    width: vw * 8,
+    resizeMode: 'contain',
+  },
+  title: {
+    fontSize: vw * 5,
+  },
+  subheading: {
+    fontSize: vw * 3.5,
+    textAlign: 'left',
+    width: '100%',
+  },
   button: {
     alignContent: 'center',
     justifyContent: 'center',
@@ -122,10 +132,16 @@ const styles = StyleSheet.create({
     borderRadius: vw * 4,
     height: vh * 5,
   },
-  saveText: {color: 'white', fontSize: vw * 4},
-  closeText: {color: COLORS.modalCloseButton, fontSize: vw * 4},
+  saveText: {
+    color: COLORS.white,
+    fontSize: vw * 4,
+  },
+  closeText: {
+    color: COLORS.white,
+    fontSize: vw * 4,
+  },
   closeButton: {
-    backgroundColor: COLORS.grey,
+    backgroundColor: COLORS.closeButton,
   },
   loader: {
     marginTop: 0,

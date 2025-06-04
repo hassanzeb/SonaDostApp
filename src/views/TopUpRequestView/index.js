@@ -4,7 +4,7 @@ import {icons} from '../../assets';
 import styles from './styles';
 import {DMSansBold, Loading, NoData, SingleRequestView} from '../../components';
 import {SuccessModal, TopUpRequestModal} from './component';
-import {formatCurrency} from '../../utils';
+import {bankPrefix, formatCurrency} from '../../utils';
 import {COLORS} from '../../theme/colors';
 import moment from 'moment';
 
@@ -21,7 +21,8 @@ const TopUpRequestView = ({
   billId,
   balances,
   copyToClipboard,
-  scrollViewRef, scrollToTop,
+  scrollViewRef,
+  scrollToTop,
 }) => {
   const renderItem = ({item}) => {
     return (
@@ -35,7 +36,7 @@ const TopUpRequestView = ({
           item?.Createdon ? moment(item?.Createdon).format('DD/MM/YYYY') : '--'
         }
         circleColor={item?.Status === '02' ? COLORS.yellow : COLORS.approved}
-        titleValue={item?.Reqid}
+        titleValue={`${bankPrefix}${item?.Reqid}`}
         title={'Request ID'}
         leftIcon={icons.productQty}
         leftTitle={'Payment Status'}
@@ -49,16 +50,15 @@ const TopUpRequestView = ({
       />
     );
   };
-
   return (
     <View style={styles.container}>
       {data?.length > 0 && (
         <View style={styles.row}>
-        <DMSansBold style={styles.title} name={'Top Up Payments'} />
-        <TouchableOpacity onPress={scrollToTop}>
-                <Image source={icons.topArrow} style={styles.upIcon} />
-              </TouchableOpacity>
-          </View>
+          <DMSansBold style={styles.title} name={'Top Up Payments'} />
+          <TouchableOpacity onPress={scrollToTop}>
+            <Image source={icons.topArrow} style={styles.upIcon} />
+          </TouchableOpacity>
+        </View>
       )}
       <FlatList
         data={data}

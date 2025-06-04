@@ -6,7 +6,7 @@ import endpoints from '../api/endpoints';
 import {useCallback, useRef, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import Clipboard from '@react-native-clipboard/clipboard';
-import {showToast} from '../utils';
+import {bankPrefix, showToast} from '../utils';
 
 const useTopUpRequestViewModel = () => {
   const dispatch = useDispatch();
@@ -50,7 +50,7 @@ const useTopUpRequestViewModel = () => {
   );
 
   const copyToClipboard = () => {
-    Clipboard.setString(billId);
+    Clipboard.setString(`${bankPrefix}${billId}`);
     showToast({type: 'success', message: '1 Bill ID copied to clipboard'});
   };
 
