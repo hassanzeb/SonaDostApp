@@ -35,6 +35,8 @@ const TopUpRequestView = ({
         date={
           item?.Createdon ? moment(item?.Createdon).format('DD/MM/YYYY') : '--'
         }
+        topSideButtonName={item?.Status === '02' ? 'Copy ID' : ''}
+        onPressButton={() => copyToClipboard(item?.Reqid)}
         circleColor={item?.Status === '02' ? COLORS.yellow : COLORS.approved}
         titleValue={`${bankPrefix}${item?.Reqid}`}
         title={'Request ID'}

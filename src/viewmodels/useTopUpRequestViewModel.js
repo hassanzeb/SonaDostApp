@@ -49,8 +49,8 @@ const useTopUpRequestViewModel = () => {
     }, [topupsuccessModal]),
   );
 
-  const copyToClipboard = () => {
-    Clipboard.setString(`${bankPrefix}${billId}`);
+  const copyToClipboard = id => {
+    Clipboard.setString(`${bankPrefix}${id ? id : billId}`);
     showToast({type: 'success', message: '1 Bill ID copied to clipboard'});
   };
 
@@ -76,6 +76,7 @@ const useTopUpRequestViewModel = () => {
         dispatch(setModalState({type: 'topupsuccessModal', show: true}));
       }
     } catch (e) {
+      resetStates();
       dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setLoading(false);
