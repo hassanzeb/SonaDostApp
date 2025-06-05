@@ -16,6 +16,7 @@ const ErrorModal = () => {
   const onCloseModal = () => {
     dispatch(setErrorModal({show: false, message: ''}));
   };
+
   return (
     <Modal
       animationType="fade"
@@ -30,7 +31,13 @@ const ErrorModal = () => {
           </View>
           <DMSansMedium
             style={styles.errorMessage}
-            name={errorMessage ?? 'Something went wrong'}
+            name={
+              typeof errorMessage === 'string'
+                ? errorMessage == ''
+                  ? 'Something went wrong'
+                  : errorMessage
+                : 'Something went wrong'
+            }
           />
           <TouchableOpacity style={styles.button} onPress={onCloseModal}>
             <LinearGradient
