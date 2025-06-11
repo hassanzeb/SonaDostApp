@@ -32,7 +32,7 @@ const SuccessModal = ({show, handleClose, billId, copyToClipboard}) => {
               name={`${bankPrefix}${billId}`}
             />
             <TouchableOpacity
-              onPress={copyToClipboard}
+              onPress={() => copyToClipboard()}
               activeOpacity={0.8}
               style={styles.copyButton}>
               <Image source={icons.copy} style={styles.buttonImage} />
