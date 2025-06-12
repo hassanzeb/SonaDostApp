@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
   },
   tintColor: {
     tintColor: COLORS.rejected,
-    width: vw * 4.4,
   },
   upIcon: {
     width: vw * 5.5,
