@@ -33,7 +33,7 @@ const RequestHistoryView = ({
         key={item?.ROWID}
         expandable
         showSerialNumber
-        title={'SO Request Journey'}
+        title={'Order Request Journey'}
         details={getF1Details(item)}
         index={index}
         description={item?.description}

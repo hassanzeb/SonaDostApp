@@ -163,8 +163,8 @@ const useHomeViewModel = ({navigation}) => {
       url: `https://ffcportal.ffc.com.pk:8881/opendocumentnew/ZPList.jsp?SDIST=${user?.SDIST}`,
     },
     {
-      engName: 'SO Request Journey',
-      urduNmae: 'ایس او درخواست کا سفر',
+      engName: 'Order Request Journey',
+      urduNmae: 'آرڈر درخواست کا سفر',
       icon: icons.requestManagement,
       to: 'RequestHistory',
     },
