@@ -89,7 +89,7 @@ const urduTitles = {
   FfcDap: 'ایف ایف سی ڈی اے پی',
   FfcSonaBoron: 'سونا بوران',
   HelpDesk: 'مدد کے عنوانات',
-  PendingOrderInfo: 'زیر التواء احکامات',
+  PendingOrderInfo: 'زیر التواء آرڈرز',
   DealerTransferPriceInfo: 'ڈیلر کی منتقلی کی قیمت',
   AccountBalanceInfo: 'اکاؤنٹ بیلنس',
   ProductPriceListInfo: 'مصنوعات کی قیمت کی\nفہرست',
