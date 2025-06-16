@@ -78,6 +78,8 @@ const englishTitles = {
   UpdateRequestOrder: 'Update Sale Order Request',
   RequestHistory: 'SO Request Journey',
   AvailableQuotaForAllProducts: 'Available Quota',
+  DealerAccountStatement: 'Dealer Account\nStatement',
+  SalesCertificate: 'Sales/Tax Certificate',
 };
 const urduTitles = {
   Profile: 'میرا پروفائل',
@@ -130,6 +132,8 @@ const urduTitles = {
   AvailableQuotaForAllProducts: 'دستیاب کوٹہ',
   SalesOrderRequest: 'پچھلی آرڈر درخواستیں',
   CreateSaleOrder: 'آرڈر کی درخواست',
+  DealerAccountStatement: 'ڈیلر کا حسابی بیان',
+  SalesCertificate: 'سیلز سرٹیفکیٹ',
 };
 
 const returnTitle = props => {

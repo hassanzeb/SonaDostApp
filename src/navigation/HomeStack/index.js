@@ -27,6 +27,8 @@ import OFTRegMCB from '../../screens/OFTRegMCB';
 import OrderSummary from '../../screens/OrderSummary';
 import OFTRegHBL from '../../screens/OFTRegHBL';
 import RequestHistory from '../../screens/RequestHistory';
+import DealerAccountStatement from '../../screens/DealerAccountStatement';
+import SalesCertificate from '../../screens/SalesCertificate';
 
 const HomeStack = () => {
   const Stack = createStackNavigator();
@@ -71,6 +73,11 @@ const HomeStack = () => {
       <Stack.Screen name="OFTRegHBL" component={OFTRegHBL} />
       <Stack.Screen name="OFTRegMCB" component={OFTRegMCB} />
       <Stack.Screen name="RequestHistory" component={RequestHistory} />
+      <Stack.Screen
+        name="DealerAccountStatement"
+        component={DealerAccountStatement}
+      />
+      <Stack.Screen name="SalesCertificate" component={SalesCertificate} />
     </Stack.Navigator>
   );
 };

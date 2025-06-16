@@ -43,6 +43,18 @@ const useMoreOptionViewModel = () => {
       icon: icons.tec,
       to: 'FFCTax',
     },
+    {
+      engName: 'Dealer Account Statement',
+      urduName: 'ڈیلر کا حسابی بیان',
+      icon: icons.tec,
+      to: 'DealerAccountStatement',
+    },
+    {
+      engName: 'Sales/Tax Certificate',
+      urduName: 'سیلز سرٹیفکیٹ',
+      icon: icons.tec,
+      to: 'SalesCertificate',
+    },
 
     {
       engName: 'OFT Registration Guide',

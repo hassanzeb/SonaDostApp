@@ -73,7 +73,6 @@ const styles = StyleSheet.create({
   },
   labelContainer: {
     alignItems: 'flex-start',
-    backgroundColor: COLORS.appBackground,
   },
   innerContainer: {
     backgroundColor: COLORS.white,

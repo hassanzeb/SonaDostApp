@@ -21,7 +21,9 @@ const ValuePicker = ({value, placeholder, label, list, onSelectValue}) => {
 
   return (
     <Fragment>
-      <DMSansSemiBold style={styles.labelText} name={label ?? '--'} />
+      {label && (
+        <DMSansSemiBold style={styles.labelText} name={label ?? '--'} />
+      )}
       <TouchableOpacity
         onPress={_onPressContainer}
         activeOpacity={0.8}

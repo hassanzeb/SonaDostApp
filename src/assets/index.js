@@ -147,6 +147,7 @@ export const icons = {
   expire: require('./icons/expire.png'),
   logoutTop: require('./icons/logoutTop.png'),
   topArrow: require('./icons/topArrow.png'),
+  pdfIcon: require('./icons/pdfIcon.png'),
 };
 
 export const tabIcons = {
