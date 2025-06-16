@@ -76,7 +76,7 @@ const englishTitles = {
   ProductWiseQouta: 'Dealer/Product Wise Quota',
   QuotaSummaryList: 'Quota Summary',
   UpdateRequestOrder: 'Update Sale Order Request',
-  RequestHistory: 'SO Request Journey',
+  RequestHistory: 'Order Request Journey',
   AvailableQuotaForAllProducts: 'Available Quota',
 };
 const urduTitles = {
@@ -108,7 +108,7 @@ const urduTitles = {
   NewOrders: 'آرڈر کی اطلاع',
   InvoiceNotification: 'انوائس کی اطلاع',
   CancelledOrder: 'منسوخ شدہ احکامات',
-  InvoiceCancellation: 'منسوخ شدہ رسید',
+  InvoiceCancellation: 'منسوخ شدہ انوائس',
   FiNotification: 'ایف آئی کی اطلاع',
   FICancellations: 'منسوخ شدہ ایف آئی',
   OtherNotifications: 'دیگر اطلاعات',
