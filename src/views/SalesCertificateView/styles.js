@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
   fileName: {
     width: '80%',
     textAlign: 'left',
-    fontSize: vw * 3.2,
+    fontSize: vw * 3.4,
     marginLeft: vw * 2,
   },
   iconContainer: {

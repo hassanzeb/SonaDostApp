@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, FlatList, TouchableOpacity, Image } from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
@@ -10,20 +10,20 @@ import {
   NoData,
   NoteContainer,
 } from '../../components';
-import { icons } from '../../assets';
+import {icons} from '../../assets';
 
 const OrderReportView = ({
   data,
   getF1Details,
   toggleAccordion,
   loading,
-  onPressViewSaleOrderReport,
+  onPressView,
   pdfLoading,
   onPressViewAndDownload,
   scrollToTop,
   scrollViewRef,
 }) => {
-  const renderItem = ({ item, index }) => {
+  const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
         key={item?.ROWID}
@@ -54,7 +54,7 @@ const OrderReportView = ({
         {data?.length > 0 && (
           <>
             <IconButton
-              onPress={onPressViewSaleOrderReport}
+              onPress={onPressView}
               buttonName={'View Sales Order Report'}
               containerStyle={styles.iconButton}
               icon={icons.motion}
@@ -68,7 +68,6 @@ const OrderReportView = ({
                 <Image source={icons.topArrow} style={styles.upIcon} />
               </TouchableOpacity>
             </View>
-
           </>
         )}
         <FlatList

@@ -79,7 +79,7 @@ const englishTitles = {
   RequestHistory: 'Order Request Journey',
   AvailableQuotaForAllProducts: 'Available Quota',
   DealerAccountStatement: 'Dealer Account\nStatement',
-  SalesCertificate: 'Sales/Tax Certificate',
+  SalesCertificate: 'Annual Sales\nCertificate',
 };
 const urduTitles = {
   Profile: 'میرا پروفائل',
@@ -162,6 +162,10 @@ const returnTitle = props => {
       return 'Expired Request';
     }
     return 'Request For Approval';
+  }
+
+  if (props?.route?.name === 'Pdf') {
+    return props?.route?.params?.screenName ?? 'PDF';
   }
   return englishTitles[props?.route?.name];
 };

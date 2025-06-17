@@ -4,8 +4,17 @@ import useSalesCertificateViewModel from '../../viewmodels/useSalesCertificateVi
 
 const SalesCertificate = () => {
   const {states, functions} = useSalesCertificateViewModel();
-  const {dates} = states;
-  const {onSelectDate} = functions;
-  return <SalesCertificateView dates={dates} onSelectDate={onSelectDate} />;
+  const {dates, loading, file} = states;
+  const {onSelectDate, onPressDowload, onPressView} = functions;
+  return (
+    <SalesCertificateView
+      loading={loading}
+      dates={dates}
+      onSelectDate={onSelectDate}
+      onPressView={onPressView}
+      file={file}
+      onPressDowload={onPressDowload}
+    />
+  );
 };
 export default SalesCertificate;

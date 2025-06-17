@@ -138,7 +138,10 @@ const useRequestHistoryViewModel = () => {
       const res = await get(endpoints.sales.getPdf, apiData);
       if (res?.d?.results?.length > 0) {
         if (type === 'view') {
-          navigation.navigate('Pdf', {data: res?.d?.results[0]?.Filebase});
+          navigation.navigate('Pdf', {
+            data: res?.d?.results[0]?.Filebase,
+            screenName: 'Sale Order PDF',
+          });
         } else {
           onPressDowload(res?.d?.results[0]?.Filebase, orderNumber);
         }

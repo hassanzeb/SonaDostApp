@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     fontSize: vw * 4,
   },
   closeButton: {
-    backgroundColor: COLORS.closeButton,
+    backgroundColor: COLORS.homeHeaderColor,
   },
   loader: {
     marginTop: 0,

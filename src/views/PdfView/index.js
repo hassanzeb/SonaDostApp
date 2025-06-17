@@ -10,7 +10,9 @@ const PdfView = ({data}) => {
     <View style={styles.container}>
       <Pdf
         source={{
-          uri: data ? base64 : url,
+          uri: data
+            ? base64
+            : 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
           cache: true,
         }}
         trustAllCerts={false}

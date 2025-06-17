@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   cancel: {
-    backgroundColor: COLORS.closeButton,
+    backgroundColor: COLORS.homeHeaderColor,
     padding: vw * 1.5,
     borderRadius: vw * 3,
     justifyContent: 'center',

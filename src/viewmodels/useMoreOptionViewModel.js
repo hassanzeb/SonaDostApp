@@ -50,7 +50,7 @@ const useMoreOptionViewModel = () => {
       to: 'DealerAccountStatement',
     },
     {
-      engName: 'Sales/Tax Certificate',
+      engName: 'Annual Sales Certificate',
       urduName: 'سیلز سرٹیفکیٹ',
       icon: icons.tec,
       to: 'SalesCertificate',

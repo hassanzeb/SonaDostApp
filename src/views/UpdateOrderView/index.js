@@ -30,6 +30,7 @@ const UpdateOrderView = ({
   message,
   loading,
 }) => {
+  console.log(requestData);
   return (
     <View style={styles.container}>
       {psLoading ? (

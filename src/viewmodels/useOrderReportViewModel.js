@@ -95,7 +95,10 @@ const useOrderReportViewMdodel = () => {
       const res = await get(endpoints.sales.getPdf, apiData);
       if (res?.d?.results?.length > 0) {
         if (type === 'view') {
-          navigation.navigate('Pdf', {data: res?.d?.results[0]?.Filebase});
+          navigation.navigate('Pdf', {
+            data: res?.d?.results[0]?.Filebase,
+            screenName: 'Sale Order PDF',
+          });
         } else {
           onPressDowload(res?.d?.results[0]?.Filebase, orderNumber);
         }
@@ -107,10 +110,11 @@ const useOrderReportViewMdodel = () => {
     }
   };
 
-  const onPressViewSaleOrderReport = () =>
+  const onPressViewSaleOrderReport = () => {
     Linking.openURL(
       `https://ffcportal.ffc.com.pk:8881/opendocumentnew/ordersreport.jsp?dealer=${user?.CUSTCODE}41c19b9a34371b8d`,
     );
+  };
 
   useFocusEffect(
     useCallback(() => {

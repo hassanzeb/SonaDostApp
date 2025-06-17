@@ -18,8 +18,6 @@ const usePendingOrdersViewModel = ({navigation}) => {
     try {
       setLoading(true);
       const res = await get(endpoints.order.getPendingOrders, apiData);
-
-      console.log(res?.d?.results);
       if (res?.d?.results?.length > 0) {
         setData(res?.d?.results);
       }

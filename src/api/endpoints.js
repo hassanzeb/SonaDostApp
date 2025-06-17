@@ -27,6 +27,7 @@ const endpoints = {
     checkPlanTransportOption: 'ZIX_PLANT_OC_DEALER_SRV/GETOCSet',
     sorEmail: 'ZIX_NOTIFICATIONS_SRV/SENDSet',
     getPdf: 'ZIX_SO_PRINT_SRV/GETPDFSet',
+    getAnualSalesCertificate: 'ZIX_SALES_CERTIFICATE_SRV/GETPDFSet',
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',

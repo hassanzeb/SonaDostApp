@@ -125,7 +125,7 @@ const useHomeViewModel = ({navigation}) => {
     {
       name: 'Credit (PKR) ',
       icon: icons.creditCard,
-      urduText: 'کریڈٹ بیلنس',
+      urduText: 'بی جی بیلنس',
       value: balance?.CREDIT ?? '0',
       colors: COLORS.creditCardColorGradient,
     },
