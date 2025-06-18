@@ -34,6 +34,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: vw * 4.5,
+    marginLeft: vw * 2,
   },
   accordionIcon: {
     width: vw * 5,

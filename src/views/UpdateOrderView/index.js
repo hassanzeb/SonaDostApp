@@ -29,8 +29,8 @@ const UpdateOrderView = ({
   onPressSave,
   message,
   loading,
+  paymentTerms,
 }) => {
-  console.log(requestData);
   return (
     <View style={styles.container}>
       {psLoading ? (
@@ -61,6 +61,15 @@ const UpdateOrderView = ({
               list={issuingStores}
               placeholder={'Select Stores'}
               label={'Stores'}
+            />
+          )}
+          {requestData?.PaymentMode === '02' && (
+            <ValuePicker
+              value={requestData?.PayTermDesc}
+              onSelectValue={e => onSelectValue('paymentMode', e)}
+              list={paymentTerms}
+              placeholder={'Select Payment Terms'}
+              label={'Payment Terms'}
             />
           )}
           <LinearGradient style={styles.button} colors={COLORS.orangeGradient}>

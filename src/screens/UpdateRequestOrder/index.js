@@ -16,6 +16,7 @@ const UpdateRequestOrder = ({navigation, route}) => {
     showModal,
     successModal,
     message,
+    paymentTerms,
   } = states;
   const {
     onPressYes,
@@ -41,6 +42,7 @@ const UpdateRequestOrder = ({navigation, route}) => {
       showModal={showModal}
       successModal={successModal}
       message={message}
+      paymentTerms={paymentTerms}
     />
   );
 };

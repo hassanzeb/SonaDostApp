@@ -57,7 +57,6 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       SO: saleOrderNumber,
       SOEmail: user?.SALE_OFFICER_EMAIL,
     };
-    console.log(apiData);
     try {
       await post(endpoints.sales.sorEmail, apiData);
     } catch (e) {
@@ -88,6 +87,9 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     item?.PayTerm && {
       label: 'Payment Term:',
       value: item?.PayTermDesc ?? '--',
+      ...(isHighlighted('PayTerm')
+        ? {isHighlighted: true, color: COLORS.rejected}
+        : {}),
     },
     {
       label: 'Product:',

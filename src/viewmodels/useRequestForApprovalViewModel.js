@@ -258,6 +258,9 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
     data?.PayTerm && {
       label: 'Payment Term:',
       value: data?.PayTermDesc ?? '--',
+      ...(isHighlighted('PayTerm')
+        ? {isHighlighted: true, color: COLORS.rejected}
+        : {}),
     },
     {
       label: 'Grand Total:',

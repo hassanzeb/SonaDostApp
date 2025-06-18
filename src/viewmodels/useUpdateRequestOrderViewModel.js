@@ -20,17 +20,24 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
   const [successModal, setShowSuccessModal] = useState(false);
   const [message, setMessage] = useState('');
   const [previousSavedValues, setPreviosSavedValues] = useState({});
+  const [paymentTerms, setPaymentTerms] = useState([]);
 
   useEffect(() => {
     if (data?.Quantity) {
       data.Quantity = cleanNumber(data?.Quantity);
     }
+    if (data?.PaymentMode === '02') {
+      fetchPaymentTerms();
+    }
     setRequestData(data);
-    setPreviosSavedValues({
+    let previousData = {
       Quantity: cleanNumber(data?.Quantity),
       Product: data?.Product,
       Store: data?.Store,
-    });
+      PayTerm: data?.PayTerm,
+    };
+
+    setPreviosSavedValues(previousData);
   }, [route]);
 
   const fetchProducts = async () => {
@@ -50,6 +57,29 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       console.log('Error', e);
     }
   };
+  const fetchPaymentTerms = async () => {
+    try {
+      let apiData = {
+        $format: 'json',
+      };
+      setPsLoading(true);
+      const res = await get(endpoints.sales.getPaymentTerms, apiData);
+      if (res?.d?.results?.length > 0) {
+        setPaymentTerms(
+          res?.d?.results?.map(res => ({
+            label: res?.Description,
+            value: res?.Pay_Term,
+          })),
+        );
+      } else {
+        setPaymentTerms([]);
+      }
+    } catch (e) {
+      setPaymentTerms([]);
+    } finally {
+      setPsLoading(false);
+    }
+  };
 
   const onPressSave = () => {
     setShowModal(true);
@@ -61,7 +91,6 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       Type: type,
       Reqid: reqId,
     };
-    console.log(apiData);
     try {
       await post(endpoints.sales.sorEmail, apiData);
     } catch (e) {
@@ -171,6 +200,14 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       temp.Store = selectedObject?.value;
       temp.StoreDesc = selectedObject?.label;
     }
+    if (label === 'store') {
+      temp.Store = selectedObject?.value;
+      temp.StoreDesc = selectedObject?.label;
+    }
+    if (label === 'paymentMode') {
+      temp.PayTerm = selectedObject?.value;
+      temp.PayTermDesc = selectedObject?.label;
+    }
     setRequestData(temp);
   };
 
@@ -189,6 +226,7 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       showModal,
       successModal,
       message,
+      paymentTerms,
     },
     functions: {
       onPressYes,
