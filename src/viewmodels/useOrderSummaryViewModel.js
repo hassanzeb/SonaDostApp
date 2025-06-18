@@ -107,24 +107,26 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       label: 'Request Price',
       value: item?.Price ? formatCurrency(item?.Price) : item?.Price ?? '--',
     },
-    item?.NewPrice && {
-      label: 'Current Price:',
-      value: item?.NewPrice ? formatCurrency(item?.NewPrice) : '--',
-      isHighlighted: true,
-      color:
-        parseFloat(item?.NewPrice) > parseFloat(item?.Price)
-          ? COLORS.rejected
-          : COLORS.green,
-    },
-    item?.NewPrice && {
-      label: 'Price Difference:',
-      value: formatCurrency(item?.NewPrice - item?.Price),
-      isHighlighted: true,
-      color:
-        parseFloat(item?.NewPrice) > parseFloat(item?.Price)
-          ? COLORS.rejected
-          : COLORS.green,
-    },
+    item?.NewPrice &&
+      parseFloat(item?.Price) !== parseFloat(item?.NewPrice) && {
+        label: 'Current Price:',
+        value: item?.NewPrice ? formatCurrency(item?.NewPrice) : '--',
+        isHighlighted: true,
+        color:
+          parseFloat(item?.NewPrice) > parseFloat(item?.Price)
+            ? COLORS.rejected
+            : COLORS.green,
+      },
+    item?.NewPrice &&
+      parseFloat(item?.Price) - parseFloat(item?.NewPrice) > 0 && {
+        label: 'Price Difference:',
+        value: formatCurrency(item?.NewPrice - item?.Price),
+        isHighlighted: true,
+        color:
+          parseFloat(item?.NewPrice) > parseFloat(item?.Price)
+            ? COLORS.rejected
+            : COLORS.green,
+      },
     {
       label: 'Location:',
       value: item?.Location === '01' ? 'Plant' : 'Warehouse',
