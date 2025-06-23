@@ -38,6 +38,7 @@ import Pdf from '../../screens/Pdf';
 import {post} from '../../api';
 import endpoints from '../../api/endpoints';
 import InactivityHandler from './components/Inactivity';
+import ChangePassword from '../../screens/ChangePassword';
 const DrawerStack = () => {
   const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
@@ -188,6 +189,12 @@ const DrawerStack = () => {
       icon: drawerIcons.drawerPrivacyPolicy,
     },
     {
+      id: 14,
+      name: 'Change Password',
+      to: 'ChangePassword',
+      icon: drawerIcons.drawerPrivacyPolicy,
+    },
+    {
       id: 12,
       name: 'Biometric Login',
       to: 'PrivacyPolicy',
@@ -265,6 +272,12 @@ const DrawerStack = () => {
       icon: icons.requestManagement,
       mainParent: 'SalesOfficerStack',
       stChild: 'RequestHistory',
+    },
+    {
+      id: 14,
+      name: 'Change Password',
+      to: 'ChangePassword',
+      icon: drawerIcons.drawerPrivacyPolicy,
     },
     {
       id: 12,
@@ -455,6 +468,7 @@ const DrawerStack = () => {
       component: ContactOfficers,
       type: 'DEALER',
     },
+
     {
       options: {headerShown: false},
       name: 'SalesOfficerStack',
@@ -501,6 +515,11 @@ const DrawerStack = () => {
             options={NavigationOptions}
             component={Pdf}
             name={'Pdf'}
+          />
+          <Drawer.Screen
+            options={NavigationOptions}
+            component={ChangePassword}
+            name={'ChangePassword'}
           />
         </Drawer.Navigator>
       </InactivityHandler>

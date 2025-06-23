@@ -51,7 +51,8 @@
     "react-native-toast-message": "^2.2.1",
     "react-redux": "^9.2.0",
     "redux-persist": "^6.0.0",
-    "rn-fetch-blob": "^0.12.0"
+    "rn-fetch-blob": "^0.12.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

@@ -148,6 +148,7 @@ export const icons = {
   logoutTop: require('./icons/logoutTop.png'),
   topArrow: require('./icons/topArrow.png'),
   pdfIcon: require('./icons/pdfIcon.png'),
+  excel: require('./icons/excel.png'),
 };
 
 export const tabIcons = {

@@ -9,10 +9,17 @@ import {
 import {COLORS} from '../../theme/colors';
 import {vh, vw} from '../../theme/dimenstion';
 import {icons} from '../../assets';
-import DMSansRegular from '../DMSansRegular';
 import NoData from '../NoData';
+import DMSansMedium from '../DMSansMedium';
 
-const ValuePicker = ({value, placeholder, label, list, onSelectValue}) => {
+const ValuePicker = ({
+  value,
+  placeholder,
+  label,
+  list,
+  onSelectValue,
+  containerStyle,
+}) => {
   const [showDropDown, setShowDropDown] = useState(false);
   const _onPressContainer = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -27,8 +34,8 @@ const ValuePicker = ({value, placeholder, label, list, onSelectValue}) => {
       <TouchableOpacity
         onPress={_onPressContainer}
         activeOpacity={0.8}
-        style={styles.pickerContaienr}>
-        <DMSansRegular
+        style={[styles.pickerContaienr, containerStyle]}>
+        <DMSansMedium
           style={[styles.paymentTerms, !value && {color: COLORS.black + '88'}]}
           name={value ? value : placeholder}
         />

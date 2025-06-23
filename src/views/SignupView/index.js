@@ -80,7 +80,7 @@ const SignupView = ({
       />
       <InputField
         inputLabel="Confirm Password"
-        placeholder="Enter your password"
+        placeholder="Enter Confirm password"
         secureTextEntry
         value={data?.confirmPassword}
         error={data?.error_confirmPassword}

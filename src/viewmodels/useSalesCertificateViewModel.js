@@ -3,43 +3,87 @@ import moment from 'moment';
 import {useEffect, useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {PermissionsAndroid, Platform} from 'react-native';
 import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
 import {showToast} from '../utils';
 import FileViewer from 'react-native-file-viewer';
 import {useNavigation} from '@react-navigation/native';
+import {setErrorModal} from '../redux/generalSlice';
 
 const useSalesCertificateViewModel = () => {
+  const dispatch = useDispatch();
   const navigation = useNavigation();
   const {user} = useSelector(state => state.auth);
-  const [dates, setDates] = useState({fromDate: '', toDate: ''});
+  const [dates, setDates] = useState({
+    fromDateLabel: '',
+    toDateLabel: '',
+    fromDate: '',
+    toDate: '',
+  });
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState(null);
+  const [callSent, setCallSent] = useState(false);
 
   const onSelectDate = (key, value) => {
-    setDates({...dates, [key]: moment(value).format('DD/MM/YYYY')});
-  };
+    const formattedLabel = moment(value).format('DD/MM/YYYY');
+    const formattedDate = moment(value).format('YYYYMMDD');
+    if (key === 'toDate') {
+      if (!dates.fromDate) {
+        dispatch(
+          setErrorModal({show: true, message: 'Please select Start Date'}),
+        );
+        return;
+      }
+      const fromDate = moment(dates.fromDate, 'YYYYMMDD');
+      const toDate = moment(formattedDate, 'YYYYMMDD');
 
-  useEffect(() => {
-    if (dates?.fromDate && dates?.toDate) {
-      fetchCertificate();
+      if (toDate.isBefore(fromDate)) {
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: 'End Date cannot be earlier than Start Date.',
+          }),
+        );
+        return;
+      }
     }
-  }, [dates?.fromDate, dates?.toDate]);
+    if (key === 'fromDate') {
+      if (dates.toDate) {
+        const _toDate = moment(dates.toDate, 'YYYYMMDD');
+        const _fromDate = moment(formattedDate, 'YYYYMMDD');
+        if (_fromDate.isAfter(_toDate)) {
+          dispatch(
+            setErrorModal({
+              show: true,
+              message: 'End Date cannot be earlier than Start Date.',
+            }),
+          );
+          return;
+        }
+      }
+    }
+    setDates({
+      ...dates,
+      [`${key}Label`]: formattedLabel,
+      [key]: formattedDate,
+    });
+  };
 
   const fetchCertificate = async () => {
     try {
+      if (!dates?.fromDate || !dates?.toDate) {
+        dispatch(
+          setErrorModal({show: true, message: 'Please select date range'}),
+        );
+        return;
+      }
       setLoading(true);
       let apiData = {
-        $filter: `Customer eq '000${user?.CUSTCODE}' and DateFrom eq '${moment(
-          dates?.fromDate,
-          'DD/MM/YYYY',
-        ).format('YYYYMMDD')}' and DateTo eq '${moment(
-          dates?.toDate,
-          'DD/MM/YYYY',
-        ).format('YYYYMMDD')}'`,
+        $filter: `Customer eq '000${user?.CUSTCODE}' and DateFrom eq '${dates?.fromDate}' and DateTo eq '${dates?.toDate}'`,
       };
+      setCallSent(true);
       const res = await get(endpoints.sales.getAnualSalesCertificate, apiData);
       setFile(res?.d?.results[0]?.Filebase);
     } catch (e) {
@@ -108,11 +152,13 @@ const useSalesCertificateViewModel = () => {
       dates,
       loading,
       file,
+      callSent,
     },
     functions: {
       onSelectDate,
       onPressDowload,
       onPressView,
+      fetchCertificate,
     },
   };
 };

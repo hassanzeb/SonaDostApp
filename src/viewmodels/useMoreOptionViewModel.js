@@ -51,9 +51,15 @@ const useMoreOptionViewModel = () => {
     },
     {
       engName: 'Annual Sales Certificate',
-      urduName: 'سیلز سرٹیفکیٹ',
+      urduName: 'سالانہ سیلز سرٹیفکیٹ',
       icon: icons.tec,
       to: 'SalesCertificate',
+    },
+    {
+      engName: 'Sales Analysis Report',
+      urduName: 'سیلز کا تجزیہ',
+      icon: icons.tec,
+      to: 'SalesAnalysis',
     },
 
     {

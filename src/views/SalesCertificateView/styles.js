@@ -60,6 +60,11 @@ const styles = StyleSheet.create({
   spacedContainer: {
     marginTop: vh,
   },
+  button: {
+    height: vh * 5,
+    marginTop: vh * 5,
+    borderRadius: vw * 3,
+  },
 });
 
 export default styles;

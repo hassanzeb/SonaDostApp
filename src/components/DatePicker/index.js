@@ -34,7 +34,7 @@ const DatePicker = ({
           <DMSansMedium
             style={[
               styles.pickerText,
-              placeholder && {color: COLORS.black},
+              !value && {color: COLORS.black + '88'},
               disabled && {color: COLORS.black + '55'},
             ]}
             name={value ? value : placeholder}

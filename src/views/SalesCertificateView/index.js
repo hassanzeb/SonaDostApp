@@ -4,6 +4,7 @@ import styles from './styles';
 import DatePicker from '../../components/DatePicker';
 import {icons} from '../../assets';
 import {
+  Button,
   DMSansMedium,
   DMSansSemiBold,
   LottieLoader,
@@ -18,21 +19,27 @@ const SalesCertificateView = ({
   onPressDowload,
   onPressView,
   file,
+  fetchCertificate,
+  callSent,
 }) => {
   return (
     <View style={styles.container}>
       <View style={styles.row}>
         <DatePicker
-          value={dates?.fromDate}
+          value={dates?.fromDateLabel}
           onSelectValue={date => onSelectDate('fromDate', date)}
           placeholder={'Select Start Date'}
           containerStyle={styles.datePicker}
+          maximumDate={new Date()}
+          minimumDate={new Date(2000, 0, 1)}
         />
         <DatePicker
-          value={dates?.toDate}
+          value={dates?.toDateLabel}
           onSelectValue={date => onSelectDate('toDate', date)}
           placeholder={'Select End Date'}
           containerStyle={styles.datePicker}
+          maximumDate={new Date()}
+          minimumDate={new Date(2000, 0, 1)}
         />
       </View>
       {dates?.fromDate && dates?.toDate && file && (
@@ -41,7 +48,7 @@ const SalesCertificateView = ({
             <Image style={styles.pdfIcon} source={icons.pdfIcon} />
             <DMSansSemiBold
               style={styles.fileName}
-              name={`Annual Sales Certificate`}
+              name={'Annual Sales Certificate'}
             />
           </View>
           <View style={[styles.simpleRow, styles.spacedContainer]}>
@@ -64,7 +71,12 @@ const SalesCertificateView = ({
           </View>
         </View>
       )}
-      {dates?.fromDate && dates?.toDate && !file && !loading && <NoData />}
+      {callSent && !file && !loading && <NoData />}
+      <Button
+        onPress={fetchCertificate}
+        buttonName={'Generate Report'}
+        containerStyle={styles.button}
+      />
       <LottieLoader show={loading} />
     </View>
   );

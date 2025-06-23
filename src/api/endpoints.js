@@ -28,6 +28,7 @@ const endpoints = {
     sorEmail: 'ZIX_NOTIFICATIONS_SRV/SENDSet',
     getPdf: 'ZIX_SO_PRINT_SRV/GETPDFSet',
     getAnualSalesCertificate: 'ZIX_SALES_CERTIFICATE_SRV/GETPDFSet',
+    getSalesAnalysisReport: 'ZIX_SALES_ANALYSIS_SRV/GETDATASet',
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
@@ -41,6 +42,7 @@ const endpoints = {
     getSaleOfficerEmail: 'ZCONTACTS_SRV/ZSDAContact1',
     getSaleOfficerBasedOnId: id => `ZCONTACTS_SRV/ZSDAContact1('${id}')`,
     logout: 'ZIX_APP_AUTHENTICATE_SRV/LogoutSet',
+    changePassword: 'ZIX_APP_AUTHENTICATE_SRV/ChangePasswordSet',
   },
   invoice: {
     getInvoice: 'ZSDAINVOICES_SRV/ZSDAInvoices',

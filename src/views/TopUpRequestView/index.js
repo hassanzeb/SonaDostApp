@@ -4,7 +4,7 @@ import {icons} from '../../assets';
 import styles from './styles';
 import {DMSansBold, Loading, NoData, SingleRequestView} from '../../components';
 import {SuccessModal, TopUpRequestModal} from './component';
-import {bankPrefix, formatCurrency} from '../../utils';
+import {formatCurrency} from '../../utils';
 import {COLORS} from '../../theme/colors';
 import moment from 'moment';
 
@@ -38,7 +38,7 @@ const TopUpRequestView = ({
         topSideButtonName={item?.Status === '02' ? 'Copy ID' : ''}
         onPressButton={() => copyToClipboard(item?.Reqid)}
         circleColor={item?.Status === '02' ? COLORS.yellow : COLORS.approved}
-        titleValue={`${bankPrefix}${item?.Reqid}`}
+        titleValue={item?.Reqid}
         title={'Request ID'}
         leftIcon={icons.productQty}
         leftTitle={'Payment Status'}

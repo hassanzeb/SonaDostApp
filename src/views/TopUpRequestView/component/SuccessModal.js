@@ -5,7 +5,6 @@ import {DMSansBold, DMSansSemiBold} from '../../../components';
 import {vh, vw} from '../../../theme/dimenstion';
 import {icons} from '../../../assets';
 import Toast from 'react-native-toast-message';
-import {bankPrefix} from '../../../utils';
 const SuccessModal = ({show, handleClose, billId, copyToClipboard}) => {
   return (
     <Modal
@@ -27,10 +26,7 @@ const SuccessModal = ({show, handleClose, billId, copyToClipboard}) => {
 
           <DMSansBold style={styles.text} name="1BILL Top-up No" />
           <View style={styles.copyInput}>
-            <DMSansBold
-              style={styles.inputText}
-              name={`${bankPrefix}${billId}`}
-            />
+            <DMSansBold style={styles.inputText} name={billId} />
             <TouchableOpacity
               onPress={() => copyToClipboard()}
               activeOpacity={0.8}
