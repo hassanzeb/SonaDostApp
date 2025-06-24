@@ -29,6 +29,7 @@ const endpoints = {
     getPdf: 'ZIX_SO_PRINT_SRV/GETPDFSet',
     getAnualSalesCertificate: 'ZIX_SALES_CERTIFICATE_SRV/GETPDFSet',
     getSalesAnalysisReport: 'ZIX_SALES_ANALYSIS_SRV/GETDATASet',
+    getDealerAccountStatment: 'ZIX_ACC_STATEMENT_SRV/GET_PDFSet',
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',

@@ -8,6 +8,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     paddingHorizontal: vw * 3,
     paddingVertical: vh,
+    paddingBottom: vh * 4,
   },
   row: {
     flexDirection: 'row',
@@ -59,6 +60,17 @@ const styles = StyleSheet.create({
   },
   spacedContainer: {
     marginTop: vh,
+  },
+  yearContainer: {
+    marginTop: vh * 2,
+  },
+  paddingBottom: {
+    paddingBottom: vh * 4,
+  },
+  button: {
+    height: vh * 5,
+    marginTop: vh * 5,
+    borderRadius: vw * 3,
   },
 });
 

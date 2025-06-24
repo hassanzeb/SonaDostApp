@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import moment from 'moment';
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useDispatch, useSelector} from 'react-redux';
