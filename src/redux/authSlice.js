@@ -4,6 +4,7 @@ const initalState = {
   deviceId: null,
   user: null,
   deviceName: null,
+  savedDate: null,
   biometrics: {
     id: null,
     password: null,
@@ -30,8 +31,17 @@ export const authSlice = createSlice({
         ...payload,
       };
     },
+    setSavedData: (state, {payload}) => {
+      state.savedDate = payload;
+    },
   },
 });
-export const {setUser, setToken, setDevieId, setDeviceName, setBiometrics} =
-  authSlice.actions;
+export const {
+  setUser,
+  setToken,
+  setDevieId,
+  setDeviceName,
+  setBiometrics,
+  setSavedData,
+} = authSlice.actions;
 export const authReducer = authSlice.reducer;

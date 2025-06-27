@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 import AuthStack from '../AuthStack';
@@ -7,10 +8,14 @@ import {useEffect} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {setDeviceName, setDevieId} from '../../redux/authSlice';
 import RNBootSplash from 'react-native-bootsplash';
+import {post} from '../../api';
+import endpoints from '../../api/endpoints';
 const MainStack = () => {
-  const {user} = useSelector(state => state.auth);
+  const {user, savedDate} = useSelector(state => state.auth);
   const Stack = createStackNavigator();
   const dispatch = useDispatch();
+
+  console.log(savedDate);
 
   const fetchAndStoreDevieInfo = async () => {
     try {
@@ -26,12 +31,18 @@ const MainStack = () => {
   };
 
   useEffect(() => {
-    setTimeout(() => {
-      RNBootSplash.hide({fade: true});
-    }, 3000);
+    if (savedDate?.role === 'SALES') {
+      post(endpoints.account.logout, {ID: savedDate?.id}).finally(() => {
+        RNBootSplash.hide({fade: true});
+      });
+    } else {
+      setTimeout(() => {
+        RNBootSplash.hide({fade: true});
+      }, 3000);
+    }
 
     fetchAndStoreDevieInfo();
-  }, []);
+  }, [savedDate]);
 
   return (
     <>

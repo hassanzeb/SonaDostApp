@@ -30,7 +30,7 @@ import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
 import {useDispatch, useSelector} from 'react-redux';
 import SalesOfficerStack from '../SalesOfficerStack';
-import {setBiometrics, setUser} from '../../redux/authSlice';
+import {setBiometrics, setSavedData, setUser} from '../../redux/authSlice';
 import {Fragment, useMemo, useState} from 'react';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setAllowNavigation, setErrorModal} from '../../redux/generalSlice';
@@ -299,6 +299,7 @@ const DrawerStack = () => {
 
   const removeUser = () => {
     dispatch(setUser(null));
+    dispatch(setSavedData(null));
     dispatch(
       setAllowNavigation({
         So: null,

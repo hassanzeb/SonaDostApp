@@ -43,8 +43,6 @@ const useTopUpRequestViewModel = () => {
     }
   };
 
-  console.log(data[0]);
-
   useFocusEffect(
     useCallback(() => {
       fetchTopUpRequests();

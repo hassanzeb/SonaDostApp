@@ -3,7 +3,7 @@ import {View, AppState} from 'react-native';
 import {post} from '../../../api';
 import endpoints from '../../../api/endpoints';
 import {useDispatch, useSelector} from 'react-redux';
-import {setUser} from '../../../redux/authSlice';
+import {setSavedData, setUser} from '../../../redux/authSlice';
 import {setErrorModal} from '../../../redux/generalSlice';
 
 const InactivityHandler = ({children, timeout}) => {
@@ -22,12 +22,12 @@ const InactivityHandler = ({children, timeout}) => {
   };
 
   const logout = () => {
-    console.log('Logging out due to inactivity');
     if (user?.type === 'SALES') {
       post(endpoints.account.logout, {ID: user?.PNO}).catch(e => {
         console.log('Logout Error', e);
       });
       dispatch(setUser(null));
+      dispatch(setSavedData(null));
       dispatch(
         setErrorModal({message: 'Application Session Expired', show: true}),
       );

@@ -5,7 +5,7 @@ import {useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {CLIENT} from '../../config';
-import {setBiometrics, setUser} from '../redux/authSlice';
+import {setBiometrics, setSavedData, setUser} from '../redux/authSlice';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setErrorModal} from '../redux/generalSlice';
 
@@ -94,6 +94,13 @@ const useLoginViewModel = () => {
           setWrongAttempt(wrongAttempt + 1);
           throw new Error(res?.d?.Msg);
         }
+
+        dispatch(
+          setSavedData({
+            role: res?.d?.Key === '01' ? 'DEALER' : 'SALES',
+            id: apiData?.Id,
+          }),
+        );
 
         dispatch(
           setBiometrics({
