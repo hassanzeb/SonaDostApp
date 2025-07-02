@@ -15,8 +15,6 @@ const useSalesOfficerDashboardViewModel = () => {
   const [loading, setLoading] = useState(false);
   const [salesPieData, setSalesPieData] = useState([]);
   const [productWiseData, setProductWiseData] = useState([]);
-  const [newOrderData, setNewOrderData] = useState([]);
-  const [approvedData, setApprovedData] = useState([]);
 
   const onPressDrawer = () => navigation.openDrawer();
 
@@ -116,57 +114,18 @@ const useSalesOfficerDashboardViewModel = () => {
 
     setProductWiseData(pwd);
   };
-  const mergeDuplicateLabels = data => {
-    const labelMap = {};
-
-    data?.forEach(item => {
-      if (labelMap[item?.label]) {
-        labelMap[item?.label] += item?.value;
-      } else {
-        labelMap[item?.label] = item?.value;
-      }
-    });
-
-    return Object.entries(labelMap)?.map(([label, value]) => ({
-      label,
-      value,
-    }));
-  };
 
   useFocusEffect(
     useCallback(() => {
       getSaleOfficerTarget();
       fetchPermissions(dispatch);
       setLoading(true);
-      Promise.all([
-        getSalesOrderRequest('01'),
-        getSalesOrderRequest('02'),
-        getSalesOrderRequest('03'),
-        getSalesOrderRequest('05'),
-      ])
+      Promise.all([getSalesOrderRequest('01')])
         .then(data => {
           setCountObject({
             '01': data[0]?.length ?? '0',
-            '02': data[1]?.length ?? '0',
-            '03': data[2]?.length ?? '0',
-            '05': data[3]?.length ?? '0',
           });
-          setNewOrderData(
-            mergeDuplicateLabels(
-              data[0]?.map(item => ({
-                label: item?.ProductDesc,
-                value: parseFloat(item?.Quantity),
-              })),
-            ),
-          );
-          setApprovedData(
-            mergeDuplicateLabels(
-              data[1]?.map(item => ({
-                label: item?.ProductDesc,
-                value: parseFloat(item?.Quantity),
-              })),
-            ),
-          );
+
           setLoading(false);
         })
         .catch(e => {
@@ -184,27 +143,6 @@ const useSalesOfficerDashboardViewModel = () => {
         to: 'OrderRequests',
         params: '01',
         icon: icons.newRequest,
-      },
-      {
-        title: 'Approved Requests',
-        value: countObject ? countObject['02'] : '0',
-        to: 'OrderRequests',
-        params: '02',
-        icon: icons.approvedRequest,
-      },
-      {
-        title: 'Rejected Requests',
-        value: countObject ? countObject['03'] : '0',
-        to: 'OrderRequests',
-        params: '03',
-        icon: icons.rejectedRequest,
-      },
-      {
-        title: 'Expired Requests',
-        value: countObject ? countObject['05'] : '0',
-        to: 'OrderRequests',
-        params: '05',
-        icon: icons.expire,
       },
     ],
     quotaSummary: {
@@ -250,8 +188,6 @@ const useSalesOfficerDashboardViewModel = () => {
   return {
     states: {
       data,
-      newOrderData,
-      approvedData,
       allocatedQuotaData,
       usedQuotaData,
       productWiseData,

@@ -15,15 +15,13 @@ const MainStack = () => {
   const Stack = createStackNavigator();
   const dispatch = useDispatch();
 
-  console.log(savedDate);
-
   const fetchAndStoreDevieInfo = async () => {
     try {
       const uniqueId = await DeviceInfo.getUniqueId();
       const deviceName = await DeviceInfo.getDeviceName();
-      // dispatch(setDevieId(uniqueId));
+      dispatch(setDevieId(uniqueId));
       dispatch(setDeviceName(deviceName));
-      dispatch(setDevieId('042260e951b7ba0d'));
+      // dispatch(setDevieId('042260e951b7ba0d'));
       // dispatch(setDevieId('cbb8b5e81aac9d5e'));
     } catch (error) {
       console.log('Error while generating device id', error);

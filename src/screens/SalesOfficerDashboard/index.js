@@ -6,8 +6,6 @@ const SalesOfficerDashboard = () => {
   const {states, functions} = useSalesOfficerDashboardViewModel();
   const {
     data,
-    newOrderData,
-    approvedData,
     allocatedQuotaData,
     usedQuotaData,
     productWiseData,
@@ -19,8 +17,6 @@ const SalesOfficerDashboard = () => {
   return (
     <SalesOfficerDashboardView
       data={data}
-      newOrderData={newOrderData}
-      approvedData={approvedData}
       usedQuotaData={usedQuotaData}
       allocatedQuotaData={allocatedQuotaData}
       productWiseData={productWiseData}
