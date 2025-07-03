@@ -50,7 +50,7 @@ const useTopUpRequestViewModel = () => {
   );
 
   const copyToClipboard = id => {
-    Clipboard.setString(billId);
+    Clipboard.setString(id ? id : billId);
     showToast({type: 'success', message: '1 Bill ID copied to clipboard'});
   };
 
