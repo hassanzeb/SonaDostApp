@@ -26,7 +26,7 @@ const useTopUpRequestViewModel = () => {
 
   const fetchTopUpRequests = async () => {
     let apiData = {
-      $filter: `Customer eq '${user?.CUSTCODE}'`,
+      $filter: `Customer eq '${user?.CUSTCODE}' and Channel eq 'SA'`,
     };
     try {
       setTopUpLoading(true);
@@ -63,6 +63,7 @@ const useTopUpRequestViewModel = () => {
           Reason: 'For Order',
           Status: '02',
           Amount: apiData?.Amount,
+          Channel: 'SA',
         };
         setLoading(true);
         let res = await post(endpoints.topup.createNewTopUp, data);
