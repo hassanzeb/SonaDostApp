@@ -31,7 +31,7 @@ export default Container;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.appBackground,
   },
   noteContainer: {
     paddingVertical: vh * 2,

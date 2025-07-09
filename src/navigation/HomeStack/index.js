@@ -30,6 +30,8 @@ import RequestHistory from '../../screens/RequestHistory';
 import DealerAccountStatement from '../../screens/DealerAccountStatement';
 import SalesCertificate from '../../screens/SalesCertificate';
 import SalesAnalysis from '../../screens/SalesAnalysis';
+import AuthorityLetters from '../../screens/AuthorityLetters';
+import RequestAuthorityLetter from '../../screens/RequestAuthorityLetter';
 
 const HomeStack = () => {
   const Stack = createStackNavigator();
@@ -80,6 +82,11 @@ const HomeStack = () => {
       />
       <Stack.Screen name="SalesCertificate" component={SalesCertificate} />
       <Stack.Screen name="SalesAnalysis" component={SalesAnalysis} />
+      <Stack.Screen name="AuthorityLetters" component={AuthorityLetters} />
+      <Stack.Screen
+        name="RequestAuthorityLetter"
+        component={RequestAuthorityLetter}
+      />
     </Stack.Navigator>
   );
 };

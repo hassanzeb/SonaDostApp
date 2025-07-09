@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
-    paddingHorizontal: vw * 3,
+    paddingHorizontal: vw * 2,
     paddingVertical: vh * 2,
   },
   search: {
@@ -74,6 +74,9 @@ const styles = StyleSheet.create({
     width: '70%',
     height: '70%',
     tintColor: COLORS.white,
+  },
+  refractoredList: {
+    paddingHorizontal: vw,
   },
 });
 

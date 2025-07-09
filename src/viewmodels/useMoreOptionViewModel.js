@@ -50,6 +50,12 @@ const useMoreOptionViewModel = () => {
       to: 'DealerAccountStatement',
     },
     {
+      engName: 'Authority Letters',
+      urduName: 'اختیاری خطوط',
+      icon: icons.tec,
+      to: 'AuthorityLetters',
+    },
+    {
       engName: 'Annual Sales Certificate',
       urduName: 'سالانہ سیلز سرٹیفکیٹ',
       icon: icons.tec,

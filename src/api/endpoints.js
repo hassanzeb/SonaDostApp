@@ -30,6 +30,7 @@ const endpoints = {
     getAnualSalesCertificate: 'ZIX_SALES_CERTIFICATE_SRV/GETPDFSet',
     getSalesAnalysisReport: 'ZIX_SALES_ANALYSIS_SRV/GETDATASet',
     getDealerAccountStatment: 'ZIX_ACC_STATEMENT_SRV/GET_PDFSet',
+    openOrders: 'ZIX_OPEN_WH_SO_SRV/OPENSOSet',
   },
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
@@ -76,6 +77,10 @@ const endpoints = {
     getProductWise: 'ZIX_QUOTA_SRV/GETPRODUCTSSet',
     getDealerWise: 'ZIX_QUOTA_SRV/GETDEALERSet',
     getBothDealerAndProdut: 'ZIX_QUOTA_SRV/GETQUOTASet',
+  },
+  authority: {
+    getRequests: 'ZIX_AUTHORITY_SRV/AUTHORITYSet',
+    createAuthorityLetter: 'ZIX_AUTHORITY_SRV/AUTHORITYSet',
   },
 };
 export default endpoints;

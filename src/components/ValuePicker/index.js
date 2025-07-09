@@ -17,6 +17,7 @@ const ValuePicker = ({
   placeholder,
   label,
   list,
+  labelStyle,
   onSelectValue,
   containerStyle,
 }) => {
@@ -29,7 +30,10 @@ const ValuePicker = ({
   return (
     <Fragment>
       {label && (
-        <DMSansSemiBold style={styles.labelText} name={label ?? '--'} />
+        <DMSansSemiBold
+          style={[styles.labelText, labelStyle]}
+          name={label ?? '--'}
+        />
       )}
       <TouchableOpacity
         onPress={_onPressContainer}
@@ -75,8 +79,9 @@ const styles = StyleSheet.create({
     borderColor: COLORS.borderColor,
   },
   labelText: {
-    marginVertical: vh * 0.5,
+    marginVertical: vh,
     textAlign: 'left',
+    color: COLORS.textColorLight,
     fontSize: vw * 4,
   },
   dropDownArrow: {

@@ -65,6 +65,7 @@ const TopUpRequestView = ({
       <FlatList
         data={data}
         ref={scrollViewRef}
+        contentContainerStyle={styles.refractorList}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item?.Reqid}
         renderItem={renderItem}

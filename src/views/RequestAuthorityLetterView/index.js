@@ -1,0 +1,110 @@
+import React from 'react';
+import {TextInput, TouchableOpacity, View} from 'react-native';
+import styles from './styles';
+import {
+  DetailsContainer,
+  DMSansBold,
+  DMSansSemiBold,
+  LottieLoader,
+  ValuePicker,
+} from '../../components';
+import {COLORS} from '../../theme/colors';
+import {vh} from '../../theme/dimenstion';
+import LinearGradient from 'react-native-linear-gradient';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+
+const RequestAuthorityLetterView = ({
+  orderDetails,
+  selectedOrder,
+  loading,
+  orders,
+  setSeleectedOrder,
+  onChange,
+  details,
+  createRequest,
+}) => {
+  return (
+    <View style={styles.container}>
+      <KeyboardAwareScrollView
+        enableOnAndroid
+        showsVerticalScrollIndicator={false}>
+        <ValuePicker
+          list={
+            orders?.length > 0
+              ? orders?.map(item => ({
+                  ...item,
+                  label: item?.SO,
+                  value: item?.SO,
+                }))
+              : []
+          }
+          onSelectValue={setSeleectedOrder}
+          value={selectedOrder?.SO}
+          labelStyle={[styles.labelText, {marginVertical: vh}]}
+          label={'Sale Order'}
+          placeholder={'--Select Sale Order--'}
+        />
+        {selectedOrder && (
+          <DetailsContainer
+            customStyleContainer={styles.detailsContainer}
+            details={orderDetails}
+          />
+        )}
+        <DMSansSemiBold
+          style={styles.labelText}
+          name={'Quantity to be uplifted'}
+        />
+        <TextInput
+          value={details?.quantity}
+          placeholderTextColor={COLORS.black + '88'}
+          keyboardType="number-pad"
+          placeholder="Enter Quantiy"
+          maxLength={5}
+          onChangeText={text => onChange('quantity', text)}
+          style={styles.inputContainer}
+        />
+        <DMSansSemiBold
+          style={styles.labelText}
+          name={'Authorized Person Name'}
+        />
+        <TextInput
+          value={details?.name}
+          placeholderTextColor={COLORS.black + '88'}
+          placeholder="Enter Name"
+          maxLength={50}
+          onChangeText={text => onChange('name', text)}
+          style={styles.inputContainer}
+        />
+        <DMSansSemiBold
+          style={styles.labelText}
+          name={'Authorized Person CNIC'}
+        />
+        <TextInput
+          value={details?.cnic}
+          placeholderTextColor={COLORS.black + '88'}
+          keyboardType="number-pad"
+          placeholder="XXXXX-XXXXXXX-X"
+          maxLength={13}
+          style={styles.inputContainer}
+          onChangeText={text => onChange('cnic', text)}
+        />
+        <DMSansSemiBold style={styles.labelText} name={'Vehicle Number'} />
+        <TextInput
+          value={details?.vehicle}
+          placeholderTextColor={COLORS.black + '88'}
+          placeholder="ABC-1234"
+          maxLength={15}
+          style={styles.inputContainer}
+          onChangeText={text => onChange('vehicle', text)}
+        />
+        <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
+          <TouchableOpacity onPress={createRequest} style={styles.nextButton}>
+            <DMSansBold name={'Submit'} style={styles.nextText} />
+          </TouchableOpacity>
+        </LinearGradient>
+      </KeyboardAwareScrollView>
+      <LottieLoader show={loading} />
+    </View>
+  );
+};
+export default RequestAuthorityLetterView;

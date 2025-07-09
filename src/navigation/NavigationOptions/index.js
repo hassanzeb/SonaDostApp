@@ -82,6 +82,8 @@ const englishTitles = {
   SalesCertificate: 'Annual Sales\nCertificate',
   SalesAnalysis: 'Sales Analysis\nReport',
   ChangePassword: 'Change\nPassword',
+  AuthorityLetters: 'Authority Letters',
+  RequestAuthorityLetter: 'E Authority Letter',
 };
 const urduTitles = {
   Profile: 'میرا پروفائل',
@@ -138,6 +140,7 @@ const urduTitles = {
   SalesCertificate: 'سیلز سرٹیفکیٹ',
   SalesAnalysis: 'تجزیہ فروخت کی رپورٹ',
   ChangePassword: 'پاس ورڈ   تبدیل  کریں',
+  RequestAuthorityLetter: 'ای-اتھارٹی لیٹر',
 };
 
 const returnTitle = props => {
@@ -238,12 +241,17 @@ const CustomHeader = props => {
             name={returnTitle(props)}
           />
         </View>
-        {props?.route?.name === 'TopUpRequest' ? (
+        {props?.route?.name === 'TopUpRequest' ||
+        props?.route?.name === 'AuthorityLetters' ? (
           <LinearGradient
             style={styles.gradientButton}
             colors={COLORS.gradientButton}>
             <TouchableOpacity
               onPress={() => {
+                if (props?.route?.name === 'AuthorityLetters') {
+                  props?.navigation.navigate('RequestAuthorityLetter');
+                  return;
+                }
                 if (allowNavigation?.TopUp?.toLowerCase() === 'x') {
                   dispatch(
                     setErrorModal({

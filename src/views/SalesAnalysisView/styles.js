@@ -5,7 +5,7 @@ import {vh, vw} from '../../theme/dimenstion';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.appBackground,
     paddingHorizontal: vw * 3,
     paddingVertical: vh,
   },

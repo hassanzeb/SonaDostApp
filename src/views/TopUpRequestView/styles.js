@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.appBackground,
-    paddingHorizontal: vw * 3,
+    paddingHorizontal: vw * 2,
     paddingVertical: vh,
   },
   title: {
@@ -28,15 +28,19 @@ const styles = StyleSheet.create({
   titleStyle: {
     fontSize: vh * 1.7,
   },
-  upIcon:{
+  upIcon: {
     width: vw * 5.5,
     height: vh * 3,
-    objectFit: 'contain'
+    objectFit: 'contain',
   },
-  row:{
+  row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  refractorList: {
+    paddingHorizontal: vw,
+    paddingVertical: vh,
   },
 });
 

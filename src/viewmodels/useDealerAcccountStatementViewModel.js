@@ -87,6 +87,10 @@ const useDealerAcccountStatementViewModel = () => {
 
   const fetchStatement = async () => {
     try {
+      if (!selectedYear) {
+        dispatch(setErrorModal({show: true, message: 'Please select year'}));
+        return;
+      }
       if (!dates?.fromDate || !dates?.toDate) {
         dispatch(
           setErrorModal({show: true, message: 'Please select date range'}),

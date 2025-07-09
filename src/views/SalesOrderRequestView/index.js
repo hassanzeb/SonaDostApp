@@ -147,6 +147,7 @@ const SalesOrderRequestView = ({
         key="saleOrderRequestList"
         data={search ? filterData : data}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.refractoredList}
         ListFooterComponent={loading && Loading}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
