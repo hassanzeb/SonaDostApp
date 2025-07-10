@@ -12,6 +12,7 @@ import {COLORS} from '../../theme/colors';
 import {vh} from '../../theme/dimenstion';
 import LinearGradient from 'react-native-linear-gradient';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {SuccessModal} from './components';
 
 const RequestAuthorityLetterView = ({
   orderDetails,
@@ -22,6 +23,10 @@ const RequestAuthorityLetterView = ({
   onChange,
   details,
   createRequest,
+  showSuccessModal,
+  authorityId,
+  copyToClipboard,
+  onCloseModal,
 }) => {
   return (
     <View style={styles.container}>
@@ -33,13 +38,13 @@ const RequestAuthorityLetterView = ({
             orders?.length > 0
               ? orders?.map(item => ({
                   ...item,
-                  label: item?.SO,
-                  value: item?.SO,
+                  label: item?.SalesDocument,
+                  value: item?.SalesDocument,
                 }))
               : []
           }
           onSelectValue={setSeleectedOrder}
-          value={selectedOrder?.SO}
+          value={selectedOrder?.value}
           labelStyle={[styles.labelText, {marginVertical: vh}]}
           label={'Sale Order'}
           placeholder={'--Select Sale Order--'}
@@ -55,7 +60,7 @@ const RequestAuthorityLetterView = ({
           name={'Quantity to be uplifted'}
         />
         <TextInput
-          value={details?.quantity}
+          value={details?.quantity ? details?.quantity.toString() : ''}
           placeholderTextColor={COLORS.black + '88'}
           keyboardType="number-pad"
           placeholder="Enter Quantiy"
@@ -84,7 +89,7 @@ const RequestAuthorityLetterView = ({
           placeholderTextColor={COLORS.black + '88'}
           keyboardType="number-pad"
           placeholder="XXXXX-XXXXXXX-X"
-          maxLength={13}
+          maxLength={15}
           style={styles.inputContainer}
           onChangeText={text => onChange('cnic', text)}
         />
@@ -93,7 +98,7 @@ const RequestAuthorityLetterView = ({
           value={details?.vehicle}
           placeholderTextColor={COLORS.black + '88'}
           placeholder="ABC-1234"
-          maxLength={15}
+          maxLength={10}
           style={styles.inputContainer}
           onChangeText={text => onChange('vehicle', text)}
         />
@@ -103,6 +108,12 @@ const RequestAuthorityLetterView = ({
           </TouchableOpacity>
         </LinearGradient>
       </KeyboardAwareScrollView>
+      <SuccessModal
+        handleClose={onCloseModal}
+        copyToClipboard={copyToClipboard}
+        id={authorityId}
+        show={showSuccessModal}
+      />
       <LottieLoader show={loading} />
     </View>
   );

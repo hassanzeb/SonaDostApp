@@ -27,7 +27,6 @@ export const icons = {
   ppl: require('./icons/ppl.png'),
   saleOrderCreation: require('./icons/saleOrderCreation.png'),
   tiltedArrow: require('./icons/tiltedArrow.png'),
-  eyeIcon: require('./icons/eye.png'),
   drawerIcon: require('./icons/drawerIcon.png'),
   copy: require('./icons/copy.png'),
   eyeIcon: require('./icons/eyeIcon.png'),
@@ -106,7 +105,6 @@ export const icons = {
   hbl: require('./icons/hbl.png'),
   mcb: require('./icons/mcb.png'),
   documentCopy: require('./icons/documentCopy.png'),
-  pending: require('./icons/pending.png'),
   downloadApp: require('./icons/downloadApp.png'),
   approveRemarks: require('./icons/approveRemarks.png'),
   rejected: require('./icons/rejected.png'),
@@ -149,6 +147,11 @@ export const icons = {
   topArrow: require('./icons/topArrow.png'),
   pdfIcon: require('./icons/pdfIcon.png'),
   excel: require('./icons/excel.png'),
+  dealerAccountStatement: require('./icons/dealerAccountStatement.png'),
+  saleAnalysisReport: require('./icons/saleAnalysisReport.png'),
+  authorityLetter: require('./icons/authorityLetter.png'),
+  annualSalesCertificate: require('./icons/annualSalesCertificate.png'),
+  submitted: require('./icons/submitted.png'),
 };
 
 export const tabIcons = {

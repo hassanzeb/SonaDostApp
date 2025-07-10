@@ -3,16 +3,21 @@ import {useCallback, useMemo, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
-import {useFocusEffect} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
 import {setErrorModal} from '../redux/generalSlice';
+import Clipboard from '@react-native-clipboard/clipboard';
+import {showToast} from '../utils';
 
 const useRequestAuthorityLetterView = () => {
+  const navigation = useNavigation();
   const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [orders, setOrders] = useState(false);
   const [selectedOrder, setSeleectedOrder] = useState(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [authorityId, setAuthorityId] = useState(null);
   const [details, setDetails] = useState({});
 
   const loadOrders = async () => {
@@ -35,6 +40,10 @@ const useRequestAuthorityLetterView = () => {
     }
   };
 
+  const copyToClipboard = () => {
+    Clipboard.setString(authorityId);
+    showToast({type: 'success', message: 'Authority Id copied to clipboard'});
+  };
   const createRequest = async () => {
     try {
       if (!selectedOrder) {
@@ -43,35 +52,91 @@ const useRequestAuthorityLetterView = () => {
       if (!details?.quantity) {
         throw new Error('Please Enter Quantity to be uplifted');
       }
+      if (parseFloat(details?.quantity) <= 0) {
+        throw new Error('Quantity to be uplifted must be greater than 0');
+      }
+      if (parseFloat(details?.quantity) > parseFloat(selectedOrder?.OpenQty)) {
+        throw new Error(
+          'Quantity to be uplifted cannot be greater than Open Quantity',
+        );
+      }
       if (!details?.name) {
         throw new Error("Please Enter Authorized Person's Name");
       }
       if (!details?.cnic) {
         throw new Error("Please Enter Authorized Person's CNIC");
       }
+      if (details?.cnic?.length !== 15) {
+        throw new Error('Please Enter a valid CNIC (13 digits)');
+      }
       if (!details?.vehicle) {
         throw new Error('Please Enter Vehicle Number');
       }
       let apiData = {
         SalesDocument: selectedOrder?.SalesDocument,
-        UpliftQty: details?.quantity,
-        PersonName: details?.name,
+        RefItem: selectedOrder?.Item,
+        UpliftQty: details?.quantity?.toString(),
+        PersonName: details?.name?.trim(),
         PersonCnic: details?.cnic,
-        Vehicleno: details?.vehicle,
-        Product: selectedOrder?.Product,
+        Vehicleno: details?.vehicle?.trim(),
+        Product: selectedOrder?.Material,
         Customer: user?.CUSTCODE,
       };
+      setLoading(true);
       const res = await post(
         endpoints.authority.createAuthorityLetter,
         apiData,
       );
-      console.log('RESs', res);
+      if (res?.d?.Msg === 'Record created successfully') {
+        setShowSuccessModal(true);
+        setAuthorityId(res?.d?.AuthorityId);
+      } else {
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: res?.d?.Msg || 'Something went wrong',
+          }),
+        );
+      }
     } catch (e) {
       dispatch(setErrorModal({show: true, message: e?.message}));
+    } finally {
+      setLoading(false);
     }
   };
-
-  const onChange = (key, value) => setDetails({...details, [key]: value});
+  const onChange = (key, value) => {
+    if (key === 'quantity') {
+      const num = parseInt(value, 10);
+      if (!isNaN(num)) {
+        setDetails({...details, [key]: num});
+      } else if (value === '') {
+        setDetails({...details, [key]: ''});
+      }
+      return;
+    }
+    if (key === 'cnic') {
+      const digits = value.replace(/\D/g, '');
+      const limited = digits.slice(0, 13);
+      let formatted = limited;
+      if (limited.length > 5 && limited.length <= 12) {
+        formatted = `${limited.slice(0, 5)}-${limited.slice(5)}`;
+      }
+      if (limited.length === 13) {
+        formatted = `${limited.slice(0, 5)}-${limited.slice(
+          5,
+          12,
+        )}-${limited.slice(12)}`;
+      }
+      setDetails({...details, [key]: formatted});
+      return;
+    }
+    if (key === 'name') {
+      const cleaned = value.replace(/[^a-zA-Z\s]/g, '');
+      setDetails({...details, [key]: cleaned});
+      return;
+    }
+    setDetails({...details, [key]: value});
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -87,22 +152,27 @@ const useRequestAuthorityLetterView = () => {
       },
       {
         label: 'Sale Order Date:',
-        value: moment(selectedOrder?.SOCreatedon).format('DD/MM/YYYY') ?? '--',
+        value: moment(selectedOrder?.Createdon).format('DD/MM/YYYY') ?? '--',
+      },
+      {
+        label: 'Sale Order Quantity:',
+        value: selectedOrder?.SoQty ?? '--',
       },
       {
         label: 'Open Quantity:',
-        value: 'Test',
+        value: selectedOrder?.OpenQty ?? '--',
       },
       {
         label: 'Product Name:',
-        value: 'Test',
-      },
-      {
-        label: 'Warehouse Name:',
-        value: 'Test',
+        value: selectedOrder?.Description ?? '--',
       },
     ];
   }, [selectedOrder]);
+
+  const onCloseModal = () => {
+    setShowSuccessModal(false);
+    navigation.goBack();
+  };
 
   return {
     states: {
@@ -111,11 +181,15 @@ const useRequestAuthorityLetterView = () => {
       loading,
       orders,
       details,
+      authorityId,
+      showSuccessModal,
     },
     functions: {
       setSeleectedOrder,
       onChange,
       createRequest,
+      copyToClipboard,
+      onCloseModal,
     },
   };
 };

@@ -46,25 +46,25 @@ const useMoreOptionViewModel = () => {
     {
       engName: 'Dealer Account Statement',
       urduName: 'ڈیلر کا حسابی بیان',
-      icon: icons.tec,
+      icon: icons.dealerAccountStatement,
       to: 'DealerAccountStatement',
     },
     {
       engName: 'Authority Letters',
       urduName: 'اختیاری خطوط',
-      icon: icons.tec,
+      icon: icons.authorityLetter,
       to: 'AuthorityLetters',
     },
     {
       engName: 'Annual Sales Certificate',
       urduName: 'سالانہ سیلز سرٹیفکیٹ',
-      icon: icons.tec,
+      icon: icons.annualSalesCertificate,
       to: 'SalesCertificate',
     },
     {
       engName: 'Sales Analysis Report',
       urduName: 'سیلز کا تجزیہ',
-      icon: icons.tec,
+      icon: icons.saleAnalysisReport,
       to: 'SalesAnalysis',
     },
 

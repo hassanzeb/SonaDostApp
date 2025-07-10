@@ -11,10 +11,13 @@ const AuthorityLettersView = ({
   getF1Details,
   toggleAccordion,
   loading,
+  onPressView,
+  onPressDownload,
 }) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
+        key={index}
         expandable
         showSerialNumber
         title={`Sale Order: ${item?.SalesDocument} `}
@@ -24,10 +27,14 @@ const AuthorityLettersView = ({
         read={item?.read}
         onToggle={() => toggleAccordion(index)}
         issuedDate={item?.issuedDate}
+        onPressView={onPressView}
+        onPressDownload={onPressDownload}
+        showDownloadAndViewIcons={item?.BillDoc}
         isExpanded={item?.isOpen === undefined ? true : item?.isOpen}
       />
     );
   };
+
   return (
     <View style={styles.container}>
       {data?.length > 0 && (
@@ -43,7 +50,7 @@ const AuthorityLettersView = ({
         contentContainerStyle={styles.edgesRefactored}
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item?.Reqid}
+        keyExtractor={item => item?.AuthorityId}
         renderItem={renderItem}
         ListFooterComponent={loading && Loading}
         ListEmptyComponent={!loading && NoData}

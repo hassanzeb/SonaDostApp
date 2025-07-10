@@ -4,8 +4,22 @@ import useRequestAuthorityLetterView from '../../viewmodels/useRequestAuthorityL
 
 const RequestAuthorityLetter = () => {
   const {states, functions} = useRequestAuthorityLetterView();
-  const {setSeleectedOrder, onChange, createRequest} = functions;
-  const {orderDetails, selectedOrder, loading, orders, details} = states;
+  const {
+    setSeleectedOrder,
+    onChange,
+    createRequest,
+    copyToClipboard,
+    onCloseModal,
+  } = functions;
+  const {
+    orderDetails,
+    selectedOrder,
+    loading,
+    orders,
+    details,
+    showSuccessModal,
+    authorityId,
+  } = states;
   return (
     <RequestAuthorityView
       selectedOrder={selectedOrder}
@@ -16,6 +30,10 @@ const RequestAuthorityLetter = () => {
       setSeleectedOrder={setSeleectedOrder}
       createRequest={createRequest}
       onChange={onChange}
+      showSuccessModal={showSuccessModal}
+      authorityId={authorityId}
+      copyToClipboard={copyToClipboard}
+      onCloseModal={onCloseModal}
     />
   );
 };

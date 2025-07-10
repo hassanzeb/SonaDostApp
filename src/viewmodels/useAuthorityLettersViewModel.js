@@ -4,6 +4,7 @@ import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useCallback, useRef, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
+import {COLORS} from '../theme/colors';
 
 const useAuthorityLettersViewModel = () => {
   const scrollViewRef = useRef(null);
@@ -35,7 +36,24 @@ const useAuthorityLettersViewModel = () => {
     {label: 'Authorized Person CNIC:', value: item?.PersonCnic},
     {label: 'Vehicle Number:', value: item?.Vehicleno},
     {label: 'Uplift Quantity:', value: item?.UpliftQty ?? '--'},
-    {label: 'Product:', value: item?.Product},
+    {label: 'Sale Order Quantity:', value: item?.SoQuantity ?? '--'},
+    {label: 'Product:', value: item?.Product_Desc},
+    {
+      label: 'Approval Status:',
+      isHighlighted: true,
+      color:
+        item?.CancellationFlag === 'X'
+          ? COLORS.rejected
+          : item?.BillDoc
+          ? COLORS.green
+          : COLORS.gradientButton[0],
+      value:
+        item?.CancellationFlag === 'X'
+          ? 'Cancelled'
+          : item?.BillDoc
+          ? 'Approved'
+          : 'Pending',
+    },
   ];
 
   useFocusEffect(
@@ -43,6 +61,9 @@ const useAuthorityLettersViewModel = () => {
       fetchAuthorityLetters();
     }, []),
   );
+
+  const onPressView = () => {};
+  const onPressDownload = () => {};
 
   const scrollToTop = () => {
     if (scrollViewRef.current) {
@@ -69,6 +90,8 @@ const useAuthorityLettersViewModel = () => {
       scrollToTop,
       getF1Details,
       toggleAccordion,
+      onPressView,
+      onPressDownload,
     },
   };
 };
