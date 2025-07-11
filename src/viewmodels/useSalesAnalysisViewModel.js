@@ -183,7 +183,10 @@ const useSalesAnalysisViewModel = () => {
       const ws = XLSX.utils.json_to_sheet(temp);
       XLSX.utils.book_append_sheet(wb, ws, 'SalesAnalysisReport');
       const wbout = XLSX.write(wb, {type: 'binary', bookType: 'xlsx'});
-      const path = `${RNFS.DownloadDirectoryPath}/SalesAnalysisReport.xlsx`;
+      const path =
+        Platform.OS === 'android'
+          ? `${RNFS.DownloadDirectoryPath}/SalesAnalysisReport.xlsx`
+          : `${RNFS.DocumentDirectoryPath}/SalesAnalysisReport.xlsx`;
       await RNFS.writeFile(path, wbout, 'ascii');
       if (Platform.OS === 'android') {
         await RNFS.scanFile(path);
