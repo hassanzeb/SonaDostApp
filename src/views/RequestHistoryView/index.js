@@ -49,49 +49,41 @@ const RequestHistoryView = ({
   };
   return (
     <View style={styles.container}>
+      <View style={styles.row}>
+        <DatePicker
+          value={selectedDate?.fromDateLabel}
+          onSelectValue={date => onSelectDate('fromDate', date)}
+          placeholder={'Start Date'}
+          containerStyle={styles.datePicker}
+          minimumDate={new Date(new Date().setMonth(new Date().getMonth() - 3))}
+          maximumDate={new Date()}
+        />
+        <DatePicker
+          value={selectedDate?.toDateLabel}
+          onSelectValue={date => onSelectDate('toDate', date)}
+          placeholder={'End Date'}
+          containerStyle={styles.datePicker}
+          maximumDate={new Date()}
+          minimumDate={new Date(new Date().setMonth(new Date().getMonth() - 3))}
+        />
+      </View>
+      <InputField
+        onChangeText={setSearch}
+        value={search}
+        setIcon={icons.searchIcon}
+        placeholder="Search"
+        containerStyle={styles.search}
+      />
       {data?.length > 0 && (
-        <>
-          <View style={styles.row}>
-            <DatePicker
-              value={selectedDate?.fromDateLabel}
-              onSelectValue={date => onSelectDate('fromDate', date)}
-              placeholder={'Start Date'}
-              containerStyle={styles.datePicker}
-              minimumDate={
-                new Date(new Date().setMonth(new Date().getMonth() - 3))
-              }
-              maximumDate={new Date()}
-            />
-            <DatePicker
-              value={selectedDate?.toDateLabel}
-              onSelectValue={date => onSelectDate('toDate', date)}
-              placeholder={'End Date'}
-              containerStyle={styles.datePicker}
-              maximumDate={new Date()}
-              minimumDate={
-                new Date(new Date().setMonth(new Date().getMonth() - 3))
-              }
-            />
-          </View>
-          <InputField
-            onChangeText={setSearch}
-            value={search}
-            setIcon={icons.searchIcon}
-            placeholder="Search"
-            containerStyle={styles.search}
+        <View style={styles.row}>
+          <DMSansSemiBold
+            style={styles.totalOrdersCount}
+            name={`Total Orders: ${search ? filterData?.length : data?.length}`}
           />
-          <View style={styles.row}>
-            <DMSansSemiBold
-              style={styles.totalOrdersCount}
-              name={`Total Orders: ${
-                search ? filterData?.length : data?.length
-              }`}
-            />
-            <TouchableOpacity onPress={scrollToTop}>
-              <Image source={icons.topArrow} style={styles.upIcon} />
-            </TouchableOpacity>
-          </View>
-        </>
+          <TouchableOpacity onPress={scrollToTop}>
+            <Image source={icons.topArrow} style={styles.upIcon} />
+          </TouchableOpacity>
+        </View>
       )}
       <FlatList
         ref={scrollViewRef}

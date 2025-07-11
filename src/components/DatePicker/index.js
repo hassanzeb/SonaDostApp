@@ -1,3 +1,4 @@
+/* eslint-disable curly */
 import React, {useState} from 'react';
 import {Image, StyleSheet, View, TouchableOpacity} from 'react-native';
 import {icons} from '../../assets';
@@ -5,6 +6,7 @@ import {COLORS} from '../../theme/colors';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import {vh, vw} from '../../theme/dimenstion';
 import DMSansMedium from '../DMSansMedium';
+import moment from 'moment';
 
 const DatePicker = ({
   label,
@@ -19,6 +21,23 @@ const DatePicker = ({
   minimumDate,
 }) => {
   const [showModal, setShowModal] = useState(false);
+
+  const parseValueToDate = () => {
+    if (value) {
+      const parsed = moment(value, 'DD/MM/YYYY');
+      if (parsed.isValid()) return parsed.toDate();
+    }
+    if (minimumDate && maximumDate) {
+      const today = new Date();
+      if (today >= minimumDate && today <= maximumDate) {
+        return today;
+      }
+      return maximumDate;
+    }
+    if (minimumDate) return minimumDate;
+    if (maximumDate) return maximumDate;
+    return new Date();
+  };
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={styles.subContainer}>
@@ -45,6 +64,8 @@ const DatePicker = ({
         </TouchableOpacity>
       </View>
       <DateTimePickerModal
+        date={parseValueToDate()}
+        display="inline"
         minimumDate={minimumDate ?? null}
         maximumDate={maximumDate ? maximumDate : new Date()}
         onCancel={() => setShowModal(false)}

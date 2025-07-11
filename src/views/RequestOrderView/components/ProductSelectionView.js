@@ -1,4 +1,10 @@
-import {Image, StyleSheet, TextInput, TouchableOpacity, View} from 'react-native';
+import {
+  Image,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React from 'react';
 import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
@@ -8,7 +14,7 @@ import {
   NoData,
   NotoNastaliqRegular,
 } from '../../../components';
-import { icons } from '../../../assets';
+import {icons} from '../../../assets';
 
 const ProductSelectionView = ({
   handleOrderDetail,
@@ -31,11 +37,14 @@ const ProductSelectionView = ({
         <TextInput
           placeholderTextColor={COLORS.black + 88}
           style={styles.input}
+          setIcon={icons.searchIcon}
           placeholder="Search Product"
           onChangeText={setSearch}
           value={search}
         />
-        <Image source={icons.search} />
+        <View style={styles.searchIconContainer}>
+          <Image style={styles.search} source={icons.search} />
+        </View>
       </View>
       <DMSansSemiBold style={styles.header} name="Related Products" />
       <View style={styles.productsContainer}>
@@ -77,15 +86,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: COLORS.white,
     borderWidth: 1,
+    height: vh * 6.5,
     borderRadius: vw * 2,
     paddingHorizontal: vw * 2,
     borderColor: COLORS.black + 22,
-    marginBottom: vh * 1.5,
+    marginBottom: vh * 2,
   },
   input: {
-    flex: 1,
-    paddingRight: vw * 2,
     color: COLORS.black,
+    width: '85%',
+    alignSelf: 'center',
+  },
+
+  searchIconContainer: {
+    width: '15%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100%',
   },
   header: {
     textAlign: 'left',

@@ -165,9 +165,10 @@ const useRequestHistoryViewModel = () => {
       {label: 'SO Number:', value: item?.SO ? item?.SO : '--'},
       {
         label: 'SO Request Creation Date:',
-        value: item?.Createdon
-          ? moment(item?.Createdon).format('DD/MM/YYYY')
-          : '--',
+        value:
+          item?.Createdon && item?.Createdon !== '0000-00-00'
+            ? moment(item?.Createdon).format('DD/MM/YYYY')
+            : '--',
       },
 
       {

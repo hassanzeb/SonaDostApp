@@ -4,7 +4,7 @@ import {useState} from 'react';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
 import {useDispatch, useSelector} from 'react-redux';
-import {PermissionsAndroid, Platform} from 'react-native';
+import {InteractionManager, PermissionsAndroid, Platform} from 'react-native';
 import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
 import {showToast} from '../utils';
@@ -29,46 +29,56 @@ const useSalesCertificateViewModel = () => {
   const onSelectDate = (key, value) => {
     const formattedLabel = moment(value).format('DD/MM/YYYY');
     const formattedDate = moment(value).format('YYYYMMDD');
+
     if (key === 'toDate') {
       if (!dates.fromDate) {
-        dispatch(
-          setErrorModal({show: true, message: 'Please select Start Date'}),
-        );
+        InteractionManager.runAfterInteractions(() => {
+          dispatch(
+            setErrorModal({show: true, message: 'Please select Start Date'}),
+          );
+        });
         return;
       }
+
       const fromDate = moment(dates.fromDate, 'YYYYMMDD');
       const toDate = moment(formattedDate, 'YYYYMMDD');
 
       if (toDate.isBefore(fromDate)) {
-        dispatch(
-          setErrorModal({
-            show: true,
-            message: 'End Date cannot be earlier than Start Date.',
-          }),
-        );
-        return;
-      }
-    }
-    if (key === 'fromDate') {
-      if (dates.toDate) {
-        const _toDate = moment(dates.toDate, 'YYYYMMDD');
-        const _fromDate = moment(formattedDate, 'YYYYMMDD');
-        if (_fromDate.isAfter(_toDate)) {
+        InteractionManager.runAfterInteractions(() => {
           dispatch(
             setErrorModal({
               show: true,
               message: 'End Date cannot be earlier than Start Date.',
             }),
           );
+        });
+        return;
+      }
+    }
+
+    if (key === 'fromDate') {
+      if (dates.toDate) {
+        const _toDate = moment(dates.toDate, 'YYYYMMDD');
+        const _fromDate = moment(formattedDate, 'YYYYMMDD');
+        if (_fromDate.isAfter(_toDate)) {
+          InteractionManager.runAfterInteractions(() => {
+            dispatch(
+              setErrorModal({
+                show: true,
+                message: 'End Date cannot be earlier than Start Date.',
+              }),
+            );
+          });
           return;
         }
       }
     }
-    setDates({
-      ...dates,
+
+    setDates(prev => ({
+      ...prev,
       [`${key}Label`]: formattedLabel,
       [key]: formattedDate,
-    });
+    }));
   };
 
   const fetchCertificate = async () => {
