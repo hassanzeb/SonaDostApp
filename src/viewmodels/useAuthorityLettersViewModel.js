@@ -2,14 +2,18 @@
 import {useSelector} from 'react-redux';
 import {get} from '../api';
 import endpoints from '../api/endpoints';
-import {useCallback, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import {COLORS} from '../theme/colors';
+import {universalSearch} from '../utils';
 
 const useAuthorityLettersViewModel = () => {
   const scrollViewRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
+  const [search, setSearch] = useState(null);
+  const [filterData, setFilterData] = useState([]);
+
   const {user} = useSelector(state => state.auth);
 
   const fetchAuthorityLetters = async () => {
@@ -31,7 +35,37 @@ const useAuthorityLettersViewModel = () => {
     }
   };
 
+  useEffect(() => {
+    if (search !== null) {
+      setLoading(true);
+      const delayDebounceFn = setTimeout(() => {
+        if (search === '') {
+          setFilterData([]);
+        } else {
+          let searchData = universalSearch(
+            search,
+            [
+              'AuthorityId',
+              'SalesDocument',
+              'PersonName',
+              'PersonCnic',
+              'Product_Desc',
+              'Vehicleno',
+            ],
+            data,
+          );
+          setFilterData(searchData);
+        }
+        setLoading(false);
+      }, 1000);
+      return () => {
+        clearTimeout(delayDebounceFn);
+      };
+    }
+  }, [search]);
+
   const getF1Details = item => [
+    {label: 'Authority Id:', value: item?.AuthorityId},
     {label: 'Authorized Person:', value: item?.PersonName},
     {label: 'Authorized Person CNIC:', value: item?.PersonCnic},
     {label: 'Vehicle Number:', value: item?.Vehicleno},
@@ -84,6 +118,8 @@ const useAuthorityLettersViewModel = () => {
     states: {
       data,
       loading,
+      search,
+      filterData,
       scrollViewRef,
     },
     functions: {
@@ -92,6 +128,7 @@ const useAuthorityLettersViewModel = () => {
       toggleAccordion,
       onPressView,
       onPressDownload,
+      setSearch,
     },
   };
 };

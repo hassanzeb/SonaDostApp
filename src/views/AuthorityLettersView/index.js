@@ -2,7 +2,13 @@ import React from 'react';
 import {FlatList, Image, TouchableOpacity, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
-import {DetailsContainer, DMSansBold, Loading, NoData} from '../../components';
+import {
+  DetailsContainer,
+  DMSansBold,
+  InputField,
+  Loading,
+  NoData,
+} from '../../components';
 
 const AuthorityLettersView = ({
   data,
@@ -13,6 +19,9 @@ const AuthorityLettersView = ({
   loading,
   onPressView,
   onPressDownload,
+  setSearch,
+  search,
+  filterData,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -29,7 +38,6 @@ const AuthorityLettersView = ({
         issuedDate={item?.issuedDate}
         onPressView={onPressView}
         onPressDownload={onPressDownload}
-        showDownloadAndViewIcons={item?.BillDoc}
         isExpanded={item?.isOpen === undefined ? true : item?.isOpen}
       />
     );
@@ -37,6 +45,13 @@ const AuthorityLettersView = ({
 
   return (
     <View style={styles.container}>
+      <InputField
+        onChangeText={setSearch}
+        value={search}
+        setIcon={icons.searchIcon}
+        placeholder="Search"
+        containerStyle={styles.search}
+      />
       {data?.length > 0 && (
         <View style={styles.row}>
           <DMSansBold style={styles.title} name={'Authority Letters'} />
@@ -46,7 +61,7 @@ const AuthorityLettersView = ({
         </View>
       )}
       <FlatList
-        data={data}
+        data={search ? filterData : data}
         contentContainerStyle={styles.edgesRefactored}
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}

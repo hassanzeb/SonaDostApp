@@ -4,13 +4,14 @@ import useAuthorityLettersViewModel from '../../viewmodels/useAuthorityLettersVi
 
 const AuthorityLetters = () => {
   const {states, functions} = useAuthorityLettersViewModel();
-  const {data, loading, scrollViewRef} = states;
+  const {data, loading, scrollViewRef, search, filterData} = states;
   const {
     getF1Details,
     toggleAccordion,
     scrollToTop,
     onPressView,
     onPressDownload,
+    setSearch,
   } = functions;
   return (
     <AuthorityLettersView
@@ -20,8 +21,11 @@ const AuthorityLetters = () => {
       toggleAccordion={toggleAccordion}
       onPressView={onPressView}
       onPressDownload={onPressDownload}
+      setSearch={setSearch}
       data={data}
       loading={loading}
+      search={search}
+      filterData={filterData}
     />
   );
 };
