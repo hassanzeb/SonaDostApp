@@ -118,6 +118,6 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: vw * 4,
     height: vh * 5,
-    backgroundColor: COLORS.closeButton,
+    backgroundColor: COLORS.buttonGradient[1],
   },
 });

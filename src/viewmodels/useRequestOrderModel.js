@@ -115,7 +115,6 @@ const useRequestOrderModel = ({navigation}) => {
 
   useEffect(() => {
     if (search !== null) {
-      setProductsLoading(true);
       const delayDebounceFn = setTimeout(() => {
         if (search === '') {
           setFilterData([]);
@@ -127,7 +126,6 @@ const useRequestOrderModel = ({navigation}) => {
           );
           setFilterData(searchData);
         }
-        setProductsLoading(false);
       }, 1000);
       return () => {
         clearTimeout(delayDebounceFn);
@@ -137,15 +135,12 @@ const useRequestOrderModel = ({navigation}) => {
 
   const fetchProductImages = async () => {
     try {
-      setProductsLoading(true);
       const res = await get(endpoints.products.getImages);
       if (res?.d?.results?.length > 0) {
         setProductImages(res?.d?.results);
       }
     } catch (e) {
       console.log('Error', e);
-    } finally {
-      setPriceLoading(false);
     }
   };
   const fetchIssingStores = async () => {
