@@ -37,8 +37,8 @@ import {setAllowNavigation, setErrorModal} from '../../redux/generalSlice';
 import Pdf from '../../screens/Pdf';
 import {post} from '../../api';
 import endpoints from '../../api/endpoints';
-import InactivityHandler from './components/Inactivity';
 import ChangePassword from '../../screens/ChangePassword';
+import {persistor} from '../../redux';
 const DrawerStack = () => {
   const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
@@ -297,7 +297,7 @@ const DrawerStack = () => {
     return routes;
   }, [user]);
 
-  const removeUser = () => {
+  const removeUser = async () => {
     dispatch(setUser(null));
     dispatch(setSavedData(null));
     dispatch(
@@ -307,6 +307,7 @@ const DrawerStack = () => {
         TopUp: null,
       }),
     );
+    await persistor.flush();
   };
 
   const logout = async () => {
@@ -494,37 +495,34 @@ const DrawerStack = () => {
 
   return (
     <Fragment>
-      <InactivityHandler timeout={timeOutDuration}>
-        <Drawer.Navigator
-          drawerContent={DrawerContent}
-          screenOptions={{
-            drawerPosition: 'right',
-            drawerStyle: styles.container,
-          }}
-          initialRouteName={
-            user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'
-          }>
-          {returnStackBasedOnRole()?.map((stack, index) => (
-            <Drawer.Screen
-              key={index}
-              options={stack?.options}
-              component={stack?.component}
-              name={stack?.name}
-            />
-          ))}
+      <Drawer.Navigator
+        drawerContent={DrawerContent}
+        screenOptions={{
+          drawerPosition: 'right',
+          drawerStyle: styles.container,
+        }}
+        initialRouteName={
+          user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'
+        }>
+        {returnStackBasedOnRole()?.map((stack, index) => (
           <Drawer.Screen
-            options={NavigationOptions}
-            component={Pdf}
-            name={'Pdf'}
+            key={index}
+            options={stack?.options}
+            component={stack?.component}
+            name={stack?.name}
           />
-          <Drawer.Screen
-            options={NavigationOptions}
-            component={ChangePassword}
-            name={'ChangePassword'}
-          />
-        </Drawer.Navigator>
-      </InactivityHandler>
-
+        ))}
+        <Drawer.Screen
+          options={NavigationOptions}
+          component={Pdf}
+          name={'Pdf'}
+        />
+        <Drawer.Screen
+          options={NavigationOptions}
+          component={ChangePassword}
+          name={'ChangePassword'}
+        />
+      </Drawer.Navigator>
       <ConfimrationModal
         message={
           modalType === 'logout'

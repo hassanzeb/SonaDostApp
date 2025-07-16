@@ -17,6 +17,7 @@ export const authSlice = createSlice({
   initialState: initalState,
   reducers: {
     setUser: (state, action) => {
+      console.log('👀 [setUser] CALLED WITH:', action.payload);
       state.user = action.payload;
     },
     setDevieId: (state, action) => {
@@ -36,12 +37,6 @@ export const authSlice = createSlice({
     },
   },
 });
-export const {
-  setUser,
-  setToken,
-  setDevieId,
-  setDeviceName,
-  setBiometrics,
-  setSavedData,
-} = authSlice.actions;
+export const {setUser, setDevieId, setDeviceName, setBiometrics, setSavedData} =
+  authSlice.actions;
 export const authReducer = authSlice.reducer;

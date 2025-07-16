@@ -1,6 +1,6 @@
 import {createSlice} from '@reduxjs/toolkit';
 
-const initalState = {
+export const initalState = {
   topupreqModal: false,
   topupsuccessModal: false,
   showErrorModal: false,
@@ -16,6 +16,7 @@ export const generalSlice = createSlice({
   name: 'generalSlice',
   initialState: initalState,
   reducers: {
+    resetGeneralSlice: () => initalState,
     setModalState: (state, {payload}) => {
       if (payload.type === 'topup') {
         state.topupreqModal = payload.show;
@@ -39,6 +40,12 @@ export const generalSlice = createSlice({
     },
   },
 });
-export const {setModalState, setErrorModal, setBalances, setAllowNavigation} =
-  generalSlice.actions;
+export const {
+  setModalState,
+  setErrorModal,
+  setBalances,
+  setAllowNavigation,
+  resetData,
+  resetGeneralSlice,
+} = generalSlice.actions;
 export const generalReducer = generalSlice.reducer;

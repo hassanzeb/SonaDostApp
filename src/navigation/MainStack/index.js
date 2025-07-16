@@ -10,6 +10,9 @@ import {setDeviceName, setDevieId} from '../../redux/authSlice';
 import RNBootSplash from 'react-native-bootsplash';
 import {post} from '../../api';
 import endpoints from '../../api/endpoints';
+import {resetGeneralSlice} from '../../redux/generalSlice';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 const MainStack = () => {
   const {user, savedDate} = useSelector(state => state.auth);
   const Stack = createStackNavigator();
@@ -29,6 +32,7 @@ const MainStack = () => {
   };
 
   useEffect(() => {
+    dispatch(resetGeneralSlice());
     if (savedDate?.role === 'SALES') {
       post(endpoints.account.logout, {ID: savedDate?.id}).finally(() => {
         RNBootSplash.hide({fade: true});

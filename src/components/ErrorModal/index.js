@@ -10,13 +10,15 @@ import {useDispatch, useSelector} from 'react-redux';
 import {setErrorModal} from '../../redux/generalSlice';
 
 const ErrorModal = () => {
-  const {showErrorModal, errorMessage} = useSelector(state => state.general);
+  const {showErrorModal = false, errorMessage} = useSelector(
+    state => state.general,
+  );
+
   const dispatch = useDispatch();
 
   const onCloseModal = () => {
     dispatch(setErrorModal({show: false, message: ''}));
   };
-
   return (
     <Modal
       animationType="fade"

@@ -7,6 +7,9 @@ const api = axios.create({
 
 api.interceptors.request.use(
   config => {
+    const base = config.baseURL || '';
+    const fullUrl = base + config.url;
+    console.log('[API Request] URL:', fullUrl);
     config.auth = {
       username: USER_NAME,
       password: PASSWORD,

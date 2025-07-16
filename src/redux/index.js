@@ -1,39 +1,28 @@
 import {configureStore, combineReducers} from '@reduxjs/toolkit';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {persistReducer, persistStore, createTransform} from 'redux-persist';
+import {persistReducer, persistStore} from 'redux-persist';
+
 import {authReducer} from './authSlice';
 import {generalReducer} from './generalSlice';
 
-const generalTransform = createTransform(
-  inboundState => {
-    const {topupreqModal, topupsuccessModal, ...rest} = inboundState;
-    return rest;
-  },
-  outboundState => outboundState,
-  {whitelist: ['general']},
-);
-
-const authTransform = createTransform(
-  inboundState => {
-    const {user, ...rest} = inboundState;
-    return rest;
-  },
-  outboundState => outboundState,
-  {whitelist: ['auth']},
-);
-
-const persistConfig = {
-  key: 'root',
+const authPersistConfig = {
+  key: 'auth',
   storage: AsyncStorage,
-  transforms: [generalTransform, authTransform],
+  whitelist: ['deviceId', 'deviceName', 'biometrics', 'savedDate'],
 };
 
 const rootReducer = combineReducers({
-  auth: authReducer,
+  auth: persistReducer(authPersistConfig, authReducer),
   general: generalReducer,
 });
 
-export const persistedReducer = persistReducer(persistConfig, rootReducer);
+const rootPersistConfig = {
+  key: 'root',
+  storage: AsyncStorage,
+  blacklist: ['auth'],
+};
+
+export const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
 
 export const store = configureStore({
   reducer: persistedReducer,

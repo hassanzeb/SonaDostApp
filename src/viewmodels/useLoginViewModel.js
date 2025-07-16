@@ -88,7 +88,6 @@ const useLoginViewModel = () => {
           }
         }
         setLoading(true);
-        // post(endpoints.account.logout, {ID: '1499'});
         const res = await post(endpoints.account.login, apiData);
         if (res?.d?.Msg !== 'OK') {
           setWrongAttempt(wrongAttempt + 1);
@@ -112,24 +111,6 @@ const useLoginViewModel = () => {
         );
 
         if (res?.d?.Key == '01') {
-          // dispatch(
-          //   setUser({
-          //     type: 'DEALER',
-          //     __metadata: {
-          //       id: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2047l)',
-          //       uri: 'http://ffcportal.ffc.com.pk:8853/sap/opu/odata/sap/ZSDADEALVERIF_SRV/ZSDADealVerif(2047l)',
-          //       type: 'ZSDADEALVERIF_SRV.ZSDADealVerifType',
-          //     },
-          //     ROWID: '2047',
-          //     TYPE: 'DEALER',
-          //     CUSTCODE: '1000096',
-          //     SDIST: 'MUL',
-          //     NAME: 'Kissan Khad Dealer',
-          //     ADDR: 'BAHAWALPUR BY PASS CHOWK, MULTAN, DISTRICT MULTAN',
-          //     UUID: '010cc6d23d09b124',
-          //   }),
-          // );
-
           let _apiData = {
             'sap-client': CLIENT,
             $filter: `UUID eq '${deviceId}'`,
@@ -166,14 +147,6 @@ const useLoginViewModel = () => {
             setWrongAttempt(wrongAttempt + 1);
             throw new Error('User Not found');
           }
-          // dispatch(
-          //   setUser({
-          //     ...res?.d,
-          //     type: 'SALES',
-          //     SalesGroup: 'GUJ',
-          //     NAME: res?.d?.FirstName,
-          //   }),
-          // );
         }
       }
     } catch (e) {
