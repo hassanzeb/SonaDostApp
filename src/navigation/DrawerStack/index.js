@@ -496,7 +496,7 @@ const DrawerStack = () => {
 
   return (
     <Fragment>
-      <InactivityHandler>
+      <InactivityHandler timeout={timeOutDuration}>
         <Drawer.Navigator
           drawerContent={DrawerContent}
           screenOptions={{
