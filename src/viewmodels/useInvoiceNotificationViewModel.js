@@ -1,10 +1,12 @@
 import {useCallback, useRef, useState} from 'react';
 import {useSelector} from 'react-redux';
-import {get} from '../api';
+import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
+import {COLORS} from '../theme/colors';
+import {cleanNumber} from '../utils';
 
 const useInvoiceNotificationViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -14,7 +16,7 @@ const useInvoiceNotificationViewModel = () => {
 
   const getInvoice = async () => {
     let apiData = {
-  'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $filter: `DEALER eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
@@ -28,6 +30,13 @@ const useInvoiceNotificationViewModel = () => {
             ? moment(item?.BILLDATE, 'DDMMYYYY').format('DD-MM-YYYY')
             : '--',
         }));
+
+        const unreadItems = res?.d?.results?.filter(
+          item => item.RECTYP === 'NEW',
+        );
+        if (unreadItems.length > 0) {
+          markNotificationAsRead(unreadItems);
+        }
         setData(_res);
       }
     } catch (e) {
@@ -41,14 +50,40 @@ const useInvoiceNotificationViewModel = () => {
       getInvoice();
     }, []),
   );
-  const getInvoiceDetails = item => [
-    {label: 'Invoice Number:', value: item?.INVNO},
-    {label: 'Created Date:', value: item?.BILLDATE},
-    {label: 'Quantity:', value: item?.QTY},
-    {label: 'Location:', value: item?.WAREH},
-    {label: 'Issued Date:', value: item?.BILLDATE},
-    {label: 'Read:', value: item?.READDATE, isBold: true},
-  ];
+  const getInvoiceDetails = item =>
+    [
+      {label: 'Invoice Number:', value: item?.INVNO},
+      {label: 'Product:', value: item?.PROD},
+      {
+        label: 'Quantity (Bags):',
+        value: item?.QTY ? cleanNumber(item?.QTY) : 0,
+      },
+      {label: 'Created Date:', value: item?.BILLDATE},
+      {label: 'Location:', value: item?.NAME},
+      {label: 'Issued Date:', value: item?.BILLDATE},
+      item?.READDATE && {
+        label: 'Read:',
+        value: item?.READDATE,
+        isHighlighted: true,
+        color: COLORS.green,
+      },
+    ].filter(Boolean);
+
+  const markNotificationAsRead = async notifications => {
+    try {
+      notifications?.forEach(async item => {
+        let apiData = {
+          Dealer: item?.DEALER,
+          Docnumb: item?.INVNO,
+          Doctype: item?.DOCTYPE,
+          Readdate: moment().format('DD-MM-YYYY hh:mm A'),
+        };
+        await post(endpoints.notification.markNotificationAsRead, apiData);
+      });
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
   const toggleAccordion = (index, isClose) => {
     let temp = [...data];
     if (isClose) {

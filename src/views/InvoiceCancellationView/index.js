@@ -1,11 +1,7 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {
-  DetailsContainer,
-  IconButton,
-  NoNotificationFound,
-} from '../../components';
+import {DetailsContainer, NoNotificationFound} from '../../components';
 import {icons} from '../../assets';
 
 const InvoiceCancellationView = ({data, getDetails, toggleAccordion}) => {
@@ -36,11 +32,6 @@ const InvoiceCancellationView = ({data, getDetails, toggleAccordion}) => {
         ListEmptyComponent={
           <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
         }
-      />
-      <IconButton
-        buttonName={'Back'}
-        icon={icons.forwardArrow}
-        containerStyle={styles.button}
       />
     </View>
   );

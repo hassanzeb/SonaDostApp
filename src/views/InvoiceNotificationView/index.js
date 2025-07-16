@@ -1,17 +1,33 @@
 import React from 'react';
-import { View, FlatList, TouchableOpacity, Image } from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
-import { DetailsContainer, Loading, NoNotificationFound } from '../../components';
-import { icons } from '../../assets';
+import {DetailsContainer, Loading, NoNotificationFound} from '../../components';
+import {icons} from '../../assets';
+import {cleanNumber} from '../../utils';
 
-const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion, loading, scrollViewRef, scrollToTop }) => {
-  const renderItem = ({ item, index }) => {
+const InvoiceNotificationView = ({
+  data,
+  getInvoiceDetails,
+  toggleAccordion,
+  loading,
+  scrollViewRef,
+  scrollToTop,
+}) => {
+  const renderItem = ({item, index}) => {
     return (
-      <DetailsContainer totalPendingIcon={icons.tickCircle} showSerialNumber
-        title={'Invoice'} details={getInvoiceDetails(item)} index={index}
-        description={`Invoice Number ${item?.INVNO} at ${item?.WAREH} has been created on ${item?.BILLDATE} of ${item?.QTY}`}
-        read={item?.READDATE} onToggle={() => toggleAccordion(index)}
-        issuedDate={item?.BILLDATE} isExpanded={item?.isOpen} expandable isBold
+      <DetailsContainer
+        showSerialNumber
+        title={'Invoice'}
+        details={getInvoiceDetails(item)}
+        index={index}
+        description={`An invoice (#${item?.INVNO}) for ${
+          item?.QTY ? cleanNumber(item?.QTY) : 0
+        } bags of ${item?.PROD} was created on ${item?.BILLDATE} at ${
+          item?.NAME
+        } (${item?.WAREH}).`}
+        onToggle={() => toggleAccordion(index)}
+        isExpanded={item?.isOpen}
+        expandable
       />
     );
   };
@@ -26,8 +42,12 @@ const InvoiceNotificationView = ({ data, getInvoiceDetails, toggleAccordion, loa
         keyExtractor={item => item.ROWID.toString()}
         renderItem={renderItem}
         ListEmptyComponent={
-          loading ? Loading :
-            <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />}
+          loading ? (
+            Loading
+          ) : (
+            <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          )
+        }
       />
     </View>
   );

@@ -55,6 +55,8 @@ const endpoints = {
   },
   notification: {
     getNotif: 'ZSDANOTIFTILES_SRV/ZSDANotifTiles',
+    getInvoiceCancellation: 'ZSDAINVNOTCAN_SRV/ZSDAInvNotCan',
+    markNotificationAsRead: 'ZSDA_SERVICES_SRV/ZSDA_NOTIFICATIONSSet',
   },
   tec: {
     getTaxData: 'ZVASSTAXCERT_SRV/ZVASSTaxCert',

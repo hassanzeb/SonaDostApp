@@ -1,36 +1,40 @@
 import React from 'react';
 import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
-import {
-  DetailsContainer,
-  Loading,
-  NoNotificationFound,
-} from '../../components';
+import {DetailsContainer, Loading, NoNotificationFound} from '../../components';
 import {icons} from '../../assets';
+import {cleanNumber} from '../../utils';
 
-const NewOrdersView = ({newOrdersData,loading, getDetails, toggleAccordion, scrollViewRef, scrollToTop}) => {
+const NewOrdersView = ({
+  newOrdersData,
+  loading,
+  getDetails,
+  toggleAccordion,
+  scrollViewRef,
+  scrollToTop,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
-        totalPendingIcon={icons.tickCircle}
         expandable
         showSerialNumber
         title={'Sales Order'}
         details={getDetails(item)}
         index={index}
-        description={`Sales Order ${item?.ORDERNO} at ${item?.WAREH} has been created on ${item?.ORDDATE1} of ${item?.QTY}`}
-        read={item?.READDATE}
+        description={`Sales Order #${item?.ORDERNO} for ${
+          item?.PROD
+        } was created on ${item?.ORDDATE1}, with a quantity of ${
+          item?.QTY ? cleanNumber(item?.QTY) : 0
+        } bags.`}
         onToggle={() => toggleAccordion(index)}
-        issuedDate={item?.ORDDATE1}
         isExpanded={item?.isOpen}
-        isBold
       />
     );
   };
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
-        <Image source={icons.topArrow} style={styles.upIcon}/>
+        <Image source={icons.topArrow} style={styles.upIcon} />
       </TouchableOpacity>
       <FlatList
         ref={scrollViewRef}
@@ -39,8 +43,11 @@ const NewOrdersView = ({newOrdersData,loading, getDetails, toggleAccordion, scro
         keyExtractor={item => item.ROWID.toString()}
         renderItem={renderItem}
         ListEmptyComponent={
-          loading ? Loading :
-          <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          loading ? (
+            Loading
+          ) : (
+            <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          )
         }
       />
     </View>
