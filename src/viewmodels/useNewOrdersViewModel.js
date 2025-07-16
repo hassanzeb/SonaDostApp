@@ -22,7 +22,7 @@ const useNewOrdersViewModel = () => {
     };
     try {
       setLoading(true);
-      const res = await get(endpoints.order.getOrders, apiData);
+      const res = await get(endpoints.notification.getOrders, apiData);
       if (res?.d?.results?.length > 0) {
         const unreadItems = res?.d?.results?.filter(
           item => item.RECTYP === 'NEW',

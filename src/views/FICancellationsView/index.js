@@ -1,31 +1,32 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {
-  DetailsContainer,
-  IconButton,
-  NoNotificationFound,
-} from '../../components';
-import {icons} from '../../assets';
+import {DetailsContainer, Loading, NoNotificationFound} from '../../components';
+import {formatCurrency} from '../../utils';
 
-const FICancellationsView = ({data, getF1Details, toggleAccordion}) => {
+const FICancellationsView = ({
+  data,
+  getF1Details,
+  toggleAccordion,
+  loading,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
-        totalPendingIcon={icons.tickCircle}
         expandable
         showSerialNumber
-        title={'FI'}
+        title={'Cancelled FI'}
         details={getF1Details(item)}
         index={index}
-        description={item?.description}
-        read={item?.read}
+        description={`FI #${item.FINO} (Type: ${item.FIINST_TYPE}) from ${
+          item.BANK
+        }, amounting to Rs. ${formatCurrency(item.DOC_AMT)}, was cancelled.`}
         onToggle={() => toggleAccordion(index)}
-        issuedDate={item?.issuedDate}
         isExpanded={item?.isOpen}
       />
     );
   };
+
   return (
     <View style={styles.container}>
       <FlatList
@@ -33,14 +34,12 @@ const FICancellationsView = ({data, getF1Details, toggleAccordion}) => {
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id.toString()}
         renderItem={renderItem}
+        ListFooterComponent={loading && Loading}
         ListEmptyComponent={
-          <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          !loading && (
+            <NoNotificationFound urduTitle="منسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          )
         }
-      />
-      <IconButton
-        buttonName={'Back'}
-        icon={icons.forwardArrow}
-        containerStyle={styles.button}
       />
     </View>
   );

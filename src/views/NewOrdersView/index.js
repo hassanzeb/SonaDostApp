@@ -42,11 +42,10 @@ const NewOrdersView = ({
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.ROWID.toString()}
         renderItem={renderItem}
+        ListFooterComponent={loading && Loading}
         ListEmptyComponent={
-          loading ? (
-            Loading
-          ) : (
-            <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          !loading && (
+            <NoNotificationFound urduTitle="فی الحال کسی نئے آرڈر کے بارے میں کوئی اطلاع موجود نہیں ہے۔" />
           )
         }
       />

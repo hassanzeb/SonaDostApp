@@ -1,14 +1,15 @@
 import React from 'react';
-import FICancellationsView from '../../views/NewOrdersView';
 import useFICancellationsViewModel from '../../viewmodels/useFICancellationsViewModel';
+import FICancellationsView from '../../views/FICancellationsView';
 
 const FICancellations = () => {
   const {states, functions} = useFICancellationsViewModel();
-  const {data} = states;
+  const {data, loading} = states;
   const {getDetails, toggleAccordion} = functions;
 
   return (
     <FICancellationsView
+      loading={loading}
       data={data}
       getDetails={getDetails}
       toggleAccordion={toggleAccordion}

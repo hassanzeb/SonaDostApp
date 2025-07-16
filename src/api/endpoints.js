@@ -5,7 +5,6 @@ const endpoints = {
     getLast30DaysOrder: 'ZSDA30ORDERS_SRV/ZSDA30Orders',
     getLast60DaysOrder: 'ZSDA60ORDERS_SRV/ZSDA60Orders',
     getSaleOrderReport: 'ZSDAORDERSS_SRV/ZSDAOrderss',
-    getOrders: 'ZSDAORDNOTNEW_SRV/ZSDAOrdNotNew',
     getOrderPrice: 'ZIX_PRICE_SIMULATE_SRV/GETPRICESet',
     getOrderJourney: 'ZIX_SO_JOURNEY_SRV/GETHISTORYSet',
   },
@@ -57,6 +56,8 @@ const endpoints = {
     getNotif: 'ZSDANOTIFTILES_SRV/ZSDANotifTiles',
     getInvoiceCancellation: 'ZSDAINVNOTCAN_SRV/ZSDAInvNotCan',
     markNotificationAsRead: 'ZSDA_SERVICES_SRV/ZSDA_NOTIFICATIONSSet',
+    fiCancellation: 'ZSDAFINOTCAN2_SRV/ZSDAFiNotCan2',
+    getOrders: 'ZSDAORDNOTNEW_SRV/ZSDAOrdNotNew',
   },
   tec: {
     getTaxData: 'ZVASSTAXCERT_SRV/ZVASSTaxCert',
