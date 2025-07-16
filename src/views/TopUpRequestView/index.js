@@ -23,6 +23,7 @@ const TopUpRequestView = ({
   copyToClipboard,
   scrollViewRef,
   scrollToTop,
+  scrollToEnd,
 }) => {
   const renderItem = ({item}) => {
     return (
@@ -57,9 +58,14 @@ const TopUpRequestView = ({
       {data?.length > 0 && (
         <View style={styles.row}>
           <DMSansBold style={styles.title} name={'Top Up Payments'} />
-          <TouchableOpacity onPress={scrollToTop}>
-            <Image source={icons.topArrow} style={styles.upIcon} />
-          </TouchableOpacity>
+          <View style={styles.topBottomRow}>
+            <TouchableOpacity onPress={scrollToTop}>
+              <Image source={icons.topArrow} style={styles.upIcon} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={scrollToEnd}>
+              <Image source={icons.bottomArrow} style={styles.upIcon} />
+            </TouchableOpacity>
+          </View>
         </View>
       )}
       <FlatList

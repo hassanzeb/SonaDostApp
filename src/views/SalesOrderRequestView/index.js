@@ -31,6 +31,7 @@ const SalesOrderRequestView = ({
   setSearch,
   filterData,
   scrollToTop,
+  scrollToEnd,
   scrollViewRef,
 }) => {
   const renderItem = ({item, index}) => {
@@ -115,9 +116,14 @@ const SalesOrderRequestView = ({
                 search ? filterData?.length : data?.length
               }`}
             />
-            <TouchableOpacity onPress={scrollToTop}>
-              <Image source={icons.topArrow} style={styles.upIcon} />
-            </TouchableOpacity>
+            <View style={styles.topBottomRow}>
+              <TouchableOpacity onPress={scrollToTop}>
+                <Image source={icons.topArrow} style={styles.upIcon} />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={scrollToEnd}>
+                <Image source={icons.bottomArrow} style={styles.upIcon} />
+              </TouchableOpacity>
+            </View>
           </View>
         )}
       </View>

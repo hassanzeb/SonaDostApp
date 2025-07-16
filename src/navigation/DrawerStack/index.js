@@ -30,7 +30,7 @@ import PrivacyPolicy from '../../screens/PrivacyPolicy';
 import ContactOfficers from '../../screens/ContactOfficers';
 import {useDispatch, useSelector} from 'react-redux';
 import SalesOfficerStack from '../SalesOfficerStack';
-import {setBiometrics, setSavedData, setUser} from '../../redux/authSlice';
+import {setBiometrics, setUser, setSavedData} from '../../redux/authSlice';
 import {Fragment, useMemo, useState} from 'react';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setAllowNavigation, setErrorModal} from '../../redux/generalSlice';
@@ -39,6 +39,7 @@ import {post} from '../../api';
 import endpoints from '../../api/endpoints';
 import ChangePassword from '../../screens/ChangePassword';
 import {persistor} from '../../redux';
+import InactivityHandler from './components/Inactivity';
 const DrawerStack = () => {
   const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
@@ -192,13 +193,13 @@ const DrawerStack = () => {
       id: 14,
       name: 'Change Password',
       to: 'ChangePassword',
-      icon: drawerIcons.drawerPrivacyPolicy,
+      icon: drawerIcons.changePassword,
     },
     {
       id: 12,
       name: 'Biometric Login',
       to: 'PrivacyPolicy',
-      icon: drawerIcons.drawerPrivacyPolicy,
+      icon: drawerIcons.biometrics,
     },
   ];
 
@@ -214,7 +215,7 @@ const DrawerStack = () => {
     {
       id: 2,
       route: 'Home',
-      name: 'New Request',
+      name: 'New Requests',
       icon: icons.newRequest,
       mainParent: 'SalesOfficerStack',
       stChild: 'OrderRequests',
@@ -223,7 +224,7 @@ const DrawerStack = () => {
     {
       id: 3,
       route: 'Home',
-      name: 'Approve Request',
+      name: 'Approved Requests',
       icon: icons.approvedRequest,
       mainParent: 'SalesOfficerStack',
       stChild: 'OrderRequests',
@@ -232,7 +233,7 @@ const DrawerStack = () => {
     {
       id: 4,
       route: 'Home',
-      name: 'Rejected Request',
+      name: 'Rejected Requests',
       icon: icons.rejectedRequest,
       mainParent: 'SalesOfficerStack',
       stChild: 'OrderRequests',
@@ -241,7 +242,7 @@ const DrawerStack = () => {
     {
       id: 4,
       route: 'Home',
-      name: 'Expired Request',
+      name: 'Expired Requests',
       icon: icons.expire,
       mainParent: 'SalesOfficerStack',
       stChild: 'OrderRequests',
@@ -260,7 +261,7 @@ const DrawerStack = () => {
       id: 5,
       route: 'Home',
       name: 'Quota Summary By Product',
-      icon: icons.idCard,
+      icon: drawerIcons.quotaByProduct,
       mainParent: 'SalesOfficerStack',
       stChild: 'ProductWiseQouta',
       params: {type: 'Product'},
@@ -277,13 +278,13 @@ const DrawerStack = () => {
       id: 14,
       name: 'Change Password',
       to: 'ChangePassword',
-      icon: drawerIcons.drawerPrivacyPolicy,
+      icon: drawerIcons.changePassword,
     },
     {
       id: 12,
       name: 'Biometric Login',
       to: 'PrivacyPolicy',
-      icon: drawerIcons.drawerPrivacyPolicy,
+      icon: drawerIcons.biometrics,
     },
   ];
 
@@ -495,34 +496,36 @@ const DrawerStack = () => {
 
   return (
     <Fragment>
-      <Drawer.Navigator
-        drawerContent={DrawerContent}
-        screenOptions={{
-          drawerPosition: 'right',
-          drawerStyle: styles.container,
-        }}
-        initialRouteName={
-          user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'
-        }>
-        {returnStackBasedOnRole()?.map((stack, index) => (
+      <InactivityHandler>
+        <Drawer.Navigator
+          drawerContent={DrawerContent}
+          screenOptions={{
+            drawerPosition: 'right',
+            drawerStyle: styles.container,
+          }}
+          initialRouteName={
+            user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'
+          }>
+          {returnStackBasedOnRole()?.map((stack, index) => (
+            <Drawer.Screen
+              key={index}
+              options={stack?.options}
+              component={stack?.component}
+              name={stack?.name}
+            />
+          ))}
           <Drawer.Screen
-            key={index}
-            options={stack?.options}
-            component={stack?.component}
-            name={stack?.name}
+            options={NavigationOptions}
+            component={Pdf}
+            name={'Pdf'}
           />
-        ))}
-        <Drawer.Screen
-          options={NavigationOptions}
-          component={Pdf}
-          name={'Pdf'}
-        />
-        <Drawer.Screen
-          options={NavigationOptions}
-          component={ChangePassword}
-          name={'ChangePassword'}
-        />
-      </Drawer.Navigator>
+          <Drawer.Screen
+            options={NavigationOptions}
+            component={ChangePassword}
+            name={'ChangePassword'}
+          />
+        </Drawer.Navigator>
+      </InactivityHandler>
       <ConfimrationModal
         message={
           modalType === 'logout'

@@ -1,10 +1,11 @@
 import {StyleSheet, View} from 'react-native';
-import React, {useState} from 'react';
+import React from 'react';
 import ButtonMapping from './ButtonMapping';
 import OrderDetailView from './OrderDetailView';
 import {DMSansSemiBold, ValuePicker} from '../../../components';
 import {icons} from '../../../assets';
 import {vh, vw} from '../../../theme/dimenstion';
+import {COLORS} from '../../../theme/colors';
 
 const OrderPaymentView = ({
   paymentTerms,
@@ -40,6 +41,7 @@ const OrderPaymentView = ({
           value={tempData?.paymentTerms?.label}
           list={paymentTerms}
           placeholder={'Select Payment Term'}
+          labelStyle={styles.paymentTermLabel}
           label={'Payment Term'}
         />
       )}
@@ -54,5 +56,10 @@ const styles = StyleSheet.create({
     textAlign: 'left',
     fontSize: vw * 4.5,
     marginBottom: vh * 1.5,
+  },
+  paymentTermLabel: {
+    color: COLORS.black,
+    textAlign: 'left',
+    fontSize: vw * 4.5,
   },
 });

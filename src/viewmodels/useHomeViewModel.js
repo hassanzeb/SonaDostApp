@@ -10,6 +10,7 @@ import {COLORS} from '../theme/colors';
 import {fetchPermissions, removeCurrencyPrefix} from '../utils';
 import {setBalances, setErrorModal} from '../redux/generalSlice';
 import {setUser} from '../redux/authSlice';
+import {store} from '../redux';
 
 const useHomeViewModel = ({navigation}) => {
   const dispatch = useDispatch();
@@ -56,9 +57,15 @@ const useHomeViewModel = ({navigation}) => {
       };
       const res = await get(endpoints.account.getSaleOfficerEmail, apiData);
       if (res?.d) {
-        dispatch(
-          setUser({...user, SALE_OFFICER_EMAIL: res?.d?.results[0]?.EMAIL}),
-        );
+        const currentUser = store.getState().auth.user;
+        if (currentUser) {
+          dispatch(
+            setUser({
+              ...currentUser,
+              SALE_OFFICER_EMAIL: res?.d?.results[0]?.EMAIL,
+            }),
+          );
+        }
       }
     } catch (e) {
       console.log('Error', e);
@@ -140,7 +147,7 @@ const useHomeViewModel = ({navigation}) => {
   const menus = [
     {
       engName: 'Pending Orders',
-      urduNmae: 'مزید اختیارات',
+      urduNmae: 'زیر التواء آرڈرز',
       icon: icons.pendingOrders,
       to: 'PendingOrders',
     },

@@ -78,6 +78,11 @@ const styles = StyleSheet.create({
   refractoredList: {
     paddingHorizontal: vw,
   },
+  topBottomRow: {
+    gap: vw * 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
 });
 
 export default styles;

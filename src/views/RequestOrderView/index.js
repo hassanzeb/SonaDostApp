@@ -11,7 +11,7 @@ import {
   TransportView,
   StepNavigationButtonView,
 } from './components';
-import {LottieLoader, SuccessModal} from '../../components';
+import {DMSansSemiBold, LottieLoader, SuccessModal} from '../../components';
 import {truncate} from '../../utils';
 const RequestOrderView = ({
   orderDetails,
@@ -167,6 +167,10 @@ const RequestOrderView = ({
 
   return (
     <View style={styles.container}>
+      <DMSansSemiBold
+        style={styles.note}
+        name={'Note: Click on a step to go back'}
+      />
       <StepperView
         steps={steps}
         currentStep={currentStep}

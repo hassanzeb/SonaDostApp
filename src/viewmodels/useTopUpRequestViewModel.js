@@ -92,6 +92,12 @@ const useTopUpRequestViewModel = () => {
       scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
     }
   };
+
+  const scrollToEnd = () => {
+    if (scrollViewRef?.current && data?.length > 0) {
+      scrollViewRef?.current?.scrollToEnd({animated: true});
+    }
+  };
   return {
     states: {
       data,
@@ -110,6 +116,7 @@ const useTopUpRequestViewModel = () => {
       setterForApiData,
       copyToClipboard,
       scrollToTop,
+      scrollToEnd,
     },
   };
 };

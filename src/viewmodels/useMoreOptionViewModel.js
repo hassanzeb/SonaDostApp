@@ -39,13 +39,13 @@ const useMoreOptionViewModel = () => {
     },
     {
       engName: 'Tax Exempt Cert',
-      urduName: 'ٹیکس استثنیٰ کا سرٹیفکیٹد',
+      urduName: 'ٹیکس استثنیٰ کا سرٹیفکیٹ',
       icon: icons.tec,
       to: 'FFCTax',
     },
     {
       engName: 'Dealer Account Statement',
-      urduName: 'ڈیلر کا حسابی بیان',
+      urduName: 'کھاتے کی تفصیل',
       icon: icons.dealerAccountStatement,
       to: 'DealerAccountStatement',
     },

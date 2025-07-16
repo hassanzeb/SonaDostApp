@@ -152,6 +152,7 @@ export const icons = {
   authorityLetter: require('./icons/authorityLetter.png'),
   annualSalesCertificate: require('./icons/annualSalesCertificate.png'),
   submitted: require('./icons/submitted.png'),
+  bottomArrow: require('./icons/bottomArrow.png'),
 };
 
 export const tabIcons = {
@@ -172,6 +173,9 @@ export const drawerIcons = {
   drawerPrivacyPolicy: require('./icons/drawerPrivacyPolicy.png'),
   drawerContact: require('./icons/drawerContact.png'),
   drawerSales: require('./icons/drawerSales.png'),
+  biometrics: require('./icons/biometrics.png'),
+  changePassword: require('./icons/changePassword.png'),
+  quotaByProduct: require('./icons/quotaByProduct.png'),
 };
 
 export const meterIcons = {

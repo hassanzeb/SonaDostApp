@@ -9,7 +9,11 @@ import {
 import {icons, images} from '../../assets';
 import {vh, vw} from '../../theme/dimenstion';
 import {COLORS} from '../../theme/colors';
-import {DMSansSemiBold, NotoNastaliqSemiBold} from '../../components';
+import {
+  ConfimrationModal,
+  DMSansSemiBold,
+  NotoNastaliqSemiBold,
+} from '../../components';
 import moment from 'moment';
 import LinearGradient from 'react-native-linear-gradient';
 import {useDispatch, useSelector} from 'react-redux';
@@ -103,8 +107,8 @@ const urduTitles = {
   SalesOrderReportInfo: 'سیلز آرڈر کی رپورٹ',
   InvoiceReportInfo: 'انوائس رپورٹ',
   FfcFertilizerInfo: 'ایف ایف سی کی کھاد',
-  PendingOrders: 'زیر التواء احکامات',
-  PendingOrderDetails: 'زیر التواء احکامات',
+  PendingOrders: 'زیر التواء آرڈرز',
+  PendingOrderDetails: 'زیر التواء آرڈرز',
   Dtp: 'ڈی ٹی پی',
   Notifications: 'اطلاعات',
   MoreOptions: 'دیگر اختیارات',
@@ -179,6 +183,9 @@ const returnTitle = props => {
 const CustomHeader = props => {
   const dispatch = useDispatch();
 
+  const [showConfrimationModal, setShowConfirmationModal] =
+    React.useState(false);
+
   const {allowNavigation} = useSelector(state => state.general);
 
   if (
@@ -217,6 +224,10 @@ const CustomHeader = props => {
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <TouchableOpacity
             onPress={() => {
+              if (props?.route?.name === 'CreateSaleOrder') {
+                setShowConfirmationModal(true);
+                return;
+              }
               const stackRoutes = props?.navigation?.getState()?.routes;
               const currentRouteIndex = stackRoutes?.findIndex(
                 route => route.name === props.route.name,
@@ -275,6 +286,17 @@ const CustomHeader = props => {
           />
         )}
       </View>
+      <ConfimrationModal
+        onPressNo={() => setShowConfirmationModal(false)}
+        onPressYes={() => {
+          setShowConfirmationModal(false);
+          props?.navigation?.goBack();
+        }}
+        message={
+          'Leaving this page will result in the loss of your selected data. Are you sure you want to proceed?'
+        }
+        show={showConfrimationModal}
+      />
     </View>
   );
 };

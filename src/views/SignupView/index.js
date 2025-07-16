@@ -34,7 +34,7 @@ const SignupView = ({
     <>
       {selectedRole !== 'salesOfficer' && (
         <View style={styles.deviceIdContainer}>
-          <DMSansBold style={styles.label} name="Device ID" />
+          <DMSansBold style={styles.label} name="UUID" />
 
           <View style={styles.deviceId}>
             <DMSansBold style={styles.deviceIdValue} name={deviceId ?? '--'} />

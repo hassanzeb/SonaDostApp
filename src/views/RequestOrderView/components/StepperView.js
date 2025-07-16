@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
 
   container: {
     flexDirection: 'row',
-    paddingVertical: vh * 2,
+    paddingVertical: vh,
   },
   activeLine: {height: '100%', backgroundColor: COLORS.green},
 

@@ -22,6 +22,7 @@ const SalesOrderRequest = ({navigation}) => {
     onSelectTab,
     setSearch,
     scrollToTop,
+    scrollToEnd,
   } = functions;
   return (
     <SalesOrderRequestView
@@ -39,6 +40,7 @@ const SalesOrderRequest = ({navigation}) => {
       setSearch={setSearch}
       filterData={filterData}
       scrollToTop={scrollToTop}
+      scrollToEnd={scrollToEnd}
       scrollViewRef={scrollViewRef}
     />
   );

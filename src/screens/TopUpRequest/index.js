@@ -21,6 +21,7 @@ const TopUpRequest = () => {
     setterForApiData,
     copyToClipboard,
     scrollToTop,
+    scrollToEnd,
   } = functions;
   return (
     <TopUpRequestView
@@ -37,6 +38,7 @@ const TopUpRequest = () => {
       copyToClipboard={copyToClipboard}
       balances={balances}
       scrollToTop={scrollToTop}
+      scrollToEnd={scrollToEnd}
       scrollViewRef={scrollViewRef}
     />
   );

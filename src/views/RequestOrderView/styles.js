@@ -14,6 +14,12 @@ const styles = StyleSheet.create({
   mainContainer: {
     backgroundColor: COLORS.appBackground,
   },
+  note: {
+    color: COLORS.rejected,
+    textAlign: 'left',
+    marginTop: vh * 2,
+    fontSize: vw * 3.7,
+  },
 });
 
 export default styles;

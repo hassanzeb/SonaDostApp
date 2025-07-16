@@ -42,6 +42,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw,
     paddingVertical: vh,
   },
+  topBottomRow: {
+    gap: vw * 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
 });
 
 export default styles;
