@@ -1,26 +1,30 @@
 import React from 'react';
 import {View, FlatList} from 'react-native';
 import styles from './styles';
-import {
-  DetailsContainer,
-  NoNotificationFound,
-} from '../../components';
-import {icons} from '../../assets';
+import {DetailsContainer, Loading, NoNotificationFound} from '../../components';
+import moment from 'moment';
 
-const OtherNotificationsView = ({data, getF1Details, toggleAccordion}) => {
+const OtherNotificationsView = ({
+  data,
+  getDetails,
+  toggleAccordion,
+  loading,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
-        totalPendingIcon={icons.tickCircle}
         expandable
         showSerialNumber
-        title={'FI'}
-        details={getF1Details(item)}
+        title={'Other Notification'}
+        details={getDetails(item)}
         index={index}
-        description={item?.description}
-        read={item?.read}
+        description={`${item?.NOTTITLE}: ${item?.NOTDESC} (From ${moment(
+          item.NOTDATE,
+          'DDMMYYYY',
+        ).format('DD-MM-YYYY')} to ${moment(item.NOTEND, 'DDMMYYYY').format(
+          'DD-MM-YYYY',
+        )}).`}
         onToggle={() => toggleAccordion(index)}
-        issuedDate={item?.issuedDate}
         isExpanded={item?.isOpen}
       />
     );
@@ -30,10 +34,13 @@ const OtherNotificationsView = ({data, getF1Details, toggleAccordion}) => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
+        ListFooterComponent={loading && Loading}
         ListEmptyComponent={
-          <NoNotificationFound urduTitle="فی الحال کوئی دیگر اطلاعات نہیں ہیں۔" />
+          !loading && (
+            <NoNotificationFound urduTitle="فی الحال کوئی دیگر اطلاعات نہیں ہیں۔" />
+          )
         }
       />
     </View>

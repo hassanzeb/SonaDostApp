@@ -1,43 +1,55 @@
 import React from 'react';
 import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
-import {
-  DetailsContainer,
-  NoNotificationFound,
-} from '../../components';
+import {DetailsContainer, Loading, NoNotificationFound} from '../../components';
 import {icons} from '../../assets';
+import {formatCurrency} from '../../utils';
+import moment from 'moment';
 
-const FiNotificationView = ({data, getF1Details, toggleAccordion, scrollViewRef, scrollToTop}) => {
+const FiNotificationView = ({
+  data,
+  getF1Details,
+  toggleAccordion,
+  scrollViewRef,
+  scrollToTop,
+  loading,
+}) => {
   const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
-        totalPendingIcon={icons.tickCircle}
-        expandable isBold
+        expandable
         showSerialNumber
-        title={'FI'}
+        title={'FI Notifiaction'}
         details={getF1Details(item)}
         index={index}
-        description={item?.description}
-        read={item?.read}
+        description={`FI #${item.FINO} from ${item.BANK} (${
+          item.FIINST_TYPE
+        }) ${formatCurrency(item.DOC_AMT)} issued on ${moment(
+          item.EX_DOC_DATE,
+          'DDMMYYYY',
+        ).format('DD-MM-YYYY')}.`}
         onToggle={() => toggleAccordion(index)}
-        issuedDate={item?.issuedDate}
         isExpanded={item?.isOpen}
       />
     );
   };
+
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
-        <Image source={icons.topArrow} style={styles.upIcon}/>
+        <Image source={icons.topArrow} style={styles.upIcon} />
       </TouchableOpacity>
       <FlatList
         ref={scrollViewRef}
         data={data}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
+        ListFooterComponent={loading && Loading}
         ListEmptyComponent={
-          <NoNotificationFound urduTitle="نسوخ شدہ بینک دستاویزات کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          !loading && (
+            <NoNotificationFound urduTitle="ایف آئی دستاویزات کے بارے میں فی الحال کوئی اطلاع موجود نہیں ہے۔" />
+          )
         }
       />
     </View>

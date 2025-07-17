@@ -4,12 +4,13 @@ import OtherNotificationsView from '../../views/OtherNotificationsView';
 
 const OtherNotifications = () => {
   const {states, functions} = useOtherNotificationsViewModel();
-  const {data} = states;
+  const {data, loading} = states;
   const {getDetails, toggleAccordion} = functions;
 
   return (
     <OtherNotificationsView
       data={data}
+      loading={loading}
       getDetails={getDetails}
       toggleAccordion={toggleAccordion}
     />

@@ -58,6 +58,9 @@ const endpoints = {
     markNotificationAsRead: 'ZSDA_SERVICES_SRV/ZSDA_NOTIFICATIONSSet',
     fiCancellation: 'ZSDAFINOTCAN2_SRV/ZSDAFiNotCan2',
     getOrders: 'ZSDAORDNOTNEW_SRV/ZSDAOrdNotNew',
+    cancelledOrders: 'ZSDAORDNOTCAN_SRV/ZSDAOrdNotCan',
+    otherNotifications: 'ZSDANOTOTHERS_SRV/ZSDANotOthers',
+    fiNotifications: 'ZSDAFINOTNEW2_SRV/ZSDAFiNotNew2',
   },
   tec: {
     getTaxData: 'ZVASSTAXCERT_SRV/ZVASSTaxCert',

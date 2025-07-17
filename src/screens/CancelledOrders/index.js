@@ -4,12 +4,13 @@ import useCancelledOrderViewModel from '../../viewmodels/useCancelleOrderViewMod
 
 const CancelledOrder = () => {
   const {states, functions} = useCancelledOrderViewModel();
-  const {data} = states;
+  const {data, loading} = states;
   const {getDetails, toggleAccordion} = functions;
 
   return (
     <CancelledOrderView
       data={data}
+      loading={loading}
       getDetails={getDetails}
       toggleAccordion={toggleAccordion}
     />

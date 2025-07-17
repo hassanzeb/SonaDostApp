@@ -41,11 +41,10 @@ const InvoiceNotificationView = ({
         data={data}
         keyExtractor={item => item.ROWID.toString()}
         renderItem={renderItem}
+        ListFooterComponent={loading && Loading}
         ListEmptyComponent={
-          loading ? (
-            Loading
-          ) : (
-            <NoNotificationFound urduTitle="منسوخ شدہ آرڈر کے بارے میں فی الحال کوئی اطلاع نہیں ہے۔" />
+          !loading && (
+            <NoNotificationFound urduTitle="انوائس کے بارے میں فی الحال کوئی اطلاع موجود نہیں ہے۔" />
           )
         }
       />

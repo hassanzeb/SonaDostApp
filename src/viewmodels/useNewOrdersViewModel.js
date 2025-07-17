@@ -63,14 +63,14 @@ const useNewOrdersViewModel = () => {
   const getDetails = item =>
     [
       {label: 'Order Number:', value: item.ORDERNO},
-      {label: 'Product:', value: item.PROD},
+      {label: 'Bank:', value: item.BANK},
       {label: 'Quantity (Bags):', value: cleanNumber(item.QTY) || 0},
       {label: 'Location:', value: item.NAME},
       {label: 'Created Date:', value: item.ORDDATE1},
       {label: 'Issued Date:', value: item.ORDDATE1},
       item?.READDATE && {
         label: 'Read Date:',
-        value: item.READDATE,
+        value: item?.READDATE,
         isHighlighted: true,
         color: COLORS.green,
       },
