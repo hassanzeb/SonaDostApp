@@ -43,6 +43,11 @@ const styles = StyleSheet.create({
     paddingBottom: vh * 3,
     paddingHorizontal: vw,
   },
+  urduTitle: {
+    textAlign: 'left',
+    left: vw * 3,
+    fontSize: vw * 4,
+  },
 });
 
 export default styles;

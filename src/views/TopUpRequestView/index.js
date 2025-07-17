@@ -2,7 +2,13 @@ import React from 'react';
 import {FlatList, Image, TouchableOpacity, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
-import {DMSansBold, Loading, NoData, SingleRequestView} from '../../components';
+import {
+  DMSansBold,
+  Loading,
+  NoData,
+  NotoNastaliqSemiBold,
+  SingleRequestView,
+} from '../../components';
 import {SuccessModal, TopUpRequestModal} from './component';
 import {formatCurrency} from '../../utils';
 import {COLORS} from '../../theme/colors';
@@ -67,6 +73,12 @@ const TopUpRequestView = ({
             </TouchableOpacity>
           </View>
         </View>
+      )}
+      {data?.length > 0 && (
+        <NotoNastaliqSemiBold
+          style={styles.urduTitle}
+          name="ٹاپ اپ کی ادائیگی"
+        />
       )}
       <FlatList
         data={data}

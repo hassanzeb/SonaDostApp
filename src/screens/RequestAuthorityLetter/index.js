@@ -10,6 +10,8 @@ const RequestAuthorityLetter = () => {
     createRequest,
     copyToClipboard,
     onCloseModal,
+    onPressSubmit,
+    onPressNo,
   } = functions;
   const {
     orderDetails,
@@ -19,6 +21,7 @@ const RequestAuthorityLetter = () => {
     details,
     showSuccessModal,
     authorityId,
+    showConfirmationModal,
   } = states;
   return (
     <RequestAuthorityView
@@ -34,6 +37,9 @@ const RequestAuthorityLetter = () => {
       authorityId={authorityId}
       copyToClipboard={copyToClipboard}
       onCloseModal={onCloseModal}
+      onPressSubmit={onPressSubmit}
+      onPressNo={onPressNo}
+      showConfirmationModal={showConfirmationModal}
     />
   );
 };

@@ -2,6 +2,7 @@ import React from 'react';
 import {TextInput, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
 import {
+  ConfimrationModal,
   DetailsContainer,
   DMSansBold,
   DMSansSemiBold,
@@ -27,6 +28,9 @@ const RequestAuthorityLetterView = ({
   authorityId,
   copyToClipboard,
   onCloseModal,
+  onPressSubmit,
+  onPressNo,
+  showConfirmationModal,
 }) => {
   return (
     <View style={styles.container}>
@@ -103,7 +107,7 @@ const RequestAuthorityLetterView = ({
           onChangeText={text => onChange('vehicle', text)}
         />
         <LinearGradient colors={COLORS?.orangeGradient} style={styles.next}>
-          <TouchableOpacity onPress={createRequest} style={styles.nextButton}>
+          <TouchableOpacity onPress={onPressSubmit} style={styles.nextButton}>
             <DMSansBold name={'Submit'} style={styles.nextText} />
           </TouchableOpacity>
         </LinearGradient>
@@ -113,6 +117,12 @@ const RequestAuthorityLetterView = ({
         copyToClipboard={copyToClipboard}
         id={authorityId}
         show={showSuccessModal}
+      />
+      <ConfimrationModal
+        onPressYes={createRequest}
+        onPressNo={onPressNo}
+        message={'Are you sure you want to request authority letter ?'}
+        show={showConfirmationModal}
       />
       <LottieLoader show={loading} />
     </View>

@@ -47,6 +47,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  urduTitle: {
+    textAlign: 'left',
+    left: vw,
+    fontSize: vw * 4,
+  },
 });
 
 export default styles;

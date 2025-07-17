@@ -1,5 +1,5 @@
 import React from 'react';
-import {FlatList, View} from 'react-native';
+import {FlatList, Image, TouchableOpacity, View} from 'react-native';
 import {icons} from '../../assets';
 import styles from './styles';
 import {
@@ -33,6 +33,9 @@ const OrderRequestsView = ({
   onCloseSuccessModal,
   message,
   showSuccessModal,
+  scrollToTop,
+  scrollToEnd,
+  scrollViewRef,
 }) => {
   const renderItem = ({item, index}) => (
     <SingleRequestView
@@ -90,7 +93,18 @@ const OrderRequestsView = ({
         placeholder="Search"
         containerStyle={styles.search}
       />
+      {data?.length > 0 && (
+        <View style={styles.topBottomRow}>
+          <TouchableOpacity onPress={scrollToTop}>
+            <Image source={icons.topArrow} style={styles.upIcon} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={scrollToEnd}>
+            <Image source={icons.bottomArrow} style={styles.upIcon} />
+          </TouchableOpacity>
+        </View>
+      )}
       <FlatList
+        ref={scrollViewRef}
         data={search ? filterData : data}
         ListFooterComponent={loading && Loading}
         ListEmptyComponent={!loading && NoData}

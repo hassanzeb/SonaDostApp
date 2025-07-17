@@ -8,6 +8,7 @@ import {
   InputField,
   Loading,
   NoData,
+  NotoNastaliqSemiBold,
 } from '../../components';
 
 const AuthorityLettersView = ({
@@ -59,6 +60,9 @@ const AuthorityLettersView = ({
             <Image source={icons.topArrow} style={styles.upIcon} />
           </TouchableOpacity>
         </View>
+      )}
+      {data?.length > 0 && (
+        <NotoNastaliqSemiBold style={styles.urduTitle} name={'اختیاری خطوط'} />
       )}
       <FlatList
         data={search ? filterData : data}

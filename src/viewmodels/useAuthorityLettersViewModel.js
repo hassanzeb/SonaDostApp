@@ -5,7 +5,7 @@ import endpoints from '../api/endpoints';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import {COLORS} from '../theme/colors';
-import {universalSearch} from '../utils';
+import {cleanNumber, universalSearch} from '../utils';
 
 const useAuthorityLettersViewModel = () => {
   const scrollViewRef = useRef(null);
@@ -69,8 +69,14 @@ const useAuthorityLettersViewModel = () => {
     {label: 'Authorized Person:', value: item?.PersonName},
     {label: 'Authorized Person CNIC:', value: item?.PersonCnic},
     {label: 'Vehicle Number:', value: item?.Vehicleno},
-    {label: 'Uplift Quantity:', value: item?.UpliftQty ?? '--'},
-    {label: 'Sale Order Quantity:', value: item?.SoQuantity ?? '--'},
+    {
+      label: 'Uplift Quantity (Bags):',
+      value: item?.UpliftQty ? cleanNumber(item?.UpliftQty) : '--',
+    },
+    {
+      label: 'Sale Order Quantity (Bags):',
+      value: item?.SoQuantity ? cleanNumber(item?.SoQuantity) : '--',
+    },
     {label: 'Product:', value: item?.Product_Desc},
     {
       label: 'Approval Status:',

@@ -16,6 +16,7 @@ const OrderRequests = ({route, navigation}) => {
     approveRejectLoading,
     message,
     showSuccessModal,
+    scrollViewRef,
   } = states;
   const {
     onPressView,
@@ -24,12 +25,15 @@ const OrderRequests = ({route, navigation}) => {
     onPressNo,
     onPressYes,
     onCloseSuccessModal,
+    scrollToTop,
+    scrollToEnd,
   } = functions;
   return (
     <OrderRequestsView
       onPressView={onPressView}
       status={status}
       loading={loading}
+      scrollViewRef={scrollViewRef}
       search={search}
       setSearch={setSearch}
       data={data}
@@ -39,6 +43,8 @@ const OrderRequests = ({route, navigation}) => {
       type={type}
       onPressApproveReject={onPressApproveReject}
       onPressNo={onPressNo}
+      scrollToTop={scrollToTop}
+      scrollToEnd={scrollToEnd}
       onPressYes={onPressYes}
       onCloseSuccessModal={onCloseSuccessModal}
       approveRejectLoading={approveRejectLoading}

@@ -20,6 +20,19 @@ const styles = StyleSheet.create({
   bold: {
     fontFamily: fonts.DMSans.bold,
   },
+
+  topBottomRow: {
+    marginVertical: vh,
+    gap: vw * 2,
+    alignSelf: 'flex-end',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  upIcon: {
+    width: vw * 5.5,
+    height: vh * 3,
+    objectFit: 'contain',
+  },
 });
 
 export default styles;

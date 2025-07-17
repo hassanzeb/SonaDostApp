@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
@@ -8,6 +8,7 @@ import {universalSearch} from '../utils';
 import {setErrorModal} from '../redux/generalSlice';
 
 const useOrderRequestViewModel = ({navigation, route}) => {
+  const scrollViewRef = useRef(null);
   const dispatch = useDispatch();
   const {allowNavigation} = useSelector(state => state.general);
   const {user} = useSelector(state => state.auth);
@@ -160,6 +161,18 @@ const useOrderRequestViewModel = ({navigation, route}) => {
     }
   };
 
+  const scrollToTop = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
+    }
+  };
+
+  const scrollToEnd = () => {
+    if (scrollViewRef?.current && data?.length > 0) {
+      scrollViewRef?.current?.scrollToEnd({animated: true});
+    }
+  };
+
   return {
     states: {
       data,
@@ -172,6 +185,7 @@ const useOrderRequestViewModel = ({navigation, route}) => {
       approveRejectLoading,
       message,
       showSuccessModal,
+      scrollViewRef,
     },
     functions: {
       onPressView,
@@ -180,6 +194,8 @@ const useOrderRequestViewModel = ({navigation, route}) => {
       onPressNo,
       onPressYes,
       onCloseSuccessModal,
+      scrollToTop,
+      scrollToEnd,
     },
   };
 };

@@ -7,7 +7,8 @@ import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import moment from 'moment';
 import {setErrorModal} from '../redux/generalSlice';
 import Clipboard from '@react-native-clipboard/clipboard';
-import {showToast} from '../utils';
+import {cleanNumber, showToast} from '../utils';
+import {InteractionManager} from 'react-native';
 
 const useRequestAuthorityLetterView = () => {
   const navigation = useNavigation();
@@ -15,6 +16,7 @@ const useRequestAuthorityLetterView = () => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [orders, setOrders] = useState(false);
+  const [showConfirmationModal, setShowConfirmationModal] = useState(false);
   const [selectedOrder, setSeleectedOrder] = useState(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [authorityId, setAuthorityId] = useState(null);
@@ -44,7 +46,13 @@ const useRequestAuthorityLetterView = () => {
     Clipboard.setString(authorityId);
     showToast({type: 'success', message: 'Authority Id copied to clipboard'});
   };
+
+  const onPressSubmit = () => setShowConfirmationModal(true);
+
+  const onPressNo = () => setShowConfirmationModal(false);
+
   const createRequest = async () => {
+    setShowConfirmationModal(false);
     try {
       if (!selectedOrder) {
         throw new Error('Pleae Select Sale Order');
@@ -88,18 +96,24 @@ const useRequestAuthorityLetterView = () => {
         apiData,
       );
       if (res?.d?.Msg === 'Record created successfully') {
-        setShowSuccessModal(true);
-        setAuthorityId(res?.d?.AuthorityId);
+        InteractionManager.runAfterInteractions(() => {
+          setShowSuccessModal(true);
+          setAuthorityId(res?.d?.AuthorityId);
+        });
       } else {
-        dispatch(
-          setErrorModal({
-            show: true,
-            message: res?.d?.Msg || 'Something went wrong',
-          }),
-        );
+        InteractionManager.runAfterInteractions(() => {
+          dispatch(
+            setErrorModal({
+              show: true,
+              message: res?.d?.Msg || 'Something went wrong',
+            }),
+          );
+        });
       }
     } catch (e) {
-      dispatch(setErrorModal({show: true, message: e?.message}));
+      InteractionManager.runAfterInteractions(() => {
+        dispatch(setErrorModal({show: true, message: e?.message}));
+      });
     } finally {
       setLoading(false);
     }
@@ -155,12 +169,14 @@ const useRequestAuthorityLetterView = () => {
         value: moment(selectedOrder?.Createdon).format('DD/MM/YYYY') ?? '--',
       },
       {
-        label: 'Sale Order Quantity:',
-        value: selectedOrder?.SoQty ?? '--',
+        label: 'Sale Order Quantity (Bags):',
+        value: selectedOrder?.SoQty ? cleanNumber(selectedOrder?.SoQty) : '--',
       },
       {
-        label: 'Open Quantity:',
-        value: selectedOrder?.OpenQty ?? '--',
+        label: 'Open Quantity (Bags):',
+        value: selectedOrder?.OpenQty
+          ? cleanNumber(selectedOrder?.OpenQty)
+          : '--',
       },
       {
         label: 'Product Name:',
@@ -183,6 +199,7 @@ const useRequestAuthorityLetterView = () => {
       details,
       authorityId,
       showSuccessModal,
+      showConfirmationModal,
     },
     functions: {
       setSeleectedOrder,
@@ -190,6 +207,8 @@ const useRequestAuthorityLetterView = () => {
       createRequest,
       copyToClipboard,
       onCloseModal,
+      onPressSubmit,
+      onPressNo,
     },
   };
 };
