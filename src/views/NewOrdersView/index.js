@@ -33,9 +33,11 @@ const NewOrdersView = ({
   };
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
-        <Image source={icons.topArrow} style={styles.upIcon} />
-      </TouchableOpacity>
+      {newOrdersData?.length > 0 && (
+        <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
+          <Image source={icons.topArrow} style={styles.upIcon} />
+        </TouchableOpacity>
+      )}
       <FlatList
         ref={scrollViewRef}
         data={newOrdersData}

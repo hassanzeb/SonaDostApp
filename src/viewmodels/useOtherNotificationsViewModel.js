@@ -5,6 +5,7 @@ import {useSelector} from 'react-redux';
 import {CLIENT} from '../../config';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
+import {COLORS} from '../theme/colors';
 
 const useOtherNotificationsViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -57,14 +58,23 @@ const useOtherNotificationsViewModel = () => {
       console.log('Error', e);
     }
   };
-  const getDetails = item => [
-    {label: 'Order Number:', value: item?.orderNumber},
-    {label: 'Location:', value: item?.location},
-    {label: 'Created Date:', value: item?.createdDate},
-    {label: 'Quantity:', value: item?.quantity},
-    {label: 'Issued Date:', value: item?.issuedDate},
-    {label: 'Read:', value: item?.read, isBold: true},
-  ];
+  const getDetails = item =>
+    [
+      {label: 'Title:', value: item?.NOTTITLE},
+      {
+        label: 'Date:',
+        value: item?.NOTDATE
+          ? moment(item?.NOTDATE, 'DDMMYYYY').format('DD-MM-YYYY')
+          : '--',
+      },
+      {label: 'Description:', value: item?.NOTDESC},
+      item?.READDATE && {
+        label: 'Read Date:',
+        value: item?.READDATE,
+        isHighlighted: true,
+        color: COLORS.green,
+      },
+    ].filter(Boolean);
   const toggleAccordion = (index, isClose) => {
     let temp = [...data];
     if (isClose) {

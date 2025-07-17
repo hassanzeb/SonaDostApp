@@ -63,7 +63,13 @@ const TopUpRequestView = ({
     <View style={styles.container}>
       {data?.length > 0 && (
         <View style={styles.row}>
-          <DMSansBold style={styles.title} name={'Top Up Payments'} />
+          <View style={styles.simpleRow}>
+            <DMSansBold style={styles.title} name={'Top Up Payments'} />
+            <NotoNastaliqSemiBold
+              style={styles.urduTitle}
+              name="ٹاپ اپ کی ادائیگی"
+            />
+          </View>
           <View style={styles.topBottomRow}>
             <TouchableOpacity onPress={scrollToTop}>
               <Image source={icons.topArrow} style={styles.upIcon} />
@@ -74,12 +80,7 @@ const TopUpRequestView = ({
           </View>
         </View>
       )}
-      {data?.length > 0 && (
-        <NotoNastaliqSemiBold
-          style={styles.urduTitle}
-          name="ٹاپ اپ کی ادائیگی"
-        />
-      )}
+
       <FlatList
         data={data}
         ref={scrollViewRef}

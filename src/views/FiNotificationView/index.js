@@ -36,9 +36,11 @@ const FiNotificationView = ({
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
-        <Image source={icons.topArrow} style={styles.upIcon} />
-      </TouchableOpacity>
+      {data?.length > 0 && (
+        <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
+          <Image source={icons.topArrow} style={styles.upIcon} />
+        </TouchableOpacity>
+      )}
       <FlatList
         ref={scrollViewRef}
         data={data}

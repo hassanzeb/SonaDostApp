@@ -55,15 +55,20 @@ const AuthorityLettersView = ({
       />
       {data?.length > 0 && (
         <View style={styles.row}>
-          <DMSansBold style={styles.title} name={'Authority Letters'} />
+          <View style={styles.simpleRow}>
+            <DMSansBold style={styles.title} name={'Authority Letters'} />
+
+            <NotoNastaliqSemiBold
+              style={styles.urduTitle}
+              name={'اختیاری خطوط'}
+            />
+          </View>
           <TouchableOpacity onPress={scrollToTop}>
             <Image source={icons.topArrow} style={styles.upIcon} />
           </TouchableOpacity>
         </View>
       )}
-      {data?.length > 0 && (
-        <NotoNastaliqSemiBold style={styles.urduTitle} name={'اختیاری خطوط'} />
-      )}
+
       <FlatList
         data={search ? filterData : data}
         contentContainerStyle={styles.edgesRefactored}

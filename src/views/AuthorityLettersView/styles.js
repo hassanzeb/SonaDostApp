@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
+    marginTop: vh,
     justifyContent: 'space-between',
     alignItems: 'center',
   },
@@ -45,8 +46,13 @@ const styles = StyleSheet.create({
   },
   urduTitle: {
     textAlign: 'left',
-    left: vw * 3,
+    left: vw,
     fontSize: vw * 4,
+    bottom: vh,
+  },
+  simpleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });
 

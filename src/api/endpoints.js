@@ -61,6 +61,7 @@ const endpoints = {
     cancelledOrders: 'ZSDAORDNOTCAN_SRV/ZSDAOrdNotCan',
     otherNotifications: 'ZSDANOTOTHERS_SRV/ZSDANotOthers',
     fiNotifications: 'ZSDAFINOTNEW2_SRV/ZSDAFiNotNew2',
+    invoiceCancellations: 'ZSDAINVNOTCAN_SRV/ZSDAInvNotCan',
   },
   tec: {
     getTaxData: 'ZVASSTAXCERT_SRV/ZVASSTaxCert',

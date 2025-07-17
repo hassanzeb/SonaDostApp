@@ -5,19 +5,41 @@ import {CLIENT} from '../../config';
 import {useSelector} from 'react-redux';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
+import {COLORS} from '../theme/colors';
+import {cleanNumber} from '../utils';
 
 const useCancelledOrderViewModel = () => {
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
-  const getDetails = item => [
-    {label: 'Order Number:', value: item.orderNumber},
-    {label: 'Location:', value: item.location},
-    {label: 'Created Date:', value: item.createdDate},
-    {label: 'Quantity:', value: item.quantity},
-    {label: 'Issued Date:', value: item.issuedDate},
-    {label: 'Read:', value: item.read, isBold: true},
-  ];
+  const getDetails = item =>
+    [
+      {label: 'Order Number:', value: item?.ORDERNO},
+      {
+        label: 'Product:',
+        value: item?.PROD,
+      },
+      {
+        label: 'Quantity (Bags):',
+        value: item?.QTY ? cleanNumber(item?.QTY) : '0',
+      },
+      {
+        label: 'Created Date:',
+        value: moment(item?.ORDDATE1, 'DDMMYYYY').format('DD-MM-YYYY'),
+      },
+
+      {
+        label: 'Cancelled Date:',
+        value: moment(item?.CANCDATE, 'DDMMYYYY').format('DD-MM-YYYY'),
+      },
+
+      item?.READDATE && {
+        label: 'Read:',
+        value: item?.READDATE,
+        isHighlighted: true,
+        color: COLORS.green,
+      },
+    ].filter(Boolean);
 
   const getCancelledOrders = async () => {
     let apiData = {
