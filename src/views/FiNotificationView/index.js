@@ -19,7 +19,7 @@ const FiNotificationView = ({
       <DetailsContainer
         expandable
         showSerialNumber
-        title={'FI Notifiaction'}
+        title={'FI Notification'}
         details={getF1Details(item)}
         index={index}
         description={`FI #${item.FINO} from ${item.BANK} (${

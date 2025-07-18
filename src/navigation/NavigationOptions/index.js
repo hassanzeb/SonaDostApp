@@ -34,16 +34,16 @@ const englishTitles = {
   DealerTransferPriceInfo: 'Dealer Transfer\n Price',
   AccountBalanceInfo: 'Account Balance',
   ProductPriceListInfo: 'Product Price\n List',
-  DealerSalesPriceInfo: 'Dealer Sales\nProfile',
+  DealerSalesPriceInfo: 'Sales Profile',
   SalesOrderReportInfo: 'Sales Order\n Report',
   InvoiceReportInfo: 'Invoice Report',
   FfcFertilizerInfo: "FFC's Fertilizers",
   PendingOrders: 'Pending Orders',
   PendingOrderDetails: 'Pending Order',
-  Dtp: 'DTP',
+  Dtp: 'Dealer Transfer\n Price',
   Notifications: 'Notifications',
   MoreOptions: 'More Options',
-  OrderReport: 'Order Report',
+  OrderReport: 'Sales Order\n Report',
   SalesProifle: 'Sales Profile',
   ContactOfficers: 'Contact Officers',
   NewOrders: 'New Orders',
@@ -80,7 +80,7 @@ const englishTitles = {
   ProductWiseQouta: 'Dealer/Product Wise Quota',
   QuotaSummaryList: 'Quota Summary',
   UpdateRequestOrder: 'Update Sale Order Request',
-  RequestHistory: 'Order Request Journey',
+  RequestHistory: 'Order Request\n Journey',
   AvailableQuotaForAllProducts: 'Available Quota',
   DealerAccountStatement: 'Dealer Account\nStatement',
   SalesCertificate: 'Annual Sales\nCertificate',
@@ -103,21 +103,21 @@ const urduTitles = {
   DealerTransferPriceInfo: 'ڈیلر کی منتقلی کی قیمت',
   AccountBalanceInfo: 'اکاؤنٹ بیلنس',
   ProductPriceListInfo: 'مصنوعات کی قیمت کی\nفہرست',
-  DealerSalesPriceInfo: 'ڈیلر سیلز پروفائل',
+  DealerSalesPriceInfo: 'سیلز پروفائل',
   SalesOrderReportInfo: 'سیلز آرڈر کی رپورٹ',
   InvoiceReportInfo: 'انوائس رپورٹ',
   FfcFertilizerInfo: 'ایف ایف سی کی کھاد',
   PendingOrders: 'زیر التواء آرڈرز',
   PendingOrderDetails: 'زیر التواء آرڈرز',
-  Dtp: 'ڈی ٹی پی',
+  Dtp: 'ڈیلر کی منتقلی کی قیمت',
   Notifications: 'اطلاعات',
-  MoreOptions: 'دیگر اختیارات',
-  OrderReport: 'آرڈر کی رپورٹ',
+  MoreOptions: 'مزید اختیارات',
+  OrderReport: 'سیلز آرڈر کی رپورٹ',
   SalesProifle: 'سیلز پروفائل',
   ContactOfficers: 'افسران سے رابطہ کریں',
   NewOrders: 'آرڈر کی اطلاع',
   InvoiceNotification: 'انوائس کی اطلاع',
-  CancelledOrder: 'منسوخ شدہ احکامات',
+  CancelledOrder: 'منسوخ شدہ آرڈرز',
   InvoiceCancellation: 'منسوخ شدہ انوائس',
   FiNotification: 'ایف آئی کی اطلاع',
   FICancellations: 'منسوخ شدہ ایف آئی',
@@ -140,11 +140,12 @@ const urduTitles = {
   AvailableQuotaForAllProducts: 'دستیاب کوٹہ',
   SalesOrderRequest: 'پچھلی آرڈر درخواستیں',
   CreateSaleOrder: 'آرڈر کی درخواست',
-  DealerAccountStatement: 'ڈیلر کا حسابی بیان',
-  SalesCertificate: 'سیلز سرٹیفکیٹ',
-  SalesAnalysis: 'تجزیہ فروخت کی رپورٹ',
+  DealerAccountStatement: 'کھاتے کی تفصیل',
+  SalesCertificate: 'سالانہ سیلز سرٹیفکیٹ',
+  SalesAnalysis: 'سیلز کا تجزیہ',
   ChangePassword: 'پاس ورڈ   تبدیل  کریں',
   RequestAuthorityLetter: 'ای-اتھارٹی لیٹر',
+  RequestHistory: 'آرڈر درخواست کا سفر',
 };
 
 const returnTitle = props => {
@@ -181,6 +182,8 @@ const returnTitle = props => {
   return englishTitles[props?.route?.name];
 };
 const CustomHeader = props => {
+  const {user} = useSelector(state => state.auth);
+
   const dispatch = useDispatch();
 
   const [showConfrimationModal, setShowConfirmationModal] =
@@ -280,10 +283,12 @@ const CustomHeader = props => {
             </TouchableOpacity>
           </LinearGradient>
         ) : (
-          <NotoNastaliqSemiBold
-            name={urduTitles[props?.route?.name]}
-            style={[styles.title, {textAlign: 'right'}]}
-          />
+          user?.type === 'DEALER' && (
+            <NotoNastaliqSemiBold
+              name={urduTitles[props?.route?.name]}
+              style={[styles.title, {textAlign: 'right'}]}
+            />
+          )
         )}
       </View>
       <ConfimrationModal

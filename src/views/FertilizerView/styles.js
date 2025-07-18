@@ -5,9 +5,12 @@ import {vh, vw} from '../../theme/dimenstion';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingHorizontal: vw * 2,
+    backgroundColor: COLORS.appBackground,
+  },
+  paddingView: {
     paddingVertical: vh * 2,
-    paddingHorizontal: vw * 4,
-    backgroundColor: COLORS.white + '99',
+    paddingHorizontal: vw * 2,
   },
 });
 export default styles;

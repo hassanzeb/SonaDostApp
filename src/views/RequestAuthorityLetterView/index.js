@@ -61,13 +61,13 @@ const RequestAuthorityLetterView = ({
         )}
         <DMSansSemiBold
           style={styles.labelText}
-          name={'Quantity to be uplifted'}
+          name={'Quantity (Bags) to be uplifted'}
         />
         <TextInput
           value={details?.quantity ? details?.quantity.toString() : ''}
           placeholderTextColor={COLORS.black + '88'}
           keyboardType="number-pad"
-          placeholder="Enter Quantiy"
+          placeholder="Enter Quantiy (Bags)"
           maxLength={5}
           onChangeText={text => onChange('quantity', text)}
           style={styles.inputContainer}

@@ -17,6 +17,7 @@ const FertilizerView = ({data, onPressMenu}) => {
     <View style={styles.container}>
       <FlatList
         numColumns={2}
+        contentContainerStyle={styles.paddingView}
         showsVerticalScrollIndicator={false}
         renderItem={renderItem}
         key={'Notifications'}

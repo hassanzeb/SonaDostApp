@@ -51,7 +51,6 @@ const useDtpViewModel = () => {
     }
   };
   const getF1Details = item => [
-    {label: 'Products:', value: item?.PROD},
     {
       label: 'Effective Date:',
       value: item?.FROMDATE

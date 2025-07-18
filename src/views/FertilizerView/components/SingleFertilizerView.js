@@ -27,9 +27,9 @@ export default SingleFertilizerView;
 
 const styles = StyleSheet.create({
   container: {
-    width: vw * 43,
+    width: '47%',
+    marginHorizontal: '1.5%',
     borderRadius: vw,
-    marginRight: vw * 5,
     backgroundColor: COLORS.white,
     shadowColor: '#000',
     paddingVertical: vh * 2,
@@ -51,7 +51,6 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   englishName: {
-    fontSize: vh * 2,
     marginTop: vh,
     fontSize: vh * 1.5,
   },
