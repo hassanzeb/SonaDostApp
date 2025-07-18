@@ -2,9 +2,9 @@ import React from 'react';
 import {Image, View} from 'react-native';
 import styles from './styles';
 import {images} from '../../assets';
-import {DMSansBold, DMSansMedium, DMSansRegular} from '../../components';
+import {DMSansBold, DMSansMedium} from '../../components';
 
-const AboutAppView = () => {
+const AboutAppView = ({deviceId}) => {
   return (
     <View style={styles.container}>
       <Image style={styles.logo} source={images.sonaDost} />
@@ -22,7 +22,7 @@ const AboutAppView = () => {
         style={styles.description}
         name={'Version 2.0.13 (December, 2024)'}
       />
-      <DMSansMedium style={styles.description} name={'UUID: 41c19ba34371b8d'} />
+      <DMSansMedium style={styles.description} name={`UUID: ${deviceId}`} />
     </View>
   );
 };
