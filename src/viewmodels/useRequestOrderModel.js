@@ -33,6 +33,8 @@ const useRequestOrderModel = ({navigation}) => {
   const [transportModes, setTransportModes] = useState([]);
   const [search, setSearch] = useState(null);
   const [filterData, setFilterData] = useState([]);
+  const [modalType, setModalType] = useState('');
+  const [showConfirmationModal, setShowConfirmationModal] = useState(false);
   const [orderDetails, setOrderDetails] = useState({
     orderType: '---',
     product: '---',
@@ -83,6 +85,13 @@ const useRequestOrderModel = ({navigation}) => {
       setPaymentTermLoading(false);
     }
   };
+
+  const onPressSubmit = () => {
+    setModalType('create');
+    setShowConfirmationModal(true);
+  };
+
+  const onPressNo = () => setShowConfirmationModal(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -316,7 +325,15 @@ const useRequestOrderModel = ({navigation}) => {
     setShowSuccessModal(false);
   };
 
-  const handleCancelOrder = () => navigation.pop();
+  const handleCancelOrder = () => {
+    setModalType('cancel');
+    setShowConfirmationModal(true);
+  };
+
+  const onPressCancel = () => {
+    setShowConfirmationModal(false);
+    navigation.pop();
+  };
 
   const sendEmail = async _orderResponce => {
     let apiData = {
@@ -332,6 +349,7 @@ const useRequestOrderModel = ({navigation}) => {
     }
   };
   const handleSubmit = async () => {
+    setShowConfirmationModal(false);
     let apiData = {
       Product: orderDetails['2.1']?.product?.Material,
       Customer: user?.CUSTCODE,
@@ -383,7 +401,7 @@ const useRequestOrderModel = ({navigation}) => {
       ? handleQuantySelection()
       : currentStep === 4.1
       ? handleTransport()
-      : handleSubmit();
+      : onPressSubmit();
   };
 
   const handleTransport = () => {
@@ -510,6 +528,8 @@ const useRequestOrderModel = ({navigation}) => {
       trasnportModeLoading,
       search,
       filterData,
+      modalType,
+      showConfirmationModal,
     },
     functions: {
       toggleAccordion,
@@ -526,6 +546,8 @@ const useRequestOrderModel = ({navigation}) => {
       fetchPaymentTerms,
       returnProductImage,
       setSearch,
+      onPressNo,
+      onPressCancel,
     },
   };
 };

@@ -11,7 +11,12 @@ import {
   TransportView,
   StepNavigationButtonView,
 } from './components';
-import {DMSansSemiBold, LottieLoader, SuccessModal} from '../../components';
+import {
+  ConfimrationModal,
+  DMSansSemiBold,
+  LottieLoader,
+  SuccessModal,
+} from '../../components';
 import {truncate} from '../../utils';
 const RequestOrderView = ({
   orderDetails,
@@ -50,6 +55,10 @@ const RequestOrderView = ({
   search,
   setSearch,
   filterData,
+  showConfirmationModal,
+  onPressNo,
+  modalType,
+  onPressCancel,
 }) => {
   const steps = [
     {
@@ -146,13 +155,9 @@ const RequestOrderView = ({
         <OrderTypeView
           id={4.2}
           step={4.2}
-          scrollToTop={scrollToTop}
           orderDetails={orderDetails}
-          handleOrderDetail={handleOrderDetail}
           expandedOrder={expandedOrder}
           toggleAccordion={toggleAccordion}
-          handleSubmit={handleSubmit}
-          handleCancelOrder={handleCancelOrder}
           returnProductImage={returnProductImage}
         />,
       ],
@@ -200,6 +205,7 @@ const RequestOrderView = ({
       </ScrollView>
       {showNavButton && (
         <StepNavigationButtonView
+          crurentStep={currentStep}
           handleNext={handleNext}
           scrollToTop={scrollToTop}
           label={currentStep == 4.2 ? 'Submit' : 'Next'}
@@ -213,6 +219,22 @@ const RequestOrderView = ({
           handleCancelOrder={handleCancelOrder}
         />
       )}
+      <ConfimrationModal
+        show={showConfirmationModal}
+        onPressYes={() => {
+          if (modalType === 'create') {
+            handleSubmit();
+          } else {
+            onPressCancel();
+          }
+        }}
+        onPressNo={onPressNo}
+        message={
+          modalType === 'cancel'
+            ? 'Leaving this page will result in the loss of your selected data. Are you sure you want to proceed?'
+            : 'Are you sure you want to create order request ?'
+        }
+      />
     </View>
   );
 };

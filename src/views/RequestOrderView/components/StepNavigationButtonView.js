@@ -4,6 +4,7 @@ import {vh, vw} from '../../../theme/dimenstion';
 import {COLORS} from '../../../theme/colors';
 import {DMSansBold} from '../../../components';
 import LinearGradient from 'react-native-linear-gradient';
+import {current} from '@reduxjs/toolkit';
 
 const StepNavigationButtonView = ({
   handleNext,
@@ -11,6 +12,7 @@ const StepNavigationButtonView = ({
   label,
   isDisabled,
   scrollToTop,
+  crurentStep,
 }) => {
   return (
     <View style={styles.container}>
@@ -19,7 +21,9 @@ const StepNavigationButtonView = ({
         style={styles.next}>
         <TouchableOpacity
           onPress={() => {
-            scrollToTop();
+            if (crurentStep !== 4.2) {
+              scrollToTop();
+            }
             handleNext();
           }}
           style={styles.nextButton}
