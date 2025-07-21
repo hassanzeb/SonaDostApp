@@ -120,6 +120,7 @@ export const icons = {
   noData: require('./icons/noData.png'),
   calender: require('./icons/calender.png'),
   newRequest: require('./icons/newRequest.png'),
+  otherRequest: require('./icons/otherRequest.png'),
   approvedRequest: require('./icons/approvedRequest.png'),
   activity: require('./icons/activity.png'),
   quotaSummary: require('./icons/quotaSummary.png'),

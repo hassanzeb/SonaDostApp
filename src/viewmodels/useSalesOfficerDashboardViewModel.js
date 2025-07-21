@@ -146,9 +146,8 @@ const useSalesOfficerDashboardViewModel = () => {
       },
       {
         title: 'Other Requests',
-        to: 'OrderRequests',
-        showAllTypes: true,
-        icon: icons.newRequest,
+        to: 'OtherRequests',
+        icon: icons.otherRequest,
       },
     ],
     quotaSummary: {

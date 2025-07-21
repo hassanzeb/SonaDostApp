@@ -105,6 +105,7 @@ const englishTitles = {
   ChangePassword: 'Change\nPassword',
   AuthorityLetters: 'Authority Letters',
   RequestAuthorityLetter: 'E Authority Letter',
+  OtherRequests: 'Other Requests',
 };
 const urduTitles = {
   Profile: 'میرا پروفائل',

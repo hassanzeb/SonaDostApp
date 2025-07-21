@@ -36,6 +36,7 @@ const SalesOfficerDashboardView = ({
               percentage={item?.percentage}
               duration={item?.duration}
               icon={item?.icon}
+              showCount={item?.title !== 'Other Requests'}
             />
           ))}
         <DMSansBold style={styles.nameHeading} name={'Quota Overview'} />

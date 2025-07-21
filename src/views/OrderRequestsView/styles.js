@@ -23,8 +23,12 @@ const styles = StyleSheet.create({
 
   topBottomRow: {
     marginVertical: vh,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  simpleRow: {
     gap: vw * 2,
-    alignSelf: 'flex-end',
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -32,6 +36,9 @@ const styles = StyleSheet.create({
     width: vw * 5.5,
     height: vh * 3,
     objectFit: 'contain',
+  },
+  count: {
+    fontSize: vw * 4,
   },
 });
 

@@ -11,6 +11,7 @@ import QuotaSummaryList from '../../screens/QuotaSummaryList';
 import UpdateRequestOrder from '../../screens/UpdateRequestOrder';
 import RequestHistory from '../../screens/RequestHistory';
 import AvailableQuotaForAllProducts from '../../screens/AvailableQuotaForAllProducts';
+import OtherRequests from '../../screens/OtherRequests';
 
 const SalesOfficerStack = () => {
   const Stack = createStackNavigator();
@@ -31,6 +32,7 @@ const SalesOfficerStack = () => {
       <Stack.Screen name="QuotaSummaryList" component={QuotaSummaryList} />
       <Stack.Screen name="UpdateRequestOrder" component={UpdateRequestOrder} />
       <Stack.Screen name="RequestHistory" component={RequestHistory} />
+      <Stack.Screen name="OtherRequests" component={OtherRequests} />
       <Stack.Screen
         name="AvailableQuotaForAllProducts"
         component={AvailableQuotaForAllProducts}

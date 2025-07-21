@@ -4,6 +4,7 @@ import {icons} from '../../assets';
 import styles from './styles';
 import {
   ConfimrationModal,
+  DMSansBold,
   InputField,
   Loading,
   LottieLoader,
@@ -95,12 +96,20 @@ const OrderRequestsView = ({
       />
       {data?.length > 0 && (
         <View style={styles.topBottomRow}>
-          <TouchableOpacity onPress={scrollToTop}>
-            <Image source={icons.topArrow} style={styles.upIcon} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={scrollToEnd}>
-            <Image source={icons.bottomArrow} style={styles.upIcon} />
-          </TouchableOpacity>
+          <View>
+            <DMSansBold
+              style={styles.count}
+              name={`Total Count: ${data?.length}`}
+            />
+          </View>
+          <View style={styles.simpleRow}>
+            <TouchableOpacity onPress={scrollToTop}>
+              <Image source={icons.topArrow} style={styles.upIcon} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={scrollToEnd}>
+              <Image source={icons.bottomArrow} style={styles.upIcon} />
+            </TouchableOpacity>
+          </View>
         </View>
       )}
       <FlatList
