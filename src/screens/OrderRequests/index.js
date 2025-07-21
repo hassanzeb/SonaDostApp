@@ -3,7 +3,7 @@ import OrderRequestsView from '../../views/OrderRequestsView';
 import useOrderRequestViewModel from '../../viewmodels/useOrderRequestViewModel';
 
 const OrderRequests = ({route, navigation}) => {
-  const {status} = route?.params || {};
+  const {status, showAllTypes} = route?.params || {};
   const {states, functions} = useOrderRequestViewModel({route, navigation});
   const {
     data,

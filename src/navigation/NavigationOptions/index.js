@@ -20,11 +20,28 @@ import {useDispatch, useSelector} from 'react-redux';
 import {setErrorModal, setModalState} from '../../redux/generalSlice';
 import {CommonActions} from '@react-navigation/native';
 
+const now = moment();
+
+const urduMonths = [
+  'جنوری',
+  'فروری',
+  'مارچ',
+  'اپریل',
+  'مئی',
+  'جون',
+  'جولائی',
+  'اگست',
+  'ستمبر',
+  'اکتوبر',
+  'نومبر',
+  'دسمبر',
+];
+
 const englishTitles = {
   Profile: 'My Profile',
   Ffc: 'Fertilizers',
   FfcSonaUrea: 'Sona Urea',
-  FfcZinc: 'FFC Zinc',
+  FfcZinc: 'Sona Zinc',
   FfcMop: 'FFC MOP',
   FfcSop: 'FFC SOP',
   FfcDap: 'FFC DAP',
@@ -93,7 +110,7 @@ const urduTitles = {
   Profile: 'میرا پروفائل',
   Ffc: 'کھاد',
   FfcSonaUrea: 'سونا یوریا',
-  FfcZinc: 'ایف ایف سی زنک',
+  FfcZinc: 'سونا زنک',
   FfcMop: 'ایف ایف سی ایم او پی',
   FfcSop: 'ایف ایف سی ایس او پی',
   FfcDap: 'ایف ایف سی ڈی اے پی',
@@ -128,7 +145,7 @@ const urduTitles = {
   PrivacyPolicy: 'رازداری کی پالیسی',
   OrderLast30Days: 'آخری 30 دنوں کے آرڈر',
   OrderLast60Days: 'آخری 60 دنوں کے آرڈر',
-  SalesCurrentMonth: 'جنوری 2025 کی سیلز',
+  SalesCurrentMonth: `${urduMonths[now.month()]} ${now.year()} کی سیلز`,
   InvoiceReport: 'انوائس رپورٹ',
   FFCTax: ' ایف ایف سی ',
   OftRegistration: 'او ایف ٹی رجسٹریشن',

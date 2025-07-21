@@ -26,12 +26,12 @@ const InactivityHandler = ({children, timeout}) => {
       post(endpoints.account.logout, {ID: user?.PNO}).catch(e => {
         console.log('Logout Error', e);
       });
-      dispatch(setUser(null));
-      dispatch(setSavedData(null));
-      dispatch(
-        setErrorModal({message: 'Application Session Expired', show: true}),
-      );
     }
+    dispatch(setUser(null));
+    dispatch(setSavedData(null));
+    dispatch(
+      setErrorModal({message: 'Application Session Expired', show: true}),
+    );
   };
 
   useEffect(() => {

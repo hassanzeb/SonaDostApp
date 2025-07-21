@@ -3,10 +3,12 @@ import {View} from 'react-native';
 import styles from './styles';
 import {
   Button,
+  ConfimrationModal,
   DMSansRegular,
   InputField,
   LottieLoader,
 } from '../../components';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const ChangePasswordView = ({
   data,
@@ -15,9 +17,23 @@ const ChangePasswordView = ({
   validatePassword,
   passwordValidationText,
   loading,
+  showConfirmationModal,
+  onPressSubmit,
+  onPressNo,
 }) => {
   return (
-    <View style={styles.container}>
+    <KeyboardAwareScrollView
+      showsVerticalScrollIndicator={false}
+      enableOnAndroid
+      style={styles.container}>
+      <InputField
+        inputLabel="Current Password"
+        placeholder="Enter Current Password"
+        secureTextEntry
+        error={data?.error_oldPassword}
+        value={data?.oldPassword}
+        onChangeText={text => setterForApiData('oldPassword', text)}
+      />
       <InputField
         inputLabel="Password"
         placeholder="Enter Password"
@@ -44,12 +60,18 @@ const ChangePasswordView = ({
         ))}
       </View>
       <Button
-        onPress={handleSubmit}
+        onPress={onPressSubmit}
         buttonName={'Submit'}
         containerStyle={styles.button}
       />
+      <ConfimrationModal
+        show={showConfirmationModal}
+        onPressYes={handleSubmit}
+        onPressNo={onPressNo}
+        message={'Are you sure you want to change the password?'}
+      />
       <LottieLoader show={loading} />
-    </View>
+    </KeyboardAwareScrollView>
   );
 };
 export default ChangePasswordView;

@@ -7,13 +7,17 @@ import {setErrorModal} from '../redux/generalSlice';
 import {post} from '../api';
 import endpoints from '../api/endpoints';
 import {showToast} from '../utils';
+import {setBiometrics} from '../redux/authSlice';
 
 const useChangePasswordViewModel = () => {
   const navigation = useNavigation();
-  const {user} = useSelector(state => state.auth);
+  const {user, biometrics} = useSelector(state => state.auth);
   const dispatch = useDispatch();
   const [isPasswordValid, setValidPassword] = useState(false);
+  const [showConfirmationModal, setShowConfirmationModal] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  console.log(biometrics);
 
   const {
     checkForError,
@@ -23,6 +27,7 @@ const useChangePasswordViewModel = () => {
   } = useErrorHandlingHook({
     password: '',
     confirmPassword: '',
+    oldPassword: '',
   });
 
   useFocusEffect(
@@ -32,6 +37,12 @@ const useChangePasswordViewModel = () => {
       };
     }, []),
   );
+
+  const onPressNo = () => setShowConfirmationModal(false);
+
+  const onPressSubmit = () => {
+    setShowConfirmationModal(true);
+  };
 
   const passwordValidationText = useMemo(() => {
     return [
@@ -47,6 +58,7 @@ const useChangePasswordViewModel = () => {
   };
 
   const handleSubmit = async () => {
+    setShowConfirmationModal(false);
     try {
       const allowedToProceed = checkForError();
       if (allowedToProceed) {
@@ -54,15 +66,23 @@ const useChangePasswordViewModel = () => {
           ID: user?.type === 'SALES' ? user?.PNO : user?.CUSTCODE,
           Password: data?.password,
         };
+
         if (data?.password !== data?.confirmPassword) {
           throw new Error('Password & Confirm Password must be same');
         }
         if (isPasswordValid) {
           throw new Error('Password does not meet requirement!!');
         }
+        if (data?.oldPassword === data?.password) {
+          throw new Error('New Password must be different from Old Password');
+        }
+        if (biometrics?.password !== data?.oldPassword) {
+          throw new Error('Incorrect Old Passowrd');
+        }
         setLoading(true);
         const res = await post(endpoints.account.changePassword, apiData);
         if (res?.d?.Msg === 'Password Changed') {
+          setBiometrics({...biometrics, password: data?.password});
           resetStates();
           showToast({type: 'success', message: 'Password Changed'});
           navigation.goBack();
@@ -80,12 +100,15 @@ const useChangePasswordViewModel = () => {
       validatePassword,
       setterForApiData,
       handleSubmit,
+      onPressSubmit,
+      onPressNo,
     },
     states: {
       isPasswordValid,
       data,
       passwordValidationText,
       loading,
+      showConfirmationModal,
     },
   };
 };

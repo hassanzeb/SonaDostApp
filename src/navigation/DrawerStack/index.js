@@ -47,7 +47,14 @@ const DrawerStack = () => {
   const [localSelection, setLocalSelection] = useState(null);
   const {user, biometrics} = useSelector(state => state.auth);
   const Drawer = createDrawerNavigator();
-  const timeOutDuration = 5 * 60 * 1000;
+  const salesOffierTimeOutDuration = useMemo(() => {
+    return 5 * 60 * 1000;
+  }, []);
+  const dealerTimeOutDuration = useMemo(() => {
+    return 15 * 60 * 1000;
+  }, []);
+
+  console.log(user?.type);
 
   const onPressNo = () => {
     setModalType(null);
@@ -496,7 +503,12 @@ const DrawerStack = () => {
 
   return (
     <Fragment>
-      <InactivityHandler timeout={timeOutDuration}>
+      <InactivityHandler
+        timeout={
+          user?.type === 'DEALER'
+            ? dealerTimeOutDuration
+            : salesOffierTimeOutDuration
+        }>
         <Drawer.Navigator
           drawerContent={DrawerContent}
           screenOptions={{

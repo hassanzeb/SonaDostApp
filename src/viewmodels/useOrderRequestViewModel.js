@@ -12,7 +12,7 @@ const useOrderRequestViewModel = ({navigation, route}) => {
   const dispatch = useDispatch();
   const {allowNavigation} = useSelector(state => state.general);
   const {user} = useSelector(state => state.auth);
-  const {status} = route?.params || {};
+  const {status, showAllTypes} = route?.params || {};
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   const [filterData, setFilterData] = useState([]);
@@ -27,13 +27,19 @@ const useOrderRequestViewModel = ({navigation, route}) => {
   const getSalesOrderRequest = async () => {
     try {
       let apiData = {
-        $filter: `SalesGroup eq '${user?.SalesGroup}' and Status eq '${status}'`,
+        $filter: showAllTypes
+          ? `SalesGroup eq '${user?.SalesGroup}'`
+          : `SalesGroup eq '${user?.SalesGroup}' and Status eq '${status}'`,
         $format: 'json',
       };
       setLoading(true);
       const res = await get(endpoints.sales.getSalesOrderRequest, apiData);
       if (res?.d?.results?.length > 0) {
-        setData(res?.d?.results);
+        setData(
+          showAllTypes
+            ? res?.d?.results?.filter(record => record?.Status !== '01')
+            : res?.d?.results,
+        );
       } else {
         setData([]);
       }

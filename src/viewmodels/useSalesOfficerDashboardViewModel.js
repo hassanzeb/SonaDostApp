@@ -144,6 +144,12 @@ const useSalesOfficerDashboardViewModel = () => {
         params: '01',
         icon: icons.newRequest,
       },
+      {
+        title: 'Other Requests',
+        to: 'OrderRequests',
+        showAllTypes: true,
+        icon: icons.newRequest,
+      },
     ],
     quotaSummary: {
       title: 'Quota Summary',
@@ -174,11 +180,16 @@ const useSalesOfficerDashboardViewModel = () => {
   ];
 
   const onPressTile = item => {
+    if (item?.showAllTypes) {
+      navigation.navigate(item?.to, {showAllTypes: true});
+      return;
+    }
     if (item?.params) {
       navigation.navigate(item?.to, {status: item?.params});
-    } else {
-      navigation.navigate(item?.to);
+      return;
     }
+    navigation.navigate(item?.to);
+    return;
   };
 
   const onPressBar = barData => {

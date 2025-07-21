@@ -34,7 +34,7 @@ const OrderLast60DaysView = ({
   };
   return (
     <View style={styles.container}>
-      {data && (
+      {data?.length > 0 && (
         <>
           <IconButton
             icon={icons.motion}

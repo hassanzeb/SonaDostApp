@@ -72,10 +72,10 @@ const styles = StyleSheet.create({
   },
   cancelText: {
     fontSize: vh * 2,
-    color: COLORS.black + 80,
+    color: COLORS.white,
   },
   cancel: {
-    backgroundColor: COLORS.grey,
+    backgroundColor: COLORS.homeHeaderColor,
     padding: vw * 1.5,
     borderRadius: vw * 3,
     justifyContent: 'center',

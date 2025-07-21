@@ -61,7 +61,7 @@ const RequestAuthorityLetterView = ({
         )}
         <DMSansSemiBold
           style={styles.labelText}
-          name={'Quantity (Bags) to be uplifted'}
+          name={'Quantity to be uplifted (Bags)'}
         />
         <TextInput
           value={details?.quantity ? details?.quantity.toString() : ''}

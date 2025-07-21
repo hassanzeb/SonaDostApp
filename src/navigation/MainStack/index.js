@@ -35,7 +35,9 @@ const MainStack = () => {
     dispatch(resetGeneralSlice());
     if (savedDate?.role === 'SALES') {
       post(endpoints.account.logout, {ID: savedDate?.id}).finally(() => {
-        RNBootSplash.hide({fade: true});
+        setTimeout(() => {
+          RNBootSplash.hide({fade: true});
+        }, 3000);
       });
     } else {
       setTimeout(() => {
