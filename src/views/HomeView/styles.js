@@ -99,7 +99,6 @@ const styles = StyleSheet.create({
   balanceAmount: {
     fontSize: vh * 1.75,
     color: COLORS.white,
-    marginTop: vh,
     textAlign: 'left',
   },
   contentContainerStyle: {
@@ -118,8 +117,8 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   cardContainer: {
-    paddingVertical: vh * 2,
-    paddingLeft: vw * 2,
+    paddingVertical: vh,
+    paddingHorizontal: vw * 2,
     borderRadius: vw * 3,
     width: '32%',
     marginLeft: '1%',
@@ -132,16 +131,18 @@ const styles = StyleSheet.create({
   cardName: {
     fontSize: vh * 1.8,
     textAlign: 'left',
+    marginLeft: vw * 2,
     color: COLORS.white,
-    marginTop: vh,
   },
   cardLabel: {
-    textAlign: 'left',
+    top: 0,
+    textAlign: 'right',
     color: COLORS.white,
   },
   cardArrow: {
     height: vh * 3,
     width: vw * 4,
+
     marginVertical: vh * 0.3,
     resizeMode: 'contain',
   },

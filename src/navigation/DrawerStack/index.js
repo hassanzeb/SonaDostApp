@@ -54,8 +54,6 @@ const DrawerStack = () => {
     return 15 * 60 * 1000;
   }, []);
 
-  console.log(user?.type);
-
   const onPressNo = () => {
     setModalType(null);
     setShowModal(false);

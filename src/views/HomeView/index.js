@@ -3,7 +3,6 @@ import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
 import {Card, DMSansBold, IconButton, NotoNastaliqBold} from '../../components';
 import LinearGradient from 'react-native-linear-gradient';
-import {COLORS} from '../../theme/colors';
 import {icons} from '../../assets';
 
 const HomeView = ({
@@ -50,12 +49,18 @@ const HomeView = ({
             style={styles.cardContainer}
             colors={cardItem?.colors}>
             <TouchableOpacity activeOpacity={0.8} onPress={onPressCardMenu}>
-              <Image style={styles.cardIcon} source={cardItem?.icon} />
-              <DMSansBold style={styles.cardName} name={cardItem?.name} />
-              <NotoNastaliqBold
-                style={styles.cardLabel}
-                name={cardItem?.urduText}
-              />
+              <View style={[styles.simpleRow]}>
+                <Image style={styles.cardIcon} source={cardItem?.icon} />
+                <DMSansBold style={styles.cardName} name={cardItem?.name} />
+              </View>
+              <View>
+                <NotoNastaliqBold
+                  style={styles.cardLabel}
+                  name={cardItem?.urduText}
+                />
+              </View>
+
+              <DMSansBold style={styles.balanceAmount} name={'PKR'} />
               <DMSansBold
                 style={styles.balanceAmount}
                 name={cardItem?.value ?? '0'}
@@ -71,8 +76,6 @@ const HomeView = ({
           {menus?.map((item, index) => {
             return (
               <Card
-                colors={COLORS.homeCardGradient}
-                isLinear
                 onPress={() => onPressMenu(item?.to, item?.url)}
                 urduName={item?.urduNmae}
                 englishName={item?.engName}

@@ -1,5 +1,6 @@
 export const COLORS = {
   white: '#FFFFFF',
+  homeBorder: '#DDE0EB',
   black: '#333333',
   cardColor: '#F2F5FD',
   textColor: '#1E222B',

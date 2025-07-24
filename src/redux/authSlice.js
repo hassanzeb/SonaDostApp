@@ -5,6 +5,7 @@ const initalState = {
   user: null,
   deviceName: null,
   savedDate: null,
+  showSplash: true,
   biometrics: {
     id: null,
     password: null,
@@ -35,8 +36,17 @@ export const authSlice = createSlice({
     setSavedData: (state, {payload}) => {
       state.savedDate = payload;
     },
+    setShowSplash: (state, action) => {
+      state.showSplash = action.payload;
+    },
   },
 });
-export const {setUser, setDevieId, setDeviceName, setBiometrics, setSavedData} =
-  authSlice.actions;
+export const {
+  setUser,
+  setDevieId,
+  setDeviceName,
+  setBiometrics,
+  setSavedData,
+  setShowSplash,
+} = authSlice.actions;
 export const authReducer = authSlice.reducer;

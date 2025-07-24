@@ -71,6 +71,8 @@ const styles = StyleSheet.create({
       width: 0,
       height: 1,
     },
+    borderWidth: 1.5,
+    borderColor: COLORS.homeBorder,
     borderRadius: vw * 2,
     shadowOpacity: 0.22,
     shadowRadius: 2.22,

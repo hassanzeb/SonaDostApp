@@ -11,7 +11,6 @@ import RNBootSplash from 'react-native-bootsplash';
 import {post} from '../../api';
 import endpoints from '../../api/endpoints';
 import {resetGeneralSlice} from '../../redux/generalSlice';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const MainStack = () => {
   const {user, savedDate} = useSelector(state => state.auth);
@@ -32,17 +31,10 @@ const MainStack = () => {
   };
 
   useEffect(() => {
+    RNBootSplash.hide({fade: true});
     dispatch(resetGeneralSlice());
     if (savedDate?.role === 'SALES') {
-      post(endpoints.account.logout, {ID: savedDate?.id}).finally(() => {
-        setTimeout(() => {
-          RNBootSplash.hide({fade: true});
-        }, 3000);
-      });
-    } else {
-      setTimeout(() => {
-        RNBootSplash.hide({fade: true});
-      }, 3000);
+      post(endpoints.account.logout, {ID: savedDate?.id}).finally(() => {});
     }
 
     fetchAndStoreDevieInfo();

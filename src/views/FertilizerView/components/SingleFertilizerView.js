@@ -29,11 +29,13 @@ const styles = StyleSheet.create({
   container: {
     width: '47%',
     marginHorizontal: '1.5%',
-    borderRadius: vw,
+    borderRadius: vw * 2,
     backgroundColor: COLORS.white,
     shadowColor: '#000',
     paddingVertical: vh * 2,
     marginBottom: vh,
+    borderWidth: 1.5,
+    borderColor: COLORS.homeBorder,
     shadowOffset: {
       width: 0,
       height: 1,

@@ -123,21 +123,21 @@ const useHomeViewModel = ({navigation}) => {
 
   const ccdMenu = [
     {
-      name: 'Cash (PKR)',
+      name: 'Cash',
       value: balance?.CASH ?? '0',
       urduText: 'نقد بیلنس',
       icon: icons.cashCard,
       colors: COLORS.cashCardColorGradient,
     },
     {
-      name: 'Credit (PKR) ',
+      name: 'Credit ',
       icon: icons.creditCard,
       urduText: 'بی جی بیلنس',
       value: balance?.CREDIT ?? '0',
       colors: COLORS.creditCardColorGradient,
     },
     {
-      name: 'DCF (PKR)',
+      name: 'DCF',
       icon: icons.dcfCard,
       urduText: 'ڈی سی ایف بیلنس',
       value: balance?.DCF ?? '0',
