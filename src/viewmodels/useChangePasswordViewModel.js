@@ -17,8 +17,6 @@ const useChangePasswordViewModel = () => {
   const [showConfirmationModal, setShowConfirmationModal] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  console.log(biometrics);
-
   const {
     checkForError,
     apiData: data,
@@ -82,7 +80,7 @@ const useChangePasswordViewModel = () => {
         setLoading(true);
         const res = await post(endpoints.account.changePassword, apiData);
         if (res?.d?.Msg === 'Password Changed') {
-          setBiometrics({...biometrics, password: data?.password});
+          dispatch(setBiometrics({...biometrics, password: data?.password}));
           resetStates();
           showToast({type: 'success', message: 'Password Changed'});
           navigation.goBack();

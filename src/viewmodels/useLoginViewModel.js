@@ -17,6 +17,7 @@ const useLoginViewModel = () => {
   const [localCredentials, setLocalCredentials] = useState({});
   const [wrongAttempt, setWrongAttempt] = useState(0);
   const navigation = useNavigation();
+
   const {
     checkForError,
     setterForApiData,
