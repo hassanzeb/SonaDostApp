@@ -64,11 +64,8 @@ const OrderSummaryView = ({
         )}
       </View>
 
-      <DMSansSemiBold
-        style={styles.header}
-        name={`Attach${data?.PaymentMode !== '01' ? '' : 'ed'} FI`}
-      />
-      {data?.PaymentMode !== '01' && fiData?.length > 0 && (
+      <DMSansSemiBold style={styles.header} name={'Attach FI'} />
+      {fiData?.length > 0 && (
         <Fragment>
           <DMSansBold
             style={styles.completionText}
@@ -93,16 +90,14 @@ const OrderSummaryView = ({
             expandedOrder ? styles.expandedAccordion : null,
           ]}>
           <View style={styles.simpleRow}>
-            {data?.PaymentMode !== '01' && (
-              <TouchableOpacity
-                onPress={() => onSelectFi(index)}
-                style={[
-                  styles.checkBoxView,
-                  item?.Checked && {backgroundColor: COLORS.homeHeaderColor},
-                ]}>
-                <Image style={styles.tickIcon} source={icons.stepperTick} />
-              </TouchableOpacity>
-            )}
+            <TouchableOpacity
+              onPress={() => onSelectFi(index)}
+              style={[
+                styles.checkBoxView,
+                item?.Checked && {backgroundColor: COLORS.homeHeaderColor},
+              ]}>
+              <Image style={styles.tickIcon} source={icons.stepperTick} />
+            </TouchableOpacity>
             <DMSansSemiBold
               style={styles.title}
               name={'Financial Instrument'}
@@ -144,21 +139,13 @@ const OrderSummaryView = ({
         <View style={styles.buttonContainer}>
           <LinearGradient
             colors={
-              data?.PaymentMode !== '01'
-                ? selectedPercentage !== 100
-                  ? [COLORS.grey, COLORS.grey]
-                  : COLORS.orangeGradient
-                : COLORS?.orangeGradient
+              selectedPercentage !== 100
+                ? [COLORS.grey, COLORS.grey]
+                : COLORS.orangeGradient
             }
             style={styles.next}>
             <TouchableOpacity
-              disabled={
-                data?.PaymentMode !== '01'
-                  ? selectedPercentage !== 100
-                    ? true
-                    : false
-                  : false
-              }
+              disabled={selectedPercentage !== 100 ? true : false}
               onPress={onPressGenerateSalesOrder}
               style={styles.nextButton}>
               <DMSansBold name="Generate Sales Order" style={styles.nextText} />

@@ -196,12 +196,9 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
       },
       {
         label: 'Consumed:',
-        value:
-          item?.PaymentMode === '01'
-            ? calculateConsumedInCashCase(_item, index)
-            : _item?.consumedAmount
-            ? formatCurrency(_item?.consumedAmount)
-            : 0,
+        value: _item?.consumedAmount
+          ? formatCurrency(_item?.consumedAmount)
+          : 0,
       },
     ];
     return details;
@@ -278,20 +275,16 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
         throw new Error('Order cannot be generated for price 0');
       }
       let totalAmounForFi = 0;
-      const selectedFis = item?.PaymentMode == '01' ? fiData : [];
+      const selectedFis = [];
       fiData.forEach(_item => {
-        if (_item?.Checked || item?.PaymentMode == '01') {
+        if (_item?.Checked) {
           totalAmounForFi += parseFloat(_item?.Amount);
-          if (item?.PaymentMode !== '01') {
-            selectedFis.push({FidNo: _item?.FI_No});
-          }
+          selectedFis.push({FidNo: _item?.FI_No});
         }
       });
+      apiData.FIDSet = selectedFis;
       if (totalAmounForFi < totalPrice) {
         throw new Error('Insufficient Balance');
-      }
-      if (item?.PaymentMode !== '01') {
-        apiData.FIDSet = selectedFis;
       }
       if (item?.PaymentMode == '02') {
         apiData.PayTerm = item?.PayTerm;
