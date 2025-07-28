@@ -18,6 +18,7 @@ const Card = ({
   notificationCount,
   notificationLoading,
   colors,
+  isNew = false,
 }) => {
   const CardContainer = isLinear ? LinearGradient : View;
   return (
@@ -54,6 +55,7 @@ const Card = ({
           </View>
         </View>
       </TouchableOpacity>
+      {isNew && <Image style={styles.newIcon} source={icons.new} />}
     </CardContainer>
   );
 };
@@ -128,5 +130,13 @@ const styles = StyleSheet.create({
   },
   loaderStyle: {
     marginTop: 0,
+  },
+  newIcon: {
+    position: 'absolute',
+    resizeMode: 'contain',
+    height: vh * 2.5,
+    width: vw * 15,
+    top: -vh * 0.8,
+    right: vw * 4,
   },
 });

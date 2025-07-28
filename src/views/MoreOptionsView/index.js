@@ -15,6 +15,7 @@ const MoreOptionView = ({options, onPressMenu}) => {
           item?.to,
         )
       }
+      isNew={item?.isNew}
       urduName={item?.urduName}
       englishName={item?.engName}
       icon={item?.icon}

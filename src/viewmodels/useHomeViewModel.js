@@ -172,6 +172,7 @@ const useHomeViewModel = ({navigation}) => {
     {
       engName: 'Order Request Journey',
       urduNmae: 'آرڈر درخواست کا سفر',
+      isNew: true,
       icon: icons.requestManagement,
       to: 'RequestHistory',
     },

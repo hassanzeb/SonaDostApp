@@ -3,6 +3,7 @@ import {Image, StyleSheet, TouchableOpacity} from 'react-native';
 import {vh, vw} from '../../theme/dimenstion';
 import {COLORS} from '../../theme/colors';
 import DMSansSemiBold from '../DMSansSemiBold';
+import {icons} from '../../assets';
 
 const IconButton = ({
   containerStyle,
@@ -22,6 +23,7 @@ const IconButton = ({
         style={[styles.buttonNameText, buttonNameStyle]}
         name={buttonName}
       />
+      <Image style={styles.newIcon} source={icons.new} />
     </TouchableOpacity>
   );
 };
@@ -48,5 +50,13 @@ const styles = StyleSheet.create({
     fontSize: vh * 1.7,
     marginLeft: vw * 3,
     color: COLORS.white,
+  },
+  newIcon: {
+    position: 'absolute',
+    resizeMode: 'contain',
+    top: -vh * 0.5,
+    right: vw * 3,
+    height: vh * 2,
+    width: vw * 10,
   },
 });

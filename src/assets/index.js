@@ -155,6 +155,7 @@ export const icons = {
   annualSalesCertificate: require('./icons/annualSalesCertificate.png'),
   submitted: require('./icons/submitted.png'),
   bottomArrow: require('./icons/bottomArrow.png'),
+  new: require('./icons/new.png'),
 };
 
 export const tabIcons = {

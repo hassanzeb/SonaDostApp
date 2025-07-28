@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   topSpace: {
-    marginTop: vh * 2,
+    marginTop: vh,
   },
   sonaDost: {
     width: vw * 18,
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     backgroundColor: 'transparent',
     width: '30%',
-    height: vh * 4.8,
+    height: vh * 5.5,
     borderWidth: 1,
     borderColor: COLORS.black + '22',
   },

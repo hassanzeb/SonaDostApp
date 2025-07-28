@@ -81,6 +81,7 @@ const HomeView = ({
                 englishName={item?.engName}
                 icon={item?.icon}
                 key={index}
+                isNew={item?.isNew}
                 isNotification={item?.isNotification}
                 notificationCount={notificationCount}
                 notificationLoading={loading}
