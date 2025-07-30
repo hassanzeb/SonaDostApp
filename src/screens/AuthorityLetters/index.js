@@ -2,8 +2,8 @@ import React from 'react';
 import AuthorityLettersView from '../../views/AuthorityLettersView';
 import useAuthorityLettersViewModel from '../../viewmodels/useAuthorityLettersViewModel';
 
-const AuthorityLetters = () => {
-  const {states, functions} = useAuthorityLettersViewModel();
+const AuthorityLetters = ({navigation}) => {
+  const {states, functions} = useAuthorityLettersViewModel({navigation});
   const {data, loading, scrollViewRef, search, filterData} = states;
   const {
     getF1Details,

@@ -18,13 +18,6 @@ const HomeView = ({
     <View style={styles.container}>
       <View style={[styles.simpleRow, styles.justifyFlexEnd]}>
         <IconButton
-          onPress={() => onPressIconButton('TopUpRequest')}
-          icon={icons.topupReqIcon}
-          buttonNameStyle={styles.buttonNameStyle}
-          buttonName={'Top-up\nRequest'}
-          containerStyle={styles.buttonContainer}
-        />
-        <IconButton
           onPress={() => onPressIconButton('CreateSaleOrder')}
           icon={icons.newOrder}
           buttonNameStyle={styles.buttonNameStyle}
@@ -36,6 +29,13 @@ const HomeView = ({
           icon={icons.requestManagement}
           buttonNameStyle={styles.buttonNameStyle}
           buttonName={'Request\nManagement'}
+          containerStyle={styles.buttonContainer}
+        />
+        <IconButton
+          onPress={() => onPressIconButton('TopUpRequest')}
+          icon={icons.topupReqIcon}
+          buttonNameStyle={styles.buttonNameStyle}
+          buttonName={'Top-up\nRequest'}
           containerStyle={styles.buttonContainer}
         />
       </View>

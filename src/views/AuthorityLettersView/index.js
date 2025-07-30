@@ -39,6 +39,9 @@ const AuthorityLettersView = ({
         issuedDate={item?.issuedDate}
         onPressView={onPressView}
         onPressDownload={onPressDownload}
+        showDownloadAndViewIcons={
+          item?.CancellationFlag === 'X' ? false : item?.BillDoc ? true : false
+        }
         isExpanded={item?.isOpen === undefined ? true : item?.isOpen}
       />
     );
