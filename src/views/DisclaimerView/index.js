@@ -39,6 +39,7 @@ const DisclaimerView = ({onPresssIAgree}) => {
         <IconButton
           onPress={onPresssIAgree}
           icon={icons.checked}
+          isNew={false}
           buttonName={'I agree to Terms and Conditions'}
           containerStyle={styles.buttonContainer}
         />

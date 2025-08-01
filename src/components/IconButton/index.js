@@ -12,6 +12,7 @@ const IconButton = ({
   buttonName,
   buttonNameStyle,
   onPress,
+  isNew = true,
 }) => {
   return (
     <TouchableOpacity
@@ -23,7 +24,7 @@ const IconButton = ({
         style={[styles.buttonNameText, buttonNameStyle]}
         name={buttonName}
       />
-      <Image style={styles.newIcon} source={icons.new} />
+      {isNew && <Image style={styles.newIcon} source={icons.new} />}
     </TouchableOpacity>
   );
 };

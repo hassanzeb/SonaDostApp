@@ -86,6 +86,20 @@ const RequestAuthorityLetterView = ({
         />
         <DMSansSemiBold
           style={styles.labelText}
+          name={'Authorized Person Phone Number'}
+        />
+        <TextInput
+          value={details?.phone}
+          placeholderTextColor={COLORS.black + '88'}
+          placeholder="Enter Phone Number"
+          maxLength={13}
+          keyboardType="phone-pad"
+          onChangeText={text => onChange('phone', text)}
+          style={styles.inputContainer}
+        />
+
+        <DMSansSemiBold
+          style={styles.labelText}
           name={'Authorized Person CNIC'}
         />
         <TextInput

@@ -40,6 +40,7 @@ import endpoints from '../../api/endpoints';
 import ChangePassword from '../../screens/ChangePassword';
 import {persistor} from '../../redux';
 import InactivityHandler from './components/Inactivity';
+import Disclaimer from '../../screens/Disclaimer';
 const DrawerStack = () => {
   const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
@@ -514,7 +515,7 @@ const DrawerStack = () => {
             drawerStyle: styles.container,
           }}
           initialRouteName={
-            user?.type === 'SALES' ? 'SalesOfficerStack' : 'Tabs'
+            user?.type === 'SALES' ? 'SalesOfficerStack' : 'Disclaimer'
           }>
           {returnStackBasedOnRole()?.map((stack, index) => (
             <Drawer.Screen
@@ -533,6 +534,11 @@ const DrawerStack = () => {
             options={NavigationOptions}
             component={ChangePassword}
             name={'ChangePassword'}
+          />
+          <Drawer.Screen
+            options={{headerShown: false}}
+            component={Disclaimer}
+            name={'Disclaimer'}
           />
         </Drawer.Navigator>
       </InactivityHandler>

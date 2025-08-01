@@ -55,6 +55,7 @@ const useAuthorityLettersViewModel = ({navigation}) => {
               'AuthorityId',
               'SalesDocument',
               'PersonName',
+              'MobileNumber',
               'PersonCnic',
               'Product_Desc',
               'Vehicleno',
@@ -71,37 +72,42 @@ const useAuthorityLettersViewModel = ({navigation}) => {
     }
   }, [search]);
 
-  const getF1Details = item => [
-    {label: 'Authority Id:', value: item?.AuthorityId},
-    {label: 'Authorized Person:', value: item?.PersonName},
-    {label: 'Authorized Person CNIC:', value: item?.PersonCnic},
-    {label: 'Vehicle Number:', value: item?.Vehicleno},
-    {
-      label: 'Uplift Quantity (Bags):',
-      value: item?.UpliftQty ? cleanNumber(item?.UpliftQty) : '--',
-    },
-    {
-      label: 'Sale Order Quantity (Bags):',
-      value: item?.SoQuantity ? cleanNumber(item?.SoQuantity) : '--',
-    },
-    {label: 'Product:', value: item?.Product_Desc},
-    {
-      label: 'Approval Status:',
-      isHighlighted: true,
-      color:
-        item?.CancellationFlag === 'X'
-          ? COLORS.rejected
-          : item?.BillDoc
-          ? COLORS.green
-          : COLORS.gradientButton[0],
-      value:
-        item?.CancellationFlag === 'X'
-          ? 'Cancelled'
-          : item?.BillDoc
-          ? 'Approved'
-          : 'Pending',
-    },
-  ];
+  const getF1Details = item =>
+    [
+      {label: 'Authority Id:', value: item?.AuthorityId},
+      {label: 'Authorized Person:', value: item?.PersonName},
+      {label: 'Authorized Person CNIC:', value: item?.PersonCnic},
+      item?.MobileNumber && {
+        label: 'Authorized Person Mobile No:',
+        value: item?.MobileNumber,
+      },
+      {label: 'Vehicle Number:', value: item?.Vehicleno},
+      {
+        label: 'Uplift Quantity (Bags):',
+        value: item?.UpliftQty ? cleanNumber(item?.UpliftQty) : '--',
+      },
+      {
+        label: 'Sale Order Quantity (Bags):',
+        value: item?.SoQuantity ? cleanNumber(item?.SoQuantity) : '--',
+      },
+      {label: 'Product:', value: item?.Product_Desc},
+      {
+        label: 'Approval Status:',
+        isHighlighted: true,
+        color:
+          item?.CancellationFlag === 'X'
+            ? COLORS.rejected
+            : item?.BillDoc
+            ? COLORS.green
+            : COLORS.gradientButton[0],
+        value:
+          item?.CancellationFlag === 'X'
+            ? 'Cancelled'
+            : item?.BillDoc
+            ? 'Invoiced'
+            : 'Pending',
+      },
+    ].filter(Boolean);
 
   useFocusEffect(
     useCallback(() => {

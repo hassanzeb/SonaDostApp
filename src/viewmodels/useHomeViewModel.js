@@ -159,7 +159,7 @@ const useHomeViewModel = ({navigation}) => {
     },
     {
       engName: 'Dealer Transfer Price',
-      urduNmae: 'ڈیلر کی منتقلی کی قیمت',
+      urduNmae: 'ڈیلر ٹرانسفر پرائس',
       icon: icons.dpt,
       to: 'Dtp',
     },

@@ -71,25 +71,37 @@ const useRequestAuthorityLetterView = () => {
       if (!details?.name) {
         throw new Error("Please Enter Authorized Person's Name");
       }
+      if (!details?.phone) {
+        throw new Error("Please Enter Authorized Person's Phone Number");
+      }
+      const phoneRegex = /^(\+92|92|0)3[0-9]{9}$/;
+      if (!phoneRegex.test(details?.phone)) {
+        throw new Error(
+          'Please enter a valid Pakistani mobile number (e.g. 0323xxxxxxx , 92323xxxxxxx or  +92323xxxxxxx).',
+        );
+      }
       if (!details?.cnic) {
         throw new Error("Please Enter Authorized Person's CNIC");
       }
       if (details?.cnic?.length !== 15) {
         throw new Error('Please Enter a valid CNIC (13 digits)');
       }
-      if (!details?.vehicle) {
-        throw new Error('Please Enter Vehicle Number');
-      }
+
       let apiData = {
         SalesDocument: selectedOrder?.SalesDocument,
         RefItem: selectedOrder?.Item,
         UpliftQty: details?.quantity?.toString(),
         PersonName: details?.name?.trim(),
         PersonCnic: details?.cnic,
-        Vehicleno: details?.vehicle?.trim(),
         Product: selectedOrder?.Material,
         Customer: user?.CUSTCODE,
+        // MobileNumber: details?.phone?.trim(),
+        Vehicleno: '--',
       };
+
+      if (details?.vehicle) {
+        apiData.Vehicleno = details?.vehicle?.trim();
+      }
       setLoading(true);
       const res = await post(
         endpoints.authority.createAuthorityLetter,
@@ -145,7 +157,10 @@ const useRequestAuthorityLetterView = () => {
       return;
     }
     if (key === 'name') {
-      const cleaned = value.replace(/[^a-zA-Z\s]/g, '');
+      const cleaned = value.replace(
+        /[^a-zA-Z\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\s]/g,
+        '',
+      );
       setDetails({...details, [key]: cleaned});
       return;
     }

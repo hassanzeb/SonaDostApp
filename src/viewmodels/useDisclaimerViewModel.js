@@ -1,8 +1,14 @@
-import {useNavigation} from '@react-navigation/native';
+import {CommonActions} from '@react-navigation/native';
 
-const useDisclaimerViewModel = () => {
-  const navigate = useNavigation();
-  const onPresssIAgree = () => navigate.navigate('DrawerStack');
+const useDisclaimerViewModel = ({navigation}) => {
+  const onPresssIAgree = () => {
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{name: 'Tabs'}],
+      }),
+    );
+  };
 
   return {
     functions: {
