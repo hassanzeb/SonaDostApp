@@ -151,23 +151,20 @@ const useHomeViewModel = ({navigation}) => {
       icon: icons.pendingOrders,
       to: 'PendingOrders',
     },
+
     {
-      engName: 'Account Balance',
-      urduNmae: 'اکاؤنٹ بیلنس',
-      icon: icons.ab,
-      to: 'AccountBalance',
+      engName: 'Authority Letters',
+      urduNmae: 'اختیاری خطوط',
+      icon: icons.authorityLetter,
+      to: 'AuthorityLetters',
+      isNew: true,
     },
+
     {
       engName: 'Dealer Transfer Price',
       urduNmae: 'ڈیلر ٹرانسفر پرائس',
       icon: icons.dpt,
       to: 'Dtp',
-    },
-    {
-      engName: 'Product Price List',
-      urduNmae: 'مصنوعات کی قیمت',
-      icon: icons.ppl,
-      url: `https://ffcportal.ffc.com.pk:8881/opendocumentnew/ZPList.jsp?SDIST=${user?.SDIST}`,
     },
     {
       engName: 'Order Request Journey',
@@ -176,6 +173,13 @@ const useHomeViewModel = ({navigation}) => {
       icon: icons.requestManagement,
       to: 'RequestHistory',
     },
+    {
+      engName: 'Sales Profile',
+      urduNmae: 'سیلز  پروفائل',
+      icon: icons.salesProfile,
+      to: 'SalesProifle',
+    },
+
     {
       engName: 'More Options',
       urduNmae: 'مزید اختیارات',

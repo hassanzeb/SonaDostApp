@@ -95,8 +95,7 @@ const useRequestAuthorityLetterView = () => {
         PersonCnic: details?.cnic,
         Product: selectedOrder?.Material,
         Customer: user?.CUSTCODE,
-        // MobileNumber: details?.phone?.trim(),
-        Vehicleno: '--',
+        MobileNumber: details?.phone?.trim(),
       };
 
       if (details?.vehicle) {

@@ -12,7 +12,7 @@ const IconButton = ({
   buttonName,
   buttonNameStyle,
   onPress,
-  isNew = true,
+  isNew = false,
 }) => {
   return (
     <TouchableOpacity

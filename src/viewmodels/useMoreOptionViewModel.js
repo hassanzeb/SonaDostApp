@@ -1,8 +1,10 @@
 import {useNavigation} from '@react-navigation/native';
 import {icons} from '../assets';
 import {Linking} from 'react-native';
+import {useSelector} from 'react-redux';
 
 const useMoreOptionViewModel = () => {
+  const {user} = useSelector(state => state.auth);
   const navigation = useNavigation();
   const options = [
     {
@@ -18,10 +20,10 @@ const useMoreOptionViewModel = () => {
       icon: icons.orderReport,
     },
     {
-      engName: 'Sales Profile',
-      urduName: 'سیلز  پروفائل',
-      icon: icons.salesProfile,
-      to: 'SalesProifle',
+      engName: 'Product Price List',
+      urduName: 'مصنوعات کی قیمت',
+      icon: icons.ppl,
+      url: `https://ffcportal.ffc.com.pk:8881/opendocumentnew/ZPList.jsp?SDIST=${user?.SDIST}`,
     },
     {
       engName: 'Contact Officers',
@@ -50,13 +52,7 @@ const useMoreOptionViewModel = () => {
       to: 'DealerAccountStatement',
       isNew: true,
     },
-    {
-      engName: 'Authority Letters',
-      urduName: 'اختیاری خطوط',
-      icon: icons.authorityLetter,
-      to: 'AuthorityLetters',
-      isNew: true,
-    },
+
     {
       engName: 'Annual Sales Certificate',
       urduName: 'سالانہ سیلز سرٹیفکیٹ',

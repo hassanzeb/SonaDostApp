@@ -81,7 +81,7 @@ const useAuthorityLettersViewModel = ({navigation}) => {
         label: 'Authorized Person Mobile No:',
         value: item?.MobileNumber,
       },
-      {label: 'Vehicle Number:', value: item?.Vehicleno},
+      item?.Vehicleno && {label: 'Vehicle Number:', value: item?.Vehicleno},
       {
         label: 'Uplift Quantity (Bags):',
         value: item?.UpliftQty ? cleanNumber(item?.UpliftQty) : '--',
