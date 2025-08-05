@@ -54,7 +54,6 @@ const useDealerAcccountStatementViewModel = () => {
         });
         return;
       }
-
       const fromDate = moment(dates.fromDate, 'YYYYMMDD');
       const toDate = moment(formattedDate, 'YYYYMMDD');
 

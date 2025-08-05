@@ -8,6 +8,7 @@ import {post} from '../api';
 import endpoints from '../api/endpoints';
 import {showToast} from '../utils';
 import {setBiometrics} from '../redux/authSlice';
+import {configData} from '../utils/config';
 
 const useChangePasswordViewModel = () => {
   const navigation = useNavigation();
@@ -23,9 +24,9 @@ const useChangePasswordViewModel = () => {
     resetStates,
     setterForApiData,
   } = useErrorHandlingHook({
-    password: '',
-    confirmPassword: '',
-    oldPassword: '',
+    password: configData.password,
+    confirmPassword: configData.confirmPassword,
+    oldPassword: configData.oldPassword,
   });
 
   useFocusEffect(

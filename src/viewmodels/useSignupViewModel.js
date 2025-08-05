@@ -8,6 +8,7 @@ import {showToast} from '../utils';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {setErrorModal} from '../redux/generalSlice';
 import {CLIENT} from '../../config';
+import {signupData} from '../utils/config';
 
 const useSignupViewModel = () => {
   const dispatch = useDispatch();
@@ -21,9 +22,9 @@ const useSignupViewModel = () => {
     resetStates,
     setterForApiData,
   } = useErrorHandlingHook({
-    id: '',
-    password: '',
-    confirmPassword: '',
+    id: signupData.id,
+    password: signupData.password,
+    confirmPassword: signupData.confirmPassword,
   });
   const [loading, setLoading] = useState(false);
 
@@ -64,7 +65,7 @@ const useSignupViewModel = () => {
             throw new Error('User not found');
           }
         }
-        console.log("ASDASDASDA",apiData)
+        console.log('ASDASDASDA', apiData);
         const res = await post(endpoints.account.generateOtp, apiData);
         if (res?.d?.Msg === 'OK') {
           let _valuesToSend = {

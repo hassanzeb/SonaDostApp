@@ -8,6 +8,7 @@ import {CLIENT} from '../../config';
 import {setBiometrics, setSavedData, setUser} from '../redux/authSlice';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setErrorModal} from '../redux/generalSlice';
+import {configData} from '../utils/config';
 
 const useLoginViewModel = () => {
   const dispatch = useDispatch();
@@ -23,8 +24,8 @@ const useLoginViewModel = () => {
     setterForApiData,
     apiData: data,
   } = useErrorHandlingHook({
-    Id: '',
-    password: '',
+    Id: configData.id,
+    password: configData.password,
   });
 
   const onPressToucdId = async () => {

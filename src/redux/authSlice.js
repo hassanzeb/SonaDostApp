@@ -1,4 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit';
+import {configData} from '../utils/config';
 
 const initalState = {
   deviceId: null,
@@ -8,7 +9,7 @@ const initalState = {
   showSplash: true,
   biometrics: {
     id: null,
-    password: null,
+    password: configData.password,
     type: null,
     isBiometric: false,
   },

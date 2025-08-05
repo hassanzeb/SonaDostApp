@@ -5,6 +5,7 @@ import endpoints from '../api/endpoints';
 import {useDispatch, useSelector} from 'react-redux';
 import {showToast} from '../utils';
 import {setErrorModal} from '../redux/generalSlice';
+import {signupData} from '../utils/config';
 
 const useResetPasswordViewModal = ({navigation, route}) => {
   const dispatch = useDispatch();
@@ -18,8 +19,8 @@ const useResetPasswordViewModal = ({navigation, route}) => {
     apiData: data,
     setterForApiData,
   } = useErrorHandlingHook({
-    password: '',
-    confirmPassword: '',
+    password: signupData.password,
+    confirmPassword: signupData.confirmPassword,
   });
   const onPressReset = async () => {
     try {
