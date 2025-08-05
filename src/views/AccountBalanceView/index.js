@@ -38,14 +38,6 @@ const AccountBalanceView = ({
                 <DMSansMedium
                   style={styles.amount}
                   name={`FFC Product Balance (Rs): ${formatCurrency(
-                    returnBalances('ffc'),
-                  )}`}
-                />
-              </View>
-              <View style={styles.footer}>
-                <DMSansMedium
-                  style={styles.amount}
-                  name={`FFBL Product Balance (Rs): ${formatCurrency(
                     returnBalances('ffbl'),
                   )}`}
                 />

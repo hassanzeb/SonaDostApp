@@ -126,12 +126,6 @@ const DrawerStack = () => {
       icon: icons.dealerName,
     },
     {
-      id: 3,
-      name: 'Dealer Account Balance',
-      to: 'AccountBalance',
-      icon: drawerIcons.drawerAccountBalance,
-    },
-    {
       id: 4,
       name: 'Pending Orders',
       mainParent: 'Tabs',
