@@ -16,39 +16,45 @@ const HomeView = ({
 }) => {
   return (
     <View style={styles.container}>
-      <View style={[styles.simpleRow, styles.justifyFlexEnd]}>
+      <View style={[styles.simpleRow]}>
         <IconButton
+          isNew
           onPress={() => onPressIconButton('CreateSaleOrder')}
           icon={icons.newOrder}
           buttonNameStyle={styles.buttonNameStyle}
           buttonName={'Create Order\nRequest'}
           containerStyle={styles.buttonContainer}
+          iconStyle={styles.iconStyle}
         />
         <IconButton
+          isNew
           onPress={() => onPressIconButton('SalesOrderRequest')}
           icon={icons.requestManagement}
           buttonNameStyle={styles.buttonNameStyle}
           buttonName={'Request\nManagement'}
+          Description
           containerStyle={styles.buttonContainer}
+          iconStyle={styles.iconStyle}
         />
         <IconButton
+          isNew
           onPress={() => onPressIconButton('TopUpRequest')}
           icon={icons.topupReqIcon}
           buttonNameStyle={styles.buttonNameStyle}
           buttonName={'Top-up\nRequest'}
           containerStyle={styles.buttonContainer}
+          iconStyle={styles.iconStyle}
         />
       </View>
-      <View
-        activeOpacity={0.8}
-        onPress={onPressCardMenu}
-        style={[styles.simpleRow, styles.topSpace]}>
+      <View activeOpacity={0.8} style={[styles.simpleRow, styles.topSpace]}>
         {ccdMenu?.map((cardItem, index) => (
           <LinearGradient
             key={index}
             style={styles.cardContainer}
             colors={cardItem?.colors}>
-            <TouchableOpacity activeOpacity={0.8} onPress={onPressCardMenu}>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => onPressCardMenu(cardItem)}>
               <View style={[styles.simpleRow]}>
                 <Image style={styles.cardIcon} source={cardItem?.icon} />
                 <DMSansBold style={styles.cardName} name={cardItem?.name} />

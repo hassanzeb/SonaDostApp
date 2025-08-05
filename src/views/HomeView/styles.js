@@ -147,13 +147,20 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   buttonContainer: {
-    paddingLeft: vw * 1.2,
-    justifyContent: 'flex-start',
-    backgroundColor: 'transparent',
-    width: '30%',
+    width: '31%',
+    marginLeft: '2%',
+    borderRadius: vw * 2,
+    justifyContent: 'center',
     height: vh * 5.5,
-    borderWidth: 1,
-    borderColor: COLORS.black + '22',
+    backgroundColor: COLORS.white,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+    elevation: 3,
   },
   justifyFlexEnd: {
     width: '100%',
@@ -161,6 +168,7 @@ const styles = StyleSheet.create({
   },
   buttonNameStyle: {
     fontSize: vw * 2.5,
+    marginLeft: vw * 1.5,
     color: COLORS.black,
   },
 });

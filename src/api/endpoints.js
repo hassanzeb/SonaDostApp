@@ -34,7 +34,7 @@ const endpoints = {
   account: {
     signup: 'ZIX_APP_AUTHENTICATE_SRV/SIGNUPSet',
     login: 'ZIX_APP_AUTHENTICATE_SRV/LoginSet',
-    balance: 'ZSDADBALANCE_SRV/ZSDADBalance',
+    balance: 'ZIX_FI_BALANCE_SRV/GETSUMMARYSet',
     balances: 'ZIX_FI_BALANCE_SRV/GETBALANCESet',
     issuingStore: 'ZWHCAPN_SRV/ZWhCap',
     verifyDealer: 'ZSDADEALVERIF_SRV/ZSDADealVerif',
@@ -87,6 +87,7 @@ const endpoints = {
   },
   authority: {
     getRequests: 'ZIX_AUTHORITY_SRV/AUTHORITYSet',
+    getPdf: 'ZIX_AUTHORITYLTR_PRINT_SRV/GetPrintSet',
     createAuthorityLetter: 'ZIX_AUTHORITY_SRV/AUTHORITYSet',
   },
 };

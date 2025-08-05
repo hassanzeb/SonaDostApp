@@ -2,8 +2,8 @@ import React from 'react';
 import AccountBalanceView from '../../views/AccountBalanceView';
 import useAccountBalacnceViewModel from '../../viewmodels/useAccountBalacnceViewModel';
 
-const AccountBalance = () => {
-  const {states, functions} = useAccountBalacnceViewModel();
+const AccountBalance = ({route}) => {
+  const {states, functions} = useAccountBalacnceViewModel({route});
   const {headers, data, loading, dealerName, dealerCode} = states;
   const {returnBalances} = functions;
   return (

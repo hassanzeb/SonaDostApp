@@ -7,6 +7,7 @@ import {
   DMSansBold,
   InputField,
   Loading,
+  LottieLoader,
   NoData,
   NotoNastaliqSemiBold,
 } from '../../components';
@@ -18,11 +19,11 @@ const AuthorityLettersView = ({
   getF1Details,
   toggleAccordion,
   loading,
-  onPressView,
-  onPressDownload,
   setSearch,
   search,
   filterData,
+  onPressViewAndDownload,
+  pdfLoading,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -37,8 +38,10 @@ const AuthorityLettersView = ({
         read={item?.read}
         onToggle={() => toggleAccordion(index)}
         issuedDate={item?.issuedDate}
-        onPressView={onPressView}
-        onPressDownload={onPressDownload}
+        onPressView={() => onPressViewAndDownload(item?.AuthorityId, 'view')}
+        onPressDownload={() =>
+          onPressViewAndDownload(item?.AuthorityId, 'download')
+        }
         showDownloadAndViewIcons={
           item?.CancellationFlag === 'X' ? false : item?.BillDoc ? true : false
         }
@@ -82,6 +85,7 @@ const AuthorityLettersView = ({
         ListFooterComponent={loading && Loading}
         ListEmptyComponent={!loading && NoData}
       />
+      <LottieLoader show={pdfLoading} />
     </View>
   );
 };

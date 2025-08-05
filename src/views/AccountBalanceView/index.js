@@ -29,34 +29,41 @@ const AccountBalanceView = ({
         />
       </View>
 
-      <TableView loading={loading} data={data} headers={headers} />
-      {!loading && data?.length > 0 && (
-        <>
-          <View style={styles.footer}>
-            <DMSansMedium
-              style={styles.amount}
-              name={`FFC Product Balance (Rs): ${formatCurrency(
-                returnBalances('ffc'),
-              )}`}
-            />
-          </View>
-          <View style={styles.footer}>
-            <DMSansMedium
-              style={styles.amount}
-              name={`FFBL Product Balance (Rs): ${formatCurrency(
-                returnBalances('ffbl'),
-              )}`}
-            />
-          </View>
-          <View style={styles.simpleSpaceBetween}>
-            <DMSansBold style={styles.amountBold} name={'Total (Rs):'} />
-            <DMSansBold
-              style={styles.amountBold}
-              name={formatCurrency(returnBalances())}
-            />
-          </View>
-        </>
-      )}
+      <TableView
+        ListFooterComponent={
+          !loading &&
+          data?.length > 0 && (
+            <>
+              <View style={styles.footer}>
+                <DMSansMedium
+                  style={styles.amount}
+                  name={`FFC Product Balance (Rs): ${formatCurrency(
+                    returnBalances('ffc'),
+                  )}`}
+                />
+              </View>
+              <View style={styles.footer}>
+                <DMSansMedium
+                  style={styles.amount}
+                  name={`FFBL Product Balance (Rs): ${formatCurrency(
+                    returnBalances('ffbl'),
+                  )}`}
+                />
+              </View>
+              <View style={styles.simpleSpaceBetween}>
+                <DMSansBold style={styles.amountBold} name={'Total (Rs):'} />
+                <DMSansBold
+                  style={styles.amountBold}
+                  name={formatCurrency(returnBalances())}
+                />
+              </View>
+            </>
+          )
+        }
+        loading={loading}
+        data={data}
+        headers={headers}
+      />
     </View>
   );
 };

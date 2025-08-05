@@ -130,7 +130,7 @@ const useHomeViewModel = ({navigation}) => {
       colors: COLORS.cashCardColorGradient,
     },
     {
-      name: 'Credit ',
+      name: 'Credit',
       icon: icons.creditCard,
       urduText: 'بی جی بیلنس',
       value: balance?.CREDIT ?? '0',
@@ -196,8 +196,8 @@ const useHomeViewModel = ({navigation}) => {
     navigation.navigate(route, {status: params});
   };
 
-  const onPressCardMenu = () => {
-    navigation.navigate('AccountBalance');
+  const onPressCardMenu = item => {
+    navigation.navigate('AccountBalance', {type: item?.name});
   };
   return {
     states: {

@@ -7,10 +7,12 @@ import moment from 'moment';
 import {formatNumber} from '../utils';
 import {CLIENT} from '../../config';
 
-const useAccountBalacnceViewModel = () => {
+const useAccountBalacnceViewModel = ({route}) => {
+  const {type} = route?.params || {};
   const {user} = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState(null);
+
   const getBalanceDetails = async () => {
     let apiData = {
       'sap-client': CLIENT,
@@ -21,13 +23,17 @@ const useAccountBalacnceViewModel = () => {
       setLoading(true);
       const res = await get(endpoints.account.balance, apiData);
       if (res?.d?.results?.length > 0) {
-        let _res = res?.d?.results?.map(item => ({
-          ...item,
-          AMOUNT: item?.AMT ? formatNumber(parseFloat(item?.AMT)) : '--',
-          FIDATE: item?.FIDATE
-            ? moment(item?.FIDATE, 'DDMMYYYY').format('DD-MM-YYYY')
-            : '--',
-        }));
+        let _res = res?.d?.results
+          ?.map(item => ({
+            ...item,
+            AMOUNT: item?.AMT ? formatNumber(parseFloat(item?.AMT)) : '--',
+            FIDATE: item?.FIDATE
+              ? moment(item?.FIDATE, 'YYYY-MM-DD').format('DD-MM-YYYY')
+              : '--',
+          }))
+          .filter(
+            record => record?.RecordType?.toUpperCase() === type?.toUpperCase(),
+          );
         setData(_res);
       }
     } catch (e) {
