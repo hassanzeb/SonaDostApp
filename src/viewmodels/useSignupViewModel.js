@@ -8,7 +8,7 @@ import {showToast} from '../utils';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {setErrorModal} from '../redux/generalSlice';
 import {CLIENT} from '../../config';
-import {signupData} from '../utils/config';
+import {configData} from '../utils/config';
 
 const useSignupViewModel = () => {
   const dispatch = useDispatch();
@@ -22,9 +22,9 @@ const useSignupViewModel = () => {
     resetStates,
     setterForApiData,
   } = useErrorHandlingHook({
-    id: signupData.id,
-    password: signupData.password,
-    confirmPassword: signupData.confirmPassword,
+    id: configData.id,
+    password: configData.password,
+    confirmPassword: configData.confirmPassword,
   });
   const [loading, setLoading] = useState(false);
 
