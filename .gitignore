@@ -37,8 +37,8 @@ local.properties
 # node.js
 #
 node_modules/
-src/utils/config
-config
+src/utils/config.js
+config.js
 npm-debug.log
 yarn-error.log
 
