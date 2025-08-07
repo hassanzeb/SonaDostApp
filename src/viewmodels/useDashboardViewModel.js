@@ -104,12 +104,12 @@ const useDashboardViewModel = () => {
       to: 'PendingOrders',
       showUnit: true,
     },
-    {
-      count: values[1]?.KPIVAL,
-      label: values[1]?.KPIDESC,
-      to: 'AccountBalance',
-      description: 'For Order Creation (PKR)',
-    },
+    // {
+    //   count: values[1]?.KPIVAL,
+    //   label: values[1]?.KPIDESC,
+    //   to: 'AccountBalance',
+    //   description: 'For Order Creation (PKR)',
+    // },
     {
       count: values[2]?.KPIVAL,
       label: values[2]?.KPIDESC,

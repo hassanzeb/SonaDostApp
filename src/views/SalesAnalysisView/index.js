@@ -1,5 +1,5 @@
 import React from 'react';
-import {Image, TouchableOpacity, View} from 'react-native';
+import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
 import DatePicker from '../../components/DatePicker';
 import {icons} from '../../assets';
@@ -28,7 +28,7 @@ const SalesAnalysisView = ({
   callSent,
 }) => {
   return (
-    <View style={styles.container}>
+    <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
       <View style={styles.row}>
         <DatePicker
           value={dates?.fromDateLabel}
@@ -97,7 +97,7 @@ const SalesAnalysisView = ({
       />
 
       <LottieLoader show={loading} />
-    </View>
+    </ScrollView>
   );
 };
 export default SalesAnalysisView;
