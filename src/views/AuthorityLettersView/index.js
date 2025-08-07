@@ -42,9 +42,7 @@ const AuthorityLettersView = ({
         onPressDownload={() =>
           onPressViewAndDownload(item?.AuthorityId, 'download')
         }
-        showDownloadAndViewIcons={
-          item?.CancellationFlag === 'X' ? false : item?.BillDoc ? true : false
-        }
+        showDownloadAndViewIcons={item?.CancellationFlag === 'X' ? false : true}
         isExpanded={item?.isOpen === undefined ? true : item?.isOpen}
       />
     );

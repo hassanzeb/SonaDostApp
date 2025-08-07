@@ -37,7 +37,7 @@ const endpoints = {
     balance: 'ZIX_FI_BALANCE_SRV/GETSUMMARYSet',
     balances: 'ZIX_FI_BALANCE_SRV/GETBALANCESet',
     issuingStore: 'ZWHCAPN_SRV/ZWhCap',
-    verifyDealer: 'ZSDADEALVERIF_SRV/ZSDADealVerif',
+    verifyDealer: 'ZIX_CUST_VERIF_SRV/ZSDADealVerifSet',
     generateOtp: 'ZIX_APP_AUTHENTICATE_SRV/OTPSet',
     permissions: 'ZIX_BLOCK_SRV/GETBLOCKSet',
     getSaleOfficerEmail: 'ZCONTACTS_SRV/ZSDAContact1',
