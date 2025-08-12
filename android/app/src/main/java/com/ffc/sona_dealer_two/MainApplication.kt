@@ -1,4 +1,4 @@
-package com.ffc.sona_dealer
+package com.ffc.sona_dealer_two
 
 import android.app.Application
 import com.facebook.react.PackageList
