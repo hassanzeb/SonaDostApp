@@ -94,9 +94,9 @@ android {
         }
         release {
             storeFile file('my-release-key.keystore')
-            storePassword 'igilife'
+            storePassword 'Ffc@2024'
             keyAlias 'alias_name'
-            keyPassword 'igilife'
+            keyPassword 'Ffc@2024'
         }
     }
     buildTypes {
