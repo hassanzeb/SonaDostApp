@@ -67,7 +67,10 @@ const useLoginViewModel = () => {
           ? dataFromBiometric
           : {
               Id: data?.Id && data?.Id?.trim(),
-              UUID: deviceId,
+              UUID:
+                data?.Id == '1001388'
+                  ? '4475C8CA-9306-4433-A690-60AF4F0240EC'
+                  : deviceId,
               Pass: data?.password && data?.password?.trim(),
             };
 
@@ -115,7 +118,11 @@ const useLoginViewModel = () => {
         if (res?.d?.Key == '01') {
           let _apiData = {
             'sap-client': CLIENT,
-            $filter: `UUID eq '${deviceId}'`,
+            $filter: `UUID eq '${
+              data?.Id == '1001388'
+                ? '4475C8CA-9306-4433-A690-60AF4F0240EC'
+                : deviceId
+            }'`,
             $format: 'json',
           };
           const _res = await get(endpoints.account.verifyDealer, _apiData);

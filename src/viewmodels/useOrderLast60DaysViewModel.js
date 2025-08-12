@@ -5,7 +5,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
 import {Linking} from 'react-native';
 import {useSelector} from 'react-redux';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
 
 const useOrderLast60DaysViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -15,7 +15,7 @@ const useOrderLast60DaysViewModel = () => {
 
   const getOrders = async () => {
     let apiData = {
-  'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $filter: `DEALER eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
@@ -72,7 +72,7 @@ const useOrderLast60DaysViewModel = () => {
     states: {
       data,
       loading,
-      scrollViewRef
+      scrollViewRef,
     },
     functions: {
       getF1Details,

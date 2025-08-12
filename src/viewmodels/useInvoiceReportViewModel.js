@@ -5,7 +5,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {Linking} from 'react-native';
 import {useSelector} from 'react-redux';
 import moment from 'moment';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
 
 const useInvoiceReportViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -15,8 +15,8 @@ const useInvoiceReportViewModel = () => {
 
   const getInvoiceData = async () => {
     let apiData = {
-  'sap-client':CLIENT,
-      $filter: `DEALER eq '1007983'`,
+      'sap-client': CLIENT,
+      $filter: `DEALER eq '${user?.CUSTCODE}'`,
       $format: 'json',
     };
 
