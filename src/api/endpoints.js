@@ -17,10 +17,10 @@ const endpoints = {
   },
   sales: {
     profile: custCode => `ZDSALE_NSRV/ZDealerSale('${custCode}')`,
-    getSalesOrderRequest: `ZIX_SO_REQ_SRV/GetSORequestLogSet`,
+    getSalesOrderRequest: 'ZIX_SO_REQ_SRV/GetSORequestLogSet',
     previousYear: custCode =>
       `ZSDASALEPREVYRNEW_SRV/ZSDASalePrevYrNew('${custCode}')`,
-    createOrderRequest: `ZIX_SO_REQ_SRV/SalesOrderRequestLogSet`,
+    createOrderRequest: 'ZIX_SO_REQ_SRV/SalesOrderRequestLogSet',
     createOrder: 'ZIX_SO_SRV/SALESORDERSet',
     getPaymentTerms: 'ZIX_PAYMENT_TERMS_SRV/GetPaytermSet',
     checkPlanTransportOption: 'ZIX_PLANT_OC_DEALER_SRV/GETOCSet',
