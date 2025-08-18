@@ -2,7 +2,8 @@ import axios from 'axios';
 import {BASE_URL, PASSWORD, USER_NAME} from '../../config';
 const api = axios.create({
   baseURL: BASE_URL,
-  timeout: 180000,
+  timeout: 60000,
+  // timeout: 180000,
 });
 
 api.interceptors.request.use(
