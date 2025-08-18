@@ -24,6 +24,7 @@ const InputField = ({
   keyboardType = 'default',
   error,
   onEndEditing,
+  autoComplete,
   maxLength,
 }) => {
   const [showPassword, setShowPassword] = useState(true);
@@ -49,6 +50,7 @@ const InputField = ({
             keyboardType={keyboardType}
             onChangeText={onChangeText}
             value={value}
+            autoComplete={autoComplete ?? 'email'}
             maxLength={maxLength}
             onEndEditing={onEndEditing}
           />

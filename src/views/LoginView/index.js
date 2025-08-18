@@ -46,6 +46,7 @@ const LoginView = ({
         placeholder="Enter Password"
         secureTextEntry
         value={data?.password}
+        autoComplete={'password'}
         error={data?.error_password}
         onChangeText={text => setterForApiData('password', text)}
       />
