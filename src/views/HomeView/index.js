@@ -8,8 +8,6 @@ import {icons} from '../../assets';
 const HomeView = ({
   menus,
   onPressMenu,
-  loading,
-  notificationCount,
   ccdMenu,
   onPressIconButton,
   onPressCardMenu,
@@ -89,8 +87,6 @@ const HomeView = ({
                 key={index}
                 isNew={item?.isNew}
                 isNotification={item?.isNotification}
-                notificationCount={notificationCount}
-                notificationLoading={loading}
               />
             );
           })}

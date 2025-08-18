@@ -16,37 +16,11 @@ const useHomeViewModel = ({navigation}) => {
   const dispatch = useDispatch();
   const {user} = useSelector(state => state.auth);
   const {allowNavigation} = useSelector(state => state.general);
-  const [loading, setLoading] = useState(false);
   const [balance, setBalance] = useState({
     CASH: 0,
     CREDIT: 0,
     DCF: 0,
   });
-
-  const [notificationCount, setNotificationCount] = useState(0);
-  const getNotificationDetails = async () => {
-    let apiData = {
-      'sap-client': CLIENT,
-      $filter: `CUSTCODE eq '${user?.CUSTCODE}'`,
-      $format: 'json',
-    };
-    try {
-      setLoading(true);
-      const res = await get(endpoints.notification.getNotif, apiData);
-      if (res?.d?.results?.length > 0) {
-        let totalNotifications = 0;
-        res?.d?.results?.forEach(element => {
-          totalNotifications =
-            totalNotifications + parseFloat(element?.NOTIFCOUNT);
-        });
-        setNotificationCount(totalNotifications);
-      }
-    } catch (e) {
-      console.log('Error', e);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const fetchSalesOfficer = async () => {
     try {
@@ -73,7 +47,6 @@ const useHomeViewModel = ({navigation}) => {
   };
   useFocusEffect(
     useCallback(() => {
-      getNotificationDetails();
       getBalances();
       fetchPermissions(dispatch);
       fetchSalesOfficer();
@@ -202,8 +175,6 @@ const useHomeViewModel = ({navigation}) => {
   return {
     states: {
       menus,
-      loading,
-      notificationCount,
       ccdMenu,
       allowNavigation,
     },
