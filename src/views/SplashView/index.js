@@ -13,6 +13,7 @@ const SplashView = ({navigateToLogin, videoLoading, onLoadVideo}) => {
         onLoadStart={() => {
           onLoadVideo(true);
         }}
+        onError={() => navigateToLogin()}
         controls={false}
         onLoad={() => onLoadVideo(false)}
         resizeMode="cover"

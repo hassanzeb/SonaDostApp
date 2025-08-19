@@ -26,6 +26,7 @@ const InputField = ({
   onEndEditing,
   autoComplete,
   maxLength,
+  textContentType,
 }) => {
   const [showPassword, setShowPassword] = useState(true);
   const Wrapper = secureTextEntry ? TouchableOpacity : View;
@@ -50,6 +51,7 @@ const InputField = ({
             keyboardType={keyboardType}
             onChangeText={onChangeText}
             value={value}
+            textContentType={textContentType ?? 'emailAddress'}
             autoComplete={autoComplete ?? 'email'}
             maxLength={maxLength}
             onEndEditing={onEndEditing}

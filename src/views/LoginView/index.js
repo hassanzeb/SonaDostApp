@@ -39,6 +39,8 @@ const LoginView = ({
         setIcon={icons.idCard}
         value={data?.Id}
         error={data?.error_Id}
+        autoComplete={'username'}
+        textContentType={'username'}
         onChangeText={text => setterForApiData('Id', text)}
       />
       <InputField
@@ -47,6 +49,7 @@ const LoginView = ({
         secureTextEntry
         value={data?.password}
         autoComplete={'password'}
+        textContentType={'password'}
         error={data?.error_password}
         onChangeText={text => setterForApiData('password', text)}
       />

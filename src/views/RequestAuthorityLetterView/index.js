@@ -81,6 +81,8 @@ const RequestAuthorityLetterView = ({
           placeholderTextColor={COLORS.black + '88'}
           placeholder="Enter Name"
           maxLength={50}
+          autoComplete={'name'}
+          textContentType={'name'}
           onChangeText={text => onChange('name', text)}
           style={styles.inputContainer}
         />
@@ -94,6 +96,8 @@ const RequestAuthorityLetterView = ({
           placeholder="Enter Phone Number"
           maxLength={13}
           keyboardType="phone-pad"
+          autoComplete={'tel-national'}
+          textContentType={'telephoneNumber'}
           onChangeText={text => onChange('phone', text)}
           style={styles.inputContainer}
         />
