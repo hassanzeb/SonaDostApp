@@ -9,6 +9,7 @@ import {setErrorModal} from '../redux/generalSlice';
 import {universalSearch} from '../utils';
 import {COLORS} from '../theme/colors';
 import {vh, vw} from '../theme/dimenstion';
+import {InteractionManager} from 'react-native';
 
 const useRequestOrderModel = ({navigation}) => {
   const dispatch = useDispatch();
@@ -291,7 +292,6 @@ const useRequestOrderModel = ({navigation}) => {
           endpoints.sales.checkPlanTransportOption,
           apiData,
         );
-        console.log('REssss', res?.d?.results);
         if (res?.d?.results?.length > 0) {
           if (res?.d?.results[0]?.Key == 'X') {
             plantOptions.push({
@@ -380,10 +380,15 @@ const useRequestOrderModel = ({navigation}) => {
     try {
       setSaleOrderLoading(true);
       const res = await post(endpoints.sales.createOrderRequest, apiData);
+      setSaleOrderLoading(false);
       if (res?.d?.Msg === 'Sales Order Request Created Successfully') {
-        setShowSuccessModal(true);
-        setOrderResponce(res?.d);
-        sendEmail(res?.d);
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            setShowSuccessModal(true);
+            setOrderResponce(res?.d);
+            sendEmail(res?.d);
+          }, 200);
+        });
         return;
       }
       throw new Error(res?.d?.Msg);
