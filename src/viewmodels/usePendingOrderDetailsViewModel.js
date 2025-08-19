@@ -12,7 +12,6 @@ const usePendingOrderDetailsViewModel = ({route}) => {
   const [data, setData] = useState([]);
   const {product} = route?.params || {};
 
-
   const getPendingOrderDetailsAndFilterByName = async () => {
     let apiData = {
       'sap-client': CLIENT,
@@ -39,28 +38,6 @@ const usePendingOrderDetailsViewModel = ({route}) => {
     }, []),
   );
 
-  const [ordersData, setOrdersData] = useState([
-    {
-      id: 1,
-      title: 'Sona Urea (P) 50KG',
-      orderNumber: '3000435742',
-      date: '15-01-2025',
-      quantity: '35.0 MT',
-      deliver: '30',
-      pending: '5',
-      totalPending: '30.0 MT',
-    },
-    {
-      id: 2,
-      title: 'Sona DAP (P) 40KG',
-      orderNumber: '3000435742',
-      date: '15-01-2025',
-      quantity: '30.0 MT',
-      deliver: '0',
-      pending: '30',
-      totalPending: '5.0 MT',
-    },
-  ]);
   const pendingDetails = item => [
     {label: 'Order Number:', value: item?.ORDER_NUMBER ?? '--'},
     {
@@ -81,12 +58,11 @@ const usePendingOrderDetailsViewModel = ({route}) => {
     } else {
       temp[index].isOpen = !temp[index].isOpen;
     }
-    setOrdersData(temp);
+    setData(temp);
   };
 
   return {
     states: {
-      ordersData,
       data,
       loading,
     },
