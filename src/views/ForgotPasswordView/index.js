@@ -29,6 +29,8 @@ const ForgotPasswordView = ({
       <InputField
         inputLabel="Dealer/Sale Officer ID"
         placeholder="Enter your Dealer/Sale Officer ID"
+        autoComplete={'username'}
+        textContentType={'username'}
         setIcon={icons.idCard}
         keyboardType="number-pad"
         error={data?.error_Id}

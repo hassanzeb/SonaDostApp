@@ -31,6 +31,8 @@ const ResetPasswordView = ({
         secureTextEntry
         value={data?.password}
         error={data?.error_password}
+        autoComplete={'password'}
+        textContentType={'password'}
         onChangeText={text => setterForApiData('password', text)}
         onEndEditing={e => validatePassword(e.nativeEvent.text)}
       />
@@ -40,6 +42,8 @@ const ResetPasswordView = ({
         inputLabel="Confirm Password"
         placeholder="Enter your new password"
         secureTextEntry
+        autoComplete={'password'}
+        textContentType={'password'}
         onChangeText={text => setterForApiData('confirmPassword', text)}
       />
       <View style={styles.requirements}>
