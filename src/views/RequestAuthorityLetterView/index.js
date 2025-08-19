@@ -88,12 +88,12 @@ const RequestAuthorityLetterView = ({
         />
         <DMSansSemiBold
           style={styles.labelText}
-          name={'Authorized Person Phone Number'}
+          name={'Authorized Person Mobile Number'}
         />
         <TextInput
           value={details?.phone}
           placeholderTextColor={COLORS.black + '88'}
-          placeholder="Enter Phone Number"
+          placeholder="Enter Mobile Number"
           maxLength={13}
           keyboardType="phone-pad"
           autoComplete={'tel-national'}
@@ -115,7 +115,10 @@ const RequestAuthorityLetterView = ({
           style={styles.inputContainer}
           onChangeText={text => onChange('cnic', text)}
         />
-        <DMSansSemiBold style={styles.labelText} name={'Vehicle Number'} />
+        <DMSansSemiBold
+          style={styles.labelText}
+          name={'Vehicle Number (Optional)'}
+        />
         <TextInput
           value={details?.vehicle}
           placeholderTextColor={COLORS.black + '88'}

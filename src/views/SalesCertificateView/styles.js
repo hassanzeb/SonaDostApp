@@ -47,6 +47,7 @@ const styles = StyleSheet.create({
     width: vw * 6,
     justifyContent: 'flex-end',
     height: vh * 3,
+    marginLeft: vw * 2,
   },
   icon: {
     width: '100%',

@@ -29,7 +29,7 @@ const SuccessModal = ({show = false, handleClose, copyToClipboard, id}) => {
           <DMSansRegular
             style={styles.approvedText}
             name={
-              'Your uplift request has been sent for processing. You will be notified once it is reviewed and approved.'
+              'Your uplift request has been sent for processing. You will be notified once it is reviewed and invoiced.'
             }
           />
           <DMSansBold style={styles.idHeading} name="Authority ID" />

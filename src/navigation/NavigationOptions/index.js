@@ -167,6 +167,17 @@ const urduTitles = {
 };
 
 const returnTitle = props => {
+  if (props?.route?.name === 'AccountBalance') {
+    if (props?.route?.params?.type == 'Cash') {
+      return 'Cash Balance';
+    }
+    if (props?.route?.params?.type == 'Credit') {
+      return 'Credit Balance';
+    }
+    if (props?.route?.params?.type == 'DCF') {
+      return 'DCF Balance';
+    }
+  }
   if (props?.route?.name === 'OrderRequests') {
     if (props?.route?.params?.status === '01') {
       return 'New Requests';
@@ -199,11 +210,24 @@ const returnTitle = props => {
   }
   return englishTitles[props?.route?.name];
 };
+
+const returnUrduTitle = props => {
+  if (props?.route?.name === 'AccountBalance') {
+    if (props?.route?.params?.type == 'Cash') {
+      return 'نقد بیلنس';
+    }
+    if (props?.route?.params?.type == 'Credit') {
+      return 'بی جی بیلنس';
+    }
+    if (props?.route?.params?.type == 'DCF') {
+      return 'ڈی سی ایف بیلنس';
+    }
+  }
+  return urduTitles[props?.route?.name];
+};
 const CustomHeader = props => {
   const {user} = useSelector(state => state.auth);
-
   const dispatch = useDispatch();
-
   const [showConfrimationModal, setShowConfirmationModal] =
     React.useState(false);
 
@@ -303,7 +327,7 @@ const CustomHeader = props => {
         ) : (
           user?.type === 'DEALER' && (
             <NotoNastaliqSemiBold
-              name={urduTitles[props?.route?.name]}
+              name={returnUrduTitle(props)}
               style={[styles.title, {textAlign: 'right'}]}
             />
           )

@@ -75,12 +75,6 @@ const DealerAccountStatementView = ({
             />
           </View>
           <View style={[styles.simpleRow, styles.spacedContainer]}>
-            <TouchableOpacity onPress={onPressDowload} style={styles.simpleRow}>
-              <View style={styles.iconContainer}>
-                <Image style={styles.icon} source={icons.downloadIcon} />
-              </View>
-              <DMSansMedium style={styles.actionText} name={'Download'} />
-            </TouchableOpacity>
             <TouchableOpacity onPress={onPressView} style={styles.simpleRow}>
               <View
                 style={[
@@ -90,6 +84,12 @@ const DealerAccountStatementView = ({
                 <Image style={styles.icon} source={icons.viewIcon} />
               </View>
               <DMSansMedium style={styles.actionText} name={'View'} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={onPressDowload} style={styles.simpleRow}>
+              <View style={[styles.iconContainer]}>
+                <Image style={styles.icon} source={icons.downloadIcon} />
+              </View>
+              <DMSansMedium style={styles.actionText} name={'Download'} />
             </TouchableOpacity>
           </View>
         </View>
