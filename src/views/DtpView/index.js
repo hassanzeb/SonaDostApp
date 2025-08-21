@@ -1,7 +1,12 @@
 import React from 'react';
 import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
-import {DetailsContainer, Loading, NoData} from '../../components';
+import {
+  DetailsContainer,
+  DMSansSemiBold,
+  Loading,
+  NoData,
+} from '../../components';
 import {icons} from '../../assets';
 
 const DtpView = ({
@@ -11,6 +16,7 @@ const DtpView = ({
   loading,
   scrollViewRef,
   scrollToTop,
+  scrollToEnd,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -31,9 +37,20 @@ const DtpView = ({
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={scrollToTop} style={styles.upButton}>
-        <Image source={icons.topArrow} style={styles.upIcon} />
-      </TouchableOpacity>
+      <View style={styles.simpleRow}>
+        <DMSansSemiBold
+          style={styles.totalOrdersCount}
+          name={`Total Count: ${data?.length}`}
+        />
+        <View style={styles.topBottomRow}>
+          <TouchableOpacity onPress={scrollToTop}>
+            <Image source={icons.topArrow} style={styles.upIcon} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={scrollToEnd}>
+            <Image source={icons.bottomArrow} style={styles.upIcon} />
+          </TouchableOpacity>
+        </View>
+      </View>
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}

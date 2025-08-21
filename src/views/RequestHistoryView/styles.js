@@ -34,10 +34,15 @@ const styles = StyleSheet.create({
     height: vh * 6.5,
     alignSelf: 'center',
   },
-  upIcon:{
+  upIcon: {
     width: vw * 5.5,
     height: vh * 3,
-    objectFit: 'contain'
+    objectFit: 'contain',
+  },
+  topBottomRow: {
+    gap: vw * 2,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });
 

@@ -24,15 +24,20 @@ const styles = StyleSheet.create({
     borderRadius: vw * 3,
     marginBottom: vh,
   },
-  row:{
+  row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  upIcon:{
+  upIcon: {
     width: vw * 5.5,
     height: vh * 3,
-    objectFit: 'contain'
+    objectFit: 'contain',
+  },
+  topBottomRow: {
+    gap: vw * 2,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });
 

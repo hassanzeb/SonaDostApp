@@ -269,7 +269,10 @@ const CustomHeader = props => {
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <TouchableOpacity
             onPress={() => {
-              if (props?.route?.name === 'CreateSaleOrder') {
+              if (
+                props?.route?.name === 'CreateSaleOrder' ||
+                props?.route?.name === 'UpdateRequestOrder'
+              ) {
                 setShowConfirmationModal(true);
                 return;
               }
@@ -340,7 +343,7 @@ const CustomHeader = props => {
           props?.navigation?.goBack();
         }}
         message={
-          'Leaving this page will result in the loss of your selected data. Are you sure you want to proceed?'
+          'Leaving this page will result in the loss of your entered data. Are you sure you want to proceed?'
         }
         show={showConfrimationModal}
       />

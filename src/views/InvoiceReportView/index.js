@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, FlatList, TouchableOpacity, Image } from 'react-native';
+import {View, FlatList, TouchableOpacity, Image} from 'react-native';
 import styles from './styles';
 import {
   DetailsContainer,
@@ -9,7 +9,7 @@ import {
   NoData,
   NoteContainer,
 } from '../../components';
-import { icons } from '../../assets';
+import {icons} from '../../assets';
 
 const InvoiceReportView = ({
   data,
@@ -17,9 +17,11 @@ const InvoiceReportView = ({
   toggleAccordion,
   loading,
   onPressViewInvoiceReport,
-  scrollViewRef, scrollToTop
+  scrollViewRef,
+  scrollToTop,
+  scrollToEnd,
 }) => {
-  const renderItem = ({ item, index }) => {
+  const renderItem = ({item, index}) => {
     return (
       <DetailsContainer
         key={item?.ROWID}
@@ -56,9 +58,14 @@ const InvoiceReportView = ({
                 style={styles.totalOrdersCount}
                 name={`Total Orders: ${data?.length}`}
               />
-              <TouchableOpacity onPress={scrollToTop}>
-                <Image source={icons.topArrow} style={styles.upIcon} />
-              </TouchableOpacity>
+              <View style={styles.topBottomRow}>
+                <TouchableOpacity onPress={scrollToTop}>
+                  <Image source={icons.topArrow} style={styles.upIcon} />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={scrollToEnd}>
+                  <Image source={icons.bottomArrow} style={styles.upIcon} />
+                </TouchableOpacity>
+              </View>
             </View>
           </>
         )}

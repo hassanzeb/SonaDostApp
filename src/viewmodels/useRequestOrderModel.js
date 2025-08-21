@@ -393,7 +393,9 @@ const useRequestOrderModel = ({navigation}) => {
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      dispatch(setErrorModal({show: true, message: e?.message}));
+      InteractionManager.runAfterInteractions(() => {
+        dispatch(setErrorModal({show: true, message: e?.message}));
+      });
     } finally {
       setSaleOrderLoading(false);
     }

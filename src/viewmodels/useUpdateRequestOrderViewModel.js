@@ -6,6 +6,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {CLIENT} from '../../config';
 import {cleanNumber} from '../utils';
 import {useDispatch, useSelector} from 'react-redux';
+import {InteractionManager} from 'react-native';
 
 const useUpdateRequestOrderViewModel = ({navigation, route}) => {
   const {user} = useSelector(state => state.auth);
@@ -173,17 +174,25 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
           ? requestData?.ChangedObjects + '-' + changeString
           : changeString;
       }
-      setLoading(true);
+      InteractionManager.runAfterInteractions(() => {
+        setLoading(true);
+      });
       const res = await post(endpoints.sales.createOrderRequest, apiData);
       if (res?.d?.Msg === 'Sales Order Request Updated Successfully') {
-        setMessage(res?.d?.Msg);
-        setShowSuccessModal(true);
-        sendEmail(requestData?.Customer, 'U', requestData?.ReqId);
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            setMessage(res?.d?.Msg);
+            setShowSuccessModal(true);
+            sendEmail(requestData?.Customer, 'U', requestData?.ReqId);
+          }, 200);
+        });
         return;
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      dispatch(setErrorModal({show: true, message: e?.message}));
+      InteractionManager.runAfterInteractions(() => {
+        dispatch(setErrorModal({show: true, message: e?.message}));
+      });
     } finally {
       setLoading(false);
     }

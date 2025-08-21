@@ -118,6 +118,11 @@ const useAuthorityLettersViewModel = ({navigation}) => {
       scrollViewRef.current.scrollToOffset({offset: 0, animated: true});
     }
   };
+  const scrollToEnd = () => {
+    if (scrollViewRef?.current && data?.length > 0) {
+      scrollViewRef?.current?.scrollToEnd({animated: true});
+    }
+  };
 
   const toggleAccordion = (index, isClose) => {
     let temp = [...data];
@@ -210,6 +215,7 @@ const useAuthorityLettersViewModel = ({navigation}) => {
     },
     functions: {
       scrollToTop,
+      scrollToEnd,
       getF1Details,
       toggleAccordion,
       onPressViewAndDownload,

@@ -9,17 +9,17 @@ const AuthorityLetters = ({navigation}) => {
     getF1Details,
     toggleAccordion,
     scrollToTop,
-    onPressView,
     onPressViewAndDownload,
     setSearch,
+    scrollToEnd,
   } = functions;
   return (
     <AuthorityLettersView
       scrollViewRef={scrollViewRef}
       scrollToTop={scrollToTop}
+      scrollToEnd={scrollToEnd}
       getF1Details={getF1Details}
       toggleAccordion={toggleAccordion}
-      onPressView={onPressView}
       onPressViewAndDownload={onPressViewAndDownload}
       setSearch={setSearch}
       data={data}

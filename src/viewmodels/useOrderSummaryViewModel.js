@@ -8,7 +8,7 @@ import {setErrorModal} from '../redux/generalSlice';
 import {COLORS} from '../theme/colors';
 import Clipboard from '@react-native-clipboard/clipboard';
 import moment from 'moment';
-import {LayoutAnimation} from 'react-native';
+import {InteractionManager, LayoutAnimation} from 'react-native';
 
 const useOrderSummaryViewModel = ({navigation, route}) => {
   const {user} = useSelector(state => state.auth);
@@ -154,26 +154,26 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
     },
   ].filter(Boolean);
 
-  const calculateConsumedInCashCase = (_item, index) => {
-    let totalOrderAmount = parseFloat(
-      item?.NewPrice ? item?.NewPrice : item?.Price,
-    );
-    const totalFiAmount = fiData?.reduce((sum, fi) => {
-      const amount = parseFloat(fi?.Amount);
-      return !isNaN(amount) ? sum + amount : sum;
-    }, 0);
-    const totalFiAmountExceptLast = fiData?.slice(0, -1)?.reduce((sum, fi) => {
-      const amount = parseFloat(fi?.Amount);
-      return !isNaN(amount) ? sum + amount : sum;
-    }, 0);
-    if (fiData?.length - 1 !== index) {
-      return formatCurrency(_item?.Amount);
-    }
-    if (totalFiAmount < totalOrderAmount) {
-      return formatCurrency(_item?.Amount);
-    }
-    return formatCurrency(totalOrderAmount - totalFiAmountExceptLast);
-  };
+  // const calculateConsumedInCashCase = (_item, index) => {
+  //   let totalOrderAmount = parseFloat(
+  //     item?.NewPrice ? item?.NewPrice : item?.Price,
+  //   );
+  //   const totalFiAmount = fiData?.reduce((sum, fi) => {
+  //     const amount = parseFloat(fi?.Amount);
+  //     return !isNaN(amount) ? sum + amount : sum;
+  //   }, 0);
+  //   const totalFiAmountExceptLast = fiData?.slice(0, -1)?.reduce((sum, fi) => {
+  //     const amount = parseFloat(fi?.Amount);
+  //     return !isNaN(amount) ? sum + amount : sum;
+  //   }, 0);
+  //   if (fiData?.length - 1 !== index) {
+  //     return formatCurrency(_item?.Amount);
+  //   }
+  //   if (totalFiAmount < totalOrderAmount) {
+  //     return formatCurrency(_item?.Amount);
+  //   }
+  //   return formatCurrency(totalOrderAmount - totalFiAmountExceptLast);
+  // };
 
   const fiDetails = (_item, index) => {
     const details = [
@@ -304,16 +304,26 @@ const useOrderSummaryViewModel = ({navigation, route}) => {
         setOrderNumber(res?.d?.RETURNSet?.results[index]?.SO);
         if (hasCreated) {
           setMessage(res?.d?.RETURNSet?.results[index]?.Msg);
-          setShowSuccessModal(true);
-          sendEmail(res?.d?.RETURNSet?.results[index]?.SO);
+          InteractionManager.runAfterInteractions(() => {
+            setTimeout(() => {
+              setShowSuccessModal(true);
+              sendEmail(res?.d?.RETURNSet?.results[index]?.SO);
+            }, 200);
+          });
           return;
         }
-        setShowMessagesModal(true);
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            setShowMessagesModal(true);
+          }, 200);
+        });
         return;
       }
       throw new Error('Something went wrong!');
     } catch (e) {
-      dispatch(setErrorModal({show: true, message: e?.message}));
+      InteractionManager.runAfterInteractions(() => {
+        dispatch(setErrorModal({show: true, message: e?.message}));
+      });
     } finally {
       setCreateOrderLoading(false);
     }

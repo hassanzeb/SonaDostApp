@@ -9,16 +9,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw * 3,
     paddingVertical: vh,
   },
-  upIcon:{
+  upIcon: {
     width: vw * 5.5,
     height: vh * 3,
-    objectFit: 'contain'
+    objectFit: 'contain',
   },
-  upButton:{
+  upButton: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
     marginBottom: vh,
-  }
+  },
+  topBottomRow: {
+    gap: vw * 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  simpleRow: {
+    flexDirection: 'row',
+    marginVertical: vh,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  totalOrdersCount: {
+    fontSize: vw * 4.5,
+  },
 });
 
 export default styles;

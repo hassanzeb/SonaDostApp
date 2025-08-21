@@ -7,6 +7,7 @@ import {setErrorModal} from '../redux/generalSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import moment from 'moment';
 import {COLORS} from '../theme/colors';
+import {InteractionManager} from 'react-native';
 
 const useRequestForApprovalViewModel = ({route, navigation}) => {
   const {allowNavigation} = useSelector(state => state.general);
@@ -58,17 +59,25 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       if (!data?.Remarks) {
         throw new Error('Please Enter Remarks to Save');
       }
-      setRemarksLoading(true);
+      InteractionManager.runAfterInteractions(() => {
+        setRemarksLoading(true);
+      });
       const res = await post(endpoints.sales.createOrderRequest, apiData);
       if (res?.d?.Msg === 'Sales Order Request Updated Successfully') {
-        setMessage(res?.d?.Msg);
-        setShowModal(true);
-        sendEmail(data?.Customer, 'U', data?.ReqId);
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            setMessage(res?.d?.Msg);
+            setShowModal(true);
+            sendEmail(data?.Customer, 'U', data?.ReqId);
+          }, 200);
+        });
         return;
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      dispatch(setErrorModal({show: true, message: e?.message}));
+      InteractionManager.runAfterInteractions(() => {
+        dispatch(setErrorModal({show: true, message: e?.message}));
+      });
     } finally {
       setRemarksLoading(false);
     }
@@ -175,24 +184,32 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       if (data?.Location === '01') {
         delete apiData.Store;
       }
-      setApproveRejectLoading(true);
+      InteractionManager.runAfterInteractions(() => {
+        setApproveRejectLoading(true);
+      });
       const res = await post(endpoints.sales.createOrderRequest, apiData);
       if (
         res?.d?.Msg === 'Sales Order Request Approved Successfully' ||
         res?.d?.Msg == 'Sales Order Request Rejected Successfully'
       ) {
-        setMessage(res?.d?.Msg);
-        setShowModal(true);
-        sendEmail(
-          data?.Customer,
-          confirmationModal?.status == '02' ? 'A' : 'R',
-          data?.ReqId,
-        );
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            setMessage(res?.d?.Msg);
+            setShowModal(true);
+            sendEmail(
+              data?.Customer,
+              confirmationModal?.status == '02' ? 'A' : 'R',
+              data?.ReqId,
+            );
+          }, 200);
+        });
         return;
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      dispatch(setErrorModal({show: true, message: e?.message}));
+      InteractionManager.runAfterInteractions(() => {
+        dispatch(setErrorModal({show: true, message: e?.message}));
+      });
     } finally {
       setApproveRejectLoading(false);
     }

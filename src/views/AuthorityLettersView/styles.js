@@ -52,6 +52,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  topBottomRow: {
+    gap: vw * 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
 });
 
 export default styles;

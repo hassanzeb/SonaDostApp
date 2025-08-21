@@ -5,7 +5,13 @@ import InvoiceReportView from '../../views/InvoiceReportView';
 const InvoiceReport = () => {
   const {states, functions} = useInvoiceReportViewModel();
   const {data, loading, scrollViewRef} = states;
-  const {getF1Details, toggleAccordion, onPressViewInvoiceReport, scrollToTop} = functions;
+  const {
+    getF1Details,
+    toggleAccordion,
+    onPressViewInvoiceReport,
+    scrollToTop,
+    scrollToEnd,
+  } = functions;
 
   return (
     <InvoiceReportView
@@ -15,9 +21,9 @@ const InvoiceReport = () => {
       toggleAccordion={toggleAccordion}
       onPressViewInvoiceReport={onPressViewInvoiceReport}
       scrollToTop={scrollToTop}
+      scrollToEnd={scrollToEnd}
       scrollViewRef={scrollViewRef}
     />
-    
   );
 };
 

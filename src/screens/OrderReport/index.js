@@ -11,6 +11,7 @@ const OrderReport = () => {
     onPressViewSaleOrderReport,
     onPressViewAndDownload,
     scrollToTop,
+    scrollToEnd,
   } = functions;
   return (
     <OrderReportView
@@ -23,6 +24,7 @@ const OrderReport = () => {
       pdfLoading={pdfLoading}
       scrollToTop={scrollToTop}
       scrollViewRef={scrollViewRef}
+      scrollToEnd={scrollToEnd}
     />
   );
 };

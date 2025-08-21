@@ -22,6 +22,7 @@ const OrderReportView = ({
   onPressViewAndDownload,
   scrollToTop,
   scrollViewRef,
+  scrollToEnd,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -64,9 +65,14 @@ const OrderReportView = ({
                 style={styles.totalOrdersCount}
                 name={`Total Orders: ${data?.length}`}
               />
-              <TouchableOpacity onPress={scrollToTop}>
-                <Image source={icons.topArrow} style={styles.upIcon} />
-              </TouchableOpacity>
+              <View style={styles.topBottomRow}>
+                <TouchableOpacity onPress={scrollToTop}>
+                  <Image source={icons.topArrow} style={styles.upIcon} />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={scrollToEnd}>
+                  <Image source={icons.bottomArrow} style={styles.upIcon} />
+                </TouchableOpacity>
+              </View>
             </View>
           </>
         )}

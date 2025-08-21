@@ -24,6 +24,7 @@ const AuthorityLettersView = ({
   filterData,
   onPressViewAndDownload,
   pdfLoading,
+  scrollToEnd,
 }) => {
   const renderItem = ({item, index}) => {
     return (
@@ -61,15 +62,19 @@ const AuthorityLettersView = ({
         <View style={styles.row}>
           <View style={styles.simpleRow}>
             <DMSansBold style={styles.title} name={'Authority Letters'} />
-
             <NotoNastaliqSemiBold
               style={styles.urduTitle}
               name={'اختیاری خطوط'}
             />
           </View>
-          <TouchableOpacity onPress={scrollToTop}>
-            <Image source={icons.topArrow} style={styles.upIcon} />
-          </TouchableOpacity>
+          <View style={styles.topBottomRow}>
+            <TouchableOpacity onPress={scrollToTop}>
+              <Image source={icons.topArrow} style={styles.upIcon} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={scrollToEnd}>
+              <Image source={icons.bottomArrow} style={styles.upIcon} />
+            </TouchableOpacity>
+          </View>
         </View>
       )}
 
