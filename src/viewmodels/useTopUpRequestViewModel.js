@@ -7,6 +7,7 @@ import {useCallback, useRef, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {showToast} from '../utils';
+import {InteractionManager} from 'react-native';
 
 const useTopUpRequestViewModel = () => {
   const dispatch = useDispatch();
@@ -68,17 +69,26 @@ const useTopUpRequestViewModel = () => {
         setLoading(true);
         let res = await post(endpoints.topup.createNewTopUp, data);
         if (res?.d?.Msg !== 'Record created Successfully.') {
-          dispatch(setModalState({type: 'topup', show: false}));
+          InteractionManager.runAfterInteractions(() => {
+            dispatch(setModalState({type: 'topup', show: false}));
+          });
           throw new Error(res?.d?.Msg);
         }
+
         setBillId(res?.d?.Reqid);
         dispatch(setModalState({type: 'topup', show: false}));
         resetStates();
-        dispatch(setModalState({type: 'topupsuccessModal', show: true}));
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            dispatch(setModalState({type: 'topupsuccessModal', show: true}));
+          }, 200);
+        });
       }
     } catch (e) {
       resetStates();
-      dispatch(setErrorModal({show: true, message: e?.message}));
+      InteractionManager.runAfterInteractions(() => {
+        dispatch(setErrorModal({show: true, message: e?.message}));
+      });
     } finally {
       setLoading(false);
     }
