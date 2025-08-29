@@ -75,9 +75,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      InteractionManager.runAfterInteractions(() => {
-        dispatch(setErrorModal({show: true, message: e?.message}));
-      });
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setRemarksLoading(false);
     }
@@ -207,9 +205,7 @@ const useRequestForApprovalViewModel = ({route, navigation}) => {
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      InteractionManager.runAfterInteractions(() => {
-        dispatch(setErrorModal({show: true, message: e?.message}));
-      });
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setApproveRejectLoading(false);
     }

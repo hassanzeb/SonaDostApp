@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect, useRef} from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {BackHandler, StatusBar} from 'react-native';
@@ -18,9 +19,10 @@ const App = () => {
   //     RNPreventScreenshot.disableSecureView();
   //   };
   // }, []);
-
   const getActiveState = state => {
-    if (!state) return null;
+    if (!state) {
+      return null;
+    }
     const route = state.routes[state.index];
     if (route.state) {
       return getActiveState(route.state);
@@ -28,7 +30,7 @@ const App = () => {
     return state;
   };
 
-  useEffect(() => {
+  const setupBackHandler = () => {
     const onBackPress = () => {
       const rootState = navigationRef.current?.getRootState();
       const activeState = getActiveState(rootState);
@@ -41,13 +43,44 @@ const App = () => {
     };
 
     const sub = BackHandler.addEventListener('hardwareBackPress', onBackPress);
-    return () => sub.remove();
+
+    const unsubscribe = navigationRef.current?.addListener(
+      'beforeRemove',
+      e => {
+        const rootState = navigationRef.current?.getRootState();
+        const activeState = getActiveState(rootState);
+        const stackRoutes = activeState?.routes;
+
+        const handled = handleBackPressGlobal(
+          navigationRef.current,
+          stackRoutes,
+        );
+        if (handled) {
+          e.preventDefault();
+        }
+      },
+    );
+
+    return () => {
+      sub.remove();
+      unsubscribe?.();
+    };
+  };
+
+  useEffect(() => {
+    if (navigationRef.current) {
+      return setupBackHandler();
+    }
   }, []);
 
   return (
     <Provider store={store}>
       <PersistGate persistor={persistor} loading={null}>
-        <NavigationContainer ref={navigationRef}>
+        <NavigationContainer
+          ref={navigationRef}
+          onReady={() => {
+            setupBackHandler();
+          }}>
           <StatusBar
             translucent
             backgroundColor="transparent"

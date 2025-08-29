@@ -190,9 +190,7 @@ const useUpdateRequestOrderViewModel = ({navigation, route}) => {
       }
       throw new Error(res?.d?.Msg);
     } catch (e) {
-      InteractionManager.runAfterInteractions(() => {
-        dispatch(setErrorModal({show: true, message: e?.message}));
-      });
+      dispatch(setErrorModal({show: true, message: e?.message}));
     } finally {
       setLoading(false);
     }
