@@ -95,6 +95,17 @@ const useSalesCertificateViewModel = () => {
       };
       setCallSent(true);
       const res = await get(endpoints.sales.getAnualSalesCertificate, apiData);
+
+      if (res?.d?.results[0]?.MSG) {
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            dispatch(
+              setErrorModal({show: true, message: res?.d?.results[0]?.MSG}),
+            );
+          }, 100);
+        });
+        return;
+      }
       setFile(res?.d?.results[0]?.Filebase);
     } catch (e) {
       console.log('Err', e);
