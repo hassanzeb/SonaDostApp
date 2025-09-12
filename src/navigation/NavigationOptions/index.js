@@ -331,7 +331,14 @@ const CustomHeader = props => {
           user?.type === 'DEALER' && (
             <NotoNastaliqSemiBold
               name={returnUrduTitle(props)}
-              style={[styles.title, {textAlign: 'right'}]}
+              style={[
+                styles.title,
+                {
+                  textAlign: 'right',
+                  height: vh * 5,
+                  width: '40%',
+                },
+              ]}
             />
           )
         )}

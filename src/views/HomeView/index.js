@@ -57,12 +57,11 @@ const HomeView = ({
                 <Image style={styles.cardIcon} source={cardItem?.icon} />
                 <DMSansBold style={styles.cardName} name={cardItem?.name} />
               </View>
-              <View>
-                <NotoNastaliqBold
-                  style={styles.cardLabel}
-                  name={cardItem?.urduText}
-                />
-              </View>
+
+              <NotoNastaliqBold
+                style={styles.cardLabel}
+                name={cardItem?.urduText}
+              />
 
               <DMSansBold style={styles.balanceAmount} name={'PKR'} />
               <DMSansBold

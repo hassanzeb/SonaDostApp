@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   noDataText: {
+    width: '80%',
     fontSize: vh * 1.7,
   },
 });

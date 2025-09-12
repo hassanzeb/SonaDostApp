@@ -98,6 +98,9 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   menuNameUrdu: {
+    width: '85%',
+    textAlign: 'left',
+    height: vh * 5,
     fontSize: vh * 1.5,
   },
   row: {

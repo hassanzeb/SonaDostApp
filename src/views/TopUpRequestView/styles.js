@@ -48,9 +48,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   urduTitle: {
-    textAlign: 'left',
-    left: vw * 2,
-    fontSize: vw * 4.5,
+    width: '35%',
+    height: vh * 5,
+    textAlign: 'right',
+    fontSize: vw * 3.5,
   },
   simpleRow: {
     flexDirection: 'row',

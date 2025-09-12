@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   cardLabel: {
-    top: 0,
+    height: vh * 5,
     textAlign: 'right',
     color: COLORS.white,
   },
