@@ -1,5 +1,8 @@
 /* eslint-disable react/no-unstable-nested-components */
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import {
+  createBottomTabNavigator,
+  BottomTabBar,
+} from '@react-navigation/bottom-tabs';
 import React from 'react';
 import {StyleSheet, Image} from 'react-native';
 import {icons, tabIcons} from '../../assets';
@@ -12,6 +15,7 @@ import HelpStack from '../HelpStack';
 import HomeStack from '../HomeStack';
 import ProfileStack from '../ProfileStack';
 import DashboardStack from '../DashboardStack';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 const Tab = createBottomTabNavigator();
 
@@ -19,6 +23,11 @@ const Tabs = () => {
   return (
     <Tab.Navigator
       initialRouteName="HomeStack"
+      tabBar={props => (
+        <SafeAreaView edges={['bottom']}>
+          <BottomTabBar {...props} />
+        </SafeAreaView>
+      )}
       screenOptions={{
         tabBarStyle: styles.tabBarStyle,
         headerShown: false,

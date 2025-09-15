@@ -61,7 +61,7 @@ const OTPVerificationView = ({
         <DMSansSemiBold name={'Send code again:'} style={styles.label} />
         <CountDown
           id={String(countdownId)}
-          until={120}
+          until={300}
           style={styles.space}
           digitTxtStyle={styles.digitTextStyle}
           digitStyle={styles.digitStyle}

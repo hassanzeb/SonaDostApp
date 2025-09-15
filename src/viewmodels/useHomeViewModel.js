@@ -140,7 +140,7 @@ const useHomeViewModel = ({navigation}) => {
       to: 'Dtp',
     },
     {
-      engName: 'Order Request Journey',
+      engName: 'SO Request Journey',
       urduNmae: 'آرڈر درخواست کا سفر',
       isNew: true,
       icon: icons.requestManagement,
