@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   },
   menuNameEng: {
     marginTop: vh,
-    fontSize: vh * 1.55,
+    fontSize: vh * 1.45,
     textAlign: 'left',
   },
   menuNameUrdu: {

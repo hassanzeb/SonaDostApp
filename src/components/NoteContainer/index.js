@@ -5,7 +5,7 @@ import {vh, vw} from '../../theme/dimenstion';
 import {icons} from '../../assets';
 import NotoNastaliqSemiBold from '../NotoNastaliqSemiBold';
 
-const NoteContainer = ({note, onPressCall}) => {
+const NoteContainer = ({note, onPressCall, textStyle}) => {
   return (
     <View style={styles.noteView}>
       {onPressCall && (
@@ -13,7 +13,7 @@ const NoteContainer = ({note, onPressCall}) => {
           <Image style={styles.callIcon} source={icons.call} />
         </TouchableOpacity>
       )}
-      <NotoNastaliqSemiBold style={styles.urduText} name={note} />
+      <NotoNastaliqSemiBold style={[styles.urduText, textStyle]} name={note} />
       <Image style={styles.noteIcon} source={icons.note} />
     </View>
   );
@@ -36,8 +36,9 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   urduText: {
-    maxWidth: '85%',
-    textAlign: 'center',
+    height: vh * 5,
+    width: '90%',
+    textAlign: 'right',
     marginRight: vw,
     fontSize: vh * 1.4,
   },

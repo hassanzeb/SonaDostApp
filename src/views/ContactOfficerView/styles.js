@@ -15,6 +15,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw * 1.5,
     paddingVertical: vh * 3,
   },
+  textStyle: {
+    height: vh * 7.5,
+  },
 });
 
 export default styles;

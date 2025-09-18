@@ -4,7 +4,7 @@ import {useSelector} from 'react-redux';
 import {useFocusEffect} from '@react-navigation/native';
 import {get} from '../api';
 import moment from 'moment';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
 
 const useSalesCurrenMonthViewModel = () => {
   const {user} = useSelector(state => state.auth);
@@ -12,7 +12,7 @@ const useSalesCurrenMonthViewModel = () => {
   const [data, setData] = useState([]);
 
   const header = [
-    {name: 'Products', key: 'name'},
+    {name: 'Products', key: 'displayName'},
     {name: `${moment().format('MMMM')} Sales`, key: 'monthSales'},
   ];
 
@@ -21,6 +21,21 @@ const useSalesCurrenMonthViewModel = () => {
       getCurrentMonthSales();
     }, []),
   );
+
+  const nameMap = {
+    SONAP: 'Sona Urea (P)',
+    SONAG: 'Sona Urea (G)',
+    SONADAP: 'Sona DAP',
+    FFCDAP: 'FFC DAP',
+    SOP: 'FFC SOP',
+    MOP: 'FFC MOP',
+    ZINC: 'Sona Zinc',
+    BORON: 'Sona Boron',
+  };
+
+  const getDisplayName = name => {
+    return nameMap[name] || name;
+  };
 
   const transformData = statsObj => {
     const transformedArray = [];
@@ -32,7 +47,12 @@ const useSalesCurrenMonthViewModel = () => {
           const type = match[2] === 'MSALE' ? 'monthSales' : 'yearSales';
           let item = transformedArray.find(_item => _item.name === name);
           if (!item) {
-            item = {name, monthSales: '0.000', yearSales: '0.000'};
+            item = {
+              displayName: getDisplayName(name),
+              name,
+              monthSales: '0.000',
+              yearSales: '0.000',
+            };
             transformedArray.push(item);
           }
           item[type] = statsObj[key];
@@ -54,7 +74,7 @@ const useSalesCurrenMonthViewModel = () => {
 
   const getCurrentMonthSales = async () => {
     let apiData = {
-  'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $format: 'json',
     };
     try {

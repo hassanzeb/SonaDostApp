@@ -4,7 +4,7 @@ import endpoints from '../api/endpoints';
 import {useFocusEffect} from '@react-navigation/native';
 import {useSelector} from 'react-redux';
 import moment from 'moment';
-import { CLIENT } from '../../config';
+import {CLIENT} from '../../config';
 
 const useSalesProfileViewModel = () => {
   const [loading, setLoading] = useState(false);
@@ -12,10 +12,25 @@ const useSalesProfileViewModel = () => {
   const [data, setData] = useState([]);
 
   const header = [
-    {name: 'Products', key: 'name'},
+    {name: 'Products', key: 'displayName'},
     {name: `${moment().format('MMM')} Sales`, key: 'monthSales'},
     {name: `Year ${moment().format('YYYY')}`, key: 'yearSales'},
   ];
+
+  const nameMap = {
+    SONAP: 'Sona Urea (P)',
+    SONAG: 'Sona Urea (G)',
+    SONADAP: 'Sona DAP',
+    FFCDAP: 'FFC DAP',
+    SOP: 'FFC SOP',
+    MOP: 'FFC MOP',
+    ZINC: 'Sona Zinc',
+    BORON: 'Sona Boron',
+  };
+
+  const getDisplayName = name => {
+    return nameMap[name] || name;
+  };
 
   const transformData = data => {
     const transformedArray = [];
@@ -25,9 +40,15 @@ const useSalesProfileViewModel = () => {
         if (match) {
           const name = match[1];
           const type = match[2] === 'MSALE' ? 'monthSales' : 'yearSales';
+
           let item = transformedArray.find(item => item.name === name);
           if (!item) {
-            item = {name, monthSales: '0.00', yearSales: '0.00'};
+            item = {
+              displayName: getDisplayName(name),
+              name,
+              monthSales: '0.00',
+              yearSales: '0.00',
+            };
             transformedArray.push(item);
           }
           item[type] = parseFloat(data[key]);
@@ -35,12 +56,14 @@ const useSalesProfileViewModel = () => {
       }
     });
 
+    console.log(transformedArray);
+
     return transformedArray;
   };
 
   const getSalesProfile = async () => {
     let apiData = {
-  'sap-client':CLIENT,
+      'sap-client': CLIENT,
       $format: 'json',
     };
     try {

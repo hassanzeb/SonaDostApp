@@ -18,6 +18,7 @@ const ContactOfficerView = ({data, onPressItem, loading}) => {
   return (
     <View style={styles.noteContainer}>
       <NoteContainer
+        textStyle={styles.textStyle}
         note={
           'کال کرنے کے لیے کال آئیکن پر ٹیپ کریں، پیغام بھیجنے کے لیے میسج آئیکن پر ٹیپ کریں، یا ای میل بھیجنے کے لیے ای میل آئیکن پر ٹیپ کریں۔'
         }

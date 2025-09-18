@@ -4,7 +4,7 @@ import {
   BottomTabBar,
 } from '@react-navigation/bottom-tabs';
 import React from 'react';
-import {StyleSheet, Image} from 'react-native';
+import {StyleSheet, Image, Platform} from 'react-native';
 import {icons, tabIcons} from '../../assets';
 import {COLORS} from '../../theme/colors';
 import {fonts} from '../../assets/fonts';
@@ -24,7 +24,7 @@ const Tabs = () => {
     <Tab.Navigator
       initialRouteName="HomeStack"
       tabBar={props => (
-        <SafeAreaView edges={['bottom']}>
+        <SafeAreaView edges={[Platform.OS === 'android' && 'bottom']}>
           <BottomTabBar {...props} />
         </SafeAreaView>
       )}

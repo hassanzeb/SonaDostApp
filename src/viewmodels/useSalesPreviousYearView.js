@@ -12,10 +12,25 @@ const useSalesPreviousYearView = () => {
   const [data, setData] = useState([]);
 
   const header = [
-    {name: 'Products', key: 'name'},
+    {name: 'Products', key: 'displayName'},
     {name: 'Year to date', key: 'ytd'},
     {name: `Year ${moment().year() - 1}`, key: 'yearSales'},
   ];
+
+  const nameMap = {
+    SONAP: 'Sona Urea (P)',
+    SONAG: 'Sona Urea (G)',
+    SONADAP: 'Sona DAP',
+    FFCDAP: 'FFC DAP',
+    SOP: 'FFC SOP',
+    MOP: 'FFC MOP',
+    ZINC: 'Sona Zinc',
+    BORON: 'Sona Boron',
+  };
+
+  const getDisplayName = name => {
+    return nameMap[name] || name;
+  };
 
   const transformData = data => {
     const transformedArray = [];
@@ -28,7 +43,12 @@ const useSalesPreviousYearView = () => {
 
           let item = transformedArray.find(item => item.name === name);
           if (!item) {
-            item = {name, yearSales: '0.00', ytd: '0.00'};
+            item = {
+              displayName: getDisplayName(name),
+              name,
+              yearSales: '0.00',
+              ytd: '0.00',
+            };
             transformedArray.push(item);
           }
           item[type] = parseFloat(data[key]) || 0;

@@ -70,4 +70,5 @@ export const COLORS = {
   darkGreen: '#23A26D',
   approvedGradient: ['#28BC7E', '#018950'],
   closeButton: '#A9A9A9',
+  overLayBlackColor: 'rgba(0,0,0,0.55)',
 };

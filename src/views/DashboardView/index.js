@@ -11,9 +11,7 @@ const DashboardView = ({data, onPressMenu, loading}) => {
         <Loading />
       ) : (
         <>
-        <NoteContainer
-        note={'تفصیل دیکھنے کیلئے کسی عنوان پر ٹیپ کریں'}
-      />
+          <NoteContainer note={'تفصیل دیکھنے کیلئے کسی عنوان پر ٹیپ کریں'} />
           <View style={styles.cardContainer}>
             {data?.map((item, index) => (
               <SingleDashboardCard
