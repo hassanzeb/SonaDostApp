@@ -65,9 +65,8 @@ const useSignupViewModel = () => {
             throw new Error('User not found');
           }
         }
-        console.log('ASDASDASDA', apiData);
         const res = await post(endpoints.account.generateOtp, apiData);
-        if (res?.d?.Msg === 'OK') {
+        if (res?.d?.Msg?.includes('OK')) {
           let _valuesToSend = {
             ID: data?.id,
             Role: selectedRole === 'dealer' ? 'DEALER' : 'SALES_OFFICER',

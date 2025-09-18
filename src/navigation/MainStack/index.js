@@ -7,7 +7,6 @@ import DeviceInfo from 'react-native-device-info';
 import {useEffect} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {setDeviceName, setDevieId} from '../../redux/authSlice';
-import RNBootSplash from 'react-native-bootsplash';
 import {post} from '../../api';
 import endpoints from '../../api/endpoints';
 import {resetGeneralSlice} from '../../redux/generalSlice';
@@ -21,10 +20,10 @@ const MainStack = () => {
     try {
       const uniqueId = await DeviceInfo.getUniqueId();
       const deviceName = await DeviceInfo.getDeviceName();
-      dispatch(setDevieId(uniqueId));
+      // dispatch(setDevieId(uniqueId));
       dispatch(setDeviceName(deviceName));
       // dispatch(setDevieId('042260e951b7ba0d'));
-      // dispatch(setDevieId('cbb8b5e81aac9d5e'));
+      dispatch(setDevieId('cbb8b5e81aac9d5e'));
       // dispatch(setDevieId('6B07C47D-38B8-4A31-8873-3C8784DBDA12'));
     } catch (error) {
       console.log('Error while generating device id', error);
@@ -32,7 +31,6 @@ const MainStack = () => {
   };
 
   useEffect(() => {
-    RNBootSplash.hide({fade: true});
     dispatch(resetGeneralSlice());
     if (savedDate?.role === 'SALES') {
       post(endpoints.account.logout, {ID: savedDate?.id}).finally(() => {});

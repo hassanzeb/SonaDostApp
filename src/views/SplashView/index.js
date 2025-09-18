@@ -1,21 +1,15 @@
 import React from 'react';
-import {StyleSheet, View, Image} from 'react-native';
+import {StyleSheet, View} from 'react-native';
 import Video from 'react-native-video';
-import {images} from '../../assets';
 
-const SplashView = ({navigateToLogin, videoLoading, onLoadVideo}) => {
+const SplashView = ({navigateToLogin}) => {
   return (
     <View style={styles.container}>
-      {videoLoading && <Image source={images.splash} style={styles.splash} />}
       <Video
         source={require('../../assets/gif/splash.mp4')}
         style={styles.video}
-        onLoadStart={() => {
-          onLoadVideo(true);
-        }}
         onError={() => navigateToLogin()}
         controls={false}
-        onLoad={() => onLoadVideo(false)}
         resizeMode="cover"
         repeat={false}
         paused={false}
