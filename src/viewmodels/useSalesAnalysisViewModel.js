@@ -144,7 +144,10 @@ const useSalesAnalysisViewModel = () => {
         }
       }
     }
-
+    if (data?.length > 0) {
+      setData([]);
+      setCallSent(false);
+    }
     setDates(prev => ({
       ...prev,
       [`${key}Label`]: formattedLabel,

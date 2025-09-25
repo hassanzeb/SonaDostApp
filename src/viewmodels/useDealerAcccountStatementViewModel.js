@@ -87,6 +87,10 @@ const useDealerAcccountStatementViewModel = () => {
         }
       }
     }
+    if (file) {
+      setFile(null);
+      setCallSent(false);
+    }
     setDates(prev => ({
       ...prev,
       [`${key}Label`]: formattedLabel,
