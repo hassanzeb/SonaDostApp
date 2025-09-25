@@ -40,7 +40,7 @@ const useForgotPasswordViewModel = () => {
         }
         console.log('apiData', apiData);
         const res = await post(endpoints.account.generateOtp, apiData);
-        if (res?.d?.Msg !== 'OK') {
+        if (!res?.d?.Msg?.includes('OK')) {
           throw new Error(res?.d?.Msg);
         }
         navigation.replace('OtpVerification', {data: apiData, type: 'reset'});

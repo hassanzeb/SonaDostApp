@@ -37,7 +37,7 @@ const useOTPVerifcationViewModal = ({route}) => {
         apiData.Email = _res?.d?.EMAIL;
       }
       const res = await post(endpoints.account.generateOtp, apiData);
-      if (res?.d?.Msg !== 'OK') {
+      if (!res?.d?.Msg?.includes('OK')) {
         throw new Error(res?.d?.Msg);
       }
       showToast({type: 'success', message: 'Otp resent'});
@@ -69,7 +69,7 @@ const useOTPVerifcationViewModal = ({route}) => {
       }
       setLoading(true);
       const res = await post(endpoints.account.generateOtp, apiData);
-      if (res?.d?.Msg == 'OK') {
+      if (res?.d?.Msg?.includes('OK')) {
         if (type === 'reset') {
           navigation.replace('ResetPassword', {data});
           return;
