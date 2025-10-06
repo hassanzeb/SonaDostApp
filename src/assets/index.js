@@ -156,6 +156,7 @@ export const icons = {
   submitted: require('./icons/submitted.png'),
   bottomArrow: require('./icons/bottomArrow.png'),
   new: require('./icons/new.png'),
+  rootedIcon: require('./icons/rootedIcon.png'),
 };
 
 export const tabIcons = {

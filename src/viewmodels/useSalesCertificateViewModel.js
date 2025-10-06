@@ -99,7 +99,7 @@ const useSalesCertificateViewModel = () => {
       setCallSent(true);
       const res = await get(endpoints.sales.getAnualSalesCertificate, apiData);
 
-      if (res?.d?.results[0]?.MSG) {
+      if (res?.d?.results[0]?.MSG?.toUpperCase() !== 'OK') {
         InteractionManager.runAfterInteractions(() => {
           setTimeout(() => {
             dispatch(
