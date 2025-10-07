@@ -74,7 +74,7 @@ const ForgotPasswordView = ({
           <NotoNastaliqSemiBold style={styles.textButton} name="لاگ ان کریں۔" />
         </TouchableOpacity>
         <NotoNastaliqSemiBold
-          style={styles.text}
+          style={[styles.text, {width: '45%'}]}
           name="کیا آپ کو پاس ورڈ یاد ہے؟"
         />
       </View>

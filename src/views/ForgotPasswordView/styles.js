@@ -13,10 +13,9 @@ const styles = StyleSheet.create({
   textContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
     width: '100%',
   },
-  text: {fontSize: vw * 4},
+  text: {fontSize: vw * 4, textAlign: 'right'},
   textButton: {fontSize: vw * 4, color: COLORS.orange},
   bottomSpace: {
     marginBottom: vh * 3,
