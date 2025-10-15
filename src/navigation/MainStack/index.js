@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React from 'react';
+import React, {useState} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 import AuthStack from '../AuthStack';
 import DrawerStack from '../DrawerStack';
@@ -10,11 +10,50 @@ import {setDeviceName, setDevieId} from '../../redux/authSlice';
 import {post} from '../../api';
 import endpoints from '../../api/endpoints';
 import {resetGeneralSlice} from '../../redux/generalSlice';
+import SpInAppUpdates, {IAUUpdateKind} from 'sp-react-native-in-app-updates';
+import {Linking, Platform} from 'react-native';
+import {UpdateVersionModal} from '../../components';
 
 const MainStack = () => {
   const {user, savedDate} = useSelector(state => state.auth);
   const Stack = createStackNavigator();
   const dispatch = useDispatch();
+  const [showUpdateModal, setShowUpdateModal] = useState(false);
+
+  const settleForUpdates = async () => {
+    const inAppUpdates = new SpInAppUpdates(false);
+    try {
+      let result = await inAppUpdates.checkNeedsUpdate();
+      if (result.shouldUpdate) {
+        let updateOptions = {};
+        if (Platform.OS === 'android') {
+          updateOptions = {
+            updateType: IAUUpdateKind.IMMEDIATE,
+          };
+          inAppUpdates.startUpdate(updateOptions);
+        } else {
+          setShowUpdateModal(true);
+        }
+      }
+    } catch (e) {
+      console.log('Error from app update', e);
+    }
+  };
+
+  const openAppStore = async () => {
+    setShowUpdateModal(false);
+    const url = 'itms-apps://apps.apple.com/app/id6745168255';
+    try {
+      const supported = await Linking.canOpenURL(url);
+      if (supported) {
+        await Linking.openURL(url);
+      } else {
+        await Linking.openURL('https://apps.apple.com/app/id6745168255');
+      }
+    } catch (err) {
+      console.error('Error opening App Store:', err);
+    }
+  };
 
   const fetchAndStoreDevieInfo = async () => {
     try {
@@ -30,6 +69,7 @@ const MainStack = () => {
   };
 
   useEffect(() => {
+    settleForUpdates();
     dispatch(resetGeneralSlice());
     if (savedDate?.role === 'SALES') {
       post(endpoints.account.logout, {ID: savedDate?.id}).finally(() => {});
@@ -47,6 +87,14 @@ const MainStack = () => {
           <Stack.Screen name={'DrawerStack'} component={DrawerStack} />
         )}
       </Stack.Navigator>
+
+      <UpdateVersionModal
+        onPressUpdate={() => {
+          openAppStore();
+        }}
+        onPressClose={() => setShowUpdateModal(false)}
+        visible={showUpdateModal}
+      />
     </>
   );
 };

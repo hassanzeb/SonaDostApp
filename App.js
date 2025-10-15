@@ -41,7 +41,7 @@ const App = () => {
       const isEmulator = await DeviceInfo.isEmulator();
       setLoading(false);
       if (jailBroken || isEmulator) {
-        setBlocked(true);
+        setBlocked(false);
       }
     } catch (e) {
       setLoading(false);

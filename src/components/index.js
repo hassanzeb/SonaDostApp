@@ -28,3 +28,4 @@ export {default as SuccessModal} from './SuccessModal';
 export {default as ConfimrationModal} from './ConfimrationModal';
 export {default as ValuePicker} from './ValuePicker';
 export {default as LottieLoader} from './LottieLoader';
+export {default as UpdateVersionModal} from './UpdateVersionModal';
