@@ -58,6 +58,14 @@ const App = () => {
     return state;
   };
 
+  const getActiveRoute = state => {
+    if (!state || !state.routes || state.routes.length === 0) return null;
+    const route = state.routes[state.index ?? 0];
+    if (route.state) {
+      return getActiveRoute(route.state);
+    }
+    return route;
+  };
   const setupBackHandler = () => {
     const onBackPress = () => {
       const rootState = navigationRef.current?.getRootState();
@@ -65,7 +73,11 @@ const App = () => {
       const stackRoutes = activeState?.routes;
 
       if (stackRoutes?.length > 0) {
-        return handleBackPressGlobal(navigationRef.current, stackRoutes);
+        return handleBackPressGlobal(
+          navigationRef.current,
+          stackRoutes,
+          getActiveRoute(rootState),
+        );
       }
       return false;
     };

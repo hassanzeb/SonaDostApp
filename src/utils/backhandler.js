@@ -1,12 +1,15 @@
 import {CommonActions} from '@react-navigation/native';
 import {BackHandler} from 'react-native';
 
-export const handleBackPressGlobal = (navigation, stackRoutes) => {
+export const handleBackPressGlobal = (
+  navigation,
+  stackRoutes,
+  currentActive,
+) => {
   if (!stackRoutes || stackRoutes.length === 0) {
     return false;
   }
-  const currentRoute = stackRoutes[stackRoutes.length - 1];
-  if (currentRoute?.name === 'Disclaimer') {
+  if (currentActive?.name === 'Disclaimer') {
     BackHandler.exitApp();
     return true;
   }
