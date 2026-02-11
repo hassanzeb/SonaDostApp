@@ -1,9 +1,9 @@
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
 import {useDispatch, useSelector} from 'react-redux';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
 import {showToast} from '../utils';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {setErrorModal} from '../redux/generalSlice';
@@ -16,6 +16,9 @@ const useSignupViewModel = () => {
   const [validPassword, setValidPassword] = useState(false);
   const {deviceId, deviceName} = useSelector(state => state.auth);
   const [selectedRole, setSelectedRole] = useState('dealer');
+  const [dealerVerifyLoading, setDealerVerifyLoading] = useState(false);
+  const [isDealerExistOnThisDevice, setIsDealerExistOnThisDevice] =
+    useState(false);
   const {
     checkForError,
     apiData: data,
@@ -32,6 +35,37 @@ const useSignupViewModel = () => {
     setSelectedRole(role);
     resetStates();
   };
+
+  const checkIfUUIDExist = async () => {
+    let _apiData = {
+      'sap-client': CLIENT,
+      $filter: `UUID eq '${deviceId}'`,
+      $format: 'json',
+    };
+    console.log(_apiData);
+    setDealerVerifyLoading(true);
+    try {
+      const res = await get(endpoints.account.verifyDealer, _apiData);
+      console.log('REssss', res);
+      setDealerVerifyLoading(false);
+      if (res?.d?.results?.length > 0) {
+        setIsDealerExistOnThisDevice(true);
+      } else {
+        setIsDealerExistOnThisDevice(false);
+      }
+    } catch (e) {
+      setDealerVerifyLoading(false);
+      console.log('Error', e);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (selectedRole == 'dealer') {
+        checkIfUUIDExist();
+      }
+    }, [selectedRole]),
+  );
   const handleSubmit = async () => {
     try {
       const allowedToProceed = checkForError();
@@ -134,6 +168,8 @@ const useSignupViewModel = () => {
       loading,
       selectedRole,
       deviceName,
+      dealerVerifyLoading,
+      isDealerExistOnThisDevice,
     },
     functions: {
       handleSubmit,

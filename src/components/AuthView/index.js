@@ -21,6 +21,7 @@ const AuthView = ({
   showOnlyLogo = false,
   showTintOnLogo = true,
   disableLogin,
+  isDealerExistOnThisDevice,
 }) => {
   return (
     <View style={styles.container}>
@@ -93,14 +94,20 @@ const AuthView = ({
         <View style={styles.renderedItem}>{renderView ?? renderView}</View>
         <LinearGradient
           colors={
-            disableLogin ? [COLORS.grey, COLORS.grey] : COLORS.orangeGradient
+            disableLogin ||
+            (selectedRole == 'dealer' && !isDealerExistOnThisDevice)
+              ? [COLORS.grey, COLORS.grey]
+              : COLORS.orangeGradient
           }
           style={styles.buttonGradient}>
           {loading ? (
             <Loading color={COLORS.white} />
           ) : (
             <TouchableOpacity
-              disabled={disableLogin}
+              disabled={
+                disableLogin ||
+                (selectedRole == 'dealer' && !isDealerExistOnThisDevice)
+              }
               onPress={() => handlePress()}
               style={styles.button}>
               <DMSansRegular name={buttonText} style={styles.buttonText} />

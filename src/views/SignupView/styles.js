@@ -70,6 +70,29 @@ const styles = StyleSheet.create({
   paadingView: {
     paddingBottom: vh * 4,
   },
+  row: {
+    flexDirection: 'row',
+    width: '100%',
+    marginBottom: vh,
+  },
+  circleView: {
+    height: vw * 5.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: vw * 5.5,
+    borderRadius: (vw * 5.5) / 2,
+  },
+  iconStyle: {
+    tintColor: COLORS.white,
+    height: '50%',
+    resizeMode: 'contain',
+    width: '50%',
+  },
+  deviceRegistrationText: {
+    fontSize: vw * 3.5,
+    textAlign: 'left',
+    marginLeft: vw * 1.4,
+  },
 });
 
 export default styles;

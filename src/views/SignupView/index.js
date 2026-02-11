@@ -5,6 +5,7 @@ import {
   DMSansBold,
   DMSansRegular,
   InputField,
+  LottieLoader,
 } from '../../components';
 import {Image, TouchableOpacity, View} from 'react-native';
 import styles from './styles.js';
@@ -29,6 +30,8 @@ const SignupView = ({
   validatePassword,
   deviceName,
   copyToClipboard,
+  dealerVerifyLoading,
+  isDealerExistOnThisDevice,
 }) => {
   const renderView = (
     <>
@@ -54,6 +57,32 @@ const SignupView = ({
             style={styles.label}
             name={`Device Name: ${deviceName ?? '--'}`}
           />
+          <View style={styles.row}>
+            <View
+              style={[
+                styles.circleView,
+                {
+                  backgroundColor: isDealerExistOnThisDevice
+                    ? COLORS.green
+                    : COLORS.rejected,
+                },
+              ]}>
+              <Image
+                style={styles.iconStyle}
+                source={
+                  isDealerExistOnThisDevice ? icons.stepperTick : icons.close
+                }
+              />
+            </View>
+            <DMSansBold
+              style={styles.deviceRegistrationText}
+              name={
+                isDealerExistOnThisDevice
+                  ? 'Your device is registered. You are good to go with signup.'
+                  : 'Your device is not registered. Please contact FFC.'
+              }
+            />
+          </View>
         </View>
       )}
       <InputField
@@ -63,6 +92,9 @@ const SignupView = ({
         placeholder={`Enter ${
           selectedRole === 'dealer' ? 'Dealer' : 'Sales Officer'
         } ID`}
+        disabled={
+          selectedRole !== 'dealer' ? false : !isDealerExistOnThisDevice
+        }
         setIcon={icons.idCard}
         error={data?.error_id}
         value={data?.id}
@@ -71,6 +103,9 @@ const SignupView = ({
       />
       <InputField
         inputLabel="Password"
+        disabled={
+          selectedRole !== 'dealer' ? false : !isDealerExistOnThisDevice
+        }
         placeholder="Enter Password"
         secureTextEntry
         error={data?.error_password}
@@ -79,6 +114,9 @@ const SignupView = ({
         onEndEditing={e => validatePassword(e.nativeEvent.text)}
       />
       <InputField
+        disabled={
+          selectedRole !== 'dealer' ? false : !isDealerExistOnThisDevice
+        }
         inputLabel="Confirm Password"
         placeholder="Enter Confirm password"
         secureTextEntry
@@ -116,9 +154,11 @@ const SignupView = ({
           onPressBack={onPressBack}
           onPressRole={onPressRole}
           selectedRole={selectedRole}
+          isDealerExistOnThisDevice={isDealerExistOnThisDevice}
           showTintOnLogo={false}
         />
         <View style={styles.divider} />
+        <LottieLoader show={dealerVerifyLoading || false} />
       </KeyboardAwareScrollView>
     </LinearGradient>
   );

@@ -16,6 +16,8 @@ const Signup = () => {
     loading,
     selectedRole,
     deviceName,
+    dealerVerifyLoading,
+    isDealerExistOnThisDevice,
   } = states;
   const {
     setpayload,
@@ -48,6 +50,8 @@ const Signup = () => {
       selectedRole={selectedRole}
       validatePassword={validatePassword}
       deviceName={deviceName}
+      dealerVerifyLoading={dealerVerifyLoading}
+      isDealerExistOnThisDevice={isDealerExistOnThisDevice}
     />
   );
 };
