@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
   },
   deviceRegistrationText: {
     fontSize: vw * 3.5,
+    width: '85%',
     textAlign: 'left',
     marginLeft: vw * 1.4,
   },
