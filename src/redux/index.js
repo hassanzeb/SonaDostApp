@@ -8,7 +8,13 @@ import {generalReducer} from './generalSlice';
 const authPersistConfig = {
   key: 'auth',
   storage: AsyncStorage,
-  whitelist: ['deviceId', 'deviceName', 'biometrics', 'savedDate'],
+  whitelist: [
+    'deviceId',
+    'deviceName',
+    'biometrics',
+    'savedDate',
+    'showSignupModal',
+  ],
 };
 
 const rootReducer = combineReducers({

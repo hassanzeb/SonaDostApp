@@ -7,6 +7,7 @@ const initalState = {
   deviceName: null,
   savedDate: null,
   showSplash: true,
+  showSignupModal: false,
   biometrics: {
     id: null,
     password: configData.password,
@@ -40,6 +41,9 @@ export const authSlice = createSlice({
     setShowSplash: (state, action) => {
       state.showSplash = action.payload;
     },
+    setShowSignupModal: (state, action) => {
+      state.showSignupModal = action.payload;
+    },
   },
 });
 export const {
@@ -49,5 +53,6 @@ export const {
   setBiometrics,
   setSavedData,
   setShowSplash,
+  setShowSignupModal,
 } = authSlice.actions;
 export const authReducer = authSlice.reducer;

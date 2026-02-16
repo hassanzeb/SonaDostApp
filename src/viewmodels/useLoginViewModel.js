@@ -1,23 +1,44 @@
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
 import useErrorHandlingHook from '../hooks/useErrorHandlingHook';
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
 import {get, post} from '../api';
 import endpoints from '../api/endpoints';
 import {CLIENT} from '../../config';
-import {setBiometrics, setSavedData, setUser} from '../redux/authSlice';
+import {
+  setBiometrics,
+  setSavedData,
+  setShowSignupModal,
+  setUser,
+} from '../redux/authSlice';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {setErrorModal} from '../redux/generalSlice';
 import {configData} from '../utils/config';
 
 const useLoginViewModel = () => {
   const dispatch = useDispatch();
-  const {deviceId, biometrics} = useSelector(state => state.auth);
+  const {deviceId, biometrics, showSignupModal} = useSelector(
+    state => state.auth,
+  );
   const [showBiometriModal, setShowBiometricIssueModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [localCredentials, setLocalCredentials] = useState({});
   const [wrongAttempt, setWrongAttempt] = useState(0);
   const navigation = useNavigation();
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!showSignupModal) {
+        dispatch(setShowSignupModal(true));
+        dispatch(
+          setErrorModal({
+            show: true,
+            message: 'Device not registered, please sign up.',
+          }),
+        );
+      }
+    }, [showSignupModal]),
+  );
 
   const {
     checkForError,

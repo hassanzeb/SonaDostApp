@@ -79,7 +79,7 @@ const SignupView = ({
               name={
                 isDealerExistOnThisDevice
                   ? 'Your device is registered. You are good to go with signup.'
-                  : 'Your device is not registered. Please contact FFC.'
+                  : 'Your device is not registered. Provide above UUID to Sales Officer for registration.'
               }
             />
           </View>
